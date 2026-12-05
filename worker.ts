@@ -264,6 +264,11 @@ export function createEdgeFetchHandler(deps: EdgeHandlerDependencies = {}) {
     ctx: EdgeExecutionContext
   ): Promise<Response> {
     const url = new URL(request.url);
+    if (url.hostname === "www.tollyanalysis.com") {
+      url.hostname = "tollyanalysis.com";
+      return Response.redirect(url.toString(), 301);
+    }
+
     if (shouldBypassEdgeFastPath(url.pathname, request) || !env?.ASSETS?.fetch) {
       return fallbackToOpenNext(request, env, ctx);
     }

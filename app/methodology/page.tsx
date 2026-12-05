@@ -7,13 +7,13 @@ import { breadcrumbJsonLd, faqJsonLd, JsonLd, jsonLdGraph, methodologyFaq, pageM
 import { tollyMeta } from "@/lib/tolly/view";
 
 const METHODOLOGY_DESCRIPTION =
-  "How Tollywood Analysis calculates the Tolly Index and Star Score: all 15 factors, box-office hit and flop rules, lead-credit eligibility and public data sources.";
+  "How Tollywood Analysis (Tolly Analysis) calculates the Tolly Index and Star Score: all 15 factors, box-office hit and flop rules, lead-credit eligibility and public data sources.";
 
 export const metadata: Metadata = pageMetadata({
   title: "How It Works — Tolly Index & Star Score Methodology",
   description: METHODOLOGY_DESCRIPTION,
   path: "/methodology",
-  keywords: ["Tolly Index formula", "Star Score methodology", "how Telugu box office verdict is calculated", "Tollywood Analysis methodology"],
+  keywords: ["Tolly Index formula", "Star Score methodology", "how Telugu box office verdict is calculated", "Tollywood Analysis methodology", "Tolly Analysis"],
 });
 
 /** The ingredients of the Tolly Index, without the recipe. */

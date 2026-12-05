@@ -553,4 +553,18 @@ describe("worker.ts edge fast-path", () => {
     expect(r2.headers.get("x-served-by")).toBe("open-next-fallback");
     expect(h.assetsFetch).toHaveBeenCalledTimes(2);
   });
+
+  it("301 redirects www.tollyanalysis.com to canonical apex tollyanalysis.com preserving path and query", async () => {
+    const h = createHarness();
+
+    const res = await h.handler(
+      new Request("https://www.tollyanalysis.com/hero/prabhas?tab=films"),
+      h.env,
+      h.ctx
+    );
+    expect(res.status).toBe(301);
+    expect(res.headers.get("location")).toBe("https://tollyanalysis.com/hero/prabhas?tab=films");
+    expect(h.loadOpenNext).not.toHaveBeenCalled();
+    expect(h.assetsFetch).not.toHaveBeenCalled();
+  });
 });

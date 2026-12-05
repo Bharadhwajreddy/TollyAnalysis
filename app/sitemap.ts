@@ -28,6 +28,9 @@ export const STATIC_ROUTES = [
   "/privacy",
 ] as const;
 
+const PILLAR_ROUTES = new Set(["/tolly-index", "/heroes", "/directors", "/releases", "/rankings", "/star-score", "/methodology"]);
+const LOW_PRIORITY_ROUTES = new Set(["/terms", "/privacy"]);
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [dashboard, registry, directors] = await Promise.all([getDashboardData(), getRegistry(), getDirectors()]);
   const lastModified = dashboard.asOf ? new Date(`${dashboard.asOf}T06:00:00Z`) : new Date();
@@ -36,11 +39,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   for (const route of [...STATIC_ROUTES, "/annexure"]) {
     const url = route === "/" ? BASE_URL : `${BASE_URL}${route}`;
+    const priority =
+      route === "/"
+        ? 1
+        : PILLAR_ROUTES.has(route)
+          ? 0.9
+          : route.startsWith("/annexure") || LOW_PRIORITY_ROUTES.has(route)
+            ? 0.45
+            : 0.75;
     entries.set(url, {
       url,
       lastModified,
       changeFrequency: route === "/" ? "weekly" : "monthly",
-      priority: route === "/" ? 1 : route.startsWith("/annexure") ? 0.7 : 0.85,
+      priority,
     });
   }
 
@@ -52,7 +63,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         url,
         lastModified,
         changeFrequency: "monthly",
-        priority: 0.8,
+        priority: 0.85,
       });
     }
   }
@@ -65,7 +76,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         url,
         lastModified,
         changeFrequency: "monthly",
-        priority: 0.65,
+        priority: 0.4,
       });
     }
   }

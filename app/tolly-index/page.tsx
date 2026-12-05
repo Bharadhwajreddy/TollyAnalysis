@@ -12,13 +12,15 @@ import { getDashboardData } from "@/lib/repositories";
 import { breadcrumbJsonLd, itemListJsonLd, JsonLd, jsonLdGraph, pageMetadata, tollyIndexEntries, webPageJsonLd } from "@/lib/seo";
 import { getTollyRanking, getTopTollyFilms, tollyMeta } from "@/lib/tolly/view";
 
-const TOLLY_INDEX_DESCRIPTION = `Every Telugu hero scored from 0 to 100 on his films, his box-office record, his fame and his form: ${tollyMeta.heroes.qualified} Tollywood heroes ranked across ${tollyMeta.films.complete.toLocaleString("en-IN")} scored films.`;
+const TOLLY_INDEX_DESCRIPTION = `Tollywood Analysis (Tolly Analysis) — Every Telugu hero scored from 0 to 100 on his films, his box-office record, his fame and his form: ${tollyMeta.heroes.qualified} Tollywood heroes ranked across ${tollyMeta.films.complete.toLocaleString("en-IN")} scored films.`;
 
 export const metadata: Metadata = pageMetadata({
   title: "Tolly Index — Telugu Hero Ranking (0 to 100)",
   description: TOLLY_INDEX_DESCRIPTION,
   path: "/tolly-index",
   keywords: [
+    "Tollywood Analysis",
+    "Tolly Analysis",
     "Tolly Index",
     "Tollywood hero ranking",
     "Top 10 Telugu heroes ranking",

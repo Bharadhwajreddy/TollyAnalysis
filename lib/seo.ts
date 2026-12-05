@@ -38,7 +38,7 @@ export const SITE_ALTERNATE_NAMES = ["Tolly Analysis", "TollyAnalysis", "tollyan
 export const SITE_TAGLINE = "Who is Tollywood's biggest hero?";
 export const SITE_TITLE = `${SITE_NAME} — ${SITE_TAGLINE}`;
 export const SITE_DESCRIPTION =
-  "Independent, transparent benchmarks of Telugu-cinema lead actors: performance, audience reception, consistency, momentum and release cadence.";
+  "Tollywood Analysis (Tolly Analysis): independent benchmarks of Telugu-cinema lead actors and directors — box-office hits and flops, hit ratio, worldwide gross, Tolly Index & Star Score.";
 export const SITE_LOCALE = "en_IN";
 export const SITE_LANGUAGE = "en-IN";
 /** Page background (matches `viewport.themeColor`). */
@@ -46,6 +46,10 @@ export const THEME_COLOR = "#f7f3ec";
 /** Brand wine (the app icon). */
 export const BRAND_COLOR = "#7a1f3d";
 export const SITE_KEYWORDS = [
+  "Tollywood Analysis",
+  "Tolly Analysis",
+  "tollyanalysis",
+  "tollyanalysis.com",
   "Tollywood",
   "Telugu cinema",
   "Telugu heroes ranking",
@@ -54,6 +58,7 @@ export const SITE_KEYWORDS = [
   "Telugu heroes hits and flops",
   "Telugu box office",
   "Tollywood box office collection",
+  "Telugu actors box office",
   "Telugu heroes hit ratio",
   "Tolly Index",
   "Star Score",
@@ -188,6 +193,7 @@ export function organizationJsonLd(): JsonLdNode {
     url: SITE_URL,
     logo: { "@type": "ImageObject", url: absoluteUrl("/icon.svg"), contentUrl: absoluteUrl("/icon.svg") },
     description: SITE_DESCRIPTION,
+    sameAs: ["https://github.com/Bharadhwajreddy/TollyAnalysis"],
     knowsAbout: ["Telugu cinema", "Tollywood box office", "Telugu film heroes", "Film box-office verdicts"],
   };
 }
@@ -693,13 +699,23 @@ export interface HomeSeo {
 export async function getHomeSeo(): Promise<HomeSeo> {
   const data = await getDashboardData();
   const live = tollyLive(data.mode);
-  const title = "Tollywood Hero Rankings: Who Is No. 1?";
+  const title = "Tollywood Analysis (Tolly Analysis) — Telugu Hero Rankings, Box Office & Hit Ratio";
+  const socialTitle = `${SITE_NAME} — ${SITE_TAGLINE}`;
   if (!live) {
     const real = data.mode === "real";
     const top = real ? await starScoreEntries(10) : [];
-    const description = `Who is the No. 1 hero in Tollywood? Telugu heroes ranked on hits and flops, hit ratio and box office, with the Star Score and every source listed.`;
+    const leadPhoto = top[0]?.image;
+    const images: SeoImage[] = leadPhoto ? [{ url: leadPhoto, alt: `${SITE_NAME} (Tolly Analysis): #1 ranked Telugu hero ${top[0].name}` }] : [];
+    const description = `Tollywood Analysis (Tolly Analysis): Who is the No. 1 hero in Tollywood? Telugu heroes ranked on hits and flops, hit ratio and box office, with the Star Score and every source listed.`;
     return {
-      metadata: pageMetadata({ title: { absolute: `${title} | ${SITE_NAME}` }, description, path: "/", keywords: SITE_KEYWORDS }),
+      metadata: pageMetadata({
+        title: { absolute: title },
+        socialTitle,
+        description,
+        path: "/",
+        keywords: SITE_KEYWORDS,
+        ...(images.length ? { images, twitterCard: "summary" as const } : {}),
+      }),
       jsonLd: jsonLdGraph(
         organizationJsonLd(),
         websiteJsonLd(),
@@ -712,12 +728,21 @@ export async function getHomeSeo(): Promise<HomeSeo> {
   const m = tollyMeta;
   const lead = a && b && c ? `${a.name} leads (${a.index?.toFixed(1)}), then ${b.name} (${b.index?.toFixed(1)}) and ${c.name} (${c.index?.toFixed(1)}).` : "";
   const description =
-    `Who is the No. 1 hero in Tollywood? ${m.heroes.qualified} Telugu heroes ranked on the Tolly Index from ${m.films.complete.toLocaleString("en-IN")} scored films: ${lead} ` +
+    `Tollywood Analysis (Tolly Analysis): Who is the No. 1 hero in Tollywood? ${m.heroes.qualified} Telugu heroes ranked on the Tolly Index from ${m.films.complete.toLocaleString("en-IN")} scored films: ${lead} ` +
     `Hits and flops, hit ratio and box office for every hero.`;
   const firstYear = Math.min(...data.windows.all_time.map((h) => h.firstYear ?? Infinity));
   const top10 = await tollyIndexEntries(10);
+  const leadPhoto = top10[0]?.image;
+  const images: SeoImage[] = leadPhoto ? [{ url: leadPhoto, alt: `${SITE_NAME} (Tolly Analysis): #1 ranked Telugu hero ${top10[0].name}` }] : [];
   return {
-    metadata: pageMetadata({ title: { absolute: `${title} | ${SITE_NAME}` }, description, path: "/", keywords: SITE_KEYWORDS }),
+    metadata: pageMetadata({
+      title: { absolute: title },
+      socialTitle,
+      description,
+      path: "/",
+      keywords: SITE_KEYWORDS,
+      ...(images.length ? { images, twitterCard: "summary" as const } : {}),
+    }),
     jsonLd: jsonLdGraph(
       organizationJsonLd(),
       websiteJsonLd(),

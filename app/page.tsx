@@ -149,13 +149,13 @@ export default async function HomePage() {
         <div className="grid items-end gap-8 lg:grid-cols-[1.05fr_1fr]">
           <div className="pb-2 lg:pb-12">
             <p className="rise font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#e8c79c]" style={delay(0)}>
-              Telugu cinema · 2000 to today
+              Tollywood Analysis · Telugu cinema (2000 to today)
             </p>
             <h1 id="home-title" className="rise mt-3 font-serif text-[36px] font-bold leading-[1.04] tracking-tight text-white sm:text-[56px]" style={delay(0.08)}>
               Who is Tollywood&apos;s <span className="text-[#f0c98a]">biggest hero?</span>
             </h1>
             <p className="rise mt-4 max-w-xl text-[15.5px] leading-relaxed text-white/80 sm:text-[17px]" style={delay(0.16)}>
-              {m.heroes.qualified} heroes, ranked on 15 numbers: how much audiences love their films, how often they hit at the box office, how many fans follow them and how they are doing
+              Tollywood Analysis (Tolly Analysis) ranks {m.heroes.qualified} heroes on 15 numbers: how much audiences love their films, how often they hit at the box office, how many fans follow them and how they are doing
               lately. One score out of 100: the Tolly Index.
             </p>
             <div className="rise mt-6" style={delay(0.24)}>

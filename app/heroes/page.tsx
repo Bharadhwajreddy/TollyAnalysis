@@ -7,9 +7,11 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "All Telugu Heroes — Filmography, Hits & Flops Directory",
   description:
-    "Browse every Telugu cinema lead actor profiled on Tollywood Analysis: sort by Star Score, name, total lead films or debut year to inspect hits, flops and box office.",
+    "Browse every Telugu cinema lead actor profiled on Tollywood Analysis (Tolly Analysis): sort by Star Score, name, total lead films or debut year to inspect hits, flops and box office.",
   path: "/heroes",
   keywords: [
+    "Tollywood Analysis",
+    "Tolly Analysis",
     "Telugu heroes list",
     "Tollywood actors list",
     "Telugu heroes hits and flops list",

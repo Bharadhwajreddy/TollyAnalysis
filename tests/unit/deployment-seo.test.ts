@@ -224,8 +224,13 @@ describe("Public search-engine indexing & canonical metadata (FR-002)", () => {
     // Dynamic director profile routes
     expect(urls.has("https://tollyanalysis.com/director/s-s-rajamouli")).toBe(true);
 
-    // Dynamic annexure hero routes
+    // Dynamic annexure hero routes have lower priority than primary hero profiles
     expect(urls.has("https://tollyanalysis.com/annexure/heroes/prabhas")).toBe(true);
+    const homeEntry = entries.find((e) => e.url === "https://tollyanalysis.com");
+    const prabhasEntry = entries.find((e) => e.url === "https://tollyanalysis.com/hero/prabhas");
+    const prabhasAnnexureEntry = entries.find((e) => e.url === "https://tollyanalysis.com/annexure/heroes/prabhas");
+    expect(homeEntry?.priority).toBe(1);
+    expect(prabhasEntry?.priority).toBeGreaterThan(prabhasAnnexureEntry?.priority ?? 1);
 
     // Excluded private/API routes
     for (const url of urls) {
@@ -295,12 +300,22 @@ describe("Rich SEO metadata & Schema.org JSON-LD architecture (lib/seo.ts)", () 
     const homeMeta = await generateHomeMetadata();
     const homeSeo = await getHomeSeo();
 
+    const homeTitleText =
+      typeof homeMeta.title === "string"
+        ? homeMeta.title
+        : homeMeta.title && typeof homeMeta.title === "object" && "absolute" in homeMeta.title
+          ? homeMeta.title.absolute
+          : "";
+    expect(homeTitleText).toContain("Tollywood Analysis");
+    expect(homeTitleText).toContain("Tolly Analysis");
     expect(homeMeta.alternates?.canonical).toBe("/");
+    expect(homeMeta.description).toContain("Tollywood Analysis (Tolly Analysis)");
     expect(homeMeta.description).toContain("Who is the No. 1 hero in Tollywood?");
     expect(homeMeta.description).toContain("Allu Arjun");
     expect(homeMeta.openGraph).toMatchObject({
       url: "https://tollyanalysis.com",
       siteName: "Tollywood Analysis",
+      images: [expect.objectContaining({ url: expect.stringMatching(/^https:\/\/tollyanalysis\.com\//) })],
     });
 
     const types = homeSeo.jsonLd["@graph"].map((n) => n["@type"]);
