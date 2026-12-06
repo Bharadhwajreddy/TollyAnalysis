@@ -349,11 +349,14 @@ describe("worker.ts edge fast-path", () => {
     expect(buildEdgeCacheKey(url, "/hero/prabhas", false, null).url).toBe(
       "https://tollyanalysis.com/hero/prabhas?__edge_kind=html"
     );
-    expect(buildEdgeCacheKey(url, "/hero/prabhas", true, null).url).toBe(
-      "https://tollyanalysis.com/hero/prabhas?__edge_kind=rsc"
+    expect(buildEdgeCacheKey(url, "/hero/prabhas", false, null, "b1").url).toBe(
+      "https://tollyanalysis.com/hero/prabhas?__edge_kind=html&__edge_build=b1"
     );
-    expect(buildEdgeCacheKey(url, "/hero/prabhas", true, "/_tree").url).toBe(
-      "https://tollyanalysis.com/hero/prabhas?__edge_kind=seg:%2F_tree"
+    expect(buildEdgeCacheKey(url, "/hero/prabhas", true, null, "b1").url).toBe(
+      "https://tollyanalysis.com/hero/prabhas?__edge_kind=rsc&__edge_build=b1"
+    );
+    expect(buildEdgeCacheKey(url, "/hero/prabhas", true, "/_tree", "b1").url).toBe(
+      "https://tollyanalysis.com/hero/prabhas?__edge_kind=seg:%2F_tree&__edge_build=b1"
     );
   });
 
@@ -367,7 +370,7 @@ describe("worker.ts edge fast-path", () => {
     expect(await res.text()).toBe("<!doctype html><html><body>Home Page</body></html>");
     expect(res.headers.get("content-type")).toBe("text/html; charset=utf-8");
     expect(res.headers.get("x-opennext-cache")).toBe("HIT");
-    expect(res.headers.get("cache-control")).toBe("s-maxage=31536000, stale-while-revalidate=2592000");
+    expect(res.headers.get("cache-control")).toBe("public, max-age=300, stale-while-revalidate=86400");
     expect(res.headers.get("vary")).toBe(
       "RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch, Next-Url"
     );
@@ -566,5 +569,13 @@ describe("worker.ts edge fast-path", () => {
     expect(res.headers.get("location")).toBe("https://tollyanalysis.com/hero/prabhas?tab=films");
     expect(h.loadOpenNext).not.toHaveBeenCalled();
     expect(h.assetsFetch).not.toHaveBeenCalled();
+  });
+
+  it("isolates caches.default keys across different buildIds so new deploys never serve stale HTML", () => {
+    const url = new URL("https://tollyanalysis.com/");
+    const k1 = buildEdgeCacheKey(url, "/", false, null, "build-old");
+    const k2 = buildEdgeCacheKey(url, "/", false, null, "build-new");
+    expect(k1.url).not.toBe(k2.url);
+    expect(k2.url).toContain("__edge_build=build-new");
   });
 });

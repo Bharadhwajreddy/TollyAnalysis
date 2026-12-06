@@ -43,7 +43,8 @@ interface StaticRouteManifest {
 }
 
 const STATIC_MAP_ASSET_URL = "http://assets.local/__edge_static_map.json";
-const CACHE_CONTROL_VALUE = "s-maxage=31536000, stale-while-revalidate=2592000";
+const CACHE_CONTROL_VALUE = "public, max-age=300, stale-while-revalidate=86400";
+const INTERNAL_EDGE_CACHE_CONTROL = "s-maxage=31536000, stale-while-revalidate=2592000";
 const VARY_VALUE =
   "RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch, Next-Url";
 const BYPASS_PREFIXES = ["/api", "/admin", "/_next", "/cdn-cgi"] as const;
@@ -101,14 +102,16 @@ export function buildEdgeCacheKey(
   url: URL,
   normalizedPath: string,
   isRsc: boolean,
-  segmentHeader: string | null
+  segmentHeader: string | null,
+  buildId = ""
 ): Request {
   const kind = segmentHeader
     ? `seg:${encodeURIComponent(segmentHeader)}`
     : isRsc
       ? "rsc"
       : "html";
-  const keyUrl = `https://${url.host}${normalizedPath}?__edge_kind=${kind}`;
+  const buildParam = buildId ? `&__edge_build=${encodeURIComponent(buildId)}` : "";
+  const keyUrl = `https://${url.host}${normalizedPath}?__edge_kind=${kind}${buildParam}`;
   return new Request(keyUrl, { method: "GET" });
 }
 
@@ -210,7 +213,7 @@ export function createEdgeFetchHandler(deps: EdgeHandlerDependencies = {}) {
   const loadOpenNext = deps.loadOpenNext ?? defaultLoadOpenNext;
   const getCache = deps.getCache ?? defaultGetCache;
 
-  let staticMapPromise: Promise<Record<string, string> | null> | null = null;
+  let staticMapPromise: Promise<{ buildId: string; routes: Record<string, string> } | null> | null = null;
   let openNextPromise: Promise<OpenNextLikeWorker> | null = null;
 
   async function fallbackToOpenNext(
@@ -231,7 +234,9 @@ export function createEdgeFetchHandler(deps: EdgeHandlerDependencies = {}) {
     return worker.fetch(request, env, ctx);
   }
 
-  async function loadRouteMap(assets: AssetsBinding): Promise<Record<string, string> | null> {
+  async function loadRouteMap(
+    assets: AssetsBinding
+  ): Promise<{ buildId: string; routes: Record<string, string> } | null> {
     if (!staticMapPromise) {
       staticMapPromise = (async () => {
         try {
@@ -244,18 +249,21 @@ export function createEdgeFetchHandler(deps: EdgeHandlerDependencies = {}) {
           if (!parsed || typeof parsed !== "object" || !parsed.routes || typeof parsed.routes !== "object") {
             return null;
           }
-          return parsed.routes;
+          return {
+            buildId: typeof parsed.buildId === "string" ? parsed.buildId : "",
+            routes: parsed.routes,
+          };
         } catch {
           return null;
         }
       })();
     }
 
-    const routes = await staticMapPromise;
-    if (!routes) {
+    const manifest = await staticMapPromise;
+    if (!manifest) {
       staticMapPromise = null;
     }
-    return routes;
+    return manifest;
   }
 
   return async function fetch(
@@ -274,12 +282,12 @@ export function createEdgeFetchHandler(deps: EdgeHandlerDependencies = {}) {
     }
 
     const normalizedPath = normalizeEdgePathname(url.pathname);
-    const routeMap = await loadRouteMap(env.ASSETS);
-    if (!routeMap || !Object.hasOwn(routeMap, normalizedPath)) {
+    const manifest = await loadRouteMap(env.ASSETS);
+    if (!manifest || !Object.hasOwn(manifest.routes, normalizedPath)) {
       return fallbackToOpenNext(request, env, ctx);
     }
 
-    const assetPath = routeMap[normalizedPath];
+    const assetPath = manifest.routes[normalizedPath];
     if (!assetPath) {
       return fallbackToOpenNext(request, env, ctx);
     }
@@ -287,21 +295,28 @@ export function createEdgeFetchHandler(deps: EdgeHandlerDependencies = {}) {
     const method = request.method.toUpperCase();
     const segmentHeader = request.headers.get("next-router-segment-prefetch");
     const isRsc = request.headers.get("rsc") === "1";
-    const cacheKey = buildEdgeCacheKey(url, normalizedPath, isRsc, segmentHeader);
+    const cacheKey = buildEdgeCacheKey(url, normalizedPath, isRsc, segmentHeader, manifest.buildId);
 
     const cache = getCache();
     if (cache) {
       try {
         const cached = await cache.match(cacheKey);
         if (cached) {
+          const hitHeaders = new Headers(cached.headers);
+          hitHeaders.set("cache-control", CACHE_CONTROL_VALUE);
           if (method === "HEAD") {
+            void cached.body?.cancel();
             return new Response(null, {
               status: cached.status,
               statusText: cached.statusText,
-              headers: cached.headers,
+              headers: hitHeaders,
             });
           }
-          return cached;
+          return new Response(cached.body, {
+            status: cached.status,
+            statusText: cached.statusText,
+            headers: hitHeaders,
+          });
         }
       } catch {
         // Ignore Cache API read failures and fall through to ASSETS lookup
@@ -339,7 +354,9 @@ export function createEdgeFetchHandler(deps: EdgeHandlerDependencies = {}) {
     );
 
     if (cache) {
-      const respToCache = new Response(resolved.body, { status, headers });
+      const cacheHeaders = new Headers(headers);
+      cacheHeaders.set("cache-control", INTERNAL_EDGE_CACHE_CONTROL);
+      const respToCache = new Response(resolved.body, { status, headers: cacheHeaders });
       ctx.waitUntil(
         Promise.resolve(cache.put(cacheKey, respToCache)).catch(() => {
           // Non-fatal if Edge Cache API rejects write
