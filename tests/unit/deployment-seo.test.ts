@@ -290,6 +290,12 @@ describe("Rich SEO metadata & Schema.org JSON-LD architecture (lib/seo.ts)", () 
 
     expect(graph["@context"]).toBe("https://schema.org");
     expect(graph["@graph"]).toHaveLength(6);
+    expect(org.sameAs).toEqual(
+      expect.arrayContaining([
+        "https://www.youtube.com/@Tolly-Analysis",
+        "https://github.com/Bharadhwajreddy/TollyAnalysis",
+      ])
+    );
     expect(dataset["@type"]).toBe("Dataset");
     expect(list["@type"]).toBe("ItemList");
     expect(crumbs["@type"]).toBe("BreadcrumbList");

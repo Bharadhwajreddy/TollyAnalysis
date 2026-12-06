@@ -193,7 +193,10 @@ export function organizationJsonLd(): JsonLdNode {
     url: SITE_URL,
     logo: { "@type": "ImageObject", url: absoluteUrl("/icon.svg"), contentUrl: absoluteUrl("/icon.svg") },
     description: SITE_DESCRIPTION,
-    sameAs: ["https://github.com/Bharadhwajreddy/TollyAnalysis"],
+    sameAs: [
+      "https://www.youtube.com/@Tolly-Analysis",
+      "https://github.com/Bharadhwajreddy/TollyAnalysis",
+    ],
     knowsAbout: ["Telugu cinema", "Tollywood box office", "Telugu film heroes", "Film box-office verdicts"],
   };
 }

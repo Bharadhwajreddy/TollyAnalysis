@@ -26,6 +26,7 @@ export function SiteFooter() {
           <ul className="mt-3 space-y-2.5">
             <li><Link className="hover:text-white" href="/careers">Careers</Link></li>
             <li><Link className="hover:text-white" href="/contact">Contact us</Link></li>
+            <li><a className="hover:text-white" href="https://www.youtube.com/@Tolly-Analysis" rel="me noopener noreferrer" target="_blank">YouTube (@Tolly-Analysis)</a></li>
             <li><a className="hover:text-white" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>
           </ul>
         </div>
