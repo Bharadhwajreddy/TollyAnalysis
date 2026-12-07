@@ -47,7 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <ScrollKeeper />
           <SiteHeader />
           {/* Page changes: the old page goes at once and the new one rises in, opaque, from its top (globals.css). */}
-          <ViewTransition default="page">
+          <ViewTransition default={{ "same-page": "none", default: "page" }}>
             <main id="main" className="flex-1">
               {children}
             </main>

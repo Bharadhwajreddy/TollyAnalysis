@@ -22,9 +22,11 @@ test.describe("Other views", () => {
     await expect(page.getByRole("list", { name: "Nani against Prabhas, part by part" }).getByRole("listitem")).toHaveCount(5);
     await page.getByRole("radio", { name: "By year" }).click();
     await expect(page.locator("#reels [role=img]").first()).toHaveAttribute("aria-label", /films by year/);
-    await page.getByRole("button", { name: "Add a hero" }).click();
-    await expect(page).toHaveURL(/heroes=nani,prabhas,[a-z-]+$/);
+    // "Add a hero" is the picker itself; the page updates in place, with no navigation.
+    await page.getByRole("combobox", { name: "Add a hero" }).selectOption("mahesh-babu");
+    await expect(page).toHaveURL(/heroes=nani,prabhas,mahesh-babu$/);
     await expect(page.locator("#numbers thead th")).toHaveCount(4);
+    await expect(page.locator(".csides .cside")).toHaveCount(3);
     await page.getByRole("button", { name: "Remove Nani" }).click();
     await expect(page).toHaveURL(/heroes=prabhas,[a-z-]+$/);
     await expect(page.locator("main")).not.toContainText(/IMDb|weight/i);
@@ -35,7 +37,7 @@ test.describe("Other views", () => {
     const sides = page.locator(".csides");
     await expect(sides).toContainText("No. 1 ·");
     await expect(sides).toContainText("No. 2 ·");
-    await expect(page.getByRole("group", { name: "Heroes being compared" }).locator("select")).toHaveCount(2);
+    await expect(page.getByRole("group", { name: "Heroes being compared" }).locator(".cslot select")).toHaveCount(2);
   });
 
   test("hero page: the score, the career, what makes his score and every film", async ({ page }) => {
@@ -163,7 +165,9 @@ test.describe("Tolly Index", () => {
   test("hero page shows age and profile facts", async ({ page }) => {
     await page.goto("/hero/chiranjeevi");
     const about = page.locator("#about");
-    await expect(about).toContainText(/22 Aug 1955.*age \d+/);
+    await expect(about).toContainText(/22 Aug 1955.*He is \d+\./);
+    await expect(about).toContainText(/Son of .+\./);
+    await expect(about).not.toContainText(/relatives |Siima/);
     await expect(about).toContainText("Padma Vibhushan");
   });
 });
@@ -313,12 +317,26 @@ test.describe("Home page", () => {
     const ledger = page.locator("#ranked");
     await expect(ledger.getByRole("link", { name: /S\. S\. Rajamouli/ }).first()).toBeVisible();
     // Pairings: E. V. V. Satyanarayana × Allari Naresh reads "8 films, 6 hits".
-    const cell = page.getByRole("gridcell").getByRole("button", { name: /E\. V\. V\. Satyanarayana × Allari Naresh: 8 films, 6 hits/ });
-    await cell.hover();
-    // The shared tooltip (aria-hidden: the cell's own label carries the same words).
-    await expect(page.locator("#tip")).toContainText("8 films, 6 hits");
-    // The card under the matrix lists their films.
-    await expect(page.locator(".pm-pick")).toContainText("Kithakithalu");
+    if (test.info().project.name === "mobile") {
+      // Phones get a list: each director with the heroes he has worked with; the picked pair's films open under his row.
+      const chip = page.getByRole("button", { name: /E\. V\. V\. Satyanarayana and Allari Naresh: 8 films, 6 hits/ });
+      await expect(chip).toBeVisible();
+      await expect(chip).toHaveAttribute("aria-pressed", "true");
+      await expect(page.locator(".pmm-card")).toContainText("Kithakithalu");
+      await page.getByRole("button", { name: /S\. S\. Rajamouli and Jr NTR: 4 films/ }).tap();
+      await expect(page.locator(".pmm-card")).toContainText("RRR");
+    } else {
+      const cell = page.getByRole("gridcell").getByRole("button", { name: /E\. V\. V\. Satyanarayana × Allari Naresh: 8 films, 6 hits/ });
+      // The shared tooltip (aria-hidden: the cell's own label carries the same words). Hover again if the first
+      // one landed before the page had hydrated.
+      await expect(async () => {
+        await page.mouse.move(0, 0);
+        await cell.hover();
+        await expect(page.locator("#tip")).toContainText("8 films, 6 hits", { timeout: 1000 });
+      }).toPass({ timeout: 10_000 });
+      // The card under the matrix lists their films.
+      await expect(page.locator(".pm-pick")).toContainText("Kithakithalu");
+    }
     await expect(page.locator("#rising")).toContainText("Up and coming");
     await ledger.getByRole("link", { name: /S\. S\. Rajamouli/ }).first().click();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("S. S. Rajamouli");

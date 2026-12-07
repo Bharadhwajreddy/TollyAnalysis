@@ -277,7 +277,22 @@
   }
   .ph-aside {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 16px;
+  }
+  /* Three numbers: one row of three with smaller numerals, never 2 + an orphan. */
+  .ph-aside:has(> :nth-child(3):last-child) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px 12px;
+  }
+  .ph-aside:has(> :nth-child(3):last-child) .ph-stat strong {
+    font-size: 24px;
+  }
+  .ph-aside:has(> :nth-child(3):last-child) .ph-stat span {
+    font-size: 12px;
+  }
+  .ph-aside:has(> :only-child) {
+    grid-template-columns: minmax(0, 1fr);
   }
   .ph-stat {
     max-width: none;
@@ -1023,7 +1038,7 @@ button.pm-c.on {
   border-radius: 5px;
   background: var(--accent);
   color: #1a1205;
-  font: 700 10.5px/1.2 var(--body);
+  font: 700 12px/1.2 var(--body);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   vertical-align: 2px;
@@ -1266,7 +1281,7 @@ p.fwhy {
   min-width: 0;
 }
 .tw-day {
-  font: 700 11px/1.2 var(--body);
+  font: 700 12px/1.2 var(--body);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--accent-ink);
@@ -1575,7 +1590,8 @@ a.yarr:active {
     background: var(--surface-2);
   }
 }
-.tlinks a {
+.tlinks a,
+.tlinks .tl-off {
   position: relative;
   z-index: 1;
   display: inline-flex;
@@ -1595,7 +1611,8 @@ a.yarr:active {
 .tlinks a[aria-current="page"] {
   color: var(--ink);
 }
-.tlinks a em {
+.tlinks a em,
+.tlinks .tl-off em {
   font-style: normal;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
@@ -1610,12 +1627,14 @@ a.yarr:active {
   }
 }
 @media (pointer: coarse) {
-  .tlinks a {
+  .tlinks a,
+  .tlinks .tl-off {
     min-height: 44px;
   }
 }
 @media (max-width: 560px) {
-  .tlinks a {
+  .tlinks a,
+  .tlinks .tl-off {
     flex: 1 1 0;
     min-width: 0;
     min-height: 44px;
@@ -2236,4 +2255,524 @@ a.yarr:active {
 }
 .sk .card.sec {
   background: linear-gradient(90deg, var(--surface), var(--surface-2), var(--surface));
+}
+
+/* ── Pairings on phones: a list of directors, each with the heroes he has worked with ── */
+.pmm {
+  display: none;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.pm-more {
+  display: none;
+}
+@media (min-width: 641px) {
+  .pm-more[data-on] {
+    display: block;
+    margin: -2px var(--pad) 0;
+    text-align: right;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+}
+@media (max-width: 640px) {
+  .pm-wrap,
+  .pm-pick {
+    display: none;
+  }
+  .pmm {
+    display: block;
+    border-top: 1px solid var(--rule);
+  }
+  .pmm-d {
+    padding: 12px var(--pad) 12px;
+    border-bottom: 1px solid color-mix(in oklab, var(--rule) 70%, transparent);
+  }
+  .pmm-d.on {
+    background: color-mix(in oklab, var(--accent) 6%, var(--surface));
+  }
+  .pmm-h {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .pmm-h img,
+  .pmm-h .mono {
+    width: 36px;
+    height: 36px;
+    flex: none;
+    border-radius: 10px;
+    object-fit: cover;
+    object-position: 50% 18%;
+    background: var(--surface-2);
+    font-size: 12px;
+  }
+  .pmm-dn {
+    display: grid;
+    min-width: 0;
+  }
+  .pmm-dn a {
+    font-weight: 650;
+    font-size: 15px;
+    line-height: 1.2;
+    text-decoration: none;
+    padding-block: 2px;
+  }
+  .pmm-dn small {
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .pmm-hs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .pmm-c {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 44px;
+    padding: 4px 12px 4px 5px;
+    border-radius: 999px;
+    border: 1px solid var(--rule);
+    background: var(--surface);
+    color: var(--ink);
+    font: 600 13px/1.1 var(--body);
+    cursor: pointer;
+    transition:
+      background var(--t-fast),
+      border-color var(--t-fast);
+  }
+  .pmm-c b {
+    font-family: var(--num);
+    font-size: 17px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .pmm-c.on {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--surface);
+  }
+  .pmm-ring {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    flex: none;
+    border-radius: 50%;
+    background: conic-gradient(var(--r-h) calc(var(--p) * 1turn), color-mix(in oklab, var(--r-f) 55%, var(--rule)) 0);
+  }
+  .pmm-ring.none {
+    background: none;
+    border: 1.5px dashed var(--r-u);
+  }
+  .pmm-ring img,
+  .pmm-ring .mono {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 50% 18%;
+    background: var(--surface-2);
+    box-shadow: 0 0 0 1.5px var(--surface);
+    font-size: 10px;
+  }
+  .pmm-card {
+    margin: 12px calc(var(--pad) * -1) -12px;
+    border-top: 1px solid var(--rule);
+    background: var(--surface-2);
+  }
+  .pmm-card .pm-card {
+    padding-top: 14px;
+  }
+}
+
+/* ── Director: film rows read title / result · date / cast on every row ── */
+.fl-cast,
+.fl-d {
+  display: none;
+}
+@media (max-width: 760px) {
+  .sc.fl .fl-date {
+    display: none;
+  }
+  .sc.fl .fl-d {
+    display: inline;
+  }
+  .sc.fl .fl-cast {
+    display: block;
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  .sc.fl .fl-m {
+    flex-wrap: nowrap;
+  }
+}
+
+/* ── Releases: a type with no films that year ── */
+.tlinks .tl-off {
+  cursor: not-allowed;
+  font-weight: 500;
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in oklab, var(--muted) 60%, transparent);
+}
+
+/* ── Releases rows: the result ticket sits in a fixed slot, top right; a chip only for OTT and dubbed ── */
+.rl {
+  align-items: start;
+}
+.rl-x {
+  justify-self: end;
+  min-width: 30px;
+  padding-top: 2px;
+  display: flex;
+  justify-content: flex-end;
+}
+.rl-m .rl-k {
+  justify-self: auto;
+  margin-top: 6px;
+  width: fit-content;
+}
+@media (max-width: 760px) {
+  .rl {
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+  }
+}
+
+/* ── Releases per year: one meaning per colour. The picked year is ringed, not recoloured; the year in
+   progress keeps its stack colours at half strength with a dashed outline. ── */
+.yc-plot,
+.yc-ax {
+  margin-right: 16px;
+}
+.yc-cols li.on .k-t,
+.yc-cols li.partial .k-t,
+.yc-cols li.partial.on .k-t {
+  background: color-mix(in oklab, var(--ink-2) 42%, var(--surface));
+}
+.yc-cols li.on .yc-stack {
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 4px var(--ink);
+}
+.yc-cols li.partial .yc-stack i {
+  opacity: 0.5;
+}
+.yc-cols li.partial .yc-stack {
+  outline: 1.5px dashed var(--ink-2);
+  outline-offset: 1px;
+}
+/* The last bar's number reads to the right, clear of the taller bar before it. */
+.yc-cols li.last .yc-n {
+  left: 0;
+  transform: none;
+}
+.yc-gl em {
+  font-size: 12px;
+}
+.yc-ax {
+  font-size: 12px;
+  line-height: 1.1;
+}
+.yc-ax span {
+  position: relative;
+}
+.yc-ax small {
+  display: block;
+  font-size: 12px;
+}
+.yc-ax span.sel {
+  visibility: visible;
+  color: var(--ink);
+  font-weight: 700;
+}
+.yc-ax span.part {
+  text-align: right;
+  direction: rtl;
+}
+.yc-sw-part {
+  background: color-mix(in oklab, var(--ink-2) 21%, var(--surface));
+  outline: 1.5px dashed var(--ink-2);
+  outline-offset: -1.5px;
+}
+.yc-sw-sel {
+  background: transparent;
+  box-shadow:
+    inset 0 0 0 2px var(--ink);
+}
+@media (max-width: 760px) {
+  .yc-ax span.e2:not(.e5) {
+    visibility: hidden;
+  }
+  .yc-ax span.sel {
+    visibility: visible;
+  }
+}
+
+/* ── 12 px minimum on the inner pages ── */
+.pg .fc-who .role,
+.anx .eyebrow,
+.pg .eyebrow,
+.pg .sr {
+  font-size: 12px;
+}
+
+/* ── Films: the list switch is one row of four on phones (no 3 + 1 wrap) ── */
+@media (max-width: 560px) {
+  .seg.rankby#fb-tab {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    flex-wrap: nowrap;
+    width: 100%;
+    padding: 1px;
+    gap: 1px;
+  }
+  .seg.rankby#fb-tab button {
+    grid-column: auto;
+    min-width: 0;
+    padding: 4px 2px;
+    white-space: nowrap;
+    font-size: 13px;
+  }
+}
+
+/* ── Film page: the closing links wrap as a list, never leaving a dangling separator ── */
+.pg .ftail {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+}
+.pg .ftail a {
+  display: inline-block;
+  padding-block: 10px;
+}
+
+/* ── Hero: why a part ranks fewer heroes than the table ── */
+.pp-v small.pp-why {
+  display: block;
+  max-width: 128px;
+  margin-left: auto;
+  white-space: normal;
+  line-height: 1.25;
+}
+/* Hero filmography: the filter keeps its own place; the browser's scroll anchoring must not move it as well. */
+.hero2 #films,
+.hero2 #films ~ * {
+  overflow-anchor: none;
+}
+
+/* ── Compare ── */
+/* "+ Add a hero" is the picker itself: the native menu opens on the first tap. */
+.cmpwrap .cadd {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.cmpwrap .cadd select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  font-size: 16px;
+}
+.cmpwrap .cadd:focus-within {
+  outline: 2px solid var(--focus, var(--accent-ink));
+  outline-offset: 2px;
+}
+.cslot.busy .pick {
+  background-image: linear-gradient(90deg, transparent, color-mix(in oklab, var(--ink) 6%, transparent), transparent);
+  background-size: 200% 100%;
+  animation: cmp-busy 1s linear infinite;
+}
+@keyframes cmp-busy {
+  to {
+    background-position: -200% 0;
+  }
+}
+/* Group heading instead of "part of the score" on five rows. */
+.cmpt tr.grp td {
+  padding: 14px 12px 6px;
+  text-align: left;
+  font: 700 12px/1.2 var(--body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  background: var(--surface);
+  border-bottom: 1px solid var(--rule);
+}
+.cmpt tr.grp td small {
+  margin-left: 8px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--muted);
+}
+/* Three heroes on a phone: three across, smaller, never two and an orphan. */
+@media (max-width: 860px) {
+  .csides.n3 {
+    --n: 3;
+    gap: 10px;
+  }
+}
+@media (max-width: 600px) {
+  .csides.n3 .cside img,
+  .csides.n3 .cside .mono {
+    width: 46px;
+    height: 46px;
+  }
+  .csides.n3 .cs-t strong {
+    font-size: 28px;
+  }
+  .csides.n3 .cs-t b {
+    font-size: 14px;
+  }
+}
+
+/* Every number, three or four heroes on a phone: label row, then one value per hero, under sticky names. */
+@media (max-width: 560px) {
+  .cmpwrap #numbers {
+    overflow: clip;
+  }
+  .cmpwrap #numbers .tblwrap:has(.cmpt.n3, .cmpt.n4) {
+    overflow: visible;
+  }
+  .cmpt:is(.n3, .n4),
+  .cmpt:is(.n3, .n4) :is(thead, tbody) {
+    display: block;
+    width: 100%;
+  }
+  .cmpt:is(.n3, .n4) tr {
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    border-bottom: 1px solid var(--rule);
+  }
+  .cmpt:is(.n3, .n4) tbody tr:last-child {
+    border-bottom: 0;
+  }
+  .cmpt:is(.n3, .n4) :is(td, th) {
+    border: 0;
+    min-width: 0;
+  }
+  .cmpt:is(.n3, .n4) thead tr {
+    position: sticky;
+    top: calc(var(--hdr) + env(safe-area-inset-top, 0px));
+    z-index: 3;
+    background: var(--surface-2);
+    border-top: 1px solid var(--rule);
+  }
+  .cmpt:is(.n3, .n4) thead th.l {
+    display: none;
+  }
+  .cmpt:is(.n3, .n4) thead th {
+    padding: 10px 4px;
+    white-space: normal;
+    text-align: center;
+  }
+  .cmpt:is(.n3, .n4) .cth {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 12.5px;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  .cmpt:is(.n3, .n4) td.mk,
+  .cmpt:is(.n3, .n4) tr.grp td {
+    grid-column: 1 / -1;
+    position: static;
+    min-width: 0;
+    padding: 10px var(--pad) 0;
+    background: transparent;
+    font-size: 13px;
+  }
+  .cmpt:is(.n3, .n4) td.mk small {
+    display: inline;
+    margin-left: 6px;
+  }
+  .cmpt:is(.n3, .n4) tr.grp td {
+    padding-bottom: 10px;
+    background: var(--surface-2);
+  }
+  .cmpt:is(.n3, .n4) td:not(.mk) {
+    padding: 4px 4px 10px;
+    white-space: normal;
+  }
+  .cmpt:is(.n3, .n4) td.lead {
+    border-radius: 10px;
+  }
+  .cmpt:is(.n3, .n4) .big {
+    font-size: 19px;
+    white-space: nowrap;
+  }
+  .cmpt.n4 .big {
+    font-size: 16px;
+  }
+  .cmpt:is(.n3, .n4) td.lead .big::before {
+    width: 6px;
+    height: 6px;
+    margin-right: 4px;
+  }
+  .cmpt:is(.n3, .n4) td .sub {
+    max-width: none;
+    font-size: 12px;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+  .cmpt:is(.n3, .n4) td.l5c {
+    padding-top: 8px;
+  }
+  .cmpt:is(.n3, .n4) td.l5c .tix {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 3px;
+  }
+}
+.yc-ax span.part small {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  white-space: nowrap;
+  color: var(--muted);
+  font-weight: 500;
+}
+.yc-ax:has(.part) {
+  padding-bottom: 14px;
+}
+.sc.fl .fl-d {
+  white-space: nowrap;
+}
+/* The sticky director column casts a shadow over the heroes scrolling under it. */
+.pm tbody th,
+.pm-corner {
+  box-shadow: 8px 0 10px -8px rgb(0 0 0 / 0.22);
+}
+/* A flex box here would centre the over-wide matrix and push its first columns out of scroll reach. */
+@media (min-width: 641px) {
+  .pm-wrap.tblwrap {
+    display: block;
+  }
+}
+.hb-pic {
+  display: block;
+  line-height: 0;
+  border-radius: 50%;
+}
+.pm-dn .mono {
+  font-size: 12px;
+}
+.cmpt tr.grp td small {
+  font-size: 12px;
 }

@@ -11,6 +11,7 @@ import { directorPhoto } from "@/lib/director-photos";
 import { directorFilms, heroImg, mark } from "@/lib/director-rows";
 import { getDirector } from "@/lib/directors";
 import { getFilmFacts } from "@/lib/film-facts";
+import { FILM_SCOPE, bestOfYear, filmRank } from "@/lib/film-rank";
 import { date, int, multiple, plural } from "@/lib/format";
 import type { FriDirector, FriHero } from "@/lib/home/types";
 import { getLedger, isHit, isJudged, longestStreak, type FilmAtom } from "@/lib/ledger";
@@ -36,6 +37,9 @@ export async function generateMetadata(props: PageProps<"/film/[slug]">): Promis
 }
 
 const LANG: Record<string, string> = { te: "Telugu", ta: "Tamil", ma: "Malayalam", ml: "Malayalam", ka: "Kannada", kn: "Kannada", hi: "Hindi", en: "English" };
+/** "Wikipedia film article" → "the film's Wikipedia article", for "Reported as a hit by …". */
+const sourceName = (label: string) =>
+  ({ "Wikipedia film article": "the film's Wikipedia article", "Wikipedia hero article": "the hero's Wikipedia article", "Telugu Wikipedia": "Telugu Wikipedia", "Trade blog (low confidence)": "a trade blog" })[label] ?? label;
 const runtime = (m: number) => `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, "0")}m`;
 const before = (list: FilmAtom[], f: FilmAtom) => {
   const i = list.findIndex((x) => x.slug === f.slug);
@@ -93,10 +97,10 @@ export default async function FilmPage(props: PageProps<"/film/[slug]">) {
       })
     : [];
 
-  const scored = ledger.films.filter((x) => x.score !== null);
-  const above = f.score !== null ? scored.filter((x) => (x.score as number) > (f.score as number)).length : 0;
-  const yearScored = ledger.films.filter((x) => x.year === f.year && x.score !== null).sort((a, b) => (b.score as number) - (a.score as number));
-  const yearRank = f.score !== null ? yearScored.findIndex((x) => x.slug === f.slug) + 1 : 0;
+  // Same universe and ranking as the home Films list (lib/film-rank): Telugu-made films with a Telugu lead.
+  const fr = await filmRank(f.slug);
+  const yearScored = (await bestOfYear(f.year)).filter((x) => x.score !== null);
+  const yearRank = fr.yearRank ?? 0;
   const yearTop = yearScored.slice(0, 6);
   if (yearRank > 6) yearTop.push(f);
 
@@ -173,12 +177,27 @@ export default async function FilmPage(props: PageProps<"/film/[slug]">) {
             <Ticket o={f.outcome} />
             <strong className={open ? "open" : `o-${f.outcome}`}>{f.outcome === "unknown" ? "Not reported" : verdictOf(m)}</strong>
           </div>
-          {facts.why ? (
-            <blockquote className="fwhy">{open ? facts.why : <>&ldquo;{facts.why.replace(/^"|"$/g, "")}&rdquo;</>}</blockquote>
+          {facts.why && facts.quoted ? (
+            <blockquote className="fwhy">&ldquo;{facts.why.replace(/^"|"$/g, "")}&rdquo;</blockquote>
+          ) : facts.reportedOnly && facts.source ? (
+            // The source's sentence is a critic's line, not the result: say who reported the verdict instead.
+            <p className="fwhy">
+              Reported as {/^[aeiou]/i.test(verdictOf(m)) ? "an" : "a"} {verdictOf(m).toLowerCase()} by{" "}
+              {facts.source.url ? (
+                <a href={facts.source.url} target="_blank" rel="noopener noreferrer nofollow">
+                  {sourceName(facts.source.label)} ↗
+                </a>
+              ) : (
+                sourceName(facts.source.label)
+              )}
+              .
+            </p>
+          ) : facts.why ? (
+            <p className="fwhy">{facts.why}</p>
           ) : (
             <p className="fwhy muted">No box-office verdict has been reported for this film, so it doesn&rsquo;t count towards any hit rate.</p>
           )}
-          {facts.source ? (
+          {facts.source && !facts.reportedOnly ? (
             <p className="fsrc">
               Source:{" "}
               {facts.source.url ? (
@@ -232,7 +251,7 @@ export default async function FilmPage(props: PageProps<"/film/[slug]">) {
                 <span>out of 100</span>
               </div>
               <p className="fsub">
-                {above < 20 ? `No. ${above + 1} of all ${int(scored.length)} scored films` : `Higher than ${Math.min(99, Math.floor(((scored.length - above - 1) / Math.max(1, scored.length - 1)) * 100))}% of the ${int(scored.length)} scored films`}
+                {fr.rank === null ? `Not ranked: our film ranking covers ${FILM_SCOPE} only` : fr.rank <= 20 ? `No. ${fr.rank}${fr.tied ? " (tied)" : ""} of ${int(fr.of)} ${FILM_SCOPE}` : `Higher than ${Math.min(99, Math.floor(((fr.of - fr.rank) / Math.max(1, fr.of - 1)) * 100))}% of the ${int(fr.of)} ${FILM_SCOPE}`}
                 {yearRank ? (yearRank === 1 ? ` · the best of ${f.year}` : ` · No. ${yearRank} of ${yearScored.length} in ${f.year}`) : ""}
               </p>
             </>
@@ -289,7 +308,7 @@ export default async function FilmPage(props: PageProps<"/film/[slug]">) {
       ) : null}
 
       <div className="fgrid two">
-        <Sec id="year" kicker="That year" title={`Best of ${f.year}`} intro={yearRank ? `${f.title} is ${yearRank === 1 ? "the best-loved film" : `No. ${yearRank}`} of ${yearScored.length} scored films that year.` : `The best-loved films of ${f.year}, by film score.`} aside={<Link className="cmp" style={{ margin: 0 }} href={`/releases?year=${f.year}#list`}>Every film of {f.year} →</Link>}>
+        <Sec id="year" kicker="That year" title={`Best of ${f.year}`} intro={yearRank ? `${f.title} is ${yearRank === 1 ? "the best-loved film" : `No. ${yearRank}`} of ${yearScored.length} scored ${FILM_SCOPE} that year.` : `The best-loved ${FILM_SCOPE} of ${f.year}, by film score.`} aside={<Link className="cmp" style={{ margin: 0 }} href={`/releases?year=${f.year}#list`}>Every film of {f.year} →</Link>}>
           {yearTop.length ? (
             <div className="tblwrap">
               <table className="sc">
@@ -346,17 +365,21 @@ export default async function FilmPage(props: PageProps<"/film/[slug]">) {
         </section>
       </div>
 
-      <p className="fine2">
+      <ul className="fine2 ftail">
         {facts.wiki ? (
-          <>
+          <li>
             <a href={facts.wiki} target="_blank" rel="noopener noreferrer nofollow">
               Film article ↗
             </a>
-            {" · "}
-          </>
+          </li>
         ) : null}
-        <Link href="/methodology">How we score films</Link> · <Link href="/annexure/corrections">Suggest a correction</Link>
-      </p>
+        <li>
+          <Link href="/methodology">How we score films</Link>
+        </li>
+        <li>
+          <Link href="/annexure/corrections">Suggest a correction</Link>
+        </li>
+      </ul>
     </div>
   );
 }

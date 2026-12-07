@@ -2,10 +2,10 @@
 
 /* eslint-disable @next/next/no-img-element -- small local portraits */
 import Link from "next/link";
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import { Swap } from "@/components/home2/swap";
 import { Ticket } from "@/components/home2/tickets";
-import { OUT, initials, pct } from "@/components/home2/util";
+import { EASE, OUT, initials, motionOK, pct } from "@/components/home2/util";
 import { pairLine } from "@/lib/pair-line";
 import type { PairFilm } from "@/lib/pairings";
 
@@ -28,16 +28,59 @@ const plural = (n: number, w: string) => `${n} ${n === 1 ? w : `${w}s`}`;
 /**
  * Director × hero: one row per director, one column per hero. The number is how many films they made
  * together; the ring fills with the share that were hits. Hover (or tap) a circle for the tickets; the card
- * below opens their films.
+ * below opens their films. On phones the matrix becomes a list: each director with only the heroes he has
+ * worked with, and the picked pair's films open right under his row.
  */
 export function PairingsGrid({ dirs, heroes, cells, max }: { dirs: PMPerson[]; heroes: PMPerson[]; cells: PMCell[]; max: number }) {
   const at = new Map(cells.map((c) => [`${c.d}|${c.h}`, c]));
   const first = [...cells].sort((a, b) => b.n - a.n || b.hits - a.hits)[0];
+  const firstKey = first ? `${first.d}|${first.h}` : "";
   const [sel, setSel] = useState<{ d: number; h: number } | null>(first ? { d: first.d, h: first.h } : null);
   const [dir, setDir] = useState(1);
   const hoverT = useRef<ReturnType<typeof setTimeout> | null>(null);
   const grid = useRef<HTMLTableElement>(null);
+  const wrap = useRef<HTMLDivElement>(null);
+  const list = useRef<HTMLOListElement>(null);
+  /** Phone list: the chip that was tapped and where it sat, so it stays under the finger. */
+  const pin = useRef<{ key: string; y: number } | null>(null);
+  const [more, setMore] = useState(false);
   const cur = sel ? at.get(`${sel.d}|${sel.h}`) : undefined;
+
+  /* Tablets: the matrix scrolls sideways. Start with the picked pair in view, and say that there is more. */
+  useEffect(() => {
+    const w = wrap.current;
+    if (!w) return;
+    const check = () => setMore(w.scrollWidth > w.clientWidth + 8 && w.scrollWidth - w.clientWidth - w.scrollLeft > 8);
+    const b = firstKey ? w.querySelector<HTMLElement>(`button[data-c="${firstKey}"]`) : null;
+    if (b && w.scrollWidth > w.clientWidth) {
+      // Centre the picked cell in the part of the matrix not covered by the sticky director column.
+      const th = w.querySelector<HTMLElement>("tbody th")?.offsetWidth ?? 0;
+      const td = b.closest("td") as HTMLElement;
+      w.scrollLeft = Math.max(0, td.offsetLeft + td.offsetWidth / 2 - th - (w.clientWidth - th) / 2);
+    }
+    check();
+    w.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    return () => {
+      w.removeEventListener("scroll", check);
+      window.removeEventListener("resize", check);
+    };
+  }, [firstKey]);
+
+  /* Phone list: keep the tapped chip where it was (a card closing above it would pull it up), then open the card. */
+  useLayoutEffect(() => {
+    const p = pin.current;
+    const l = list.current;
+    if (!p || !l) return;
+    pin.current = null;
+    const b = l.querySelector<HTMLElement>(`button[data-m="${p.key}"]`);
+    if (b) {
+      const dy = b.getBoundingClientRect().top - p.y;
+      if (Math.abs(dy) > 1) window.scrollBy({ top: dy, behavior: "instant" });
+    }
+    const card = l.querySelector<HTMLElement>(".pmm-card");
+    if (card && motionOK()) card.animate([{ opacity: 0, transform: "translateY(-6px)" }, { opacity: 1, transform: "none" }], { duration: 280, easing: EASE });
+  }, [sel]);
 
   const pick = (d: number, h: number) => {
     if (sel && sel.d === d && sel.h === h) return;
@@ -65,7 +108,7 @@ export function PairingsGrid({ dirs, heroes, cells, max }: { dirs: PMPerson[]; h
 
   return (
     <>
-      <div className="pm-wrap tblwrap">
+      <div className={`pm-wrap tblwrap${more ? " more" : ""}`} ref={wrap}>
         <table className="pm" role="grid" ref={grid} aria-label="Films made by each director and hero together">
           <thead>
             <tr>
@@ -132,6 +175,65 @@ export function PairingsGrid({ dirs, heroes, cells, max }: { dirs: PMPerson[]; h
           </tbody>
         </table>
       </div>
+      <p className="pm-more" aria-hidden data-on={more ? "" : undefined}>
+        Swipe for more heroes →
+      </p>
+
+      <ol className="pmm" ref={list} aria-label="Directors and the heroes they have made films with">
+        {dirs.map((d, di) => {
+          const mine = cells.filter((c) => c.d === di).sort((a, b) => b.n - a.n || b.hits - a.hits);
+          if (!mine.length) return null;
+          const on = sel?.d === di;
+          const total = mine.reduce((s, c) => s + c.n, 0);
+          return (
+            <li key={d.s} className={`pmm-d${on ? " on" : ""}`}>
+              <div className="pmm-h">
+                {d.img ? <img src={d.img} alt="" width={36} height={36} loading="lazy" /> : <span className="mono">{initials(d.n)}</span>}
+                <span className="pmm-dn">
+                  <Link href={`/director/${d.s}`}>{d.n}</Link>
+                  <small>
+                    {plural(total, "film")} with {mine.length === 1 ? "one of these heroes" : `${mine.length} of these heroes`}
+                  </small>
+                </span>
+              </div>
+              <div className="pmm-hs" role="group" aria-label={`Heroes ${d.n} has worked with`}>
+                {mine.map((c) => {
+                  const h = heroes[c.h];
+                  const share = c.judged ? c.hits / c.judged : null;
+                  const me = on && sel?.h === c.h;
+                  return (
+                    <button
+                      key={h.s}
+                      type="button"
+                      className={`pmm-c${me ? " on" : ""}`}
+                      data-m={`${di}|${c.h}`}
+                      aria-pressed={me}
+                      aria-label={`${d.n} and ${h.n}: ${pairLine(c)}`}
+                      onClick={(e) => {
+                        if (me) return;
+                        pin.current = { key: `${di}|${c.h}`, y: e.currentTarget.getBoundingClientRect().top };
+                        setSel({ d: di, h: c.h });
+                      }}
+                    >
+                      <span className={`pmm-ring${share === null ? " none" : ""}`} style={{ "--p": share ?? 0 } as React.CSSProperties} aria-hidden>
+                        {h.img ? <img src={h.img} alt="" width={30} height={30} loading="lazy" /> : <span className="mono rd">{initials(h.n)}</span>}
+                      </span>
+                      <span className="pmm-hn">{h.n}</span>
+                      <b>{c.n}</b>
+                    </button>
+                  );
+                })}
+              </div>
+              {on && cur && sel ? (
+                <div className="pmm-card" aria-live="polite">
+                  <PairCard d={dirs[sel.d]} h={heroes[sel.h]} c={cur} />
+                </div>
+              ) : null}
+            </li>
+          );
+        })}
+      </ol>
+
       <div className="pm-key">
         <span>
           <i className="pm-c demo" style={{ "--p": 0.75, "--s": "26px" } as React.CSSProperties} aria-hidden>

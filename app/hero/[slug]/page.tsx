@@ -58,6 +58,15 @@ const QUESTION: Record<PartKey, string> = {
   career: "How long, steady and busy is his career?",
 };
 
+/** Why a part ranks fewer heroes than the whole table: what those heroes are missing. */
+const MISSING: Record<PartKey, string> = {
+  audience: "audience data yet",
+  boxoffice: "reported grosses yet",
+  recent: "recent results yet",
+  fame: "follower data",
+  career: "career data yet",
+};
+
 const ord = (n: number) => {
   const s = ["th", "st", "nd", "rd"];
   const v = n % 100;
@@ -105,7 +114,7 @@ export default async function HeroPage(props: PageProps<"/hero/[slug]">) {
           const lines = [groupFact(tolly, k, compactCount), ...HERO_FACTORS.filter((f) => f.group === k && !["hits", "films", "years"].includes(f.key)).map((f) => kpiFact(tolly, f.key, compactCount))].filter((x): x is string => !!x);
           const seen = new Set<string>();
           const uniq = lines.flatMap((l) => l.split(" · ")).filter((l) => !seen.has(l) && !!seen.add(l));
-          return { k, label, v, rank: v === null ? null : 1 + field.filter((x) => x > v).length, of: field.length, facts: uniq.slice(0, 4) };
+          return { k, label, v, rank: v === null ? null : 1 + field.filter((x) => x > v).length, of: field.length, missing: ranked.length - field.length, facts: uniq.slice(0, 4) };
         })
       : [];
   const sortedParts = parts.filter((p) => p.rank !== null).sort((a, b) => (a.rank as number) - (b.rank as number));
@@ -192,7 +201,16 @@ export default async function HeroPage(props: PageProps<"/hero/[slug]">) {
           </nav>
           <div className="hb-main">
             <ViewTransition name={`face-${slug}`} share="morph" default="none">
-              {photo ? <img className="hb-photo" src={photo} alt={`${name}`} width={120} height={120} decoding="async" fetchPriority="high" /> : <span className="hb-photo mono">{initials(name)}</span>}
+              {/* Inside <picture> React does not turn the portrait into a preload hint. That hint rides along with every
+                  prefetch of this page (compare, directors, the prev/next links) and fires "preloaded but not used"
+                  warnings there. The image is still eager and in the HTML, so the browser finds it first. */}
+              {photo ? (
+                <picture className="hb-pic">
+                  <img className="hb-photo" src={photo} alt={`${name}`} width={120} height={120} decoding="async" />
+                </picture>
+              ) : (
+                <span className="hb-photo mono">{initials(name)}</span>
+              )}
             </ViewTransition>
             <div className="hb-name">
               <span className="kicker">{ind} hero{group === "outside" ? " · films in Telugu" : ""}</span>
@@ -248,7 +266,7 @@ export default async function HeroPage(props: PageProps<"/hero/[slug]">) {
                 {st.judged
                   ? `${st.hits} of his ${st.judged} films with a result were hits${streak.length >= 2 && streak.from && streak.to ? `, and his best run was ${streak.length} in a row, from ${streak.from.title} to ${streak.to.title}` : ""}.`
                   : "No box-office results reported for his films yet."}{" "}
-                One bar per film, oldest on the left. Point at a bar, or tap it, for the film.
+                One bar per film, oldest on the left. Tap or click a bar for the film.
               </p>
             </div>
           </div>
@@ -304,6 +322,11 @@ export default async function HeroPage(props: PageProps<"/hero/[slug]">) {
                           {ord(p.rank)} of {p.of}
                         </small>
                       )}
+                      {p.rank && p.missing > 0 ? (
+                        <small className="pp-why">
+                          {p.missing} {p.missing === 1 ? "hero has" : "heroes have"} no {MISSING[p.k]}
+                        </small>
+                      ) : null}
                     </span>
                   </div>
                   <span className="track pp-t">
@@ -515,22 +538,17 @@ function aboutRows(slug: string, wikiArticle: string | null): { k: string; v: Re
     rows.push({
       k: f.deathDate ? "Lived" : "Born",
       v: f.deathDate
-        ? `${formatDay(f.birthDate)} – ${formatDay(f.deathDate)} (aged ${yearsBetween(f.birthDate, f.deathDate)})${f.birthPlace ? `, ${f.birthPlace}` : ""}`
-        : `${formatDay(f.birthDate)}${f.birthPlace ? `, ${f.birthPlace}` : ""} · age ${yearsBetween(f.birthDate)}`,
+        ? `${formatDay(f.birthDate)} – ${formatDay(f.deathDate)}${f.birthPlace ? `, born in ${f.birthPlace}` : ""}. He was ${yearsBetween(f.birthDate, f.deathDate)}.`
+        : `${formatDay(f.birthDate)}${f.birthPlace ? ` in ${f.birthPlace}` : ""}. He is ${yearsBetween(f.birthDate)}.`,
     });
   else if (f?.birthPlace) rows.push({ k: "Born", v: f.birthPlace });
-  const family = [
-    f?.father && `father ${f.father}`,
-    f?.mother && `mother ${f.mother}`,
-    f?.spouse?.length && `married to ${f.spouse.join(", ")}`,
-    f?.siblings?.length && `siblings ${f.siblings.join(", ")}`,
-    f?.children?.length && `children ${f.children.join(", ")}`,
-    f?.relatives?.length && `relatives ${f.relatives.join(", ")}`,
-  ].filter(Boolean) as string[];
-  if (family.length) rows.push({ k: "Family", v: family.join("; ").replace(/^./, (c) => c.toUpperCase()) });
-  if (f?.awards?.length) rows.push({ k: "Awards", v: f.awards.join(", ") });
-  if (f?.education?.length) rows.push({ k: "Education", v: f.education.join(", ") });
-  if (f?.party?.length || f?.offices?.length) rows.push({ k: "Politics", v: [...(f?.party ?? []), ...(f?.offices ?? [])].join(", ") });
+  const family = f ? familyLine(slug, f) : null;
+  if (family) rows.push({ k: "Family", v: family });
+  const awards = f?.awards?.length ? awardNames(f.awards) : [];
+  if (awards.length) rows.push({ k: "Awards", v: awards.join(", ") });
+  if (f?.education?.length) rows.push({ k: "Studied at", v: andList(f.education) });
+  const offices = (f?.offices ?? []).filter((o, _, all) => !all.some((x) => x !== o && x.length > o.length && x.replace(/\bthe \d+\w* /i, "the ") === o)).map((o) => o.replace(/^Member of/, "member of"));
+  if (f?.party?.length || offices.length) rows.push({ k: "Politics", v: [...(f?.party ?? []), ...offices].join("; ").replace(/^./, (c) => c.toUpperCase()) });
   if (followers.length)
     rows.push({
       k: "Followers",
@@ -574,4 +592,59 @@ function aboutRows(slug: string, wikiArticle: string | null): { k: string; v: Re
       ),
     });
   return rows;
+}
+
+/** "A", "A and B", "A, B and C". */
+const andList = (xs: string[]) => (xs.length < 2 ? (xs[0] ?? "") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
+
+/**
+ * Wikidata says only "relative"; how they are related, where we know it. Anyone not listed here reads as
+ * "related to".
+ */
+const KIN: Record<string, Record<string, string>> = {
+  prabhas: { "Krishnam Raju": "nephew of" },
+  "ram-charan": { "Allu Arjun": "cousin of" },
+  "pawan-kalyan": { "Ram Charan": "uncle of", "Sai Dharam Tej": "uncle of" },
+  "naga-chaitanya": { "Venkatesh Daggubati": "nephew of", "Daggubati Suresh Babu": "nephew of", "Rana Daggubati": "cousin of" },
+  venkatesh: { "Naga Chaitanya": "uncle of", "Rana Daggubati": "uncle of" },
+  chiranjeevi: { "Allu Rama Lingaiah": "son-in-law of" },
+  "dulquer-salmaan": { "Ibrahim Kutty": "nephew of", "Ashkar Saudan": "cousin of", "Maqbool Salmaan": "cousin of" },
+  mammootty: { "Ashkar Saudan": "uncle of", "Maqbool Salmaan": "uncle of" },
+  "kamal-haasan": { "Anu Hasan": "uncle of" },
+  "prithviraj-sukumaran": { "Poornima Indrajith": "brother-in-law of", "Prarthana Indrajith": "uncle of" },
+  "ravi-teja": { "Maadhav Bhupathiraju": "uncle of" },
+};
+
+/** Family as a sentence or two: "Son of Uppalapati Surya Narayana Raju; nephew of Krishnam Raju." */
+function familyLine(slug: string, f: NonNullable<ReturnType<typeof heroFacts>>): string | null {
+  const parents = [f.father, f.mother].filter(Boolean) as string[];
+  const kin = new Map<string, string[]>();
+  for (const r of f.relatives ?? []) {
+    const how = KIN[slug]?.[r] ?? "related to";
+    kin.set(how, [...(kin.get(how) ?? []), r]);
+  }
+  const bits = [
+    parents.length ? `son of ${andList(parents)}` : null,
+    f.siblings?.length ? `brother of ${andList(f.siblings)}` : null,
+    ...[...kin.entries()].map(([how, who]) => `${how} ${andList(who)}`),
+  ].filter(Boolean) as string[];
+  const own = [f.spouse?.length ? `married to ${andList(f.spouse)}` : null, f.children?.length ? `father of ${andList(f.children)}` : null].filter(Boolean) as string[];
+  const cap = (s: string) => s.replace(/^./, (c) => c.toUpperCase());
+  const out = [bits.length ? `${cap(bits.join("; "))}.` : null, own.length ? `${cap(own.join("; "))}.` : null].filter(Boolean);
+  return out.length ? out.join(" ") : null;
+}
+
+/** Award names as people say them: "SIIMA", "Nandi Awards", no "in Art" suffixes, no repeats. */
+function awardNames(list: string[]): string[] {
+  const fix = (a: string) =>
+    a
+      .replace(/^South Indian International Movie Awards?$/i, "SIIMA Awards")
+      .replace(/^Siima\b/i, "SIIMA Award")
+      .replace(/^Nandi Award$/, "Nandi Awards")
+      .replace(/ in Art$/, "")
+      .replace(/^International Indian Film Academy Awards$/, "IIFA Awards")
+      .replace(/^honorary doctorate$/, "Honorary doctorate");
+  const out = [...new Set(list.map(fix))];
+  // A general entry ("Nandi Awards") adds nothing next to a specific one ("Nandi Award for Best Actor").
+  return out.filter((a) => !/Awards$/.test(a) || !out.some((b) => b !== a && b.startsWith(a.replace(/s$/, ""))));
 }

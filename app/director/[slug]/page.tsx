@@ -131,7 +131,7 @@ export default async function DirectorPage(props: PageProps<"/director/[slug]">)
         </div>
       </section>
 
-      <Sec id="career" kicker="Film by film" title="The career" intro="One bar per film, oldest on the left. Taller bar, better result. Hollow means it is too early to call, or there is no reported result. Point at a bar, or tap it, for the film.">
+      <Sec id="career" kicker="Film by film" title="The career" intro="One bar per film, oldest on the left. Taller bar, better result. Hollow means it is too early to call, or there is no reported result. Tap or click a bar for the film.">
         <div className="pad">
           <CareerBars films={career} label={`${d.name}: ${plural(films.length, "film")}, film by film`} />
         </div>
@@ -194,11 +194,16 @@ export default async function DirectorPage(props: PageProps<"/director/[slug]">)
                             {f.title}
                           </Link>
                         </b>
-                        <small>{f.date ? date(f.date) : f.year}</small>
+                        <small className="fl-date">{f.date ? date(f.date) : f.year}</small>
                         <span className="l5m fl-m">
                           <Tickets list={[mark(f)]} label="Result" />
-                          <span className="sub">{f.outcome === "unknown" ? "Not reported" : verdictOf(mark(f))}</span>
                           <span className="sub">
+                            {f.outcome === "unknown" ? "Not reported" : verdictOf(mark(f))}
+                            {f.date ? <span className="fl-d"> · {date(f.date, { year: false })}</span> : null}
+                          </span>
+                        </span>
+                        {f.heroes.length ? (
+                          <span className="fl-cast">
                             {f.heroes.map((h, j) => (
                               <span key={h.slug}>
                                 {j > 0 && ", "}
@@ -208,7 +213,7 @@ export default async function DirectorPage(props: PageProps<"/director/[slug]">)
                               </span>
                             ))}
                           </span>
-                        </span>
+                        ) : null}
                       </span>
                     </div>
                   </td>

@@ -62,10 +62,7 @@ function ReleaseRow({ row }: { row: Row }) {
       <span className="rl-m">
         <span className="rl-t">
           {film ? (
-            <>
-              <Link href={`/film/${film.slug}`}>{film.title}</Link>
-              <Tickets list={[mark(film)]} label="Result" />
-            </>
+            <Link href={`/film/${film.slug}`}>{film.title}</Link>
           ) : wiki ? (
             <a href={wiki} target="_blank" rel="noopener noreferrer" className="ext">
               {r.title}
@@ -88,11 +85,15 @@ function ReleaseRow({ row }: { row: Row }) {
           {heroes.length && others.length ? ", " : null}
           {others.join(", ")}
         </span>
+        {/* Theatres is the default, so only the exceptions get a chip. */}
+        {r.kind !== "theatrical" ? (
+          <span className={`rl-k k-${r.kind}`}>
+            {KIND_SHORT[r.kind]}
+            {r.kind === "dubbed" && r.language ? <small> · from {r.language}</small> : null}
+          </span>
+        ) : null}
       </span>
-      <span className={`rl-k k-${r.kind}`}>
-        {KIND_SHORT[r.kind]}
-        {r.kind === "dubbed" && r.language ? <small> · {r.language}</small> : null}
-      </span>
+      <span className="rl-x">{film ? <Tickets list={[mark(film)]} label="Result" /> : null}</span>
     </li>
   );
 }
@@ -121,13 +122,17 @@ export default async function ReleasesPage(props: PageProps<"/releases">) {
   const thisYear = counts[counts.length - 1].year;
   const first = counts[0].year;
   const year = Math.min(thisYear, Math.max(first, Number(typeof sp.year === "string" ? sp.year : thisYear) || thisYear));
-  const kind = typeof sp.type === "string" && sp.type in KIND_LABEL ? (sp.type as ReleaseKind) : null;
+  const asked = typeof sp.type === "string" && sp.type in KIND_LABEL ? (sp.type as ReleaseKind) : null;
   const live = DATA_MODE === "real" && tollyIndexEnabled();
   const [ledger, summaries, directors, home] = await Promise.all([getLedger(), getHeroSummaries(), getDirectors(), live ? getHomeData() : Promise.resolve(null)]);
 
   const { released, upcoming } = releasesOf(year);
-  const list = kind ? released.filter((r) => r.kind === kind) : released;
   const cur = counts.find((c) => c.year === year)!;
+  // A type with no films that year falls back to All (and its tab is disabled), so the list is never empty by filter.
+  const ofKind = (c: (typeof counts)[number], k: ReleaseKind) => (k === "theatrical" ? c.theatrical : k === "ott" ? c.ott : c.dubbed);
+  const kind = asked && ofKind(cur, asked) > 0 ? asked : null;
+  const kindFor = (c: (typeof counts)[number]) => (kind && ofKind(c, kind) > 0 ? kind : null);
+  const list = kind ? released.filter((r) => r.kind === kind) : released;
   const full = counts.filter((c) => !c.partial);
   const peak = full.reduce((a, b) => (b.total > a.total ? b : a));
   const low = full.reduce((a, b) => (b.total < a.total ? b : a));
@@ -190,9 +195,10 @@ export default async function ReleasesPage(props: PageProps<"/releases">) {
   const trackedJudged = tracked.filter(isJudged);
   const trackedHits = trackedJudged.filter(isHit).length;
 
-  const href = (y: number, t: ReleaseKind | null) => `/releases?year=${y}${t ? `&type=${t}` : ""}#list`;
+  // From the chart, a year jumps down to its list; inside the list (year picker, type tabs) the page stays put.
+  const href = (y: number, t: ReleaseKind | null, jump = true) => `/releases?year=${y}${t ? `&type=${t}` : ""}${jump ? "#list" : ""}`;
   const asOfShort = date(releasesAsOf, { year: false });
-  const hrefs = Object.fromEntries(counts.map((c) => [c.year, href(c.year, kind)]));
+  const hrefs = Object.fromEntries(counts.map((c) => [c.year, href(c.year, kindFor(c), false)]));
 
   return (
     <div className="wrap pg">
@@ -220,9 +226,9 @@ export default async function ReleasesPage(props: PageProps<"/releases">) {
 
       {home ? <ThisWeek films={home.friday.films} heroes={home.friday.heroes} directors={home.friday.directors} builtOn={todayIST()} /> : null}
 
-      <Sec id="per-year" kicker="Since 2000" title="Releases per year" intro={`${thisYear} so far: ${counts[counts.length - 1].total} releases up to ${asOfShort}. Point at a year for its numbers; click it, or tap it twice, to open its films below.`}>
+      <Sec id="per-year" kicker="Since 2000" title="Releases per year" intro={`${thisYear} so far: ${counts[counts.length - 1].total} releases up to ${asOfShort}. Tap a year for its numbers and tap again to open its films below; with a mouse, point and click.`}>
         <div className="pad">
-          <YearChart data={counts} selected={year} hrefFor={(y) => href(y, kind)} notes={notes} asOf={asOfShort} />
+          <YearChart data={counts} selected={year} hrefFor={(y) => href(y, kindFor(counts.find((c) => c.year === y)!))} notes={notes} asOf={asOfShort} />
         </div>
       </Sec>
 
@@ -239,10 +245,10 @@ export default async function ReleasesPage(props: PageProps<"/releases">) {
           <TypeLinks
             value={kind ?? "all"}
             options={[
-              { k: "all", label: "All", short: "All", n: cur.total, href: href(year, null) },
-              { k: "theatrical", label: "Theatres", short: "Theatres", n: cur.theatrical, href: href(year, "theatrical") },
-              { k: "ott", label: "Direct to OTT", short: "OTT", n: cur.ott, href: href(year, "ott") },
-              { k: "dubbed", label: "Dubbed", short: "Dubbed", n: cur.dubbed, href: href(year, "dubbed") },
+              { k: "all", label: "All", short: "All", n: cur.total, href: href(year, null, false) },
+              { k: "theatrical", label: "Theatres", short: "Theatres", n: cur.theatrical, href: href(year, "theatrical", false) },
+              { k: "ott", label: "Direct to OTT", short: "OTT", n: cur.ott, href: href(year, "ott", false) },
+              { k: "dubbed", label: "Dubbed", short: "Dubbed", n: cur.dubbed, href: href(year, "dubbed", false) },
             ]}
           />
         </div>
@@ -316,7 +322,7 @@ export default async function ReleasesPage(props: PageProps<"/releases">) {
               {[...counts].reverse().map((c) => (
                 <tr key={c.year} className={`r${c.year === year ? " me" : ""}`}>
                   <td className="l">
-                    <Link className="nmlink" href={href(c.year, null)} scroll={false}>
+                    <Link className="nmlink" href={href(c.year, null)} scroll={false} transitionTypes={["same-page"]}>
                       {c.year}
                     </Link>
                     {c.partial ? <span className="sub" style={{ display: "inline" }}> so far</span> : null}

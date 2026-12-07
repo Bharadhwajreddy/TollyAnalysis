@@ -21,6 +21,9 @@ export const metadata: Metadata = {
 
 function UpCard({ d }: { d: UpDirector }) {
   const need = MIN_JUDGED - d.judged;
+  // A director who also stars in his films (Vishwak Sen) is not "with" himself.
+  const self = d.n.toLowerCase().replace(/[^a-z]/g, "");
+  const heroes = d.heroes.filter((h) => h.s !== d.s && h.n.toLowerCase().replace(/[^a-z]/g, "") !== self);
   return (
     <li className="upc">
       <div className="upc-hd">
@@ -39,11 +42,11 @@ function UpCard({ d }: { d: UpDirector }) {
         <span className="upc-rate">{d.judged ? `${d.hits} of ${d.judged} ${d.judged === 1 ? "hit" : "hits"}` : "no result yet"}</span>
       </div>
       <p className="upc-need">
-        {need === 1 ? "One more result" : `${need} more results`} to make the table
-        {d.heroes.length ? (
+        {need} more {need === 1 ? "result" : "results"} to make the table
+        {heroes.length ? (
           <>
             {" · with "}
-            {d.heroes.map((h, i) => (
+            {heroes.map((h, i) => (
               <span key={h.s}>
                 {i > 0 && ", "}
                 <Link href={`/hero/${h.s}`}>{h.n}</Link>
@@ -108,7 +111,7 @@ export default async function DirectorsPage() {
             <>
               {nm(most).d} and {nm(most).h} made {pairLine(most)}.
               {perfect ? ` ${nm(perfect).d} is ${perfect.hits} for ${perfect.n} with ${nm(perfect).h}.` : ""} These are the {pairs.directors.length} directors and {pairs.heroes.length} heroes with the most repeat
-              films together. Point at a circle, or tap it, to see their films.
+              films together. Tap or click a pair to see their films.
             </>
           ) : undefined
         }

@@ -3,13 +3,14 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { BudgetGross, type MoneyPoint } from "@/components/charts/budget-gross";
+import { BudgetGross, Dot, type MoneyPoint } from "@/components/charts/budget-gross";
 import { Face } from "@/components/home2/leaderboard";
 import { Seg } from "@/components/home2/seg";
 import { MoreButton, useShowMore } from "@/components/home2/show-more";
 import { Tickets } from "@/components/home2/tickets";
 import { EASE, motionOK, num, verdictOf } from "@/components/home2/util";
 import type { HFilm } from "@/lib/home/types";
+import type { Outcome } from "@/lib/ledger-types";
 
 /** A film as the board needs it (short keys keep the payload small). */
 export interface BoardFilm extends HFilm {
@@ -30,6 +31,13 @@ const TABS = [
   { k: "biggest", label: "Biggest" },
   { k: "efficient", label: "Most efficient" },
   { k: "misses", label: "Biggest misses" },
+] as const;
+/** The switch uses one word each so all four fit one row on a 360 px phone; the heading above says it in full. */
+const TAB_SHORT = [
+  { k: "loved", label: "Loved" },
+  { k: "biggest", label: "Biggest" },
+  { k: "efficient", label: "Efficient" },
+  { k: "misses", label: "Misses" },
 ] as const;
 const LANGS = [
   { k: "te", label: "Telugu originals" },
@@ -165,7 +173,7 @@ export function FilmsBoard({ films }: { films: BoardFilm[] }) {
             </h2>
             <p>{INTRO[st.tab]}</p>
           </div>
-          <Seg options={TABS} value={st.tab} onChange={(k) => update({ tab: k })} radio label="List" className="rankby" id="fb-tab" />
+          <Seg options={TAB_SHORT} value={st.tab} onChange={(k) => update({ tab: k })} radio label="List" className="rankby" id="fb-tab" />
         </div>
         <div className="tblwrap" ref={wrap}>
           <table className="sc" id="fb-table">
@@ -266,27 +274,26 @@ export function FilmsBoard({ films }: { films: BoardFilm[] }) {
   );
 }
 
-/** Key to the chart's dots: filled for a hit, half for average, a ring for a flop (shape backs up colour). */
+/** Key to the chart's dots: the same results, names and colours as the ticket stubs (shape backs up colour). */
 function DotKey() {
-  const dot = (kind: "hit" | "avg" | "flop" | "open", c: string) => (
-    <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden>
-      {kind === "hit" ? <circle cx="7" cy="7" r="5.5" fill={c} /> : null}
-      {kind === "avg" ? (
-        <>
-          <circle cx="7" cy="7" r="5" fill="var(--surface)" stroke={c} strokeWidth="1.3" />
-          <path d="M2 7a5 5 0 0 0 10 0Z" fill={c} />
-        </>
-      ) : null}
-      {kind === "flop" ? <circle cx="7" cy="7" r="5" fill="var(--surface)" stroke={c} strokeWidth="1.6" /> : null}
-      {kind === "open" ? <circle cx="7" cy="7" r="5" fill="none" stroke={c} strokeWidth="1.3" strokeDasharray="2 1.5" /> : null}
-    </svg>
-  );
+  const items: [Outcome, string][] = [
+    ["blockbuster", "Blockbuster"],
+    ["hit", "Hit"],
+    ["average", "Average"],
+    ["flop", "Flop"],
+    ["disaster", "Disaster"],
+    ["unknown", "No result yet"],
+  ];
   return (
     <div className="key" aria-label="Key to the dots">
-      <span>{dot("hit", "var(--r-h)")}Hit or blockbuster</span>
-      <span>{dot("avg", "var(--r-a)")}Average</span>
-      <span>{dot("flop", "var(--r-f)")}Flop or disaster</span>
-      <span>{dot("open", "var(--r-u)")}Too early to call</span>
+      {items.map(([o, l]) => (
+        <span key={o}>
+          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden>
+            <Dot x={7} y={7} r={5.6} o={o} ring={false} faded={false} delay={0} />
+          </svg>
+          {l}
+        </span>
+      ))}
     </div>
   );
 }

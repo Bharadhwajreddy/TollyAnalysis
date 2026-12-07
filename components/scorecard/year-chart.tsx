@@ -23,7 +23,7 @@ export function YearChart({ data, selected, hrefFor, notes, asOf }: { data: Year
             const tip = `${d.year}${d.partial ? ` (to ${asOf})` : ""}: ${d.total} releases · ${d.theatrical} in theatres · ${d.ott} direct to OTT · ${d.dubbed} dubbed`;
             const on = d.year === selected;
             return (
-              <li key={d.year} className={`${on ? "on" : ""}${d.partial ? " partial" : ""}`}>
+              <li key={d.year} className={`${on ? "on" : ""}${d.partial ? " partial" : ""}${d.year === last ? " last" : ""}`}>
                 <a href={hrefFor(d.year)} data-tip={tip} data-tip-go="" aria-label={tip} aria-current={on ? "true" : undefined}>
                   <span className="yc-stack" style={{ height: `${(d.total / top) * 100}%` }}>
                     {on || notes[d.year] ? <b className="yc-n">{notes[d.year] && !on ? notes[d.year] : d.total}</b> : null}
@@ -38,11 +38,21 @@ export function YearChart({ data, selected, hrefFor, notes, asOf }: { data: Year
         </ol>
       </div>
       <div className="yc-ax" aria-hidden>
-        {data.map((d) => (
-          <span key={d.year} className={`${d.year % 2 === 0 ? "e2" : ""}${d.year % 5 === 0 || (d.year === last && last % 5 > 1) ? " e5" : ""}`}>
-            {String(d.year).slice(2) === "00" || d.year === first || d.year === last || d.year % 5 === 0 ? d.year : `’${String(d.year).slice(2)}`}
-          </span>
-        ))}
+        {data.map((d) => {
+          const y = d.year;
+          // Phones label every fifth year and the last one; desktops every other year. The picked year is always
+          // labelled, and a label that would touch it (or the last year's) steps aside.
+          const near = (a: number, gap: number) => a !== y && Math.abs(a - y) < gap;
+          const e5 = y === last || (y % 5 === 0 && !near(last, 3));
+          const e2 = y === last || (y % 2 === 0 && !near(last, 2));
+          const cls = [e2 && !near(selected, 2) ? "e2" : "", e5 && !near(selected, 3) ? "e5" : "", y === selected ? "sel" : "", d.partial ? "part" : ""].filter(Boolean).join(" ");
+          return (
+            <span key={y} className={cls}>
+              {String(y).slice(2) === "00" || y === first || y === last || y === selected || y % 5 === 0 ? y : `’${String(y).slice(2)}`}
+              {d.partial ? <small>so far</small> : null}
+            </span>
+          );
+        })}
       </div>
       <figcaption className="key yc-key">
         <span>
@@ -53,6 +63,14 @@ export function YearChart({ data, selected, hrefFor, notes, asOf }: { data: Year
         </span>
         <span>
           <i className="sw k-d" /> Dubbed into Telugu
+        </span>
+        {data[data.length - 1].partial ? (
+          <span>
+            <i className="sw yc-sw-part" /> {last} so far, to {asOf}
+          </span>
+        ) : null}
+        <span>
+          <i className="sw yc-sw-sel" /> The year shown below
         </span>
       </figcaption>
     </figure>

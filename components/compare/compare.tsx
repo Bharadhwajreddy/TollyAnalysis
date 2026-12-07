@@ -1,12 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { Fragment, useLayoutEffect, useRef, useState, useTransition } from "react";
+import { Fragment, useLayoutEffect, useRef, useState } from "react";
 import { Face } from "@/components/home2/leaderboard";
 import { Seg } from "@/components/home2/seg";
 import { Ticket, TicketKey, Tickets } from "@/components/home2/tickets";
-import { filmTip, inr, pct, tweenText } from "@/components/home2/util";
+import { EASE, filmTip, inr, motionOK, pct, tweenText } from "@/components/home2/util";
 import { growMarks } from "@/components/scorecard/grow";
 import { barHeight } from "@/components/scorecard/innings";
 import { PARTS, type CFilm, type CHero, type PickHero } from "@/lib/heroes/types";
@@ -25,6 +24,8 @@ interface Metric {
   asc?: boolean;
   /** No leader for this row. */
   plain?: boolean;
+  /** Starts a group of rows under its own heading (shown once, not on every row). */
+  group?: string;
 }
 const rate = (h: CHero) => (h.judged ? h.hits / h.judged : null);
 const METRICS: Metric[] = [
@@ -38,8 +39,10 @@ const METRICS: Metric[] = [
   { k: "biggest", label: "Biggest film", get: (h) => h.biggest?.g ?? null, show: (h) => (h.biggest ? inr(h.biggest.g) : "—"), note: (h) => h.biggest?.t ?? null },
   { k: "streak", label: "Best run", sub: "hits in a row", get: (h) => h.streak, show: (h) => String(h.streak) },
   { k: "form", label: "Form", sub: "hits in his last 5", get: (h) => (h.formN ? h.form / h.formN : null), show: (h) => (h.formN ? `${h.form}/${h.formN}` : "—") },
-  ...PARTS.map(([k, label]): Metric => ({ k, label, sub: "part of the score", get: (h) => h.parts?.[k] ?? null, show: (h) => (h.parts?.[k] == null ? "—" : String(Math.round(h.parts[k] as number))) })),
+  ...PARTS.map(([k, label], i): Metric => ({ k, label, group: i === 0 ? "Tolly Index parts" : undefined, get: (h) => h.parts?.[k] ?? null, show: (h) => (h.parts?.[k] == null ? "—" : String(Math.round(h.parts[k] as number))) })),
 ];
+
+type Before = { keys: Set<string>; rects: Map<string, DOMRect>; texts: Map<string, string> };
 function leaders(m: Metric, hs: CHero[]): Set<string> {
   if (m.plain) return new Set();
   const vals = hs.map((h) => m.get(h)).filter((v): v is number => v !== null);
@@ -49,49 +52,98 @@ function leaders(m: Metric, hs: CHero[]): Set<string> {
   return win.length === hs.length ? new Set() : new Set(win.map((h) => h.s));
 }
 
-export function Compare({ pick, heroes, slugs }: { pick: PickHero[]; heroes: CHero[]; slugs: string[] }) {
-  const router = useRouter();
-  const [pending, start] = useTransition();
+export function Compare({ pick, heroes: initial, slugs }: { pick: PickHero[]; heroes: CHero[]; slugs: string[] }) {
   const [sel, setSel] = useState(slugs);
+  /** Each hero keeps his colour while he is on the page; a hero who joins takes the first free one. */
+  const [tint, setTint] = useState<Record<string, string>>(() => Object.fromEntries(slugs.map((s, i) => [s, SLOT[i]])));
+  const col = (s: string) => tint[s] ?? SLOT[Math.max(0, sel.indexOf(s))];
+  const [cache, setCache] = useState<Record<string, CHero>>(() => Object.fromEntries(initial.map((h) => [h.s, h])));
   const [synced, setSynced] = useState(slugs.join());
   if (synced !== slugs.join()) {
+    // Arrived here again from a link elsewhere (search, a hero page): start from what the server sent.
     setSynced(slugs.join());
     setSel(slugs);
+    setTint(Object.fromEntries(slugs.map((s, i) => [s, SLOT[i]])));
+    setCache((c) => ({ ...c, ...Object.fromEntries(initial.map((h) => [h.s, h])) }));
   }
+  const heroes = sel.map((s) => cache[s]).filter((h): h is CHero => !!h);
+  const loading = sel.filter((s) => !cache[s]);
   const root = useRef<HTMLDivElement>(null);
-  const prev = useRef<Map<string, string> | null>(null);
+  const before = useRef<Before | null>(null);
   const [mode, setMode] = useState<"film" | "year">("film");
-  const go = (next: string[]) => {
+
+  /** Note what is on screen (keys, positions, numbers) just before a change, so only the difference animates. */
+  const snap = () => {
+    const el = root.current;
+    if (!el) return;
+    before.current = {
+      keys: new Set([...el.querySelectorAll<HTMLElement>("[data-k]")].map((e) => e.dataset.k!)),
+      rects: new Map([...el.querySelectorAll<HTMLElement>("[data-flip]")].map((e) => [e.dataset.flip!, e.getBoundingClientRect()])),
+      texts: new Map([...el.querySelectorAll<HTMLElement>("[data-tw]")].map((e) => [e.dataset.tw!, e.textContent ?? ""])),
+    };
+  };
+
+  /*
+   * Picking heroes is not a navigation: the link updates in place (history.replaceState) and only the heroes
+   * that are new are fetched, so the page never cross-fades and nothing else on it moves except what changed.
+   */
+  const go = (next: string[], keep?: { from: string; to: string }) => {
+    snap();
     setSel(next);
-    start(() => router.replace(`/compare?heroes=${next.join(",")}`, { scroll: false }));
+    setTint((t) => {
+      const out: Record<string, string> = {};
+      for (const s of next) if (t[s]) out[s] = t[s];
+      if (keep && t[keep.from] && !out[keep.to]) out[keep.to] = t[keep.from];
+      for (const s of next) if (!out[s]) out[s] = SLOT.find((c) => !Object.values(out).includes(c)) ?? "a";
+      return out;
+    });
+    window.history.replaceState(window.history.state, "", `/compare?heroes=${next.join(",")}`);
+    const need = next.filter((s) => !cache[s]);
+    if (!need.length) return;
+    fetch(`/api/compare/heroes?heroes=${need.join(",")}`)
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then((d: { heroes: CHero[] }) => {
+        snap();
+        setCache((c) => ({ ...c, ...Object.fromEntries(d.heroes.map((h) => [h.s, h])) }));
+      })
+      .catch(() => {
+        // Could not load them: the link already says who is in, so a normal reload shows the same page.
+        window.location.reload();
+      });
   };
   const setAt = (i: number, s: string) => {
     const next = [...sel];
     const j = next.indexOf(s);
     if (j >= 0) next[j] = next[i];
     next[i] = s;
-    go(next);
-  };
-  const add = () => {
-    const s = pick.find((p) => !sel.includes(p.s));
-    if (s) go([...sel, s.s]);
+    // A hero swapped in through a slot's menu takes that slot's colour.
+    go(next, j >= 0 ? undefined : { from: sel[i], to: s });
   };
 
-  /* When the heroes change, numbers count from their old values and the bars grow again. */
+  /* After a change: moved blocks glide from where they were, new ones grow in, numbers that changed count. */
   useLayoutEffect(() => {
     const el = root.current;
-    if (!el) return;
-    const nums = [...el.querySelectorAll<HTMLElement>("[data-tw]")];
-    const p = prev.current;
-    if (p) {
-      nums.forEach((n) => {
-        const old = p.get(n.dataset.tw!);
-        if (old && old !== n.textContent) tweenText(n, n.textContent ?? "", old, 480);
-      });
-      growMarks(el);
-    }
-    prev.current = new Map(nums.map((n) => [n.dataset.tw!, n.textContent ?? ""]));
-  }, [heroes]);
+    const b = before.current;
+    before.current = null;
+    if (!el || !b || !motionOK()) return;
+    el.querySelectorAll<HTMLElement>("[data-flip]").forEach((e) => {
+      const r0 = b.rects.get(e.dataset.flip!);
+      if (!r0) return;
+      const r1 = e.getBoundingClientRect();
+      const dx = r0.left - r1.left;
+      const dy = r0.top - r1.top;
+      if (Math.abs(dx) > 1 || Math.abs(dy) > 1) e.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "none" }], { duration: 280, easing: EASE });
+    });
+    el.querySelectorAll<HTMLElement>("[data-k]").forEach((e) => {
+      if (b.keys.has(e.dataset.k!)) return;
+      e.animate([{ opacity: 0, transform: "translateY(6px) scale(0.98)" }, { opacity: 1, transform: "none" }], { duration: 220, delay: 40, easing: EASE, fill: "backwards" });
+      if (e.querySelector(".inn i, .gbar i, .bf i")) growMarks(e, 60);
+    });
+    el.querySelectorAll<HTMLElement>("[data-tw]").forEach((n) => {
+      const old = b.texts.get(n.dataset.tw!);
+      if (old && old !== n.textContent) tweenText(n, n.textContent ?? "", old, 420);
+    });
+  }, [sel, cache]);
 
   const ranked = heroes.filter((h) => h.parts);
   const groups: [string, PickHero[]][] = [
@@ -102,7 +154,7 @@ export function Compare({ pick, heroes, slugs }: { pick: PickHero[]; heroes: CHe
   const wins = new Map(heroes.map((h) => [h.s, PARTS.filter(([k]) => leaders({ k, label: "", get: (x) => x.parts?.[k] ?? null, show: () => "" }, ranked).has(h.s)).length]));
 
   return (
-    <div ref={root} className={`cmpwrap${pending ? " pending" : ""}`} aria-busy={pending}>
+    <div ref={root} className="cmpwrap" aria-busy={loading.length > 0}>
       <section className="card sec cpick" aria-labelledby="cp-h">
         <div className="sec-head">
           <div>
@@ -116,7 +168,7 @@ export function Compare({ pick, heroes, slugs }: { pick: PickHero[]; heroes: CHe
           {sel.map((s, i) => {
             const p = pick.find((x) => x.s === s);
             return (
-              <div key={i} className={`cslot s-${SLOT[i]}`}>
+              <div key={s} className={`cslot s-${col(s)}${cache[s] ? "" : " busy"}`} data-k={`slot-${s}`} data-flip={`slot-${s}`}>
                 <span className="pick">
                   <span className="pdt" />
                   <select aria-label={`Hero ${i + 1}`} value={s} onChange={(e) => setAt(i, e.target.value)}>
@@ -143,14 +195,41 @@ export function Compare({ pick, heroes, slugs }: { pick: PickHero[]; heroes: CHe
             );
           })}
           {sel.length < 4 && (
-            <button type="button" className="cadd" onClick={add}>
+            // Opens the hero picker straight away (a native menu on phones) instead of adding someone at random.
+            <label className="cadd" data-flip="add">
               <span aria-hidden>+</span> Add a hero
-            </button>
+              <select
+                aria-label="Add a hero"
+                value=""
+                onChange={(e) => {
+                  const s = e.target.value;
+                  if (s && !sel.includes(s)) go([...sel, s]);
+                }}
+              >
+                <option value="" disabled>
+                  Add a hero
+                </option>
+                {groups.map(([g, list]) =>
+                  list.some((h) => !sel.includes(h.s)) ? (
+                    <optgroup key={g} label={g}>
+                      {list
+                        .filter((h) => !sel.includes(h.s))
+                        .map((h) => (
+                          <option key={h.s} value={h.s}>
+                            {h.rank ? `#${h.rank} ` : ""}
+                            {h.n}
+                          </option>
+                        ))}
+                    </optgroup>
+                  ) : null,
+                )}
+              </select>
+            </label>
           )}
         </div>
-        <div className={`csides n${heroes.length}`}>
-          {heroes.map((h, i) => (
-            <div key={h.s} className={`cside s-${SLOT[i]}`}>
+        <div className={`csides n${heroes.length}`} aria-busy={loading.length > 0}>
+          {heroes.map((h) => (
+            <div key={h.s} className={`cside s-${col(h.s)}`} data-k={`side-${h.s}`} data-flip={`side-${h.s}`}>
               <Face h={h} />
               <div className="cs-t">
                 <b>
@@ -158,7 +237,7 @@ export function Compare({ pick, heroes, slugs }: { pick: PickHero[]; heroes: CHe
                 </b>
                 {h.idx != null ? (
                   <>
-                    <strong data-tw={`idx-${i}`}>{h.idx.toFixed(1)}</strong>
+                    <strong data-tw={`idx-${h.s}`}>{h.idx.toFixed(1)}</strong>
                     <span className="w">
                       No. {h.rank} · wins {wins.get(h.s)} of 5 parts
                     </span>
@@ -186,9 +265,11 @@ export function Compare({ pick, heroes, slugs }: { pick: PickHero[]; heroes: CHe
           </div>
         </div>
         {ranked.length === 2 ? (
-          <Butterfly a={ranked[0]} b={ranked[1]} ia={heroes.indexOf(ranked[0])} ib={heroes.indexOf(ranked[1])} />
+          <div data-k="parts-two">
+            <Butterfly a={ranked[0]} b={ranked[1]} ca={col(ranked[0].s)} cb={col(ranked[1].s)} />
+          </div>
         ) : ranked.length > 2 ? (
-          <Grouped hs={ranked} slotOf={(h) => SLOT[heroes.indexOf(h)]} />
+          <Grouped hs={ranked} slotOf={(h) => col(h.s)} />
         ) : (
           <p className="cempty">Pick at least two ranked heroes to compare the parts of the score.</p>
         )}
@@ -204,15 +285,17 @@ export function Compare({ pick, heroes, slugs }: { pick: PickHero[]; heroes: CHe
             <p>The leader on each row is marked. Hits are hits, super hits and blockbusters; flops include disasters.</p>
           </div>
         </div>
+        {/* On phones with three or four heroes each number gets its own row: the label on top, one value per hero
+            beneath, under a sticky row of names, so every value is on screen without sideways scrolling. */}
         <div className="tblwrap">
-          <table className={`sc cmpt n${heroes.length}`}>
+          <table className={`sc cmpt n${heroes.length}`} style={{ "--n": heroes.length } as React.CSSProperties}>
             <thead>
               <tr>
                 <th className="l">
                   <span className="sr">Number</span>
                 </th>
-                {heroes.map((h, i) => (
-                  <th key={h.s} className={`s-${SLOT[i]}`}>
+                {heroes.map((h) => (
+                  <th key={h.s} className={`s-${col(h.s)}`} data-k={`th-${h.s}`}>
                     <span className="cth">
                       <i className="dotc" aria-hidden />
                       {short(h.n)}
@@ -225,21 +308,31 @@ export function Compare({ pick, heroes, slugs }: { pick: PickHero[]; heroes: CHe
               {METRICS.map((m) => {
                 const lead = leaders(m, heroes);
                 return (
-                  <tr key={m.k} className="r">
-                    <td className="l mk">
-                      {m.label}
-                      {m.sub && <small>{m.sub}</small>}
-                    </td>
-                    {heroes.map((h, i) => (
-                      <td key={h.s} className={`s-${SLOT[i]}${lead.has(h.s) ? " lead" : ""}`}>
-                        <span className="big" data-tw={`${m.k}-${i}`}>
-                          {m.show(h)}
-                        </span>
-                        {lead.has(h.s) && <span className="sr"> (leads)</span>}
-                        {m.note?.(h) && <span className="sub">{m.note(h)}</span>}
+                  <Fragment key={m.k}>
+                    {m.group ? (
+                      <tr className="grp">
+                        <td colSpan={heroes.length + 1}>
+                          {m.group}
+                          <small>each out of 100</small>
+                        </td>
+                      </tr>
+                    ) : null}
+                    <tr className="r">
+                      <td className="l mk">
+                        {m.label}
+                        {m.sub && <small>{m.sub}</small>}
                       </td>
-                    ))}
-                  </tr>
+                      {heroes.map((h) => (
+                        <td key={h.s} className={`s-${col(h.s)}${lead.has(h.s) ? " lead" : ""}`} data-k={`${m.k}-${h.s}`}>
+                          <span className="big" data-tw={`${m.k}-${h.s}`}>
+                            {m.show(h)}
+                          </span>
+                          {lead.has(h.s) && <span className="sr"> (leads)</span>}
+                          {m.note?.(h) && <span className="sub">{m.note(h)}</span>}
+                        </td>
+                      ))}
+                    </tr>
+                  </Fragment>
                 );
               })}
               <tr className="r">
@@ -247,7 +340,7 @@ export function Compare({ pick, heroes, slugs }: { pick: PickHero[]; heroes: CHe
                   Last 5<small>newest on the right</small>
                 </td>
                 {heroes.map((h) => (
-                  <td key={h.s} className="l5c">
+                  <td key={h.s} className="l5c" data-k={`l5-${h.s}`}>
                     <Tickets list={h.last5} label={`${h.n}, last 5`} />
                   </td>
                 ))}
@@ -283,26 +376,26 @@ export function Compare({ pick, heroes, slugs }: { pick: PickHero[]; heroes: CHe
             label="Line up the careers"
           />
         </div>
-        <Reels hs={heroes} mode={mode} />
+        <Reels hs={heroes} mode={mode} col={col} />
       </section>
 
       <div className="duo">
-        <Together hs={heroes} />
-        <Directors hs={heroes} />
+        <Together hs={heroes} col={col} />
+        <Directors hs={heroes} col={col} />
       </div>
     </div>
   );
 }
 
-function Butterfly({ a, b, ia, ib }: { a: CHero; b: CHero; ia: number; ib: number }) {
+function Butterfly({ a, b, ca, cb }: { a: CHero; b: CHero; ca: string; cb: string }) {
   return (
     <div className="bfly">
       <div className="bf-names">
-        <span className={`s-${SLOT[ia]}`}>
+        <span className={`s-${ca}`}>
           <i className="dotc" aria-hidden />
           {a.n}
         </span>
-        <span className={`s-${SLOT[ib]}`}>
+        <span className={`s-${cb}`}>
           {b.n}
           <i className="dotc" aria-hidden />
         </span>
@@ -325,10 +418,10 @@ function Butterfly({ a, b, ia, ib }: { a: CHero; b: CHero; ia: number; ib: numbe
               </div>
               <div className="bf" aria-hidden>
                 <span>
-                  <i className={`s-${SLOT[ia]}`} style={{ "--w": `${va ?? 0}%`, opacity: lead < 0 ? 0.45 : 1 } as React.CSSProperties} />
+                  <i className={`s-${ca}`} style={{ "--w": `${va ?? 0}%`, opacity: lead < 0 ? 0.45 : 1 } as React.CSSProperties} />
                 </span>
                 <span>
-                  <i className={`s-${SLOT[ib]}`} style={{ "--w": `${vb ?? 0}%`, opacity: lead > 0 ? 0.45 : 1 } as React.CSSProperties} />
+                  <i className={`s-${cb}`} style={{ "--w": `${vb ?? 0}%`, opacity: lead > 0 ? 0.45 : 1 } as React.CSSProperties} />
                 </span>
               </div>
               <div className="facts">
@@ -354,7 +447,7 @@ function Grouped({ hs, slotOf }: { hs: CHero[]; slotOf: (h: CHero) => string }) 
             {hs.map((h) => {
               const v = h.parts?.[k] ?? null;
               return (
-                <div key={h.s} className={`gbar s-${slotOf(h)}${lead.has(h.s) ? " lead" : ""}`}>
+                <div key={h.s} className={`gbar s-${slotOf(h)}${lead.has(h.s) ? " lead" : ""}`} data-k={`g-${k}-${h.s}`}>
                   <span className="gn">{short(h.n)}</span>
                   <span className="gt">
                     <i style={{ "--w": `${v ?? 0}%` } as React.CSSProperties} />
@@ -370,7 +463,7 @@ function Grouped({ hs, slotOf }: { hs: CHero[]; slotOf: (h: CHero) => string }) 
   );
 }
 
-function Reels({ hs, mode }: { hs: CHero[]; mode: "film" | "year" }) {
+function Reels({ hs, mode, col }: { hs: CHero[]; mode: "film" | "year"; col: (s: string) => string }) {
   const max = Math.max(...hs.map((h) => h.career.length), 1);
   const y0 = Math.min(...hs.map((h) => h.career[0]?.y ?? 9999));
   const y1 = Math.max(...hs.map((h) => h.career[h.career.length - 1]?.y ?? 0));
@@ -379,8 +472,8 @@ function Reels({ hs, mode }: { hs: CHero[]; mode: "film" | "year" }) {
   const bar = (f: CFilm, i: number) => <i key={i} className={`o-${f.o}`} style={{ height: `${barHeight(f)}%` }} data-tip={filmTip(f)} />;
   return (
     <div className="reels">
-      {hs.map((h, i) => (
-        <div key={h.s} className={`reel s-${SLOT[i]}`}>
+      {hs.map((h) => (
+        <div key={h.s} className={`reel s-${col(h.s)}`} data-k={`reel-${h.s}`}>
           <span className="rl-n">
             <i className="dotc" aria-hidden />
             {h.n}
@@ -412,7 +505,7 @@ function Reels({ hs, mode }: { hs: CHero[]; mode: "film" | "year" }) {
   );
 }
 
-function Together({ hs }: { hs: CHero[] }) {
+function Together({ hs, col }: { hs: CHero[]; col: (s: string) => string }) {
   const map = new Map<string, { f: CFilm; who: number[] }>();
   hs.forEach((h, i) =>
     h.career.forEach((f) => {
@@ -446,7 +539,7 @@ function Together({ hs }: { hs: CHero[] }) {
               </span>
               <span className="dots" aria-hidden>
                 {who.map((i) => (
-                  <i key={i} className={`dotc s-${SLOT[i]}`} />
+                  <i key={i} className={`dotc s-${col(hs[i].s)}`} />
                 ))}
               </span>
             </li>
@@ -457,7 +550,7 @@ function Together({ hs }: { hs: CHero[] }) {
   );
 }
 
-function Directors({ hs }: { hs: CHero[] }) {
+function Directors({ hs, col }: { hs: CHero[]; col: (s: string) => string }) {
   const map = new Map<string, { n: string; s: string | null; per: number[] }>();
   hs.forEach((h, i) =>
     h.career.forEach((f) => {
@@ -490,7 +583,7 @@ function Directors({ hs }: { hs: CHero[] }) {
                   {d.per.map((c, i) =>
                     c ? (
                       <Fragment key={i}>
-                        <span className={`dc s-${SLOT[i]}`}>
+                        <span className={`dc s-${col(hs[i].s)}`}>
                           <i className="dotc" aria-hidden />
                           {short(hs[i].n)} {c}
                         </span>{" "}

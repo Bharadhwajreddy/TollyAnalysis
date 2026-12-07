@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cleanGenres, getFilmFacts, moneyText } from "@/lib/film-facts";
+import { aboutResult, cleanGenres, getFilmFacts, moneyText } from "@/lib/film-facts";
 import { getLedger } from "@/lib/ledger";
 
 describe("film facts", () => {
@@ -9,6 +9,22 @@ describe("film facts", () => {
     expect(moneyText("₹250 crore", 250)).toBe("₹250 cr");
     expect(moneyText("₹28 crore distributors' share", 28)).toBe("₹28 cr");
     expect(moneyText(null, null)).toBe("—");
+  });
+
+  it("quotes only source sentences that speak to the result", () => {
+    expect(aboutResult("The film grossed ₹1,200 crore worldwide and was declared a blockbuster.")).toBe(true);
+    expect(aboutResult("Race Gurram completed 50 days in 159 centres and 100 days in 26 centres.")).toBe(true);
+    expect(aboutResult("ఈ చిత్రం బాక్సాఫీస్ వద్ద హిట్గా నమోదైంది.")).toBe(true);
+    expect(aboutResult('Comic Book Resources cited it as the "best blockbuster of 2022" and felt that the film was new.')).toBe(false);
+    expect(aboutResult("Even Naresh the only star attraction in the cast turns out to be a dud.")).toBe(false);
+  });
+
+  it("shows RRR's verdict as reported, not as a critic's quote", async () => {
+    const f = (await getLedger()).films.find((x) => x.slug === "rrr-2022");
+    expect(f).toBeDefined();
+    const facts = await getFilmFacts(f!);
+    expect(facts.quoted).toBe(false);
+    expect(facts.reportedOnly).toBe(true);
   });
 
   it("turns Wikidata genres into short labels", () => {

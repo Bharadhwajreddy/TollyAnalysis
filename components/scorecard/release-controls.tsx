@@ -1,6 +1,9 @@
 "use client";
 
 import Link from "next/link";
+
+/** Year and type changes stay on the same page: no whole-page transition (see the `default` map in app/layout.tsx). */
+const SAME = ["same-page"];
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useRef } from "react";
 import { motionOK } from "@/components/home2/util";
@@ -20,7 +23,7 @@ export function YearPicker({ year, years, hrefs }: { year: number; years: { y: n
   return (
     <nav className="ypick" aria-label="Year">
       {prev ? (
-        <Link href={hrefs[prev.y]} scroll={false} aria-label={`Previous year, ${prev.y}`} className="yarr">
+        <Link href={hrefs[prev.y]} scroll={false} transitionTypes={SAME} aria-label={`Previous year, ${prev.y}`} className="yarr">
           <Arrow left />
         </Link>
       ) : (
@@ -35,7 +38,7 @@ export function YearPicker({ year, years, hrefs }: { year: number; years: { y: n
         <span className="ycaret" aria-hidden>
           ▾
         </span>
-        <select aria-label="Pick a year" value={year} onChange={(e) => router.push(hrefs[Number(e.target.value)], { scroll: false })}>
+        <select aria-label="Pick a year" value={year} onChange={(e) => router.push(hrefs[Number(e.target.value)], { scroll: false, transitionTypes: SAME })}>
           {years.map((x) => (
             <option key={x.y} value={x.y}>
               {x.y} · {x.n} {x.partial ? "so far" : "films"}
@@ -44,7 +47,7 @@ export function YearPicker({ year, years, hrefs }: { year: number; years: { y: n
         </select>
       </div>
       {next ? (
-        <Link href={hrefs[next.y]} scroll={false} aria-label={`Next year, ${next.y}`} className="yarr nx">
+        <Link href={hrefs[next.y]} scroll={false} transitionTypes={SAME} aria-label={`Next year, ${next.y}`} className="yarr nx">
           <Arrow />
         </Link>
       ) : (
@@ -87,13 +90,22 @@ export function TypeLinks({ value, options }: { value: string; options: { k: str
   return (
     <nav ref={box} className="seg tlinks" aria-label="Type of release">
       <span ref={pill} className="pill" aria-hidden />
-      {options.map((o) => (
-        <Link key={o.k} data-k={o.k} href={o.href} scroll={false} aria-current={o.k === value ? "page" : undefined}>
-          <span className="tl-l">{o.label}</span>
-          <span className="tl-s">{o.short}</span>
-          <em>{o.n}</em>
-        </Link>
-      ))}
+      {options.map((o) =>
+        o.n === 0 && o.k !== value ? (
+          // Nothing of this type this year: shown, so the row keeps its shape, but not a link.
+          <span key={o.k} data-k={o.k} className="tl-off" aria-disabled="true" title={`No ${o.label.toLowerCase()} releases this year`}>
+            <span className="tl-l">{o.label}</span>
+            <span className="tl-s">{o.short}</span>
+            <em>0</em>
+          </span>
+        ) : (
+          <Link key={o.k} data-k={o.k} href={o.href} scroll={false} transitionTypes={SAME} aria-current={o.k === value ? "page" : undefined}>
+            <span className="tl-l">{o.label}</span>
+            <span className="tl-s">{o.short}</span>
+            <em>{o.n}</em>
+          </Link>
+        ),
+      )}
     </nav>
   );
 }

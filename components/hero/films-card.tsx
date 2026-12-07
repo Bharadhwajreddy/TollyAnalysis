@@ -33,7 +33,10 @@ const IN: Record<Filter, (o: Outcome) => boolean> = {
 export function FilmsCard({ rows, name }: { rows: FilmRow[]; name: string }) {
   const [f, setF] = useState<Filter>("all");
   const body = useRef<HTMLTableSectionElement>(null);
-  const changed = useRef(false);
+  const bar = useRef<HTMLDivElement>(null);
+  const wrap = useRef<HTMLDivElement>(null);
+  /** Before a filter change: where the control sat, how tall the table was and which rows were showing. */
+  const before = useRef<{ top: number; h: number; keys: Set<string> } | null>(null);
   const count = (k: Filter) => rows.filter((r) => IN[k](r.o)).length;
   const opts = [
     { k: "all" as const, label: "All" },
@@ -43,22 +46,37 @@ export function FilmsCard({ rows, name }: { rows: FilmRow[]; name: string }) {
   ].filter((o) => o.k === "all" || count(o.k) > 0);
   const list = [...rows].reverse().filter((r) => IN[f](r.o));
 
+  /*
+   * The filter control stays where it is under the finger (one scroll correction, in the same frame), the
+   * table folds to its new height from the bottom, rows that stay never blink, and only new rows fade in.
+   */
   useLayoutEffect(() => {
-    if (!changed.current || !body.current || !motionOK()) return;
-    changed.current = false;
-    [...body.current.querySelectorAll("tr")].forEach((tr, i) =>
-      tr.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 300, delay: Math.min(i, 14) * 22, easing: EASE, fill: "backwards" }),
-    );
+    const b = before.current;
+    before.current = null;
+    if (!b || !bar.current || !wrap.current || !body.current) return;
+    const dy = bar.current.getBoundingClientRect().top - b.top;
+    if (Math.abs(dy) > 0.5) window.scrollBy({ top: dy, behavior: "instant" });
+    if (!motionOK()) return;
+    const h = wrap.current.offsetHeight;
+    if (h !== b.h) wrap.current.animate([{ height: `${b.h}px`, overflow: "hidden" }, { height: `${h}px`, overflow: "hidden" }], { duration: 280, easing: EASE });
+    body.current.querySelectorAll<HTMLElement>("tr[data-k]").forEach((tr) => {
+      if (!b.keys.has(tr.dataset.k!)) tr.animate([{ opacity: 0.3 }, { opacity: 1 }], { duration: 200, easing: EASE });
+    });
   }, [f]);
 
   return (
     <>
-      <div className="ix-bar">
+      <div className="ix-bar" ref={bar}>
         <Seg
           options={opts}
           value={f}
           onChange={(k) => {
-            changed.current = true;
+            if (bar.current && wrap.current && body.current)
+              before.current = {
+                top: bar.current.getBoundingClientRect().top,
+                h: wrap.current.offsetHeight,
+                keys: new Set([...body.current.querySelectorAll<HTMLElement>("tr[data-k]")].map((tr) => tr.dataset.k!)),
+              };
             setF(k);
           }}
           radio
@@ -69,7 +87,7 @@ export function FilmsCard({ rows, name }: { rows: FilmRow[]; name: string }) {
           {f === "all" ? `${rows.length} films` : `${list.length} of ${rows.length} films`}
         </span>
       </div>
-      <div className="tblwrap">
+      <div className="tblwrap fc-wrap" ref={wrap}>
         <table className="sc films2">
           <thead>
             <tr>
@@ -95,7 +113,7 @@ export function FilmsCard({ rows, name }: { rows: FilmRow[]; name: string }) {
               </tr>
             )}
             {list.map((r) => (
-              <tr key={r.s} className="r">
+              <tr key={r.s} className="r" data-k={r.s}>
                 <td className="l ft">
                   <Link className="nmlink" href={`/film/${r.s}`}>
                     {r.t}
