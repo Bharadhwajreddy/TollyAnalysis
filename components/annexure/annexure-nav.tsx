@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
 
 export const ANNEXURE_SECTIONS = [
   { href: "/annexure/registry", label: "2. Hero Registry" },
@@ -15,31 +16,22 @@ export const ANNEXURE_SECTIONS = [
 
 export function AnnexureNav() {
   const pathname = usePathname() ?? "";
+  const list = useRef<HTMLUListElement>(null);
+  // On phones the sections scroll sideways: keep the current one in view (without moving the page).
+  useEffect(() => {
+    const ul = list.current;
+    const a = ul?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (ul && a && ul.scrollWidth > ul.clientWidth) ul.scrollLeft = a.offsetLeft - (ul.clientWidth - a.offsetWidth) / 2;
+  }, [pathname]);
+  const items = [{ href: "/annexure", label: "Overview" }, ...ANNEXURE_SECTIONS];
   return (
-    <nav aria-label="Annexure sections" className="lg:sticky lg:top-20 lg:self-start">
-      <ul className="scroll-x -mx-4 flex gap-1 px-4 pb-1 lg:mx-0 lg:flex-col lg:px-0">
-        <li>
-          <Link
-            href="/annexure"
-            aria-current={pathname === "/annexure" ? "page" : undefined}
-            className={`block whitespace-nowrap rounded-md px-3 py-1.5 text-[13px] font-medium ${
-              pathname === "/annexure" ? "bg-wine-soft text-wine" : "text-ink-2 hover:bg-surface"
-            }`}
-          >
-            Overview
-          </Link>
-        </li>
-        {ANNEXURE_SECTIONS.map((s) => {
-          const active = pathname.startsWith(s.href);
+    <nav aria-label="Annexure sections" className="card anx-nav">
+      <ul ref={list}>
+        {items.map((s) => {
+          const active = s.href === "/annexure" ? pathname === "/annexure" : pathname.startsWith(s.href);
           return (
             <li key={s.href}>
-              <Link
-                href={s.href}
-                aria-current={active ? "page" : undefined}
-                className={`block whitespace-nowrap rounded-md px-3 py-1.5 text-[13px] font-medium ${
-                  active ? "bg-wine-soft text-wine" : "text-ink-2 hover:bg-surface"
-                }`}
-              >
+              <Link href={s.href} aria-current={active ? "page" : undefined}>
                 {s.label}
               </Link>
             </li>

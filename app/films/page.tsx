@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { FilmsExplorer, type ExplorerFilm } from "@/components/films/films-explorer";
-import { PageHeader } from "@/components/layout/page-header";
+import { PageHead, PhStat } from "@/components/scorecard/page-head";
+import { FilmsBoard, type BoardFilm } from "@/components/scorecard/films-board";
+import { heroImg } from "@/lib/director-rows";
 import { int } from "@/lib/format";
 import { getLedger } from "@/lib/ledger";
+import { getHeroSummaries } from "@/lib/ledger-rows";
 
 export const metadata: Metadata = {
   title: "Films",
@@ -11,8 +13,10 @@ export const metadata: Metadata = {
 };
 
 export default async function FilmsPage() {
-  const ledger = await getLedger();
-  const films: ExplorerFilm[] = ledger.films.map((f) => ({
+  const [ledger, summaries] = await Promise.all([getLedger(), getHeroSummaries()]);
+  // Telugu-made films with at least one Telugu lead (the data files a few Tamil films under Telugu), as on the home page.
+  const teluguHero = new Set(summaries.filter((s) => s.industry === "telugu").map((s) => s.slug));
+  const films: BoardFilm[] = ledger.films.map((f) => ({
     s: f.slug,
     t: f.title,
     y: f.year,
@@ -21,17 +25,32 @@ export default async function FilmsPage() {
     g: f.gross,
     b: f.budget,
     sc: f.score,
-    h: f.heroes.map((h) => [h.slug, h.name] as [string, string]),
+    h: f.heroes.map((h) => ({ s: h.slug, n: h.name, img: heroImg(h.slug) })),
     d: f.director?.name ?? null,
     ds: f.director?.slug ?? null,
-    te: f.language === "te",
+    te: f.language === "te" && !f.dubbed && f.heroes.some((h) => teluguHero.has(h.slug)),
   }));
   const telugu = films.filter((f) => f.te).length;
+  const money = films.filter((f) => f.g !== null && f.b !== null).length;
   return (
-    <div className="mx-auto max-w-[1280px] px-4 pb-8 sm:px-6 lg:px-8">
-      <PageHeader title="Films" subtitle={`${int(telugu)} Telugu films with a tracked hero since 2000, plus ${int(films.length - telugu)} films from other languages released in Telugu: what they cost, what they made, and how they are remembered.`} />
-      <Suspense fallback={<div className="mt-8 h-[640px] rounded-[14px] bg-surface-2/60" />}>
-        <FilmsExplorer films={films} />
+    <div className="wrap pg">
+      <PageHead
+        kicker="Films · since 2000"
+        title={
+          <>
+            Every film, <em>by the numbers</em>
+          </>
+        }
+        sub={`${int(telugu)} Telugu films with a Telugu hero we track, plus ${int(films.length - telugu)} more released in Telugu: dubbed films and films led by heroes from next door. What each one cost, what it collected, and how it is remembered.`}
+        aside={
+          <>
+            <PhStat accent v={int(films.length)} l="films we track" />
+            <PhStat v={int(money)} l="with a budget and a gross" />
+          </>
+        }
+      />
+      <Suspense fallback={<div className="card sec" style={{ height: 640 }} />}>
+        <FilmsBoard films={films} />
       </Suspense>
     </div>
   );

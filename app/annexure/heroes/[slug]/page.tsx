@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
+import { PageHead } from "@/components/scorecard/page-head";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FilmographyTable } from "@/components/annexure/filmography-table";
 import { ConfidenceBadge, DemoBadge } from "@/components/ui/badges";
-import { INDUSTRY_COLOR } from "@/lib/constants/colors";
 import { formatMetric, INDUSTRY_LABEL, METRICS } from "@/lib/constants/metrics";
 import type { HeroMetricKey } from "@/lib/calculations/engine";
 import { getHeroFilms, getHeroSnapshots, getMeta, getPerson } from "@/lib/repositories";
@@ -25,21 +25,23 @@ export default async function HeroDetailPage(props: PageProps<"/annexure/heroes/
 
   return (
     <div>
-      <p className="text-xs text-muted">
-        <Link href="/annexure/heroes" className="hover:text-wine">Hero detail</Link> / {person.displayName}
-      </p>
-      <div className="mt-2 flex flex-wrap items-center gap-3">
-        <span aria-hidden className="h-4 w-4 rounded-full" style={{ background: INDUSTRY_COLOR[person.industry] }} />
-        <h1 className="font-serif text-3xl font-bold text-ink">{person.displayName}</h1>
+      <PageHead
+        lite
+        crumb={{ href: "/annexure/heroes", label: "Hero detail" }}
+        kicker="Annexure · hero detail"
+        title={person.displayName}
+        sub={
+          <>
+            {INDUSTRY_LABEL[person.industry]} · {person.status.replace("_", " ")} · {films.length} eligible lead films
+            {snap?.isEmerging ? " · emerging" : ""}
+          </>
+        }
+      >
         {meta.mode === "demo" && <DemoBadge />}
-      </div>
-      <p className="mt-1 text-sm text-ink-2">
-        {INDUSTRY_LABEL[person.industry]} · {person.status.replace("_", " ")} · {films.length} eligible lead films
-        {snap?.isEmerging ? " · emerging" : ""}
-      </p>
+      </PageHead>
 
       {snap && (
-        <section aria-labelledby="hero-metrics" className="card mt-5 p-4">
+        <section aria-labelledby="hero-metrics" className="card" style={{ marginTop: 14, padding: "16px var(--pad)" }}>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 id="hero-metrics" className="text-base font-semibold text-ink">All-time metrics with evidence coverage</h2>
             <ConfidenceBadge grade={snap.confidence} />

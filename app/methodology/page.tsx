@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Mark } from "@/components/charts/film-strip";
-import { PageHeader, SectionTitle } from "@/components/layout/page-header";
+import { Ticket } from "@/components/home2/tickets";
+import { PageHead, PhStat, Sec } from "@/components/scorecard/page-head";
 import { DATA_MODE } from "@/lib/env";
 import { tollyIndexEnabled } from "@/lib/features";
 import { date, int } from "@/lib/format";
-import { OUTCOME_LABEL, type Outcome } from "@/lib/ledger-types";
+import type { Outcome } from "@/lib/ledger-types";
 import { tollyMeta } from "@/lib/tolly/view";
 
 export const metadata: Metadata = { title: "How it works", description: "How the Tolly Index is made: our own research, our own formula." };
@@ -27,135 +27,110 @@ const RULES = [
   "A hit is a hit, super hit or blockbuster, as reported by the trade, or a gross of at least twice the budget.",
 ];
 
-const MARKS: { o: Outcome; g: number; note: string }[] = [
-  { o: "blockbuster", g: 1500, note: "solid, darkest" },
-  { o: "hit", g: 300, note: "solid" },
-  { o: "average", g: 60, note: "half filled" },
-  { o: "flop", g: 15, note: "outline" },
-  { o: "unknown", g: 0, note: "dotted, short" },
+const MARKS: { o: Outcome; label: string; note: string }[] = [
+  { o: "blockbuster", label: "Blockbuster", note: "the darkest green" },
+  { o: "hit", label: "Hit", note: "hits and super hits" },
+  { o: "average", label: "Average", note: "above or below average too" },
+  { o: "flop", label: "Flop", note: "red" },
+  { o: "disaster", label: "Disaster", note: "the darkest red" },
+  { o: "recent", label: "New", note: "too early to call: hollow" },
+  { o: "unknown", label: "Not reported", note: "no result, or straight to OTT" },
 ];
 
 export default function MethodologyPage() {
   const showTolly = DATA_MODE === "real" && tollyIndexEnabled();
   return (
-    <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-      <PageHeader
+    <div className="wrap pg">
+      <PageHead
+        kicker={showTolly ? `How it works · data as of ${date(tollyMeta.asOf)}` : "How it works"}
         title="How it works"
-        subtitle="Our own research, our own formula, our own Tolly Index: one number out of 100 for every Telugu hero."
-        aside={showTolly ? <>Data as of {date(tollyMeta.asOf)}</> : undefined}
+        sub="Our own research, our own formula, our own Tolly Index: one number out of 100 for every Telugu hero."
+        aside={
+          showTolly ? (
+            <>
+              <PhStat accent v={int(tollyMeta.films.complete)} l="films scored" />
+              <PhStat v={int(tollyMeta.films.provisional)} l="provisional" />
+              <PhStat v={tollyMeta.heroes.qualified} l="heroes ranked" />
+            </>
+          ) : null
+        }
       />
 
-      <div className="mt-14 grid gap-x-16 gap-y-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-        <section aria-labelledby="what">
-          <SectionTitle id="what" title="What we did" />
-          <p className="text-[16px] leading-relaxed text-ink-2">
-            We researched thousands of Telugu films: how they did at the box office, how much audiences loved them, how long people kept talking about them, and how many
-            fans follow each hero. From that we made our own formula, and from it the <b className="font-semibold text-ink">Tolly Index</b>.
-          </p>
-          {showTolly && (
-            <dl className="mt-8 grid grid-cols-3 gap-6 border-t border-rule pt-5">
-              <div>
-                <dt className="label">Films scored</dt>
-                <dd className="num mt-1 text-[28px] font-semibold text-ink">{int(tollyMeta.films.complete)}</dd>
-              </div>
-              <div>
-                <dt className="label">Provisional</dt>
-                <dd className="num mt-1 text-[28px] font-semibold text-ink">{int(tollyMeta.films.provisional)}</dd>
-              </div>
-              <div>
-                <dt className="label">Heroes ranked</dt>
-                <dd className="num mt-1 text-[28px] font-semibold text-ink">{tollyMeta.heroes.qualified}</dd>
-              </div>
-            </dl>
-          )}
-        </section>
-
-        <section aria-labelledby="recipe">
-          <SectionTitle id="recipe" title="The recipe stays in the kitchen" />
-          <blockquote className="border-l-2 border-accent pl-5 font-serif text-[21px] leading-snug text-ink">
-            Idhe mana app ki secret masala kada bro, idhi cheppesthe inkem undhi! Biryani hotel vaadu recipe bayataki chepthada? Memu kuda anthe.
-          </blockquote>
-          <p className="mt-4 text-[15px] leading-relaxed text-ink-2">
-            We tell you every ingredient and show you every film behind every score. The exact quantities stay ours. <span className="text-muted">Mee interest ki Johaar.</span>
-          </p>
-        </section>
+      <div className="twocol">
+        <Sec id="what" kicker="The research" title="What we did">
+          <div className="prose">
+            <p>
+              We researched thousands of Telugu films: how they did at the box office, how much audiences loved them, how long people kept talking about them, and how many fans follow each hero. From that we made our
+              own formula, and from it the <b>Tolly Index</b>.
+            </p>
+          </div>
+        </Sec>
+        <Sec id="recipe" kicker="The secret masala" title="The recipe stays in the kitchen">
+          <blockquote className="quote">Idhe mana app ki secret masala kada bro, idhi cheppesthe inkem undhi! Biryani hotel vaadu recipe bayataki chepthada? Memu kuda anthe.</blockquote>
+          <div className="prose">
+            <p>
+              We tell you every ingredient and show you every film behind every score. The exact quantities stay ours. <span className="muted">Mee interest ki Johaar.</span>
+            </p>
+          </div>
+        </Sec>
       </div>
 
-      <section aria-labelledby="ingredients" className="mt-24">
-        <SectionTitle id="ingredients" title="What goes into the pot" finding="Five ingredients. Each is scored 0 to 100 against the other ranked heroes." />
-        <ol className="divide-y divide-rule border-y border-rule">
+      <Sec id="ingredients" kicker="Five ingredients" title="What goes into the pot" intro="Each is scored 0 to 100 against the other ranked heroes.">
+        <ol className="ingr">
           {INGREDIENTS.map((g, i) => (
-            <li key={g.name} className="grid gap-x-8 gap-y-1 py-5 sm:grid-cols-[48px_200px_1fr_1fr] sm:items-baseline">
-              <span className="tabular text-[13px] text-muted">{String(i + 1).padStart(2, "0")}</span>
-              <span className="text-[17px] font-semibold text-ink">{g.name}</span>
-              <span className="text-[15px] leading-relaxed text-ink-2">{g.what}</span>
-              <span className="text-[14px] italic leading-relaxed text-muted">{g.te}</span>
+            <li key={g.name}>
+              <span className="no">{String(i + 1).padStart(2, "0")}</span>
+              <b>{g.name}</b>
+              <span className="what">{g.what}</span>
+              <span className="te">{g.te}</span>
             </li>
           ))}
         </ol>
-      </section>
+      </Sec>
 
-      <div className="mt-24 grid gap-x-16 gap-y-20 lg:grid-cols-2">
-        <section aria-labelledby="marks">
-          <SectionTitle id="marks" title="Reading a film mark" finding="Every film on the site is drawn the same way, on the same timeline." />
-          <div className="frame flex items-end gap-6 px-6 pb-5 pt-8">
+      <div className="twocol">
+        <Sec id="marks" kicker="Reading the site" title="Every film is a ticket" intro="Wherever a film appears, its result is a ticket stub in one colour scale, newest on the right. The letter says it too, so the tickets read without colour.">
+          <div className="marks">
             {MARKS.map((m) => (
-              <figure key={m.o} className="flex flex-col items-center gap-2">
-                <svg width="22" height="72" aria-hidden className="overflow-visible">
-                  <Mark x={11} base={72} h={Math.max(10, (0.22 + (0.78 * Math.log10(Math.max(1, m.g))) / Math.log10(2000)) * 72 * (m.g ? 1 : 0.4))} w={14} o={m.o} litOn />
-                </svg>
-                <figcaption className="text-center text-[12px] leading-tight">
-                  <span className="block font-medium text-ink">{OUTCOME_LABEL[m.o].replace("Result not reported", "Not reported")}</span>
-                  <span className="text-muted">{m.note}</span>
+              <figure key={m.o}>
+                <Ticket o={m.o} />
+                <figcaption>
+                  <b>{m.label}</b>
+                  <span>{m.note}</span>
                 </figcaption>
               </figure>
             ))}
           </div>
-          <p className="mt-4 text-[14.5px] leading-relaxed text-ink-2">
-            The mark sits on the day the film released. Its height is the reported worldwide gross on a log scale, so a ₹1,000-crore film is taller than a ₹100-crore film without
-            flattening everything else. Colour and shape both show the result, so the marks read in black and white too. Films too recent to judge, or released straight to OTT, are
-            drawn dotted.
-          </p>
-        </section>
+        </Sec>
 
-        <section id="how" aria-labelledby="fair">
-          <SectionTitle id="fair" title="Rules that keep it fair" />
-          <ul className="space-y-3 text-[15px] leading-relaxed text-ink-2">
+        <Sec id="how" kicker="Fair play" title="Rules that keep it fair">
+          <ul className="rules">
             {RULES.map((r) => (
-              <li key={r} className="flex gap-3">
-                <span aria-hidden className="mt-[11px] h-1 w-3 shrink-0 rounded-full bg-field-2" />
-                {r}
-              </li>
+              <li key={r}>{r}</li>
             ))}
           </ul>
-          <p className="mt-5 text-[14px] leading-relaxed text-muted">Scores are our opinion from our own method, not facts about anyone.</p>
-        </section>
+          <div className="prose">
+            <p className="muted">Scores are our opinion from our own method, not facts about anyone.</p>
+          </div>
+        </Sec>
       </div>
 
-      <section aria-labelledby="wrong" className="mt-24 border-t border-rule pt-10">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div className="max-w-2xl">
-            <h2 id="wrong" className="font-serif text-[26px] font-semibold text-ink">Something looks wrong?</h2>
-            <p className="mt-2 text-[15px] leading-relaxed text-ink-2">
-              Tell us. We fix it and the numbers update. <span className="text-muted">Thappulunte kshaminchandi, chepthe sarididdukuntaam.</span>
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-x-6 gap-y-2 text-[14px] font-medium">
-            <Link href="/annexure/corrections" className="link">
-              Suggest a correction
-            </Link>
-            <Link href="/annexure" className="link">
-              Film-by-film evidence
-            </Link>
-            <Link href="/annexure/sources" className="link">
-              Data credits
-            </Link>
-            <Link href="/contact" className="link">
-              Contact us
-            </Link>
-          </div>
+      <Sec id="wrong" kicker="Thappulunte cheppandi" title="Something looks wrong?" intro={<>Tell us. We fix it and the numbers update. <span className="muted">Thappulunte kshaminchandi, chepthe sarididdukuntaam.</span></>}>
+        <div className="btnrow">
+          <Link href="/annexure/corrections" className="pbtn pri">
+            Suggest a correction
+          </Link>
+          <Link href="/annexure" className="pbtn">
+            Film-by-film evidence
+          </Link>
+          <Link href="/annexure/sources" className="pbtn">
+            Data credits
+          </Link>
+          <Link href="/contact" className="pbtn">
+            Contact us
+          </Link>
         </div>
-      </section>
+      </Sec>
     </div>
   );
 }

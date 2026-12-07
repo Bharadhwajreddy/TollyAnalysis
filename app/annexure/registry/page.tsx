@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHead } from "@/components/scorecard/page-head";
 import Link from "next/link";
 import { INDUSTRY_COLOR } from "@/lib/constants/colors";
 import { INDUSTRY_LABEL } from "@/lib/constants/metrics";
@@ -17,17 +18,14 @@ export default async function RegistryPage() {
   const registry = (await getRegistry()).sort((a, b) => b.eligibleLeadFilms - a.eligibleLeadFilms || a.name.localeCompare(b.name));
   return (
     <div>
-      <h1 className="font-serif text-3xl font-bold text-ink">2. Hero Registry</h1>
-      <p className="mt-1.5 max-w-3xl text-[15px] text-ink-2">
-        The master registry built from verified film credits. Only approved principal or co-principal lead credits on eligible titles
-        count. Excluded credits are listed with the rule that removed them.
-      </p>
+      <PageHead lite kicker="Annexure · section 2" title={<>Hero Registry</>} sub={<>The master registry built from verified film credits. Only approved principal or co-principal lead credits on eligible titles
+        count. Excluded credits are listed with the rule that removed them.</>} />
       <p className="mt-2 text-xs text-muted">
         Editorially excluded from the roster and seed data: {EDITORIALLY_EXCLUDED_NAMES.join(", ")} (see Change Log).
       </p>
-      <div className="card scroll-x mt-5">
-        <table className="w-full min-w-[720px] text-[13px]">
-          <thead className="bg-surface-2 text-left text-[11px] uppercase tracking-wide text-ink-2">
+      <div className="card tblwrap wide" style={{ marginTop: 14 }}>
+        <table className="sc plain">
+          <thead>
             <tr>
               <th scope="col" className="px-3 py-2 font-semibold">Person</th>
               <th scope="col" className="px-3 py-2 font-semibold">Industry</th>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHead } from "@/components/scorecard/page-head";
 import Link from "next/link";
 import { INDUSTRY_COLOR } from "@/lib/constants/colors";
 import { getRegistry } from "@/lib/repositories";
@@ -9,11 +10,8 @@ export default async function HeroIndexPage() {
   const registry = (await getRegistry()).filter((p) => p.eligibleLeadFilms > 0).sort((a, b) => a.name.localeCompare(b.name));
   return (
     <div>
-      <h1 className="font-serif text-3xl font-bold text-ink">3–4. Hero detail &amp; filmography</h1>
-      <p className="mt-1.5 max-w-3xl text-[15px] text-ink-2">
-        Choose a hero to see their eligible titles and film-level evidence: release type and route, audience and commercial
-        evidence, Film Success Score, confidence and sources.
-      </p>
+      <PageHead lite kicker="Annexure · section 3–4" title={<>Hero detail &amp; filmography</>} sub={<>Choose a hero to see their eligible titles and film-level evidence: release type and route, audience and commercial
+        evidence, Film Success Score, confidence and sources.</>} />
       <ul className="mt-5 grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
         {registry.map((p) => (
           <li key={p.slug}>

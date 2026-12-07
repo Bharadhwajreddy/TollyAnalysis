@@ -63,6 +63,8 @@ export function TipLayer() {
         if (src) hide();
         return;
       }
+      // A second tap on a link marked data-tip-go opens it (the first tap only names it).
+      if (t === src && t.dataset.tipGo !== undefined) return hide();
       e.stopPropagation();
       e.preventDefault();
       if (t === src) return hide();

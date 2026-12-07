@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHead } from "@/components/scorecard/page-head";
 import { getCoverage, getDashboardData } from "@/lib/repositories";
 
 export const metadata: Metadata = { title: "Annexure · Data Coverage" };
@@ -24,10 +25,7 @@ export default async function CoveragePage() {
   const heroes = [...data.windows.all_time].sort((a, b) => a.coverage - b.coverage);
   return (
     <div>
-      <h1 className="font-serif text-3xl font-bold text-ink">6. Data Coverage &amp; Missing Data</h1>
-      <p className="mt-1.5 max-w-3xl text-[15px] text-ink-2">
-        Missing values are never converted to zero. They lower coverage, change a film&apos;s scoring status, or suppress a metric.
-      </p>
+      <PageHead lite kicker="Annexure · section 6" title={<>Data Coverage &amp; Missing Data</>} sub={<>Missing values are never converted to zero. They lower coverage, change a film&apos;s scoring status, or suppress a metric.</>} />
       <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         <Stat label="Scored (full evidence)" value={c.byStatus.scored} total={c.totalFilms} />
         <Stat label="Provisional (one core component missing)" value={c.byStatus.provisional} total={c.totalFilms} />
@@ -40,10 +38,10 @@ export default async function CoveragePage() {
         <Stat label="Disputed commercial evidence" value={c.disputed} total={c.totalFilms} note="Conservative value used; all claims kept." />
       </div>
 
-      <h2 className="mt-8 text-lg font-semibold text-ink">Coverage by hero (all time, lowest first)</h2>
-      <div className="card scroll-x mt-3">
-        <table className="w-full min-w-[620px] text-[13px]">
-          <thead className="bg-surface-2 text-left text-[11px] uppercase tracking-wide text-ink-2">
+      <h2 className="disp anx-h2">Coverage by hero (all time, lowest first)</h2>
+      <div className="card tblwrap wide" style={{ marginTop: 14 }}>
+        <table className="sc plain">
+          <thead>
             <tr>
               <th scope="col" className="px-3 py-2 font-semibold">Hero</th>
               <th scope="col" className="px-3 py-2 text-right font-semibold">Films</th>

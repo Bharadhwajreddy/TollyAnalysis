@@ -14,24 +14,40 @@ export function DirFace({ d }: { d: { n: string; img: string | null } }) {
   return d.img ? <img className="dimg" src={d.img} alt="" width={40} height={40} loading="lazy" decoding="async" /> : <span className="mono">{initials(d.n)}</span>;
 }
 
-export function DirectorsTable({ dirs }: { dirs: HDirector[] }) {
-  const { n: shown, wrap, btn, toggle: toggleMore, label: moreLabel, expanded, show } = useShowMore(dirs.length);
+/** The directors scorecard. On the home page: the top of the table and a link to the rest; on /directors (`page`): every ranked director. */
+export function DirectorsTable({ dirs, page = false }: { dirs: HDirector[]; page?: boolean }) {
+  const { n: shown, wrap, btn, toggle: toggleMore, label: moreLabel, expanded, show } = useShowMore(dirs.length, page ? 10 : 5, page ? 25 : 10);
   return (
-    <section className="card sec" id="directors" aria-labelledby="dir-h">
+    <section className="card sec" id={page ? "ranked" : "directors"} aria-labelledby="dir-h">
       <div className="sec-head">
-        <div>
-          <span className="kicker">Directors</span>
-          <h2 id="dir-h" className="disp">
-            Who makes the hits?
-          </h2>
-          <p>
-            A hero is only as good as the man who says &ldquo;action&rdquo;. These are the directors who deliver most often, counted from their Telugu films since 2000. Four results before you make the table, so one
-            lucky hit isn&rsquo;t enough.
-          </p>
-        </div>
-        <Link href="/directors" className="cmp" style={{ margin: 0 }}>
-          All directors →
-        </Link>
+        {page ? (
+          <div>
+            <span className="kicker">The scorecard · {dirs.length} ranked</span>
+            <h2 id="dir-h" className="disp">
+              Ranked by hit rate
+            </h2>
+            <p>
+              Hit rate first. On a tie, more films with a result wins, then more hits, then the bigger box office. Four results before you make the table, so one lucky hit isn&rsquo;t enough. Every film on
+              the right is a ticket, newest last.
+            </p>
+          </div>
+        ) : (
+          <>
+            <div>
+              <span className="kicker">Directors</span>
+              <h2 id="dir-h" className="disp">
+                Who makes the hits?
+              </h2>
+              <p>
+                A hero is only as good as the man who says &ldquo;action&rdquo;. These are the directors who deliver most often, counted from their Telugu films since 2000. Four results before you make the
+                table, so one lucky hit isn&rsquo;t enough.
+              </p>
+            </div>
+            <Link href="/directors" className="cmp" style={{ margin: 0 }}>
+              All directors →
+            </Link>
+          </>
+        )}
       </div>
       <div className="tblwrap" ref={wrap}>
         <table className="sc" id="dir-table">
@@ -109,8 +125,17 @@ export function DirectorsTable({ dirs }: { dirs: HDirector[] }) {
                   <Tickets list={d.last5} label="Last 5" />
                 </td>
                 <td className="l hide-m hide-t hw">
-                  <span className="hw-f">{d.heroes.map((h) => (h.img ? <img key={h.s} src={h.img} alt="" data-tip={h.n} loading="lazy" /> : null))}</span>
-                  <span className="sub">{d.heroes.map((h) => h.n).join(", ")}</span>
+                  <span className="hw-f">{d.heroes.map((h) => (h.img ? <img key={h.s} src={h.img} alt="" data-tip={h.n} loading="lazy" /> : <span key={h.s} className="mono rd" data-tip={h.n}>{initials(h.n)}</span>))}</span>
+                  <span className="sub">
+                    {d.heroes.map((h, j) => (
+                      <span key={h.s}>
+                        {j > 0 && ", "}
+                        <Link className="nmlink" href={`/hero/${h.s}`}>
+                          {h.n}
+                        </Link>
+                      </span>
+                    ))}
+                  </span>
                 </td>
               </tr>
             ))}

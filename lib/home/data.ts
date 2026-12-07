@@ -1,7 +1,6 @@
 import "server-only";
-import { heroThumb } from "@/components/hero/hero-avatar";
+import { directorFilms, directorRow, heroImg, mark } from "@/lib/director-rows";
 import { groupFact, groupValue } from "@/components/tolly/tolly-parts";
-import { heroPhoto } from "@/lib/constants/photos";
 import { INITIAL_ROSTER } from "@/lib/constants/roster";
 import { compactCount } from "@/lib/data/real/hero-facts";
 import { directorPhoto } from "@/lib/director-photos";
@@ -11,12 +10,11 @@ import { getHeroSummaries } from "@/lib/ledger-rows";
 import { upcomingReleases, releasesAsOf } from "@/lib/releases";
 import { getHeroExcluded, load } from "@/lib/repositories";
 import { getTollyHero, getTollyRanking, tollyMeta } from "@/lib/tolly/view";
-import type { FriDirector, FriFilm, FriHero, HAnnounced, HDirector, HFilm, HHero, HPoint, HTopFilm, HomeData, PartKey } from "@/lib/home/types";
+import type { FriDirector, FriFilm, FriHero, HAnnounced, HDirector, HHero, HPoint, HTopFilm, HomeData, PartKey } from "@/lib/home/types";
 
 const PARTS: PartKey[] = ["audience", "boxoffice", "recent", "fame", "career"];
 
-const mark = (f: FilmAtom): HFilm => ({ s: f.slug, t: f.title, y: f.year, o: f.outcome, v: f.verdict, g: f.gross });
-const img = (slug: string) => heroThumb(heroPhoto(slug));
+const img = heroImg;
 
 /** Hits among his last five films with a result. */
 function formOf(films: FilmAtom[]) {
@@ -106,31 +104,11 @@ export async function getHomeData(): Promise<HomeData> {
     };
   });
 
-  const dirFilms = (d: Director) => d.films.map((f) => ledger.byId.get(f.id)).filter((f): f is FilmAtom => !!f);
+  const dirFilms = (d: Director) => directorFilms(d, ledger);
   const dirs: HDirector[] = directors
     .filter((d) => d.ranked)
     .slice(0, 25)
-    .map((d) => {
-      const films = dirFilms(d);
-      const big = d.biggest ? ledger.byId.get(d.biggest.id) : null;
-      return {
-        s: d.slug,
-        n: d.name,
-        img: directorPhoto(d.slug),
-        rank: d.rank as number,
-        films: d.films.length,
-        judged: d.judged,
-        hits: d.hits,
-        rate: d.hitRate ?? 0,
-        gross: d.totalGross,
-        grossN: d.grossFilms,
-        biggest: d.biggest ? { t: d.biggest.title, y: d.biggest.year, g: d.biggest.gross, s: big?.slug ?? null } : null,
-        last5: films.slice(-5).map(mark),
-        heroes: d.heroes.slice(0, 3).map((h) => ({ s: h.slug, n: h.name, img: img(h.slug) })),
-        first: d.firstYear,
-        last: d.lastYear,
-      };
-    });
+    .map((d) => directorRow(d, ledger));
 
   const top = (f: FilmAtom): HTopFilm => ({
     ...mark(f),

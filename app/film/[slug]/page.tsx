@@ -1,19 +1,22 @@
+/* eslint-disable @next/next/no-img-element -- small local portraits */
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import type { ReactNode } from "react";
-import { FocusProvider } from "@/components/charts/focus";
-import { OutcomeLegend } from "@/components/charts/outcome-legend";
-import { DirectorToken, FilmToken, HeroToken, MiniMark } from "@/components/entity/tokens";
-import { WhereItSits, type SitsRow } from "@/components/film/where-it-sits";
-import { SectionTitle } from "@/components/layout/page-header";
-import { ChartFrame, Source } from "@/components/ui/chart-frame";
+import { DirectorBlock, HeroBlock } from "@/components/home2/friday";
+import { Poll } from "@/components/home2/poll";
+import { Ticket, Tickets } from "@/components/home2/tickets";
+import { initials, verdictOf } from "@/components/home2/util";
+import { PageHead, Sec } from "@/components/scorecard/page-head";
+import { directorPhoto } from "@/lib/director-photos";
+import { directorFilms, heroImg, mark } from "@/lib/director-rows";
+import { getDirector } from "@/lib/directors";
 import { getFilmFacts } from "@/lib/film-facts";
-import { date, inr, int, multiple, plural } from "@/lib/format";
-import { getLedger, toDot, type FilmAtom } from "@/lib/ledger";
-import { yearPos } from "@/lib/timeline";
-import { spineEnd } from "@/lib/ledger-rows";
-import { OUTCOME_LABEL, OUTCOME_VAR, VERDICT_LABEL } from "@/lib/ledger-types";
+import { date, int, multiple, plural } from "@/lib/format";
+import type { FriDirector, FriHero } from "@/lib/home/types";
+import { getLedger, isHit, isJudged, longestStreak, type FilmAtom } from "@/lib/ledger";
+import { getHeroSummaries } from "@/lib/ledger-rows";
+import { isReleased } from "@/lib/polls";
+import { getTollyHero } from "@/lib/tolly/view";
 
 export const dynamicParams = false;
 
@@ -28,371 +31,332 @@ export async function generateMetadata(props: PageProps<"/film/[slug]">): Promis
   const who = f.heroes.map((h) => h.name).join(", ");
   return {
     title: `${f.title} (${f.year})`,
-    description: `${f.title} (${f.year})${who ? ` starring ${who}` : ""}${f.director ? `, directed by ${f.director.name}` : ""}: result, reported gross and budget, film score, and where it sits in their careers.`,
+    description: `${f.title} (${f.year})${who ? ` starring ${who}` : ""}${f.director ? `, directed by ${f.director.name}` : ""}: the result, reported gross and budget, film score, where its hero and director stood, and what the audience says.`,
   };
 }
 
 const LANG: Record<string, string> = { te: "Telugu", ta: "Tamil", ma: "Malayalam", ml: "Malayalam", ka: "Kannada", kn: "Kannada", hi: "Hindi", en: "English" };
-
-function resultText(f: FilmAtom) {
-  if (f.outcome === "unknown") return "Result not reported";
-  return f.verdict ? (VERDICT_LABEL[f.verdict] ?? OUTCOME_LABEL[f.outcome]) : OUTCOME_LABEL[f.outcome];
-}
+const runtime = (m: number) => `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, "0")}m`;
+const before = (list: FilmAtom[], f: FilmAtom) => {
+  const i = list.findIndex((x) => x.slug === f.slug);
+  return i >= 0 ? list.slice(0, i) : list.filter((x) => (x.date ?? `${x.year}-07-01`) < (f.date ?? `${f.year}-07-01`));
+};
 
 export default async function FilmPage(props: PageProps<"/film/[slug]">) {
   const { slug } = await props.params;
   const ledger = await getLedger();
   const f = ledger.bySlug.get(slug);
   if (!f) notFound();
-  const facts = await getFilmFacts(f);
-  const { end, partialFrom } = spineEnd();
+  const [facts, summaries, dir] = await Promise.all([getFilmFacts(f), getHeroSummaries(), f.director?.slug ? getDirector(f.director.slug) : Promise.resolve(null)]);
+  const qualified = new Set(summaries.filter((s) => s.qualified).map((s) => s.slug));
+  const m = mark(f);
+  const open = f.outcome === "unknown" || f.outcome === "recent" || f.outcome === "ott";
+  const released = isReleased(f.date ?? `${f.year}-01-01`);
+
+  // Each hero and the director as they came in: their record from the films before this one.
+  const heroes: FriHero[] = f.heroes.slice(0, 3).map((h) => {
+    const prior = before(ledger.byHero.get(h.slug) ?? [], f);
+    const j = prior.filter(isJudged);
+    const t = getTollyHero(h.slug);
+    return {
+      s: h.slug,
+      n: h.name,
+      img: heroImg(h.slug),
+      rank: qualified.has(h.slug) ? (t?.rank ?? null) : null,
+      idx: qualified.has(h.slug) ? (t?.index ?? null) : null,
+      last5: prior.slice(-5).map(mark),
+      hits: j.filter(isHit).length,
+      judged: j.length,
+      run: longestStreak(prior).length,
+    };
+  });
+  const dirAll = dir ? directorFilms(dir, ledger) : [];
+  const dirPrior = before(dirAll, f);
+  const director: FriDirector | null = f.director
+    ? {
+        s: dir?.slug ?? null,
+        n: dir?.name ?? f.director.name,
+        img: dir ? directorPhoto(dir.slug) : null,
+        rank: dir?.rank ?? null,
+        hits: dirPrior.filter(isJudged).filter(isHit).length,
+        judged: dirPrior.filter(isJudged).length,
+        films: dirPrior.length,
+        last5: dirPrior.slice(-5).map(mark),
+      }
+    : null;
+  // The pairing's whole record, this film included.
+  const pairs = dir
+    ? f.heroes.map((h) => {
+        const together = (ledger.byHero.get(h.slug) ?? []).filter((x) => x.director?.slug === dir.slug);
+        const j = together.filter(isJudged);
+        return { h, films: together, hits: j.filter(isHit).length, judged: j.length };
+      })
+    : [];
 
   const scored = ledger.films.filter((x) => x.score !== null);
-  const better = f.score !== null ? scored.filter((x) => (x.score as number) < (f.score as number)).length : 0;
-  const overallRank = f.score !== null ? scored.length - better - scored.filter((x) => x.score === f.score).length + 1 : 0;
-  const pctBetter = f.score !== null && scored.length > 1 ? Math.min(99, Math.floor((better / (scored.length - 1)) * 100)) : null;
-  const sameYear = ledger.films.filter((x) => x.year === f.year);
-  const yearScored = sameYear.filter((x) => x.score !== null).sort((a, b) => (b.score as number) - (a.score as number));
+  const above = f.score !== null ? scored.filter((x) => (x.score as number) > (f.score as number)).length : 0;
+  const yearScored = ledger.films.filter((x) => x.year === f.year && x.score !== null).sort((a, b) => (b.score as number) - (a.score as number));
   const yearRank = f.score !== null ? yearScored.findIndex((x) => x.slug === f.slug) + 1 : 0;
-  const yearTop = yearScored.filter((x) => x.slug !== f.slug).slice(0, 5);
-
-  const rows: SitsRow[] = [
-    ...f.heroes.map((h) => {
-      const films = ledger.byHero.get(h.slug) ?? [];
-      return { key: `h-${h.slug}`, label: <HeroToken slug={h.slug} name={h.name} size={24} />, note: `${plural(films.length, "film")} as lead`, films: films.map(toDot) };
-    }),
-    ...(f.director?.slug
-      ? [
-          {
-            key: "d",
-            label: <DirectorToken slug={f.director.slug} name={f.director.name} mono />,
-            note: `${plural((ledger.byDirector.get(f.director.slug) ?? []).length, "film")} directed`,
-            films: (ledger.byDirector.get(f.director.slug) ?? []).map(toDot),
-          },
-        ]
-      : []),
-  ];
-
-  const neighbours = f.heroes.map((h) => {
-    const list = ledger.byHero.get(h.slug) ?? [];
-    const i = list.findIndex((x) => x.slug === f.slug);
-    return { hero: h, prev: i > 0 ? list[i - 1] : null, next: i >= 0 && i < list.length - 1 ? list[i + 1] : null, n: i + 1, of: list.length };
-  });
-
-  const meta: ReactNode[] = [
-    f.date ? <span key="d">Released {date(f.date)}</span> : <span key="d">Released {f.year}</span>,
-    facts.runtime ? <span key="r" className="tabular">{facts.runtime} min</span> : null,
-    facts.genres.length ? <span key="g">{facts.genres.join(", ")}</span> : null,
-    f.language !== "te" ? <span key="l">{LANG[f.language] ?? f.language.toUpperCase()} film, released in Telugu</span> : null,
-    f.route === "ott" ? <span key="o">Premiered on streaming</span> : null,
-    facts.music ? <span key="m">Music by {facts.music}</span> : null,
-  ].filter(Boolean);
+  const yearTop = yearScored.slice(0, 6);
+  if (yearRank > 6) yearTop.push(f);
 
   const pillars = facts.pillars
     ? [
-        { k: "Audience", hint: "How much people who watched it liked it", v: facts.pillars.audience },
-        { k: "Reach", hint: "How many people watched and talked about it", v: facts.pillars.reach },
-        { k: "Staying power", hint: "Whether people still look it up years later", v: facts.pillars.stay },
+        { k: "Audience", hint: "how much the people who watched it liked it", v: facts.pillars.audience },
+        { k: "Reach", hint: "how many people watched it and talked about it", v: facts.pillars.reach },
+        { k: "Staying power", hint: "whether people still look it up years later", v: facts.pillars.stay },
       ]
     : [];
+  const g = f.gross;
+  const b = f.budget;
+  const scale = g !== null && b !== null ? Math.max(g, b) * 1.06 : null;
 
   return (
-    <div className="mx-auto max-w-[1280px] px-4 pb-8 sm:px-6 lg:px-8">
-      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 pt-6 text-[13px] text-muted sm:pt-8">
-        <Link href="/films" className="font-medium hover:text-ink">
-          Films
-        </Link>
-        <span aria-hidden className="text-faint">/</span>
-        <Link href={`/films?decade=${Math.floor(f.year / 10) * 10}s`} className="tabular hover:text-ink">
-          {f.year}
-        </Link>
-      </nav>
-
-      <header className="mt-5">
-        <h1 className="max-w-4xl font-serif text-[36px] font-bold leading-[1.05] tracking-[-0.02em] text-ink sm:text-[54px]">
-          {f.title} <span className="num align-baseline text-[0.5em] font-medium tracking-normal text-muted">{f.year}</span>
-        </h1>
-        <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2.5 text-[14.5px] text-ink-2">
-          {f.heroes.map((h) => (
-            <HeroToken key={h.slug} slug={h.slug} name={h.name} size={26} className="text-[15px]" morph />
+    <div className="wrap pg">
+      <PageHead
+        crumb={{ href: `/releases?year=${f.year}#list`, label: `Releases of ${f.year}` }}
+        kicker={
+          <>
+            {f.date ? `Released ${date(f.date)}` : `Released ${f.year}`}
+            {f.route === "ott" ? " · on streaming" : ""}
+          </>
+        }
+        title={f.title}
+        sub={
+          <>
+            {f.heroes.length ? (
+              <>
+                Starring{" "}
+                {f.heroes.map((h, i) => (
+                  <span key={h.slug}>
+                    {i > 0 && (i === f.heroes.length - 1 ? " and " : ", ")}
+                    <Link href={`/hero/${h.slug}`}>{h.name}</Link>
+                  </span>
+                ))}
+              </>
+            ) : null}
+            {f.director ? (
+              <>
+                {" · directed by "}
+                {f.director.slug ? <Link href={`/director/${f.director.slug}`}>{f.director.name}</Link> : f.director.name}
+              </>
+            ) : null}
+            {facts.music ? ` · music by ${facts.music}` : ""}
+          </>
+        }
+        aside={
+          <div className="ph-res">
+            <Ticket o={f.outcome} />
+            <strong className={open ? undefined : `o-${f.outcome}`}>{f.outcome === "unknown" ? "Not reported" : verdictOf(m)}</strong>
+            <span>{f.score !== null ? `Film score ${f.score.toFixed(1)}` : "No film score yet"}</span>
+          </div>
+        }
+      >
+        <div className="ph-tags">
+          <span>{f.year}</span>
+          {facts.genres.map((x) => (
+            <span key={x}>{x}</span>
           ))}
-          {f.director && (
-            <span className="inline-flex items-center gap-2">
-              <span className="text-muted">Directed by</span>
-              <DirectorToken slug={f.director.slug} name={f.director.name} mono />
-            </span>
-          )}
+          {facts.runtime ? <span>{runtime(facts.runtime)}</span> : null}
+          {f.language !== "te" ? <span>{LANG[f.language] ?? f.language.toUpperCase()} film, released in Telugu</span> : null}
+          {f.dubbed ? <span>Dubbed</span> : null}
         </div>
-        <p className="mt-2.5 flex flex-wrap gap-x-2 text-[14px] text-muted">
-          {meta.map((m, i) => (
-            <span key={i} className="inline-flex gap-2">
-              {i > 0 && <span aria-hidden className="text-faint">·</span>}
-              {m}
-            </span>
-          ))}
-        </p>
-      </header>
+      </PageHead>
 
-      {/* Three facts: separated by rules, not boxed */}
-      <section aria-label="Key facts" className="mt-10 grid border-y border-rule md:grid-cols-3">
-        <Fact label="Result">
-          <p className="flex items-center gap-2.5">
-            <span aria-hidden className="inline-block h-[26px] w-[10px] rounded-[2px]" style={markStyle(f)} />
-            <span className="text-[28px] font-semibold leading-none tracking-[-0.01em]" style={{ color: f.outcome === "unknown" || f.outcome === "recent" || f.outcome === "ott" ? "var(--ink-2)" : OUTCOME_VAR[f.outcome] }}>
-              {resultText(f)}
-            </span>
-          </p>
+      <div className="fgrid">
+        <section className="card fbox" aria-labelledby="res-h">
+          <span className="kicker">The result</span>
+          <h2 id="res-h" className="sr">
+            The result
+          </h2>
+          <div className="fres">
+            <Ticket o={f.outcome} />
+            <strong className={open ? "open" : `o-${f.outcome}`}>{f.outcome === "unknown" ? "Not reported" : verdictOf(m)}</strong>
+          </div>
           {facts.why ? (
-            f.outcome === "recent" || f.outcome === "ott" ? (
-              <p className="mt-3 text-[14px] leading-relaxed text-ink-2">{facts.why}</p>
-            ) : (
-              <p className="mt-3 text-[14px] leading-relaxed text-ink-2">&ldquo;{facts.why.replace(/^"|"$/g, "")}&rdquo;</p>
-            )
+            <blockquote className="fwhy">{open ? facts.why : <>&ldquo;{facts.why.replace(/^"|"$/g, "")}&rdquo;</>}</blockquote>
           ) : (
-            <p className="mt-3 text-[14px] leading-relaxed text-muted">No box-office verdict has been reported for this film, so it does not count towards any hit rate.</p>
+            <p className="fwhy muted">No box-office verdict has been reported for this film, so it doesn&rsquo;t count towards any hit rate.</p>
           )}
-          {facts.source && (
-            <p className="mt-2 text-[12.5px] text-muted">
+          {facts.source ? (
+            <p className="fsrc">
               Source:{" "}
               {facts.source.url ? (
-                <a href={facts.source.url} target="_blank" rel="noopener noreferrer nofollow" className="underline decoration-rule underline-offset-2 hover:text-ink">
+                <a href={facts.source.url} target="_blank" rel="noopener noreferrer nofollow">
                   {facts.source.label} ↗
                 </a>
               ) : (
                 facts.source.label
               )}
             </p>
-          )}
-        </Fact>
+          ) : null}
+        </section>
 
-        <Fact label="Film score">
+        <section className="card fbox" aria-labelledby="money-h">
+          <span className="kicker" id="money-h">
+            The money
+          </span>
+          <div className="fnum">
+            <div>
+              <strong>{g !== null ? facts.grossText : "—"}</strong>
+              <span>gross, reported worldwide</span>
+            </div>
+            <div>
+              <strong>{b !== null ? facts.budgetText : "—"}</strong>
+              <span>budget</span>
+            </div>
+            <div>
+              <strong>{facts.multiple !== null ? multiple(facts.multiple) : "—"}</strong>
+              <span>{facts.multiple === null ? "no multiple" : facts.multiple >= 1 ? "its budget" : "of its budget"}</span>
+            </div>
+          </div>
+          {scale !== null && g !== null && b !== null ? (
+            <div className="mbar" aria-hidden>
+              <span className={`mg o-${f.outcome}`} style={{ width: `${(g / scale) * 100}%` }} />
+              <span className="mb" style={{ left: `${(b / scale) * 100}%` }}>
+                <em>budget</em>
+              </span>
+            </div>
+          ) : null}
+          <p className="fsrc">All languages, as reported; not audited. Where reports differ we take the lower figure.</p>
+        </section>
+
+        <section className="card fbox" aria-labelledby="score-h">
+          <span className="kicker" id="score-h">
+            Film score
+          </span>
           {f.score !== null ? (
             <>
-              <p className="flex items-baseline gap-1.5">
-                <span className="num text-[44px] font-semibold leading-none text-ink">{f.score.toFixed(1)}</span>
-                <span className="text-[14px] text-muted">/ 100</span>
+              <div className="fscore">
+                <strong>{f.score.toFixed(1)}</strong>
+                <span>out of 100</span>
+              </div>
+              <p className="fsub">
+                {above < 20 ? `No. ${above + 1} of all ${int(scored.length)} scored films` : `Higher than ${Math.min(99, Math.floor(((scored.length - above - 1) / Math.max(1, scored.length - 1)) * 100))}% of the ${int(scored.length)} scored films`}
+                {yearRank ? (yearRank === 1 ? ` · the best of ${f.year}` : ` · No. ${yearRank} of ${yearScored.length} in ${f.year}`) : ""}
               </p>
-              <p className="mt-1.5 text-[13.5px] text-ink-2">
-                {overallRank > 0 && overallRank <= 20 ? (
+            </>
+          ) : (
+            <p className="fsub">{facts.scoreStatus === "provisional" ? "Not scored yet: the film is too new for a settled score." : "Not scored: not enough audience data for this film yet."}</p>
+          )}
+          {pillars.length ? (
+            <div className="parts fparts">
+              {pillars.map((p) => (
+                <div className="part" key={p.k} title={`${p.k}: ${p.hint}`}>
+                  <span>{p.k}</span>
+                  <span className="track">
+                    <i style={{ "--w": `${p.v === null ? 0 : Math.max(2, Math.min(100, p.v))}%` } as React.CSSProperties} />
+                  </span>
+                  <em>{p.v === null ? "—" : Math.round(p.v)}</em>
+                </div>
+              ))}
+            </div>
+          ) : null}
+          <p className="fsrc">
+            Our own 0–100 score of how much audiences like a film, how many found it, and whether they keep coming back. <Link href="/methodology">How it works</Link>
+          </p>
+        </section>
+      </div>
+
+      {heroes.length || director ? (
+        <Sec id="team" kicker="Where they stood" title="The hero and the director" intro={`Their records going into ${f.title}: the films before it, the hit rate and the run they were on.`}>
+          <div className="fri-card fteam">
+            <div className="fc-grid" style={{ marginTop: 0 }}>
+              {heroes.map((h) => (
+                <HeroBlock key={h.s} h={h} many={heroes.length > 1} l5Label="Came in on" />
+              ))}
+              {director ? <DirectorBlock d={director} l5Label="His films before" /> : null}
+            </div>
+            {pairs.map((p) => (
+              <p className="fc-pair" key={p.h.slug}>
+                {p.films.length > 1 ? (
                   <>
-                    <b className="font-semibold text-ink">#{overallRank}</b> of all {int(scored.length)} scored films
+                    <b>
+                      {p.h.name} and {director?.n}
+                    </b>{" "}
+                    have made {plural(p.films.length, "film")} together{p.judged ? `: ${p.hits} ${p.hits === 1 ? "hit" : "hits"} from ${p.judged} with a result.` : "."}
+                    <Tickets list={p.films.map(mark)} label="Their films together" />
                   </>
                 ) : (
-                  pctBetter !== null && <>Higher than {pctBetter}% of the {int(scored.length)} scored films</>
-                )}
-                {yearRank > 0 && (
                   <>
-                    {" · "}
-                    {yearRank === 1 ? <b className="font-semibold text-ink">best of {f.year}</b> : `#${yearRank} of ${yearScored.length} in ${f.year}`}
+                    <b>Their only film together.</b> {p.h.name} has made no other film with {director?.n}, in the films we track.
                   </>
                 )}
               </p>
-            </>
-          ) : (
-            <p className="text-[15px] leading-relaxed text-ink-2">{facts.scoreStatus === "provisional" ? "Not scored yet: the film is too new for a settled score." : "Not scored: not enough audience data for this film yet."}</p>
-          )}
-          {pillars.length > 0 && (
-            <ul className="mt-4 space-y-2">
-              {pillars.map((p) => (
-                <li key={p.k} className="grid grid-cols-[104px_1fr_34px] items-center gap-3 text-[13px]" title={p.hint}>
-                  <span className="text-ink-2">{p.k}</span>
-                  <span className="relative h-2 rounded-full bg-surface-2" role="img" aria-label={`${p.k}: ${p.v === null ? "no data" : `${p.v.toFixed(0)} out of 100`}`}>
-                    {p.v !== null && <span className="absolute inset-y-0 left-0 rounded-full bg-ink-2" style={{ width: `${Math.max(2, Math.min(100, p.v))}%` }} />}
-                  </span>
-                  <span className="tabular text-right font-medium text-ink">{p.v === null ? "—" : p.v.toFixed(0)}</span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </Fact>
-
-        <Fact label="Reported gross">
-          <p className="num text-[44px] font-semibold leading-none text-ink">{f.gross !== null ? facts.grossText : <span className="text-[24px] font-medium tracking-normal text-muted">Not reported</span>}</p>
-          <p className="mt-1.5 text-[13.5px] text-ink-2">
-            {f.budget !== null ? <>Budget {facts.budgetText}</> : "Budget not reported"}
-            {facts.multiple !== null && (
-              <>
-                {" · "}
-                <b className="tabular font-semibold text-ink">{multiple(facts.multiple)}</b> {facts.multiple >= 1 ? "its budget" : "of its budget"}
-              </>
-            )}
-          </p>
-          {f.gross !== null && f.budget !== null && <MoneyBar gross={f.gross} budget={f.budget} color={OUTCOME_VAR[f.outcome]} />}
-          <p className="mt-3 text-[12px] text-muted">Worldwide, all languages, as reported; not audited.</p>
-        </Fact>
-      </section>
-
-      <FocusProvider>
-        <div className="mt-16">
-          <ChartFrame
-            id="sits"
-            title="Where it sits"
-            finding={sitsFinding(f, neighbours[0], ledger.byDirector.get(f.director?.slug ?? "")?.length ?? 0, sameYear.length)}
-            legend={<OutcomeLegend />}
-            source={<Source>Every strip shares one timeline, 2000 to today · the outlined mark is this film</Source>}
-          >
-            <WhereItSits
-              slug={f.slug}
-              rows={rows}
-              year={f.year}
-              yearFilms={sameYear.map(toDot)}
-              yearLabel={
-                <div>
-                  <Link href={`/releases?year=${f.year}`} className="tabular text-[15px] font-semibold text-ink hover:text-accent">
-                    {f.year}
-                  </Link>
-                  <p className="tabular mt-0.5 text-[12px] text-muted">{plural(sameYear.length, "tracked film")}</p>
-                </div>
-              }
-              end={end}
-              partialFrom={partialFrom}
-              pos={yearPos(f.date, f.year)}
-            />
-          </ChartFrame>
-        </div>
-      </FocusProvider>
-
-      <section className="mt-20 grid gap-x-14 gap-y-12 lg:grid-cols-2">
-        <div>
-          <SectionTitle title={`Best of ${f.year}`} finding={yearRank > 0 ? `${f.title} ranks ${yearRank === 1 ? "first" : `#${yearRank}`} of ${yearScored.length} scored films that year.` : `The top films of ${f.year} by film score.`} />
-          {yearTop.length ? (
-            <ol className="divide-y divide-rule border-y border-rule">
-              {yearScored.slice(0, 6).map((x, i) => (
-                <li key={x.slug} className={`grid grid-cols-[28px_1fr_auto] items-center gap-3 py-2.5 ${x.slug === f.slug ? "-mx-2 rounded-md bg-accent-wash px-2" : ""}`}>
-                  <span className="tabular text-[12.5px] text-muted">{i + 1}</span>
-                  <span className="min-w-0">
-                    {x.slug === f.slug ? (
-                      <span className="inline-flex items-baseline gap-1.5 font-semibold text-ink">
-                        <MiniMark o={x.outcome} className="relative top-[1px] self-center" />
-                        {x.title}
-                        <span className="text-[12px] font-normal text-muted max-sm:hidden">this film</span>
-                      </span>
-                    ) : (
-                      <FilmToken slug={x.slug} title={x.title} o={x.outcome} showYear={false} className="text-[14.5px]" />
-                    )}
-                    <span className="block truncate text-[12.5px]">
-                      {x.heroes.map((h, j) => (
-                        <span key={h.slug}>
-                          <HeroToken slug={h.slug} name={h.name} face={false} className="!font-normal !text-muted hover:!text-accent" />
-                          {j < x.heroes.length - 1 && <span className="text-faint">, </span>}
-                        </span>
-                      ))}
-                    </span>
-                  </span>
-                  <span className="tabular text-[14px] font-semibold text-ink">{(x.score as number).toFixed(1)}</span>
-                </li>
-              ))}
-            </ol>
-          ) : (
-            <p className="text-[14px] text-muted">No other film from {f.year} has a score yet.</p>
-          )}
-        </div>
-        <div>
-          <SectionTitle title="Before and after" finding={neighbours.length === 1 ? `Film ${neighbours[0].n} of ${neighbours[0].of} for ${neighbours[0].hero.name}.` : "The films either side of it in each lead's career."} />
-          <div className="space-y-6">
-            {neighbours.map((n) => (
-              <div key={n.hero.slug}>
-                {neighbours.length > 1 && (
-                  <p className="mb-2 text-[13px] text-muted">
-                    <HeroToken slug={n.hero.slug} name={n.hero.name} size={18} /> <span className="tabular">· film {n.n} of {n.of}</span>
-                  </p>
-                )}
-                <div className="grid grid-cols-2 border-y border-rule">
-                  <Neighbour f={n.prev} dir="prev" />
-                  <Neighbour f={n.next} dir="next" />
-                </div>
-              </div>
             ))}
           </div>
-        </div>
-      </section>
+        </Sec>
+      ) : null}
 
-      <footer className="mt-16 border-t border-rule pt-4 text-[12.5px] leading-relaxed text-muted">
-        <p>
-          Sources: {facts.source ? <>result from {facts.source.label.replace(/^Reported gross ÷ budget \(Wikipedia\)$/, "reported gross ÷ budget")}</> : "no reported result"}
-          {facts.wiki && (
-            <>
-              {" · "}
-              <a href={facts.wiki} target="_blank" rel="noopener noreferrer nofollow" className="underline decoration-rule underline-offset-2 hover:text-ink">
-                Wikipedia article ↗
-              </a>
-            </>
+      <div className="fgrid two">
+        <Sec id="year" kicker="That year" title={`Best of ${f.year}`} intro={yearRank ? `${f.title} is ${yearRank === 1 ? "the best-loved film" : `No. ${yearRank}`} of ${yearScored.length} scored films that year.` : `The best-loved films of ${f.year}, by film score.`} aside={<Link className="cmp" style={{ margin: 0 }} href={`/releases?year=${f.year}#list`}>Every film of {f.year} →</Link>}>
+          {yearTop.length ? (
+            <div className="tblwrap">
+              <table className="sc">
+                <tbody>
+                  {yearTop.map((x) => {
+                    const i = yearScored.findIndex((y) => y.slug === x.slug);
+                    const me = x.slug === f.slug;
+                    return (
+                      <tr key={x.slug} className={`r${me ? " me" : ""}`}>
+                        <td className="pos">{i + 1}</td>
+                        <td className="l">
+                          <div className="who">
+                            {x.heroes[0] && heroImg(x.heroes[0].slug) ? <img src={heroImg(x.heroes[0].slug)!} alt="" width={40} height={40} loading="lazy" /> : <span className="mono rd">{initials(x.heroes[0]?.name ?? x.title)}</span>}
+                            <span>
+                              <b>
+                                {me ? (
+                                  <>
+                                    {x.title} <span className="me-tag">this film</span>
+                                  </>
+                                ) : (
+                                  <Link className="nmlink" href={`/film/${x.slug}`}>
+                                    {x.title}
+                                  </Link>
+                                )}
+                              </b>
+                              <small>{x.heroes.map((h) => h.name).join(", ")}</small>
+                            </span>
+                          </div>
+                        </td>
+                        <td>
+                          <Tickets list={[mark(x)]} label="Result" />
+                        </td>
+                        <td className="score">
+                          <div className="scorev">
+                            <strong style={{ fontSize: 24 }}>{(x.score as number).toFixed(1)}</strong>
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          ) : (
+            <p className="pad muted">No film from {f.year} has a score yet.</p>
           )}
-          {" · "}film score is our own 0–100 score of how audiences rate, find and keep returning to a film ·{" "}
-          <Link href="/methodology" className="underline decoration-rule underline-offset-2 hover:text-ink">
-            Method
-          </Link>{" "}
-          ·{" "}
-          <Link href="/annexure/corrections" className="underline decoration-rule underline-offset-2 hover:text-ink">
-            Suggest a correction
-          </Link>
-        </p>
-      </footer>
-    </div>
-  );
-}
+        </Sec>
 
-function Fact({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <div className="border-rule py-6 max-md:[&+&]:border-t md:px-8 md:first:pl-0 md:last:pr-0 md:[&+&]:border-l">
-      <p className="label mb-3">{label}</p>
-      {children}
-    </div>
-  );
-}
-
-function markStyle(f: FilmAtom) {
-  const c = OUTCOME_VAR[f.outcome];
-  if (f.outcome === "hit" || f.outcome === "blockbuster") return { background: c };
-  if (f.outcome === "average") return { background: `linear-gradient(to top, ${c} 50%, transparent 50%)`, boxShadow: `inset 0 0 0 1.5px ${c}` };
-  if (f.outcome === "flop" || f.outcome === "disaster") return { boxShadow: `inset 0 0 0 1.5px ${c}` };
-  return { boxShadow: `inset 0 0 0 1.5px ${c}`, opacity: 0.7 };
-}
-
-/** Budget and gross on one linear scale: the budget as a dashed tick, the gross as a bar in the outcome colour. */
-function MoneyBar({ gross, budget, color }: { gross: number; budget: number; color: string }) {
-  const max = Math.max(gross, budget) * 1.04;
-  const g = (gross / max) * 100;
-  const b = (budget / max) * 100;
-  return (
-    <div className="mt-4" aria-hidden>
-      <div className="relative h-3 rounded-[3px] bg-surface-2">
-        <span className="absolute inset-y-0 left-0 rounded-[3px]" style={{ width: `${g}%`, background: color }} />
-        <span className="absolute -top-1 h-5 border-l-[1.5px] border-dashed border-ink" style={{ left: `${b}%` }} />
+        <section className="card sec" id="poll" aria-label="Audience poll">
+          <div className="fri-card fpoll">
+            <span className="kicker">{released ? "Your verdict" : "Before it opens"}</span>
+            <Poll slug={f.slug} released={released} title={f.title} />
+          </div>
+        </section>
       </div>
-      <div className="relative mt-1 h-4 text-[11px] text-muted">
-        <span className="absolute -translate-x-1/2 whitespace-nowrap" style={{ left: `${Math.min(88, Math.max(12, b))}%` }}>
-          budget
-        </span>
-      </div>
+
+      <p className="fine2">
+        {facts.wiki ? (
+          <>
+            <a href={facts.wiki} target="_blank" rel="noopener noreferrer nofollow">
+              Film article ↗
+            </a>
+            {" · "}
+          </>
+        ) : null}
+        <Link href="/methodology">How we score films</Link> · <Link href="/annexure/corrections">Suggest a correction</Link>
+      </p>
     </div>
   );
-}
-
-function Neighbour({ f, dir }: { f: FilmAtom | null; dir: "prev" | "next" }) {
-  return (
-    <div className={`min-w-0 py-3 ${dir === "next" ? "border-l border-rule pl-4 text-right" : "pr-4"}`}>
-      <p className="label mb-1">{dir === "prev" ? "← Before" : "After →"}</p>
-      {f ? (
-        <>
-          <FilmToken slug={f.slug} title={f.title} o={f.outcome} showYear={false} className="text-[14.5px]" />
-          <p className="tabular mt-0.5 text-[12px] text-muted">
-            {f.date ? date(f.date) : f.year} · {resultText(f)}
-            {f.gross !== null ? ` · ${inr(f.gross)}` : ""}
-          </p>
-        </>
-      ) : (
-        <p className="text-[13.5px] text-muted">{dir === "prev" ? "His first tracked film" : "His latest film"}</p>
-      )}
-    </div>
-  );
-}
-
-function sitsFinding(f: FilmAtom, n: { hero: { name: string }; n: number; of: number } | undefined, dirFilms: number, yearCount: number) {
-  const parts: string[] = [];
-  if (n) parts.push(`film ${n.n} of ${n.of} for ${n.hero.name}`);
-  if (f.director && dirFilms > 1) parts.push(`one of ${dirFilms} by ${f.director.name}`);
-  parts.push(`one of ${yearCount} tracked films of ${f.year}`);
-  const s = parts.join(", ");
-  return s.charAt(0).toUpperCase() + s.slice(1) + ".";
 }
