@@ -260,7 +260,7 @@ test.describe("Home page", () => {
       if (await hit.count()) {
         await hit.click();
         await expect(hit).toHaveAttribute("aria-pressed", "true");
-        await expect(sec.locator(".layer:not(.leaving) .poll-foot").first()).toContainText(/prediction/);
+        await expect(sec.locator(".layer:not(.leaving) .poll-foot").first()).toContainText(/\d+ calls? so far/);
         return;
       }
       if (!(await next.isEnabled())) break;

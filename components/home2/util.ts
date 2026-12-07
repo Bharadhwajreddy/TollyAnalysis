@@ -28,14 +28,16 @@ export const LV: Partial<Record<Outcome, number>> = { blockbuster: 5, hit: 4, av
 export const inr = (g: number | null | undefined) => (g == null ? "—" : `₹${Math.round(g).toLocaleString("en-IN")} cr`);
 export const num = (g: number | null | undefined) => (g == null ? "—" : Math.round(g).toLocaleString("en-IN"));
 export const pct = (x: number) => `${Math.round(x * 100)}%`;
-/** First and last initial ("S. S. Rajamouli" → "SR", "Murali Kanth Devasoth" → "MD"). */
+/** First and last initial ("S. S. Rajamouli" → "SR", "Murali Kanth Devasoth" → "MD"); one-word names give two letters. */
 export const initials = (n: string) => {
   const w = n
     .replace(/\([^)]*\)/g, " ")
     .replace(/\./g, " ")
     .split(/\s+/)
     .filter((x) => /^[A-Za-z]/.test(x));
-  return (w.length > 1 ? w[0][0] + w[w.length - 1][0] : (w[0]?.[0] ?? "?")).toUpperCase();
+  if (w.length > 1) return (w[0][0] + w[w.length - 1][0]).toUpperCase();
+  // One word ("Suhas", "Sivaji"): two letters, so the faces without a photo can be told apart ("Su", "Si").
+  return w[0] ? w[0][0].toUpperCase() + (w[0][1] ?? "").toLowerCase() : "?";
 };
 export const verdictOf = (f: Pick<HFilm, "o" | "v">) => (f.v ? (VERD[f.v] ?? OUT[f.o][1]) : OUT[f.o][1]);
 /** "Pokiri (2006): Hit · ₹70 cr" — the text of a film's tooltip. */

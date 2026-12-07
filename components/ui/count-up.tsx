@@ -40,7 +40,8 @@ export function CountUp({ value, className }: { value: string; className?: strin
       { threshold: 0.4 },
     );
     const r = ref.current.getBoundingClientRect();
-    if (r.bottom > 0 && r.top < innerHeight) start();
+    // On screen now, or in the first screen of a page that is about to be scrolled to its top (a navigation commit).
+    if ((r.bottom > 0 && r.top < innerHeight) || r.top + scrollY < innerHeight * 0.8) start();
     else io.observe(ref.current);
     return () => {
       io.disconnect();
