@@ -14,6 +14,14 @@ import { date } from "@/lib/format";
 import { getHomeData } from "@/lib/home/data";
 import { getDashboardData } from "@/lib/repositories";
 
+/** The end of the page: where to go next, one verb each (the heroes list is "Pick your hero", just above). */
+const DIG = [
+  { href: "/directors", verb: "Directors' table", note: "Who delivers hits most often", icon: "M3 8h14v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1ZM3 8l1.2-4 13 1.4L17 8M7.5 4.4 6.6 8M12 4.9 11.2 8" },
+  { href: "/compare", verb: "Line them up", note: "Two to four heroes, every number", icon: "M6 3v14M14 3v14M3 7h6M11 13h6" },
+  { href: "/films", verb: "The films", note: "Best-loved and biggest", icon: "M4 3h12v14H4ZM4 7h12M4 13h12M7 3v4M7 13v4M13 3v4M13 13v4" },
+  { href: "/releases", verb: "Every Friday since 2000", note: "Theatres, OTT and dubbed", icon: "M4 5h12v11H4ZM4 8.5h12M7.5 3v3.5M12.5 3v3.5" },
+];
+
 /** Today in India, at render time (the Friday section re-checks the date in the browser). */
 const todayIST = () => new Date(Date.now() + 5.5 * 3600_000).toISOString().slice(0, 10);
 
@@ -27,23 +35,12 @@ export default async function HomePage() {
   return (
     <div className="wrap home" id="top">
       <Banner top={d.heroes.slice(0, 3)} heroes={d.totals.heroes} films={d.totals.films} />
-      <Leaderboard heroes={d.heroes} asOf={d.asOf} />
+      <Leaderboard heroes={d.heroes} asOf={d.asOf} morph />
       <DirectorsTable dirs={d.dirs} />
       <FilmsTable loved={d.loved} biggest={d.biggest} />
       <Scatter points={d.points} />
       <Friday films={d.friday.films} heroes={d.friday.heroes} directors={d.friday.directors} announced={d.announced} builtOn={todayIST()} />
       <Duel heroes={d.heroes} />
-
-      <Link className="card sec allg" href="/heroes">
-        <div>
-          <span className="kicker">Every graph</span>
-          <h2 className="disp">Every chart we have</h2>
-          <p>Leaderboards, trade-offs, collections, release numbers and one big table of every figure. For the ones who want all of it.</p>
-        </div>
-        <span className="plus" aria-hidden>
-          +
-        </span>
-      </Link>
 
       <section className="card sec" id="wall" aria-labelledby="wall-h">
         <div className="sec-head">
@@ -57,7 +54,8 @@ export default async function HomePage() {
             All heroes →
           </Link>
         </div>
-        <div className="wall">
+        {/* Phones: a two-row strip of faces that scrolls sideways. Wider: rows of 12 (24 faces, no orphans). */}
+        <div className="wall scroll-row">
           {d.heroes.slice(0, 24).map((h) => (
             <Link key={h.s} href={`/hero/${h.s}`}>
               {h.img ? <img src={h.img} alt="" width={64} height={64} loading="lazy" decoding="async" /> : <span className="mono">{initials(h.n)}</span>}
@@ -71,27 +69,16 @@ export default async function HomePage() {
         <h2 id="deeper-h" className="disp">
           Keep digging
         </h2>
-        <div className="dgrid">
-          <Link className="card" href="/heroes">
-            <h3 className="disp">Full ranking</h3>
-            <p>All {d.totals.heroes} ranked heroes and everyone we track, with every number behind the Tolly Index.</p>
-            <span>Open →</span>
-          </Link>
-          <Link className="card" href="/directors">
-            <h3 className="disp">Directors</h3>
-            <p>Who delivers hits most often, and which hero and director pairs work best.</p>
-            <span>Open →</span>
-          </Link>
-          <Link className="card" href="/compare">
-            <h3 className="disp">Compare heroes</h3>
-            <p>Line up two, three or four heroes and see where they really differ.</p>
-            <span>Open →</span>
-          </Link>
-          <Link className="card" href="/releases">
-            <h3 className="disp">Every release</h3>
-            <p>Every Telugu film in theatres, on OTT and dubbed, year by year since 2000.</p>
-            <span>Open →</span>
-          </Link>
+        <div className="dtiles">
+          {DIG.map((t) => (
+            <Link key={t.href} className="card" href={t.href}>
+              <svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d={t.icon} />
+              </svg>
+              <b>{t.verb}</b>
+              <small>{t.note}</small>
+            </Link>
+          ))}
         </div>
         <p className="fine2">
           Film data updated {updated}. <Link href="/methodology">Curious how the score is made? →</Link>

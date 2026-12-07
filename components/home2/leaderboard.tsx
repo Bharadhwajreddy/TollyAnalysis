@@ -6,8 +6,10 @@ import { Fragment, ViewTransition, useLayoutEffect, useMemo, useRef, useState, t
 import { MoreButton, useShowMore } from "@/components/home2/show-more";
 import { Seg } from "@/components/home2/seg";
 import { TicketKey, Tickets } from "@/components/home2/tickets";
-import { EASE, LV, filmTip, initials, inr, motionOK, pct, tweenText } from "@/components/home2/util";
+import { DUR, EASE, LV, coarse, fadeSwap, filmTip, initials, inr, motionOK, pct } from "@/components/home2/util";
 import type { HHero, PartKey } from "@/lib/home/types";
+import type { Outcome } from "@/lib/ledger-types";
+import { competitionRank, rankWords } from "@/lib/rank";
 
 type SortKey = "idx" | "gross" | "rate" | "hits" | "form";
 const SORTS = [
@@ -35,9 +37,11 @@ export function Face({ h, className = "" }: { h: { n: string; img: string | null
 export const foldName = (s: string) =>
   s
     .normalize("NFKD")
-    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[̀-ͯ]/g, "")
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "");
+
+type Snap = { top: number; val: string | null; sub: string | null; pos: string | null };
 
 export function Leaderboard({
   heroes,
@@ -64,79 +68,122 @@ export function Leaderboard({
   const [sort, setSort] = useState<SortKey>("idx");
   const [open, setOpen] = useState<string | null>(null);
   const [closing, setClosing] = useState<string | null>(null);
-  const { n: shown, wrap, btn, toggle: toggleMore, label: moreLabel, expanded, show } = useShowMore(heroes.length, all ? heroes.length : 5);
+  const [focusRow, setFocusRow] = useState(0);
+  const { n: shown, wrap, btn, toggle: toggleMore, label: moreLabel, expanded, show } = useShowMore(heroes.length, all ? heroes.length : 5, 10, all ? undefined : "ix");
   const body = useRef<HTMLTableSectionElement>(null);
-  const flip = useRef<Map<string, { top: number; val: string | null }> | null>(null);
+  const flip = useRef<Map<string, Snap> | null>(null);
+  const slots = useRef<string[]>([]);
 
-  const maxGross = Math.max(...heroes.map((h) => h.gross));
-  const maxHits = Math.max(...heroes.map((h) => h.hits));
-  const VAL: Record<SortKey, { h: string; v: (h: HHero) => string; w: (h: HHero) => number; sub: (h: HHero) => string }> = {
-    idx: { h: "Score", v: (h) => h.idx.toFixed(1), w: (h) => h.idx, sub: () => "Tolly Index" },
-    gross: {
-      h: "Box office",
-      v: (h) => (h.grossN >= 3 ? `₹${Math.round(h.gross).toLocaleString("en-IN")}` : "—"),
-      w: (h) => (h.grossN >= 3 ? (h.gross / maxGross) * 100 : 0),
-      sub: (h) => (h.grossN >= 3 ? `cr · ${h.grossN} films` : "too few figures"),
-    },
-    rate: { h: "Hit %", v: (h) => pct(rate(h)), w: (h) => rate(h) * 100, sub: (h) => `${h.hits} of ${h.judged} films${h.judged < 8 ? " · too few to rank" : ""}` },
-    hits: { h: "Hits", v: (h) => String(h.hits), w: (h) => (h.hits / maxHits) * 100, sub: (h) => `${h.bb} blockbuster${h.bb === 1 ? "" : "s"}` },
-    form: { h: "Form", v: (h) => `${h.form}/${h.formN || 5}`, w: (h) => (h.formN ? (h.form / h.formN) * 100 : 0), sub: (h) => `hits in his last ${h.formN || 5} with a result` },
-  };
+  /* The right-hand figure for each way of ranking: the number with its unit, and a line under it. */
+  const VAL = useMemo(() => {
+    const maxGross = Math.max(...heroes.map((h) => h.gross));
+    const maxHits = Math.max(...heroes.map((h) => h.hits));
+    const v: Record<SortKey, { h: string; n: (h: HHero) => string; u: (h: HHero) => string; w: (h: HHero) => number; sub: (h: HHero) => string; rank: (h: HHero) => number | null }> = {
+      idx: { h: "Score", n: (h) => h.idx.toFixed(1), u: () => "", w: (h) => h.idx, sub: () => "Tolly Index", rank: (h) => h.idx },
+      gross: {
+        h: "Box office",
+        n: (h) => (h.grossN >= 3 ? `₹${Math.round(h.gross).toLocaleString("en-IN")}` : "—"),
+        u: (h) => (h.grossN >= 3 ? " cr" : ""),
+        w: (h) => (h.grossN >= 3 ? (h.gross / maxGross) * 100 : 0),
+        sub: (h) => (h.grossN >= 3 ? `${h.grossN} films with a figure` : "too few figures"),
+        rank: (h) => (h.grossN >= 3 ? Math.round(h.gross) : null),
+      },
+      rate: {
+        h: "Hit %",
+        n: (h) => pct(rate(h)),
+        u: () => "",
+        w: (h) => rate(h) * 100,
+        sub: (h) => `${h.hits} of ${h.judged} films${h.judged < 8 ? " · too few to rank" : ""}`,
+        rank: (h) => (h.judged >= 8 ? Math.round(rate(h) * 100) : null),
+      },
+      hits: { h: "Hits", n: (h) => String(h.hits), u: (h) => (h.hits === 1 ? " hit" : " hits"), w: (h) => (h.hits / maxHits) * 100, sub: (h) => `${h.bb} blockbuster${h.bb === 1 ? "" : "s"}`, rank: (h) => h.hits },
+      form: {
+        h: "Form",
+        n: (h) => `${h.form}/${h.formN || 5}`,
+        u: () => "",
+        w: (h) => (h.formN ? (h.form / h.formN) * 100 : 0),
+        sub: (h) => `hits in his last ${h.formN || 5}`,
+        rank: (h) => (h.formN ? Math.round((h.form / h.formN) * 100) : null),
+      },
+    };
+    return v;
+  }, [heroes]);
   const m = VAL[sort];
 
-  const sorted = useMemo(() => {
-    const k = sort;
-    return [...heroes].sort((a, b) =>
-      k === "gross"
-        ? (b.grossN >= 3 ? b.gross : -1) - (a.grossN >= 3 ? a.gross : -1)
-        : k === "rate"
-          ? Number(b.judged >= 8) - Number(a.judged >= 8) || rate(b) - rate(a)
-          : k === "hits"
-            ? b.hits - a.hits
-            : k === "form"
-              ? b.form / (b.formN || 5) - a.form / (a.formN || 5) || a.rank - b.rank
-              : a.rank - b.rank,
-    );
-  }, [heroes, sort]);
+  /* One rank per hero and way of ranking (lib/rank: ties share a number). By Tolly Index it is the site's rank. */
+  const { sorted, rankOf } = useMemo(() => {
+    const ranked =
+      sort === "idx"
+        ? heroes.map((h) => ({ item: h, rank: h.rank, tied: heroes.some((o) => o !== h && o.rank === h.rank) }))
+        : competitionRank(heroes, VAL[sort].rank, { tie: (a, b) => a.rank - b.rank || a.n.localeCompare(b.n) });
+    const seen = new Set(ranked.map((r) => r.item.s));
+    const ranks = new Map(ranked.map((r) => [r.item.s, { rank: r.rank, tied: r.tied }]));
+    return { sorted: [...ranked.map((r) => r.item), ...heroes.filter((h) => !seen.has(h.s))], rankOf: (h: HHero) => ranks.get(h.s) ?? null };
+  }, [heroes, sort, VAL]);
   const q = foldName(query);
-  const list = sorted.map((h, i) => ({ h, pos: i + 1 })).filter((x, i) => (q ? foldName(x.h.n).includes(q) : i < shown));
+  const list = sorted.map((h, i) => ({ h, i, r: rankOf(h) })).filter((x) => (q ? foldName(x.h.n).includes(q) : x.i < shown));
+  const present = useMemo(() => [...new Set(list.flatMap((x) => x.h.last5.map((f) => f.o)))] as Outcome[], [list]);
 
-  /* Re-sort with FLIP: rows glide from where they were; the right-hand number counts to its new value. */
+  /*
+   * Re-sort with FLIP. The # column stays put (its digits cross-fade in place); the hero and value cells glide on
+   * an opaque background, rows moving up passing over rows moving down. The right-hand figure changes unit with the
+   * sort, so it cross-fades (out fast, in a little slower) instead of counting through another unit.
+   */
   const changeSort = (k: SortKey) => {
-    const before = new Map<string, { top: number; val: string | null }>();
-    body.current?.querySelectorAll<HTMLTableRowElement>("tr.r").forEach((tr) => before.set(tr.dataset.s!, { top: tr.getBoundingClientRect().top, val: tr.querySelector(".scorev strong")?.textContent ?? null }));
+    const before = new Map<string, Snap>();
+    body.current?.querySelectorAll<HTMLTableRowElement>("tr.r").forEach((tr) =>
+      before.set(tr.dataset.s!, {
+        top: tr.getBoundingClientRect().top,
+        val: tr.querySelector(".scorev strong")?.innerHTML ?? null,
+        sub: tr.querySelector(".vsub")?.innerHTML ?? null,
+        pos: null,
+      }),
+    );
+    // The # column belongs to the slot, not the hero: remember each slot's digits so they cross-fade in place.
+    slots.current = [...(body.current?.querySelectorAll<HTMLElement>("tr.r td.pos .pn") ?? [])].map((x) => x.innerHTML);
     flip.current = before;
     setSort(k);
   };
   useLayoutEffect(() => {
     const before = flip.current;
     flip.current = null;
-    if (!before || !body.current) return;
-    body.current.querySelectorAll<HTMLTableRowElement>("tr").forEach((tr, i) => {
-      const key = tr.dataset.s;
-      const b = key ? before.get(key) : undefined;
+    if (!before || !body.current || !motionOK()) return;
+    body.current.querySelectorAll<HTMLTableRowElement>("tr.r").forEach((tr, i) => {
+      const b = before.get(tr.dataset.s!);
+      const pos = tr.querySelector<HTMLElement>("td.pos .pn");
+      const was = slots.current[i];
+      if (pos && was !== undefined && was !== pos.innerHTML) fadeSwap(pos, was);
+      if (!b) {
+        // A hero joining the list fades in once the rows have made room (the # column stays put).
+        tr.querySelectorAll<HTMLElement>("td:not(.pos)").forEach((c) => c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: DUR.base, delay: DUR.fast + Math.min(i, 10) * 20, easing: EASE, fill: "backwards" }));
+        return;
+      }
       const st = tr.querySelector<HTMLElement>(".scorev strong");
-      if (st && b?.val != null) tweenText(st, st.textContent ?? "", b.val, 560);
-      if (!motionOK()) return;
-      if (b) {
-        const dy = b.top - tr.getBoundingClientRect().top;
-        if (Math.abs(dy) > 1) tr.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }], { duration: 460, easing: EASE });
-      } else if (key) tr.animate([{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }], { duration: 340, delay: 60 + Math.min(i, 10) * 30, easing: EASE, fill: "backwards" });
-      tr.querySelectorAll<HTMLElement>(".track i").forEach((t) => t.animate([{ width: "0%" }, { width: getComputedStyle(t).width }], { duration: 520, easing: EASE }));
+      if (st && b.val !== null && b.val !== st.innerHTML) fadeSwap(st, b.val);
+      const sub = tr.querySelector<HTMLElement>(".vsub");
+      if (sub && b.sub !== null && b.sub !== sub.innerHTML) fadeSwap(sub, b.sub);
+      tr.querySelectorAll<HTMLElement>(".track i").forEach((t) => t.animate([{ width: "0%" }, { width: getComputedStyle(t).width }], { duration: DUR.slow, easing: EASE }));
+      const dy = b.top - tr.getBoundingClientRect().top;
+      if (Math.abs(dy) < 1) return;
+      const cells = [...tr.querySelectorAll<HTMLElement>("td:not(.pos)")];
+      tr.classList.add("flip", dy > 0 ? "up" : "down");
+      const anims = cells.map((c) => c.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }], { duration: DUR.slow, easing: EASE }));
+      Promise.all(anims.map((a) => a.finished.catch(() => null))).then(() => tr.classList.remove("flip", "up", "down"));
     });
   }, [sort]);
 
-  /* Expand / collapse a row: the height animates, the career bars grow in, the part bars fill. */
+  /* Expand / collapse a row: the panel height opens from 0 (the rows below move with it, never ahead), then the bars grow in. */
   useLayoutEffect(() => {
     if (!open || !body.current || !motionOK()) return;
     const d = body.current.querySelector<HTMLElement>(`tr.d[data-for="${open}"]`);
     const w = d?.querySelector<HTMLElement>(".det-wrap");
     if (!d || !w) return;
     const H = w.offsetHeight;
-    w.animate([{ height: "0px", opacity: 0 }, { height: `${H}px`, opacity: 1 }], { duration: 340, easing: EASE });
+    w.animate([{ height: "0px" }, { height: `${H}px` }], { duration: DUR.base, easing: EASE });
+    w.firstElementChild?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: DUR.base, delay: DUR.fast / 2, easing: EASE, fill: "backwards" });
     const bars = [...w.querySelectorAll<HTMLElement>(".inn i")];
-    bars.forEach((b, i) => b.animate([{ transform: "scaleY(0)" }, { transform: "none" }], { duration: 420, delay: 80 + (i / bars.length) * 260, easing: EASE, fill: "backwards" }));
-    w.querySelectorAll<HTMLElement>(".part .track i").forEach((b, i) => b.animate([{ width: "0%" }, { width: getComputedStyle(b).width }], { duration: 520, delay: 120 + i * 50, easing: EASE, fill: "backwards" }));
+    bars.forEach((b, i) => b.animate([{ transform: "scaleY(0)" }, { transform: "none" }], { duration: DUR.base, delay: DUR.fast / 2 + (i / bars.length) * DUR.fast, easing: EASE, fill: "backwards" }));
+    w.querySelectorAll<HTMLElement>(".part .track i").forEach((b, i) => b.animate([{ width: "0%" }, { width: getComputedStyle(b).width }], { duration: DUR.base, delay: DUR.fast + i * 30, easing: EASE, fill: "backwards" }));
     const t = setTimeout(() => {
       const r = d.getBoundingClientRect();
       const tr = d.previousElementSibling;
@@ -144,7 +191,7 @@ export function Leaderboard({
         const hdr = document.querySelector(".site")?.getBoundingClientRect().bottom ?? 0;
         window.scrollBy({ top: Math.min(r.bottom - innerHeight + 24, tr.getBoundingClientRect().top - hdr - 8), behavior: "smooth" });
       }
-    }, 360);
+    }, DUR.base + 40);
     return () => clearTimeout(t);
   }, [open]);
   useLayoutEffect(() => {
@@ -154,7 +201,8 @@ export function Leaderboard({
       setClosing(null);
       return;
     }
-    const a = w.animate([{ height: `${w.offsetHeight}px`, opacity: 1 }, { height: "0px", opacity: 0 }], { duration: 240, easing: EASE, fill: "forwards" });
+    w.firstElementChild?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: DUR.fast, easing: EASE, fill: "forwards" });
+    const a = w.animate([{ height: `${w.offsetHeight}px` }, { height: "0px" }], { duration: DUR.base, easing: EASE, fill: "forwards" });
     a.onfinish = () => setClosing(null);
   }, [closing]);
 
@@ -163,16 +211,29 @@ export function Leaderboard({
     if (open === s) setClosing(s);
     setOpen(open === s ? null : s);
   };
+  /* A row is one target. A tap anywhere on it (on touch screens the name too) opens its panel, and the panel holds
+     the link to the hero's page. With a mouse the name is also a link. */
   const onRow = (e: MouseEvent, s: string) => {
-    if ((e.target as HTMLElement).closest("a")) return;
+    const a = (e.target as HTMLElement).closest("a");
+    if (a && !(a.classList.contains("nmlink") && coarse())) return;
+    if (a) e.preventDefault();
     toggle(s);
   };
-  const onKey = (e: KeyboardEvent, s: string) => {
-    if ((e.key === "Enter" || e.key === " ") && e.target === e.currentTarget) {
+  /* The rows are one tab stop (roving tabindex): ↑ ↓ Home End move between rows, Enter or Space opens one. */
+  const onKey = (e: KeyboardEvent, s: string, i: number) => {
+    if (e.target !== e.currentTarget) return;
+    if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
       toggle(s);
+      return;
     }
+    const n = e.key === "ArrowDown" ? i + 1 : e.key === "ArrowUp" ? i - 1 : e.key === "Home" ? 0 : e.key === "End" ? list.length - 1 : null;
+    if (n === null || n < 0 || n >= list.length) return;
+    e.preventDefault();
+    setFocusRow(n);
+    body.current?.querySelectorAll<HTMLElement>("tr.r")[n]?.focus();
   };
+  const roving = Math.min(focusRow, Math.max(0, list.length - 1));
 
   const most = [...heroes].sort((a, b) => b.hits - a.hits)[0];
   const best = [...heroes].filter((h) => h.judged >= 10).sort((a, b) => rate(b) - rate(a))[0];
@@ -274,13 +335,24 @@ export function Leaderboard({
                 </td>
               </tr>
             )}
-            {list.map(({ h, pos }) => {
+            {list.map(({ h, r }, li) => {
               const parts = h.n.split(" ");
               const lastWord = parts.pop();
               return (
                 <Fragment key={h.s}>
-                  <tr className={`r${pos === 1 ? " top1" : ""}`} tabIndex={0} data-s={h.s} aria-expanded={open === h.s} aria-label={`${pos}. ${h.n}: show every film`} onClick={(e) => onRow(e, h.s)} onKeyDown={(e) => onKey(e, h.s)}>
-                    <td className="pos">{pos}</td>
+                  <tr
+                    className={`r${r?.rank === 1 ? " top1" : ""}`}
+                    tabIndex={li === roving ? 0 : -1}
+                    data-s={h.s}
+                    aria-expanded={open === h.s}
+                    aria-label={`${r ? rankWords(r.rank, r.tied) : "Not ranked on this"}: ${h.n}. Show every film`}
+                    onClick={(e) => onRow(e, h.s)}
+                    onKeyDown={(e) => onKey(e, h.s, li)}
+                    onFocus={(e) => e.target === e.currentTarget && setFocusRow(li)}
+                  >
+                    <td className="pos" title={r?.tied ? `Tied ${r.rank}` : undefined}>
+                      <span className="pn">{r ? r.rank : "–"}</span>
+                    </td>
                     <td className="l">
                       <div className="who">
                         {morph ? (
@@ -292,7 +364,7 @@ export function Leaderboard({
                         )}
                         <span>
                           <b>
-                            <Link className="nmlink" href={`/hero/${h.s}`}>
+                            <Link className="nmlink" href={`/hero/${h.s}`} tabIndex={-1} onClick={(e) => coarse() && e.preventDefault()}>
                               {parts.length ? `${parts.join(" ")} ` : ""}
                               <span className="nw">{lastWord}</span>
                             </Link>
@@ -343,7 +415,10 @@ export function Leaderboard({
                         <span className="track t-row">
                           <i style={{ "--w": `${m.w(h)}%` } as React.CSSProperties} />
                         </span>
-                        <strong key={sort}>{m.v(h)}</strong>
+                        <strong>
+                          {m.n(h)}
+                          {m.u(h) ? <small className="u">{m.u(h)}</small> : null}
+                        </strong>
                       </div>
                       <span className="vsub">{m.sub(h)}</span>
                     </td>
@@ -356,7 +431,7 @@ export function Leaderboard({
           </tbody>
         </table>
       </div>
-      <TicketKey />
+      <TicketKey present={present} />
       <MoreButton btn={btn} show={show} expanded={expanded} label={moreLabel} toggle={toggleMore} controls="ix-table" />
       <div className="leaders">
         {[

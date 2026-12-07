@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { PREDICTIONS, type PollResults, type Prediction } from "@/lib/polls-shared";
+import { POLL_MIN_SHARE, PREDICTIONS, type PollResults, type Prediction } from "@/lib/polls-shared";
 
 const cache = new Map<string, PollResults>();
 const inflight = new Map<string, Promise<PollResults | null>>();
@@ -29,6 +29,9 @@ const LABEL: Record<Prediction, string> = { blockbuster: "Blockbuster", hit: "Hi
 const share = (n: number, total: number) => (total ? n / total : 0);
 const pctS = (n: number, total: number) => `${Math.round(share(n, total) * 100)}%`;
 const count = (n: number, one: string) => `${n.toLocaleString("en-IN")} ${n === 1 ? one : `${one}s`}`;
+/** Shares only mean something once enough people have voted: below POLL_MIN_SHARE we show counts. */
+const enough = (total: number) => total >= POLL_MIN_SHARE;
+const EARLY = `Early votes: shares appear from ${POLL_MIN_SHARE}`;
 
 /** Apply a vote locally (optimistic): move this device's vote from its old value to the new one. */
 function applyVote(d: PollResults, kind: "predict" | "rate", value: string): PollResults {
@@ -94,12 +97,14 @@ export function Poll({ slug, released, title }: { slug: string; released: boolea
 
   const p = data?.predict;
   const showPred = !!data && (released || !!data.mine.predict);
+  const predShares = showPred && enough(p?.total ?? 0);
+  const predFig = (n: number) => (predShares ? pctS(n, p?.total ?? 0) : String(n));
   const predBars = (
     <div className="poll-opts" role={released ? "list" : "group"} aria-label={released ? "What people predicted" : `Predict the result of ${title}`}>
       {PREDICTIONS.map((k) => {
         const n = p?.counts[k] ?? 0;
         const mine = data?.mine.predict === k;
-        const style = { "--p": showPred ? share(n, p?.total ?? 0) : 0, "--c": PRED_C[k] } as React.CSSProperties;
+        const style = { "--p": predShares ? share(n, p?.total ?? 0) : 0, "--c": PRED_C[k] } as React.CSSProperties;
         return released ? (
           <div key={k} className="poll-opt" role="listitem" style={style} aria-pressed={undefined} data-mine={mine || undefined}>
             <span className="fill" aria-hidden />
@@ -107,13 +112,13 @@ export function Poll({ slug, released, title }: { slug: string; released: boolea
               {LABEL[k]}
               {mine ? " (you)" : ""}
             </b>
-            <span className="pc">{pctS(n, p?.total ?? 0)}</span>
+            <span className={predShares ? "pc" : "pc cnt"}>{predFig(n)}</span>
           </div>
         ) : (
           <button key={k} type="button" className="poll-opt" style={style} aria-pressed={mine} disabled={!data} onClick={() => vote("predict", k)}>
             <span className="fill" aria-hidden />
             <b>{LABEL[k]}</b>
-            {showPred ? <span className="pc">{pctS(n, p?.total ?? 0)}</span> : null}
+            {showPred ? <span className={predShares ? "pc" : "pc cnt"}>{predFig(n)}</span> : null}
           </button>
         );
       })}
@@ -129,16 +134,16 @@ export function Poll({ slug, released, title }: { slug: string; released: boolea
       <h4 className="disp">What&rsquo;s your call?</h4>
       {!released ? (
         <>
-          <p className="q">Will {title} be a blockbuster, a hit, average or a flop? Make your prediction; one per device.</p>
+          <p className="q">Will {title} be a blockbuster, a hit, average or a flop? Make your call. You can change it any time before release.</p>
           {predBars}
           <div className="poll-foot" aria-live="polite">
-            <span>{data ? (p!.total ? `${count(p!.total, "prediction")} so far` : "No predictions yet. Be the first.") : "Loading the votes…"}</span>
+            <span>{data ? (p!.total ? `${count(p!.total, "call")} so far${enough(p!.total) ? "" : ` · ${EARLY}`}` : "No calls yet. Be the first.") : "Loading the votes…"}</span>
             {data?.mine.predict ? <span>Your call: {LABEL[data.mine.predict]} · tap another to change it</span> : null}
           </div>
         </>
       ) : (
         <>
-          <p className="q">Seen it? Rate {title} out of five. One rating per device.</p>
+          <p className="q">Seen it? Rate {title} out of five. You can change your rating any time.</p>
           <div className="stars" role="group" aria-label={`Rate ${title}`} onMouseLeave={() => setHover(0)}>
             {[1, 2, 3, 4, 5].map((v) => (
               <button key={v} type="button" className={v <= lit ? "on" : undefined} aria-label={`${v} out of 5`} aria-pressed={myRate === v} disabled={!data} onMouseEnter={() => setHover(v)} onFocus={() => setHover(v)} onBlur={() => setHover(0)} onClick={() => vote("rate", String(v))}>
@@ -146,7 +151,7 @@ export function Poll({ slug, released, title }: { slug: string; released: boolea
               </button>
             ))}
           </div>
-          {data && myRate > 0 && r ? (
+          {data && myRate > 0 && r && enough(r.total) ? (
             <div className="rate-bars" aria-label="Ratings so far">
               {[5, 4, 3, 2, 1].map((v) => {
                 const n = r.counts[String(v) as keyof typeof r.counts] ?? 0;
@@ -163,7 +168,7 @@ export function Poll({ slug, released, title }: { slug: string; released: boolea
             </div>
           ) : null}
           <div className="poll-foot" aria-live="polite">
-            <span>{data ? (r!.total ? `${count(r!.total, "rating")}${r!.avg != null ? ` · average ${r!.avg.toFixed(1)} out of 5` : ""}` : "No ratings yet. Be the first.") : "Loading the votes…"}</span>
+            <span>{data ? (r!.total ? `${count(r!.total, "rating")}${enough(r!.total) ? (r!.avg != null ? ` · average ${r!.avg.toFixed(1)} out of 5` : "") : ` so far · ${EARLY}`}` : "No ratings yet. Be the first.") : "Loading the votes…"}</span>
             {myRate ? <span>You gave it {myRate} out of 5</span> : null}
           </div>
           {p && p.total ? (
@@ -171,7 +176,10 @@ export function Poll({ slug, released, title }: { slug: string; released: boolea
               <p className="poll-sub">What people predicted before release</p>
               {predBars}
               <div className="poll-foot">
-                <span>{count(p.total, "prediction")}</span>
+                <span>
+                  {count(p.total, "call")}
+                  {enough(p.total) ? "" : ` · ${EARLY}`}
+                </span>
               </div>
             </>
           ) : null}

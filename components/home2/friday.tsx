@@ -5,8 +5,9 @@ import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent, type TouchEvent } from "react";
 import { Poll } from "@/components/home2/poll";
 import { Swap } from "@/components/home2/swap";
-import { Tickets } from "@/components/home2/tickets";
-import { initials, motionOK, pct } from "@/components/home2/util";
+import { TicketKey, Tickets } from "@/components/home2/tickets";
+import { DUR, initials, motionOK, pct } from "@/components/home2/util";
+import type { Outcome } from "@/lib/ledger-types";
 import type { FriDirector, FriFilm, FriHero, HAnnounced } from "@/lib/home/types";
 
 const DAY = 864e5;
@@ -72,15 +73,20 @@ export function HeroBlock({ h, many, l5Label = "Comes in on" }: { h: FriHero; ma
       <div className="fc-stats">
         <div>
           <strong>{h.judged ? pct(h.hits / h.judged) : "—"}</strong>
-          <span>{h.judged ? `hit rate · ${h.hits} of ${h.judged}` : "no results yet"}</span>
+          <span>hit rate</span>
+          <em>{h.judged ? `${h.hits} of ${h.judged}` : "no results yet"}</em>
         </div>
         <div>
           <strong>{h.run}</strong>
-          <span>best run of hits</span>
+          <span>best run</span>
+          <em>hits in a row</em>
         </div>
         <div>
-          <strong>{h.last5.filter((f) => f.o === "hit" || f.o === "blockbuster").length}</strong>
-          <span>hits in his last {h.last5.length || 5}</span>
+          <strong>
+            {h.last5.filter((f) => f.o === "hit" || f.o === "blockbuster").length}/{h.last5.length || 5}
+          </strong>
+          <span>last {h.last5.length || 5}</span>
+          <em>were hits</em>
         </div>
       </div>
       <div className="fc-l5">
@@ -107,15 +113,18 @@ export function DirectorBlock({ d, l5Label = "His last films" }: { d: FriDirecto
           <div className="fc-stats">
             <div>
               <strong>{d.judged ? pct(d.hits / d.judged) : "—"}</strong>
-              <span>{d.judged ? `hit rate · ${d.hits} of ${d.judged}` : "no results yet"}</span>
+              <span>hit rate</span>
+              <em>{d.judged ? `${d.hits} of ${d.judged}` : "no results yet"}</em>
             </div>
             <div>
               <strong>{d.films}</strong>
-              <span>films we track</span>
+              <span>films</span>
+              <em>that we track</em>
             </div>
             <div>
               <strong>{d.hits}</strong>
               <span>hits</span>
+              <em>{d.judged ? `from ${d.judged} results` : "so far"}</em>
             </div>
           </div>
           <div className="fc-l5">
@@ -134,6 +143,8 @@ function FilmCard({ f, ctx }: { f: FriFilm; ctx: Ctx }) {
   const dir = f.dir ? ctx.directors[f.dir] : undefined;
   const released = f.d <= ctx.today;
   const verb = f.kind === "ott" ? (released ? "Streaming since" : "Streams from") : released ? "In cinemas since" : "Opens";
+  // Every ticket on the card gets its key entry, right under it.
+  const marks = [...new Set([...heroes.flatMap((h) => h.last5), ...(dir?.last5 ?? []), ...f.pairs.flatMap((p) => p.list)].map((x) => x.o))] as Outcome[];
   return (
     <article className="fri-card" aria-label={f.t}>
       <div className="fc-top">
@@ -191,16 +202,19 @@ function FilmCard({ f, ctx }: { f: FriFilm; ctx: Ctx }) {
             );
           })
         : null}
+      {marks.length ? <TicketKey present={marks} className="fc-key" /> : null}
       <Poll slug={f.key} released={released} title={f.t} />
     </article>
   );
 }
 
 /** One week: the films as a list (left, or chips on phones) and the analysis card of the selected one. */
-function WeekPane({ week, ctx, onKeyNav }: { week: Week; ctx: Ctx; onKeyNav: (e: KeyboardEvent) => void }) {
+function WeekPane({ week, ctx, onKeyNav, swipe }: { week: Week; ctx: Ctx; onKeyNav: (e: KeyboardEvent) => void; swipe: SwipeHandlers }) {
   const [sel, setSel] = useState(0);
   const [dir, setDir] = useState(1);
   const [axis, setAxis] = useState<"x" | "y">("y");
+  // On phones the films are a row of chips (horizontal tablist); on wider screens a column.
+  const across = useSyncExternalStore(subscribeNarrow, isNarrow, () => false);
   const list = useRef<HTMLUListElement>(null);
   const ind = useRef<HTMLLIElement>(null);
   const placed = useRef(false);
@@ -239,12 +253,19 @@ function WeekPane({ week, ctx, onKeyNav }: { week: Week; ctx: Ctx; onKeyNav: (e:
     btn?.parentElement?.scrollIntoView({ block: "nearest", inline: "nearest", behavior: motionOK() ? "smooth" : "instant" });
   };
 
+  /* Arrow keys follow what you see: in the chip row (phones) ← → move between films, in the column ↑ ↓ do.
+     Anywhere else ← → change the week. */
   const onKey = (e: KeyboardEvent) => {
-    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-      if (!(e.target as HTMLElement).closest(".fri-list")) return;
+    const inList = !!(e.target as HTMLElement).closest(".fri-list");
+    const prev = across ? "ArrowLeft" : "ArrowUp";
+    const next = across ? "ArrowRight" : "ArrowDown";
+    if (inList && (e.key === prev || e.key === next)) {
       e.preventDefault();
-      pick(sel + (e.key === "ArrowDown" ? 1 : -1), true);
-    } else onKeyNav(e);
+      pick(sel + (e.key === next ? 1 : -1), true);
+    } else if (inList && (e.key === "Home" || e.key === "End")) {
+      e.preventDefault();
+      pick(e.key === "Home" ? 0 : week.films.length - 1, true);
+    } else if (!(inList && (e.key === "ArrowUp" || e.key === "ArrowDown"))) onKeyNav(e);
   };
 
   return (
@@ -258,7 +279,7 @@ function WeekPane({ week, ctx, onKeyNav }: { week: Week; ctx: Ctx; onKeyNav: (e:
           Friday {dm(week.fri)} · {week.films.length === 1 ? "1 film" : `${week.films.length} films`}
         </span>
       </div>
-      <ul className="fri-list" ref={list} role="tablist" aria-label={`Films: ${week.title.toLowerCase()}`} aria-orientation="vertical">
+      <ul className="fri-list scroll-row" ref={list} role="tablist" aria-label={`Films: ${week.title.toLowerCase()}`} aria-orientation={across ? "horizontal" : "vertical"}>
         <li className="fri-ind" ref={ind} role="presentation" aria-hidden />
         {week.films.map((x, i) => {
           const faces = x.heroes.map((s) => ctx.heroes[s]).filter(Boolean).slice(0, 2);
@@ -294,29 +315,71 @@ function WeekPane({ week, ctx, onKeyNav }: { week: Week; ctx: Ctx; onKeyNav: (e:
           );
         })}
       </ul>
-      <div
-        className="fri-cardwrap"
-        role="tabpanel"
-        aria-label={f.t}
-        onTouchStart={(e: TouchEvent) => {
-          const t = e.touches[0];
-          (e.currentTarget as HTMLElement).dataset.sx = `${t.clientX},${t.clientY}`;
-        }}
-        onTouchEnd={(e: TouchEvent) => {
-          const s = (e.currentTarget as HTMLElement).dataset.sx?.split(",").map(Number);
-          const t = e.changedTouches[0];
-          if (!s) return;
-          const dx = t.clientX - s[0];
-          const dy = t.clientY - s[1];
-          if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) onKeyNav({ key: dx < 0 ? "ArrowRight" : "ArrowLeft", preventDefault() {}, target: e.target } as unknown as KeyboardEvent);
-        }}
-      >
-        <Swap k={f.key} dir={dir} axis={axis} dist={axis === "y" ? 14 : 24} duration={300}>
+      <div className="fri-cardwrap" role="tabpanel" aria-label={f.t} {...swipe}>
+        <Swap k={f.key} dir={dir} axis={axis} dist={12} duration={DUR.base}>
           <FilmCard f={f} ctx={ctx} />
         </Swap>
       </div>
     </div>
   );
+}
+
+const narrowQ = "(max-width: 860px)";
+const subscribeNarrow = (cb: () => void) => {
+  const mq = window.matchMedia(narrowQ);
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+};
+const isNarrow = () => window.matchMedia(narrowQ).matches;
+
+type SwipeHandlers = { onTouchStart: (e: TouchEvent) => void; onTouchMove: (e: TouchEvent) => void; onTouchEnd: (e: TouchEvent) => void; onTouchCancel: (e: TouchEvent) => void };
+
+/**
+ * A sideways swipe on the film card drags the whole week with the finger (with some resistance at the first and last
+ * week) and, on release, either carries on to the next week from where the finger left it or springs back.
+ */
+function useWeekSwipe(stage: React.RefObject<HTMLDivElement | null>, go: (d: number, from?: boolean) => void, canGo: (d: number) => boolean): SwipeHandlers {
+  const st = useRef<{ x: number; y: number; dx: number; on: boolean | null } | null>(null);
+  const layer = () => stage.current?.querySelector<HTMLElement>(":scope > .swap-stage > .layer:not(.leaving)") ?? null;
+  const end = () => {
+    const s = st.current;
+    st.current = null;
+    const l = layer();
+    if (!s?.on || !l) return;
+    const W = stage.current?.clientWidth ?? 360;
+    const d = s.dx < 0 ? 1 : -1;
+    if (Math.abs(s.dx) > Math.min(90, W * 0.22) && canGo(d)) go(d, true);
+    else {
+      const from = l.style.transform;
+      l.style.transform = "";
+      if (motionOK() && from) l.animate([{ transform: from }, { transform: "none" }], { duration: DUR.base, easing: "cubic-bezier(.22,1,.36,1)" });
+    }
+  };
+  return {
+    onTouchStart: (e) => {
+      if ((e.target as HTMLElement).closest(".fri-list, input, select, textarea")) return;
+      const t = e.touches[0];
+      st.current = { x: t.clientX, y: t.clientY, dx: 0, on: null };
+    },
+    onTouchMove: (e) => {
+      const s = st.current;
+      if (!s) return;
+      const t = e.touches[0];
+      const dx = t.clientX - s.x;
+      const dy = t.clientY - s.y;
+      if (s.on === null) {
+        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+        s.on = Math.abs(dx) > Math.abs(dy) * 1.2;
+      }
+      if (!s.on) return;
+      const l = layer();
+      if (!l) return;
+      s.dx = canGo(dx < 0 ? 1 : -1) ? dx : dx * 0.3;
+      l.style.transform = `translateX(${s.dx}px)`;
+    },
+    onTouchEnd: end,
+    onTouchCancel: end,
+  };
 }
 
 const Arrow = ({ left = false }: { left?: boolean }) => (
@@ -355,6 +418,8 @@ export function Friday({ films, heroes, directors, announced, builtOn }: { films
     },
     [i, weeks],
   );
+  const stageBox = useRef<HTMLDivElement>(null);
+  const swipe = useWeekSwipe(stageBox, go, (d) => i + d >= 0 && i + d < weeks.length);
   const onKeyNav = (e: KeyboardEvent) => {
     const t = e.target as HTMLElement;
     if (t?.closest?.("input, select, textarea")) return;
@@ -387,10 +452,15 @@ export function Friday({ films, heroes, directors, announced, builtOn }: { films
             <button type="button" className="nx" onClick={() => go(1)} disabled={i >= weeks.length - 1} aria-label={i < weeks.length - 1 ? `Next week: Friday ${dm(weeks[i + 1].fri)}` : "Next week"} title="Next week (→)">
               <Arrow />
             </button>
+            <span className="fri-next" aria-hidden>
+              {i < weeks.length - 1 ? `Next: ${wdm(weeks[i + 1].fri)}` : i > 0 ? `Back: ${wdm(weeks[i - 1].fri)}` : ""}
+            </span>
           </div>
-          <Swap k={week.fri} dir={dir} axis="x" dist={48} duration={380} className="fri-stage">
-            <WeekPane week={week} ctx={ctx} onKeyNav={onKeyNav} />
-          </Swap>
+          <div ref={stageBox} className="fri-stagebox">
+            <Swap k={week.fri} dir={dir} axis="x" duration={DUR.base} className="fri-stage">
+              <WeekPane week={week} ctx={ctx} onKeyNav={onKeyNav} swipe={swipe} />
+            </Swap>
+          </div>
           <p className="sr" aria-live="polite">
             {said}
           </p>

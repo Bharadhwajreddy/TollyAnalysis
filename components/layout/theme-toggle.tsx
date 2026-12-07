@@ -13,7 +13,7 @@ function read(): Theme {
   const t = document.documentElement.dataset.theme;
   return t === "light" || t === "dark" ? t : "system";
 }
-function write(t: Theme) {
+function apply(t: Theme) {
   if (t === "system") delete document.documentElement.dataset.theme;
   else document.documentElement.dataset.theme = t;
   try {
@@ -22,6 +22,39 @@ function write(t: Theme) {
   } catch {}
   listeners.forEach((l) => l());
 }
+
+/**
+ * Switches the theme in one step: every colour changes in the same frame (per-element colour transitions are off
+ * while it happens), and where the browser can, the new theme is revealed in a circle growing from the button.
+ * Every pixel is always fully old or fully new, so no text is ever drawn half-way between two themes.
+ */
+function write(t: Theme, from?: { x: number; y: number }) {
+  const root = document.documentElement;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const swap = () => {
+    root.classList.add("theming");
+    apply(t);
+    void root.offsetWidth; // settle the new colours before anything is painted
+  };
+  const settle = () => requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("theming", "vt-theme")));
+  if (reduced || typeof document.startViewTransition !== "function") {
+    swap();
+    settle();
+    return;
+  }
+  const x = from?.x ?? innerWidth / 2;
+  const y = from?.y ?? innerHeight / 2;
+  root.style.setProperty("--vt-x", `${x}px`);
+  root.style.setProperty("--vt-y", `${y}px`);
+  root.style.setProperty("--vt-r", `${Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))}px`);
+  root.classList.add("vt-theme");
+  const vt = document.startViewTransition(swap);
+  vt.finished.finally(settle);
+}
+const at = (e: { currentTarget: HTMLElement }) => {
+  const r = e.currentTarget.getBoundingClientRect();
+  return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+};
 
 const OPTIONS: { value: Theme; label: string }[] = [
   { value: "light", label: "Light" },
@@ -63,13 +96,14 @@ export function ThemeToggle() {
         e.preventDefault();
         const i = OPTIONS.findIndex((o) => o.value === theme);
         const n = OPTIONS[(i + (e.key === "ArrowRight" ? 1 : OPTIONS.length - 1)) % OPTIONS.length].value;
-        write(n);
-        box.current?.querySelector<HTMLButtonElement>(`button[data-k="${n}"]`)?.focus();
+        const b = box.current?.querySelector<HTMLButtonElement>(`button[data-k="${n}"]`);
+        write(n, b ? at({ currentTarget: b }) : undefined);
+        b?.focus();
       }}
     >
       <span ref={pill} className="pill" aria-hidden />
       {OPTIONS.map((o) => (
-        <button key={o.value} type="button" role="radio" data-k={o.value} aria-checked={theme === o.value} tabIndex={theme === o.value ? 0 : -1} onClick={() => write(o.value)}>
+        <button key={o.value} type="button" role="radio" data-k={o.value} aria-checked={theme === o.value} tabIndex={theme === o.value ? 0 : -1} onClick={(e) => o.value !== theme && write(o.value, at(e))}>
           {o.label}
         </button>
       ))}

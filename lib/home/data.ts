@@ -10,6 +10,8 @@ import { getHeroSummaries } from "@/lib/ledger-rows";
 import { upcomingReleases, releasesAsOf } from "@/lib/releases";
 import { getHeroExcluded, load } from "@/lib/repositories";
 import { getTollyHero, getTollyRanking, tollyMeta } from "@/lib/tolly/view";
+import { lovedFilms, teluguFilms } from "@/lib/film-rank";
+import { competitionRank } from "@/lib/rank";
 import type { FriDirector, FriFilm, FriHero, HAnnounced, HDirector, HHero, HPoint, HTopFilm, HomeData, PartKey } from "@/lib/home/types";
 
 const PARTS: PartKey[] = ["audience", "boxoffice", "recent", "fame", "career"];
@@ -45,6 +47,11 @@ const cleanTitle = (t: string) =>
     .replace(/^unlinked:/, "")
     .replace(/\|\d{4}$/, "")
     .replace(/ \((\d{4} )?(Indian |Telugu |Tamil |Malayalam )?film\)$/, "");
+
+/** Writes each list entry's competition rank (ties share a number) into `rk`. */
+function lovedRank(list: HTopFilm[], v: (f: HTopFilm) => number | null) {
+  for (const r of competitionRank(list, v)) r.item.rk = r.rank;
+}
 
 let cached: HomeData | null = null;
 
@@ -118,11 +125,12 @@ export async function getHomeData(): Promise<HomeData> {
     dir: f.director?.name ?? null,
     ds: f.director?.slug ?? null,
   });
-  // Telugu-made films with at least one Telugu lead (the data files a few Tamil films under Telugu).
-  const teluguHero = new Set(summaries.filter((s) => s.industry === "telugu").map((s) => s.slug));
-  const telugu = ledger.films.filter((f) => f.language === "te" && !f.dubbed && f.heroes.some((h) => teluguHero.has(h.slug)));
-  const loved = telugu.filter((f) => f.score !== null).sort((a, b) => (b.score as number) - (a.score as number)).slice(0, 10).map(top);
+  // Telugu-made films with a Telugu lead: the same universe and ranks as every film page (lib/film-rank).
+  const telugu = await teluguFilms();
+  const loved = (await lovedFilms()).slice(0, 10).map(top);
+  lovedRank(loved, (f) => f.sc);
   const biggest = telugu.filter((f) => f.gross !== null).sort((a, b) => (b.gross as number) - (a.gross as number)).slice(0, 10).map(top);
+  lovedRank(biggest, (f) => f.g);
 
   /* This Friday: releases from a few weeks before the data date on; the client picks the weeks from today. */
   const match = castMatcher(new Map(summaries.map((s) => [s.slug, s.name])));

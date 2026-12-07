@@ -5,7 +5,10 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { KbdK } from "@/components/search/kbd-k";
 import { prefetchSearch, usePalette } from "@/components/search/command-palette";
-import { EASE, motionOK, tweenText } from "@/components/home2/util";
+import { COUNT_MAX, DUR, EASE, motionOK, tweenText } from "@/components/home2/util";
+
+/** The podium counts up once per visit: coming back to the page (back button) shows it as it ended. */
+let played = false;
 import type { HHero } from "@/lib/home/types";
 
 const SearchIcon = ({ size = 18 }: { size?: number }) => (
@@ -21,18 +24,20 @@ export function Banner({ top, heroes, films }: { top: HHero[]; heroes: number; f
   const pod = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = pod.current;
-    if (!el || !motionOK() || !("IntersectionObserver" in window)) return;
+    if (!el || played || !motionOK() || !("IntersectionObserver" in window)) return;
     const io = new IntersectionObserver(
       (ents) => {
         if (!ents.some((x) => x.isIntersecting)) return;
         io.disconnect();
+        played = true;
+        // The one show-piece: the steps rise (slow token) and the scores count up (capped at COUNT_MAX), 2 then 1 then 3.
         el.querySelectorAll<HTMLElement>(".pod").forEach((p, i) => {
           const st = p.querySelector<HTMLElement>("strong")!;
-          const d = [140, 0, 260][i];
+          const d = [DUR.fast / 2, 0, DUR.fast][i];
           const to = st.textContent ?? "";
           st.textContent = (parseFloat(to) - 25).toFixed(1);
-          setTimeout(() => tweenText(st, to, st.textContent, 1100), d);
-          p.querySelector(".blk")?.animate([{ transform: "scaleY(.2)", opacity: 0.4 }, { transform: "none", opacity: 1 }], { duration: 620, delay: d, easing: EASE, fill: "backwards" });
+          setTimeout(() => tweenText(st, to, st.textContent, COUNT_MAX), d);
+          p.querySelector(".blk")?.animate([{ transform: "scaleY(.2)", opacity: 0.4 }, { transform: "none", opacity: 1 }], { duration: DUR.slow, delay: d, easing: EASE, fill: "backwards" });
         });
       },
       { threshold: 0.4 },

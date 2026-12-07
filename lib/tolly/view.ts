@@ -4,6 +4,7 @@
  */
 import filmsData from "@/lib/data/tolly/films.json";
 import heroesData from "@/lib/data/tolly/heroes.json";
+import { competitionRank } from "@/lib/rank";
 import type { HeroCareer, HeroFactorKey } from "@/lib/tolly";
 
 export interface TollyFilmView {
@@ -110,9 +111,8 @@ const heroes: TollyHeroView[] = (() => {
     career: (h as { career?: TollyHeroView["career"] }).career ?? null,
     followersPending: !!(h as { followersPending?: boolean }).followersPending,
   }));
-  const ranked = all.filter((h) => h.index !== null).sort((a, b) => (b.index as number) - (a.index as number));
-  // Ties share a rank, as in the workbook (1 + number of heroes strictly above).
-  for (const h of ranked) h.rank = 1 + ranked.filter((o) => (o.index as number) > (h.index as number)).length;
+  // Ties share a rank (competition ranking, as in the workbook): the one rank every page shows.
+  for (const r of competitionRank(all, (h) => h.index)) r.item.rank = r.rank;
   return all;
 })();
 

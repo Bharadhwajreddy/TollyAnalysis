@@ -4,9 +4,26 @@ import { useCallback, useEffect, useLayoutEffect, useRef, type KeyboardEvent } f
 import { motionOK } from "@/components/home2/util";
 
 /**
- * A segmented control with one pill that glides (transform) to the picked button, also between rows when the
- * buttons wrap. `radio` gives arrow-key radiogroup semantics; otherwise toggle buttons with aria-pressed.
+ * A segmented control with one pill that glides (transform) to the picked button. It is always one row: on a
+ * narrow screen it scrolls sideways (with a fade on the edge that has more) and keeps the picked option in view.
+ * `radio` gives arrow-key radiogroup semantics; otherwise toggle buttons with aria-pressed.
  */
+/** Marks which edges of a scrolling control have more options beyond them (drives the fade mask). */
+function edges(el: HTMLElement) {
+  const more = el.scrollWidth > el.clientWidth + 1;
+  el.toggleAttribute("data-fl", more && el.scrollLeft > 1);
+  el.toggleAttribute("data-fr", more && el.scrollLeft + el.clientWidth < el.scrollWidth - 1);
+}
+/** Scrolls the control (never the page) so the picked option is fully visible, with a little room beyond it. */
+function reveal(el: HTMLElement | null, b: HTMLElement, smooth: boolean) {
+  if (!el || el.scrollWidth <= el.clientWidth + 1) return;
+  const pad = 28;
+  const l = b.offsetLeft - pad;
+  const r = b.offsetLeft + b.offsetWidth + pad - el.clientWidth;
+  const to = el.scrollLeft > l ? l : el.scrollLeft < r ? r : null;
+  if (to !== null) el.scrollTo({ left: Math.max(0, to), behavior: smooth && motionOK() ? "smooth" : "instant" });
+}
+
 export function Seg<K extends string>({
   options,
   value,
@@ -37,6 +54,7 @@ export function Seg<K extends string>({
       p.style.transform = `translate(${b.offsetLeft}px, ${b.offsetTop}px)`;
       p.style.width = `${b.offsetWidth}px`;
       p.style.height = `${b.offsetHeight}px`;
+      reveal(box.current, b, go);
     },
     [value],
   );
@@ -49,10 +67,18 @@ export function Seg<K extends string>({
   useEffect(() => {
     const el = box.current;
     if (!el) return;
-    const ro = new ResizeObserver(() => place(false));
+    const ro = new ResizeObserver(() => {
+      place(false);
+      edges(el);
+    });
     ro.observe(el);
     document.fonts?.ready.then(() => place(false));
-    return () => ro.disconnect();
+    const onScroll = () => edges(el);
+    el.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      ro.disconnect();
+      el.removeEventListener("scroll", onScroll);
+    };
   }, [place]);
 
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -65,7 +91,7 @@ export function Seg<K extends string>({
   };
 
   return (
-    <div ref={box} id={id} className={`seg ${className}`} role={radio ? "radiogroup" : "group"} aria-label={label} onKeyDown={onKey}>
+    <div ref={box} id={id} className={`seg scroll-row ${className}`} role={radio ? "radiogroup" : "group"} aria-label={label} onKeyDown={onKey}>
       <span ref={pill} className="pill" aria-hidden />
       {options.map((o) => {
         const on = o.k === value;

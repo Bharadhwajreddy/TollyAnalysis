@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Face } from "@/components/home2/leaderboard";
-import { tweenText } from "@/components/home2/util";
+import { DUR, tweenText } from "@/components/home2/util";
 import type { HHero, PartKey } from "@/lib/home/types";
 
 const FAC: [PartKey, string][] = [
@@ -20,7 +20,9 @@ export function Duel({ heroes }: { heroes: HHero[] }) {
   const [a, setA] = useState(heroes[0].s);
   const [b, setB] = useState(heroes[1].s);
   const [spin, setSpin] = useState(false);
+  const [toast, setToast] = useState<string | null>(null);
   const root = useRef<HTMLDivElement>(null);
+  const picked = useRef(false);
   const prev = useRef<{ a: string; b: string; vals: string[] } | null>(null);
   const by = new Map(heroes.map((h) => [h.s, h]));
   const A = by.get(a)!;
@@ -29,13 +31,67 @@ export function Duel({ heroes }: { heroes: HHero[] }) {
   const wa = rows.filter((r) => r.a != null && r.b != null && r.a > r.b).length;
   const wb = rows.filter((r) => r.a != null && r.b != null && r.b > r.a).length;
 
+  /* A shared link (/?duel=a,b#duel) opens on that pair. */
+  useEffect(() => {
+    const q = new URLSearchParams(location.search).get("duel")?.split(",") ?? [];
+    const ok = (s: string | undefined) => !!s && heroes.some((h) => h.s === s);
+    if (ok(q[0]) && ok(q[1]) && q[0] !== q[1]) {
+      // Syncing from the URL once after hydration (the server page is the same for every link).
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setA(q[0]);
+      setB(q[1]);
+    }
+  }, [heroes]);
+  /* Once you pick, the address bar holds the pair too, so copying it from the browser works as well. */
+  useEffect(() => {
+    if (!picked.current) return;
+    const u = new URL(location.href);
+    u.searchParams.delete("duel");
+    const rest = u.searchParams.toString();
+    // Slugs are [a-z0-9-], so the pair needs no escaping: keep the comma readable (?duel=nani,prabhas).
+    history.replaceState(history.state, "", `${u.pathname}?${rest ? `${rest}&` : ""}duel=${a},${b}${u.hash}`);
+  }, [a, b]);
+  useEffect(() => {
+    if (!toast) return;
+    const t = setTimeout(() => setToast(null), 2400);
+    return () => clearTimeout(t);
+  }, [toast]);
+
+  const shareUrl = () => `${location.origin}/?duel=${a},${b}#duel`;
+  const share = async () => {
+    const url = shareUrl();
+    const text = `${A.n} or ${B.n}? ${A.n} ${A.idx.toFixed(1)}, ${B.n} ${B.idx.toFixed(1)} on the Tolly Index.`;
+    if (typeof navigator.share === "function" && window.matchMedia("(hover: none), (pointer: coarse)").matches) {
+      try {
+        await navigator.share({ title: `${A.n} vs ${B.n}`, text, url });
+        return;
+      } catch (e) {
+        if (e instanceof DOMException && e.name === "AbortError") return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      setToast("Link copied. Paste it in the group chat.");
+    } catch {
+      setToast(url);
+    }
+  };
+  const pickA = (s: string) => {
+    picked.current = true;
+    setA(s);
+  };
+  const pickB = (s: string) => {
+    picked.current = true;
+    setB(s);
+  };
+
   useLayoutEffect(() => {
     const el = root.current;
     if (!el) return;
     const nums = [...el.querySelectorAll<HTMLElement>("[data-tw]")];
     const p = prev.current;
     if (p) {
-      nums.forEach((n, i) => tweenText(n, n.textContent ?? "", p.vals[i], 480));
+      nums.forEach((n, i) => tweenText(n, n.textContent ?? "", p.vals[i], DUR.slow));
       el.querySelectorAll<HTMLElement>(".side").forEach((s, i) => {
         if ((i === 0 ? p.a : p.b) === (i === 0 ? a : b)) return;
         s.classList.remove("swap");
@@ -50,6 +106,7 @@ export function Duel({ heroes }: { heroes: HHero[] }) {
     const i = Math.floor(Math.random() * heroes.length);
     let j = Math.floor(Math.random() * (heroes.length - 1));
     if (j >= i) j++;
+    picked.current = true;
     setA(heroes[i].s);
     setB(heroes[j].s);
     setSpin((s) => !s);
@@ -81,7 +138,7 @@ export function Duel({ heroes }: { heroes: HHero[] }) {
         <div className="picks">
           <span className="pick a">
             <span className="pdt" />
-            <select aria-label="First hero" value={a} onChange={(e) => setA(e.target.value)}>
+            <select aria-label="First hero" value={a} onChange={(e) => pickA(e.target.value)}>
               {heroes.map((h) => (
                 <option key={h.s} value={h.s}>
                   {h.rank}. {h.n}
@@ -94,7 +151,7 @@ export function Duel({ heroes }: { heroes: HHero[] }) {
           </span>
           <span className="pick b">
             <span className="pdt" />
-            <select aria-label="Second hero" value={b} onChange={(e) => setB(e.target.value)}>
+            <select aria-label="Second hero" value={b} onChange={(e) => pickB(e.target.value)}>
               {heroes.map((h) => (
                 <option key={h.s} value={h.s}>
                   {h.rank}. {h.n}
@@ -110,6 +167,15 @@ export function Duel({ heroes }: { heroes: HHero[] }) {
             </svg>
             Surprise me
           </button>
+          <button type="button" className="shuffle sharebtn" onClick={share}>
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M10 12.5V3M6.5 6.5 10 3l3.5 3.5M4 10.5v5a1.5 1.5 0 0 0 1.5 1.5h9a1.5 1.5 0 0 0 1.5-1.5v-5" />
+            </svg>
+            Share this
+          </button>
+          <span className={`toast${toast ? " on" : ""}`} role="status" aria-live="polite">
+            {toast}
+          </span>
         </div>
         <div className="sides">
           {side(A, wa, false)}

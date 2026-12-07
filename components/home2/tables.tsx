@@ -6,8 +6,8 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { MoreButton, useShowMore } from "@/components/home2/show-more";
 import { Seg } from "@/components/home2/seg";
 import { Face } from "@/components/home2/leaderboard";
-import { Tickets } from "@/components/home2/tickets";
-import { EASE, initials, inr, motionOK, num, pct, verdictOf } from "@/components/home2/util";
+import { TicketKey, Tickets } from "@/components/home2/tickets";
+import { DUR, EASE, initials, inr, motionOK, num, pct, verdictOf } from "@/components/home2/util";
 import type { HDirector, HTopFilm } from "@/lib/home/types";
 
 export function DirFace({ d }: { d: { n: string; img: string | null } }) {
@@ -16,7 +16,7 @@ export function DirFace({ d }: { d: { n: string; img: string | null } }) {
 
 /** The directors scorecard. On the home page: the top of the table and a link to the rest; on /directors (`page`): every ranked director. */
 export function DirectorsTable({ dirs, page = false }: { dirs: HDirector[]; page?: boolean }) {
-  const { n: shown, wrap, btn, toggle: toggleMore, label: moreLabel, expanded, show } = useShowMore(dirs.length, page ? 10 : 5, page ? 25 : 10);
+  const { n: shown, wrap, btn, toggle: toggleMore, label: moreLabel, expanded, show } = useShowMore(dirs.length, page ? 10 : 5, page ? 25 : 10, "dirs");
   return (
     <section className="card sec" id={page ? "ranked" : "directors"} aria-labelledby="dir-h">
       <div className="sec-head">
@@ -142,6 +142,7 @@ export function DirectorsTable({ dirs, page = false }: { dirs: HDirector[]; page
           </tbody>
         </table>
       </div>
+      <TicketKey present={dirs.slice(0, shown).flatMap((d) => d.last5.map((f) => f.o))} />
       <MoreButton btn={btn} show={show} expanded={expanded} label={moreLabel} toggle={toggleMore} controls="dir-table" />
     </section>
   );
@@ -154,7 +155,7 @@ const TABS = [
 
 export function FilmsTable({ loved, biggest }: { loved: HTopFilm[]; biggest: HTopFilm[] }) {
   const [tab, setTab] = useState<"loved" | "biggest">("loved");
-  const { n: shown, wrap, btn, toggle: toggleMore, label: moreLabel, expanded, show } = useShowMore(10);
+  const { n: shown, wrap, btn, toggle: toggleMore, label: moreLabel, expanded, show } = useShowMore(10, 5, 10, "films");
   const body = useRef<HTMLTableSectionElement>(null);
   const swapped = useRef(false);
   const list = tab === "loved" ? loved : biggest;
@@ -162,7 +163,7 @@ export function FilmsTable({ loved, biggest }: { loved: HTopFilm[]; biggest: HTo
   const change = (k: "loved" | "biggest") => {
     const tb = body.current;
     if (!tb || !motionOK()) return setTab(k);
-    tb.animate([{ opacity: 1 }, { opacity: 0, transform: "translateY(-4px)" }], { duration: 110, easing: "ease-in", fill: "forwards" }).onfinish = () => {
+    tb.animate([{ opacity: 1 }, { opacity: 0, transform: "translateY(-4px)" }], { duration: DUR.fast, easing: EASE, fill: "forwards" }).onfinish = () => {
       swapped.current = true;
       setTab(k);
     };
@@ -172,7 +173,7 @@ export function FilmsTable({ loved, biggest }: { loved: HTopFilm[]; biggest: HTo
     if (!tb || !swapped.current) return;
     swapped.current = false;
     tb.getAnimations().forEach((a) => a.cancel());
-    tb.querySelectorAll("tr").forEach((tr, i) => tr.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 300, delay: i * 30, easing: EASE, fill: "backwards" }));
+    tb.querySelectorAll("tr").forEach((tr, i) => tr.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: DUR.base, delay: i * 20, easing: EASE, fill: "backwards" }));
   }, [tab]);
 
   return (
@@ -214,7 +215,7 @@ export function FilmsTable({ loved, biggest }: { loved: HTopFilm[]; biggest: HTo
           <tbody ref={body}>
             {list.slice(0, shown).map((f, i) => (
               <tr key={`${tab}-${f.s}`} className={`r${i === 0 ? " top1" : ""}`}>
-                <td className="pos">{i + 1}</td>
+                <td className="pos">{f.rk ?? i + 1}</td>
                 <td className="l">
                   <div className="who">
                     <Face h={f.h[0] ?? { n: f.t, img: null }} />
@@ -284,6 +285,7 @@ export function FilmsTable({ loved, biggest }: { loved: HTopFilm[]; biggest: HTo
           </tbody>
         </table>
       </div>
+      <TicketKey present={list.slice(0, shown).map((f) => f.o)} />
       <MoreButton btn={btn} show={show} expanded={expanded} label={moreLabel} toggle={toggleMore} controls="films-table" />
     </section>
   );
