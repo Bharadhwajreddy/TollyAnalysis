@@ -36,6 +36,9 @@ export async function generateMetadata(props: PageProps<"/film/[slug]">): Promis
 }
 
 const LANG: Record<string, string> = { te: "Telugu", ta: "Tamil", ma: "Malayalam", ml: "Malayalam", ka: "Kannada", kn: "Kannada", hi: "Hindi", en: "English" };
+/** "Wikipedia film article" → "the film's Wikipedia article", for "Reported as a hit by …". */
+const sourceName = (label: string) =>
+  ({ "Wikipedia film article": "the film's Wikipedia article", "Wikipedia hero article": "the hero's Wikipedia article", "Telugu Wikipedia": "Telugu Wikipedia", "Trade blog (low confidence)": "a trade blog" })[label] ?? label;
 const runtime = (m: number) => `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, "0")}m`;
 const before = (list: FilmAtom[], f: FilmAtom) => {
   const i = list.findIndex((x) => x.slug === f.slug);
@@ -173,12 +176,27 @@ export default async function FilmPage(props: PageProps<"/film/[slug]">) {
             <Ticket o={f.outcome} />
             <strong className={open ? "open" : `o-${f.outcome}`}>{f.outcome === "unknown" ? "Not reported" : verdictOf(m)}</strong>
           </div>
-          {facts.why ? (
-            <blockquote className="fwhy">{open ? facts.why : <>&ldquo;{facts.why.replace(/^"|"$/g, "")}&rdquo;</>}</blockquote>
+          {facts.why && facts.quoted ? (
+            <blockquote className="fwhy">&ldquo;{facts.why.replace(/^"|"$/g, "")}&rdquo;</blockquote>
+          ) : facts.reportedOnly && facts.source ? (
+            // The source's sentence is a critic's line, not the result: say who reported the verdict instead.
+            <p className="fwhy">
+              Reported as {/^[aeiou]/i.test(verdictOf(m)) ? "an" : "a"} {verdictOf(m).toLowerCase()} by{" "}
+              {facts.source.url ? (
+                <a href={facts.source.url} target="_blank" rel="noopener noreferrer nofollow">
+                  {sourceName(facts.source.label)} ↗
+                </a>
+              ) : (
+                sourceName(facts.source.label)
+              )}
+              .
+            </p>
+          ) : facts.why ? (
+            <p className="fwhy">{facts.why}</p>
           ) : (
             <p className="fwhy muted">No box-office verdict has been reported for this film, so it doesn&rsquo;t count towards any hit rate.</p>
           )}
-          {facts.source ? (
+          {facts.source && !facts.reportedOnly ? (
             <p className="fsrc">
               Source:{" "}
               {facts.source.url ? (
@@ -346,17 +364,21 @@ export default async function FilmPage(props: PageProps<"/film/[slug]">) {
         </section>
       </div>
 
-      <p className="fine2">
+      <ul className="fine2 ftail">
         {facts.wiki ? (
-          <>
+          <li>
             <a href={facts.wiki} target="_blank" rel="noopener noreferrer nofollow">
               Film article ↗
             </a>
-            {" · "}
-          </>
+          </li>
         ) : null}
-        <Link href="/methodology">How we score films</Link> · <Link href="/annexure/corrections">Suggest a correction</Link>
-      </p>
+        <li>
+          <Link href="/methodology">How we score films</Link>
+        </li>
+        <li>
+          <Link href="/annexure/corrections">Suggest a correction</Link>
+        </li>
+      </ul>
     </div>
   );
 }

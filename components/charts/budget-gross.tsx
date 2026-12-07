@@ -37,7 +37,7 @@ const niceHi = (v: number) => {
   return [1, 2, 5, 10].map((m) => m * p).find((x) => x >= v) ?? 10 * p;
 };
 
-function Dot({ x, y, r, o, ring, faded, delay }: { x: number; y: number; r: number; o: Outcome; ring: boolean; faded: boolean; delay: number }) {
+export function Dot({ x, y, r, o, ring, faded, delay }: { x: number; y: number; r: number; o: Outcome; ring: boolean; faded: boolean; delay: number }) {
   const c = OUTCOME_VAR[o];
   const solid = o === "hit" || o === "blockbuster";
   const half = o === "average";
@@ -150,7 +150,7 @@ export function BudgetGross({ points, emphasis, hovered, onHover, ariaLabel }: {
       content: (
         <div className="min-w-[200px]">
           <p className="font-semibold leading-tight text-ink">{p.t}</p>
-          <p className="mb-1.5 text-[11.5px] text-muted">
+          <p className="mb-1.5 text-[12px] text-muted">
             {p.y}
             {p.who ? ` · ${p.who}` : ""}
           </p>
@@ -167,7 +167,7 @@ export function BudgetGross({ points, emphasis, hovered, onHover, ariaLabel }: {
           <TipRow k="Reported budget" v={inr(p.b)} />
           <TipRow k="Gross ÷ budget" v={multiple(p.g / p.b)} />
           {p.sc !== null && <TipRow k="Film score" v={p.sc.toFixed(1)} />}
-          <p className="mt-1.5 text-[11px] text-muted">Click to open the film</p>
+          <p className="mt-1.5 text-[12px] text-muted">Click to open the film</p>
         </div>
       ),
     });
@@ -269,7 +269,7 @@ export function BudgetGross({ points, emphasis, hovered, onHover, ariaLabel }: {
           {/* below break-even */}
           <path d={below} fill="color-mix(in oklab, var(--v-flop) 6%, transparent)" clipPath={`url(#${clip})`} />
           {!narrow && (
-            <text x={width - M.r - 8} y={M.t + ih - 10} textAnchor="end" className="fill-muted text-[11px]">
+            <text x={width - M.r - 8} y={M.t + ih - 10} textAnchor="end" className="fill-muted text-[12px]">
               Grossed less than its budget
             </text>
           )}
@@ -277,7 +277,7 @@ export function BudgetGross({ points, emphasis, hovered, onHover, ariaLabel }: {
           {xT.map((t) => (
             <g key={`x${t}`}>
               <line x1={X(t)} x2={X(t)} y1={M.t} y2={M.t + ih} stroke="var(--grid)" />
-              <text x={X(t)} y={M.t + ih + 16} textAnchor="middle" className="fill-muted text-[11px] tabular">
+              <text x={X(t)} y={M.t + ih + 16} textAnchor="middle" className="fill-muted text-[12px] tabular">
                 {inr(t)}
               </text>
             </g>
@@ -285,16 +285,16 @@ export function BudgetGross({ points, emphasis, hovered, onHover, ariaLabel }: {
           {yT.map((t) => (
             <g key={`y${t}`}>
               <line x1={M.l} x2={M.l + iw} y1={Y(t)} y2={Y(t)} stroke="var(--grid)" />
-              <text x={M.l - 8} y={Y(t) + 4} textAnchor="end" className="fill-muted text-[11px] tabular">
+              <text x={M.l - 8} y={Y(t) + 4} textAnchor="end" className="fill-muted text-[12px] tabular">
                 {inr(t)}
               </text>
             </g>
           ))}
           <line x1={M.l} x2={M.l + iw} y1={M.t + ih + 0.5} y2={M.t + ih + 0.5} stroke="var(--ink-2)" strokeOpacity={0.5} />
-          <text x={M.l + iw} y={M.t + ih + 32} textAnchor="end" className="fill-ink-2 text-[11.5px] font-medium">
+          <text x={M.l + iw} y={M.t + ih + 32} textAnchor="end" className="fill-ink-2 text-[12px] font-medium">
             Budget, reported (log scale) →
           </text>
-          <text x={M.l - 8} y={M.t - 6} textAnchor="start" className="fill-ink-2 text-[11.5px] font-medium">
+          <text x={M.l - 8} y={M.t - 6} textAnchor="start" className="fill-ink-2 text-[12px] font-medium">
             ↑ Gross, reported worldwide (log scale)
           </text>
           {/* guides */}
@@ -308,7 +308,7 @@ export function BudgetGross({ points, emphasis, hovered, onHover, ariaLabel }: {
                     transform={`translate(${e.x},${e.y}) rotate(${e.angle})`}
                     y={-5}
                     textAnchor="middle"
-                    className={`text-[11px] ${l.strong ? "fill-ink-2 font-semibold" : "fill-muted font-medium"}`}
+                    className={`text-[12px] ${l.strong ? "fill-ink-2 font-semibold" : "fill-muted font-medium"}`}
                     style={{ paintOrder: "stroke", stroke: "var(--surface)", strokeWidth: 4, strokeLinejoin: "round" }}
                   >
                     {narrow ? l.label.replace(/ \(.*\)$/, "") : l.label}
@@ -327,7 +327,7 @@ export function BudgetGross({ points, emphasis, hovered, onHover, ariaLabel }: {
           {labels.map((l) => (
             <g key={`l${l.s}`} className="fade-mark" style={{ ["--d" as string]: "260ms", opacity: hovered && hovered !== l.s ? 0.35 : 1, transition: "opacity var(--dur-1)" }}>
               {l.lead && <line x1={l.lx} y1={l.ly} x2={l.x + (l.anchor === "start" ? -2 : l.anchor === "end" ? 2 : 0)} y2={l.y - 4} stroke="var(--field-2)" strokeWidth={0.8} />}
-              <text x={l.x} y={l.y} textAnchor={l.anchor} className="pointer-events-none fill-ink text-[11.5px] font-medium" style={{ paintOrder: "stroke", stroke: "var(--surface)", strokeWidth: 3.5, strokeLinejoin: "round" }}>
+              <text x={l.x} y={l.y} textAnchor={l.anchor} className="pointer-events-none fill-ink text-[12px] font-medium" style={{ paintOrder: "stroke", stroke: "var(--surface)", strokeWidth: 3.5, strokeLinejoin: "round" }}>
                 {l.text}
               </text>
             </g>

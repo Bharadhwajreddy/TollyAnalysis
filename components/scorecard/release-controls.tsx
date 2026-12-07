@@ -87,13 +87,22 @@ export function TypeLinks({ value, options }: { value: string; options: { k: str
   return (
     <nav ref={box} className="seg tlinks" aria-label="Type of release">
       <span ref={pill} className="pill" aria-hidden />
-      {options.map((o) => (
-        <Link key={o.k} data-k={o.k} href={o.href} scroll={false} aria-current={o.k === value ? "page" : undefined}>
-          <span className="tl-l">{o.label}</span>
-          <span className="tl-s">{o.short}</span>
-          <em>{o.n}</em>
-        </Link>
-      ))}
+      {options.map((o) =>
+        o.n === 0 && o.k !== value ? (
+          // Nothing of this type this year: shown, so the row keeps its shape, but not a link.
+          <span key={o.k} data-k={o.k} className="tl-off" aria-disabled="true" title={`No ${o.label.toLowerCase()} releases this year`}>
+            <span className="tl-l">{o.label}</span>
+            <span className="tl-s">{o.short}</span>
+            <em>0</em>
+          </span>
+        ) : (
+          <Link key={o.k} data-k={o.k} href={o.href} scroll={false} aria-current={o.k === value ? "page" : undefined}>
+            <span className="tl-l">{o.label}</span>
+            <span className="tl-s">{o.short}</span>
+            <em>{o.n}</em>
+          </Link>
+        ),
+      )}
     </nav>
   );
 }

@@ -15,6 +15,13 @@ export interface FilmFacts {
   genres: string[];
   /** The sentence the verdict was read from, or how it was calculated. */
   why: string | null;
+  /**
+   * `why` is a sentence quoted from the source and it is about the result (box office, collections, a run in
+   * theatres, a verdict word), not a critic's line that happens to say "blockbuster". Only these are quoted.
+   */
+  quoted: boolean;
+  /** `why` is the source's own sentence, but not about the result: show only who reported the verdict. */
+  reportedOnly: boolean;
   source: { label: string; url: string | null } | null;
   wiki: string | null;
   grossText: string;
@@ -32,7 +39,16 @@ const SOURCE_TEXT: Record<string, string> = {
   "editor-check": "Checked against trade reports",
 };
 
-const SKIP_GENRE = new Set(["soundtrack", "religious art", "drama film"]);
+const RESULT_WORDS =
+  /box[- ]?office|collect|gross|blockbuster|super[- ]?hit|\bhits?\b|\bflop|disaster|\baverage\b|success|failure|commercial|crore|earn|business|verdict|profit|\bloss|recover|\bbomb|\b\d+[- ]days?\b|centres|centers|jubilee|theatrical run|బాక్సాఫీ|విజయ|ఫ్లాప్|హిట్|పరాజయ|విఫల|శతదినోత్సవ/i;
+const CRITIC_WORDS = /\bcritics?\b|\breview|\brating\b|\brated\b|\bwrote\b|opined|praised|criticis|criticiz|\bcited\b|must watch|\bstated\b|called it|\bverdict:\s*\d/i;
+
+/** Does this source sentence speak to the film's result (not a critic's opinion of the film)? */
+export function aboutResult(sentence: string): boolean {
+  return RESULT_WORDS.test(sentence) && !CRITIC_WORDS.test(sentence);
+}
+
+const SKIP_GENRE =new Set(["soundtrack", "religious art", "drama film"]);
 
 /** "action film" → "Action"; keeps at most three, most specific first. */
 export function cleanGenres(raw: string[]): string[] {
@@ -70,12 +86,16 @@ export async function getFilmFacts(f: FilmAtom): Promise<FilmFacts> {
   const trade = c?.basis === "trade_verdict";
   const why = trade ? (d?.verdictSentence ?? c?.reason ?? null) : c?.label ? (c.reason ?? null) : null;
   const src = d?.verdictSource ?? null;
+  const open = f.outcome === "recent" || f.outcome === "ott";
+  const sentence = trade && !open && src !== "editor-check" ? (d?.verdictSentence ?? null) : null;
   const wiki = d?.wikiArticle ? `https://en.wikipedia.org/wiki/${encodeURIComponent(d.wikiArticle.replace(/ /g, "_"))}` : null;
   return {
     music: d?.music ?? null,
     runtime: d?.runtimeMin ?? null,
     genres: cleanGenres(d?.genres ?? []),
     why: f.outcome === "recent" ? "Released recently: the result is not settled yet." : f.outcome === "ott" ? "Premiered straight on a streaming service, so there is no box-office result." : why,
+    quoted: !!sentence && why === sentence && aboutResult(sentence),
+    reportedOnly: !!sentence && why === sentence && !aboutResult(sentence),
     source: f.outcome === "recent" || f.outcome === "ott" ? null : trade && src ? { label: SOURCE_TEXT[src] ?? "Reported", url: d?.verdictUrl ?? wiki } : c?.basis === "gross_to_budget" ? { label: "Reported gross ÷ budget (Wikipedia)", url: wiki } : null,
     wiki,
     grossText: moneyText(d?.grossText, f.gross),

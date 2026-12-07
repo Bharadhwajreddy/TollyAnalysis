@@ -1,7 +1,8 @@
 /** A loading page in the Scorecard shape: the dark band, a row of numbers and a couple of cards. */
 export function PageSkeleton({ label }: { label: string }) {
   return (
-    <div className="wrap pg sk" aria-busy="true" aria-label={label}>
+    // At least a screen tall, so the footer never paints above the fold and then jumps away when the page arrives.
+    <div className="wrap pg sk" aria-busy="true" aria-label={label} style={{ minHeight: "100dvh" }}>
       <div className="phead" style={{ minHeight: 210 }}>
         <div className="ph-main">
           <i className="skb" style={{ width: 140, height: 12, opacity: 0.4 }} />
