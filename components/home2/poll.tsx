@@ -166,11 +166,15 @@ export function Poll({ slug, released, title }: { slug: string; released: boolea
             <span>{data ? (r!.total ? `${count(r!.total, "rating")}${r!.avg != null ? ` · average ${r!.avg.toFixed(1)} out of 5` : ""}` : "No ratings yet. Be the first.") : "Loading the votes…"}</span>
             {myRate ? <span>You gave it {myRate} out of 5</span> : null}
           </div>
-          <p className="poll-sub">What people predicted before release</p>
-          {predBars}
-          <div className="poll-foot">
-            <span>{p ? (p.total ? count(p.total, "prediction") : "Nobody predicted this one.") : ""}</span>
-          </div>
+          {p && p.total ? (
+            <>
+              <p className="poll-sub">What people predicted before release</p>
+              {predBars}
+              <div className="poll-foot">
+                <span>{count(p.total, "prediction")}</span>
+              </div>
+            </>
+          ) : null}
         </>
       )}
       {err ? (
