@@ -4,12 +4,12 @@
 import { useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { MiniMarkClient } from "@/components/search/mini-mark";
+import { Ticket } from "@/components/home2/tickets";
 import type { Outcome } from "@/lib/ledger-types";
 
-type HeroHit = { k: "h"; s: string; n: string; i: string | null; r: number | null; x: number | null; f: number };
+type HeroHit = { k: "h"; s: string; n: string; i: string | null; r: number | null; x: number | null; f: number; ind?: string };
 type FilmHit = { k: "f"; s: string; n: string; y: number; o: Outcome; h: string };
-type DirHit = { k: "d"; s: string; n: string; c: number; r: number | null };
+type DirHit = { k: "d"; s: string; n: string; i?: string | null; c: number; r: number | null; rk?: number | null; hi?: number; j?: number };
 type Hit = HeroHit | FilmHit | DirHit;
 interface Index {
   heroes: HeroHit[];
@@ -21,7 +21,15 @@ const PaletteCtx = createContext<{ open: (q?: string) => void }>({ open: () => {
 export const usePalette = () => useContext(PaletteCtx);
 
 let indexPromise: Promise<Index> | null = null;
-const loadIndex = () => (indexPromise ??= fetch("/api/search").then((r) => r.json() as Promise<Index>));
+const loadIndex = () =>
+  (indexPromise ??= fetch("/api/search")
+    .then((r) => r.json() as Promise<Index>)
+    .catch((e) => {
+      indexPromise = null;
+      throw e;
+    }));
+/** Warm the index (e.g. on hover of a search button). */
+export const prefetchSearch = () => void loadIndex().catch(() => {});
 
 const RECENT_KEY = "ta-recent";
 function readRecent(): Hit[] {
@@ -33,8 +41,7 @@ function readRecent(): Hit[] {
 }
 function pushRecent(h: Hit) {
   try {
-    const list = [h, ...readRecent().filter((x) => !(x.k === h.k && x.s === h.s))].slice(0, 5);
-    localStorage.setItem(RECENT_KEY, JSON.stringify(list));
+    localStorage.setItem(RECENT_KEY, JSON.stringify([h, ...readRecent().filter((x) => !(x.k === h.k && x.s === h.s))].slice(0, 4)));
   } catch {}
 }
 
@@ -43,34 +50,52 @@ const fold = (s: string) =>
     .normalize("NFKD")
     .replace(/[̀-ͯ]/g, "")
     .toLowerCase();
-
-function rank<T extends Hit>(list: T[], q: string, max: number): T[] {
+function score(name: string, n: string) {
+  const t = fold(name);
+  if (t.startsWith(n)) return 3;
+  if (t.split(/[\s:.-]+/).some((w) => w.startsWith(n))) return 2;
+  if (t.replace(/[^a-z0-9]/g, "").includes(n.replace(/[^a-z0-9]/g, ""))) return 1;
+  return 0;
+}
+function pick<T extends Hit>(list: T[], q: string, max: number): T[] {
   const n = fold(q.trim());
   if (!n) return [];
-  const starts: T[] = [];
-  const words: T[] = [];
-  const contains: T[] = [];
-  for (const h of list) {
-    const name = fold(h.n);
-    if (name.startsWith(n)) starts.push(h);
-    else if (name.split(/[\s:.-]+/).some((w) => w.startsWith(n))) words.push(h);
-    else if (name.replace(/[^a-z0-9]/g, "").includes(n.replace(/[^a-z0-9]/g, ""))) contains.push(h);
-    if (starts.length >= max) break;
-  }
-  return [...starts, ...words, ...contains].slice(0, max);
+  return list
+    .map((x, i) => ({ x, m: score(x.n, n), i }))
+    .filter((r) => r.m)
+    .sort((a, b) => b.m - a.m || a.i - b.i)
+    .slice(0, max)
+    .map((r) => r.x);
 }
 
 const href = (h: Hit) => (h.k === "h" ? `/hero/${h.s}` : h.k === "f" ? `/film/${h.s}` : `/director/${h.s}`);
+const initials = (n: string) =>
+  n
+    .replace(/\./g, " ")
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(-2)
+    .map((w) => w[0])
+    .join("")
+    .toUpperCase();
+const sub = (h: Hit) =>
+  h.k === "h"
+    ? h.r
+      ? `No. ${h.r} · Tolly Index ${h.x?.toFixed(1)}`
+      : `${h.f} films · ${!h.ind || h.ind === "telugu" ? "not ranked yet" : "outside the Telugu ranking"}`
+    : h.k === "d"
+      ? `${h.rk ? `No. ${h.rk} director · ` : `${h.c} films · `}${h.j ? `${h.hi} of ${h.j} hits` : "no results yet"}`
+      : `${h.y}${h.h ? ` · ${h.h}` : ""}`;
 
 /**
- * ⌘K / Ctrl-K / "/" search across heroes, films and directors. Grouped results, arrow keys and Enter,
- * recent picks. The index loads on first open (or first hover of the search button).
+ * ⌘K / Ctrl-K / "/" or any search button opens it. Heroes, directors and films, arrow keys and Enter;
+ * a result opens its page. The index loads on first open (or on hover of a search button).
  */
 export function PaletteProvider({ children }: { children: ReactNode }) {
   const [isOpen, setOpen] = useState(false);
-  const [q, setQ] = useState("");
-  const open = useCallback((initial = "") => {
-    setQ(initial);
+  const [initial, setInitial] = useState("");
+  const open = useCallback((q = "") => {
+    setInitial(q);
     setOpen(true);
   }, []);
 
@@ -93,136 +118,168 @@ export function PaletteProvider({ children }: { children: ReactNode }) {
   return (
     <PaletteCtx.Provider value={{ open }}>
       {children}
-      {isOpen && <Palette q={q} setQ={setQ} onClose={() => setOpen(false)} />}
+      {isOpen && <Palette initial={initial} onClose={() => setOpen(false)} />}
     </PaletteCtx.Provider>
   );
 }
 
-function Palette({ q, setQ, onClose }: { q: string; setQ: (s: string) => void; onClose: () => void }) {
+function Palette({ initial, onClose }: { initial: string; onClose: () => void }) {
   const router = useRouter();
   const id = useId();
+  const [q, setQ] = useState(initial);
   const [index, setIndex] = useState<Index | null>(null);
+  const [failed, setFailed] = useState(false);
   const [active, setActive] = useState(0);
+  const [out, setOut] = useState(false);
   const [recent] = useState(readRecent);
   const input = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLDivElement>(null);
+  const box = useRef<HTMLDivElement>(null);
   const restore = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     restore.current = document.activeElement as HTMLElement;
-    input.current?.focus();
-    loadIndex().then(setIndex).catch(() => {});
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    input.current?.focus({ preventScroll: true });
+    loadIndex()
+      .then(setIndex)
+      .catch(() => setFailed(true));
+    document.documentElement.classList.add("locked");
     return () => {
-      document.body.style.overflow = prev;
-      restore.current?.focus?.();
+      document.documentElement.classList.remove("locked");
+      if (restore.current?.isConnected) restore.current.focus({ preventScroll: true });
     };
   }, []);
 
+  const close = useCallback(() => {
+    if (out) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return onClose();
+    setOut(true);
+    setTimeout(onClose, 130);
+  }, [out, onClose]);
+
   const groups = useMemo(() => {
-    if (!q.trim()) return [{ title: recent.length ? "Recent" : "Top heroes", items: recent.length ? recent : (index?.heroes.slice(0, 6) ?? []) }];
+    if (!q.trim()) {
+      const top = index?.heroes.filter((h) => h.r).slice(0, 6) ?? [];
+      return [...(recent.length ? [{ title: "Recent", items: recent }] : []), { title: "Top heroes", items: top.filter((t) => !recent.some((r) => r.k === "h" && r.s === t.s)) }].filter((g) => g.items.length);
+    }
     if (!index) return [];
     return [
-      { title: "Heroes", items: rank(index.heroes, q, 5) },
-      { title: "Films", items: rank(index.films, q, 6) },
-      { title: "Directors", items: rank(index.directors, q, 4) },
+      { title: "Heroes", items: pick(index.heroes, q, 5) },
+      { title: "Directors", items: pick(index.directors, q, 4) },
+      { title: "Films", items: pick(index.films, q, 6) },
     ].filter((g) => g.items.length);
   }, [q, index, recent]);
   const flat = groups.flatMap((g) => g.items as Hit[]);
-  const safeActive = Math.min(active, Math.max(0, flat.length - 1));
+  const safe = Math.min(active, Math.max(0, flat.length - 1));
 
   useEffect(() => {
-    list.current?.querySelector(`[data-i="${safeActive}"]`)?.scrollIntoView({ block: "nearest" });
-  }, [safeActive]);
+    list.current?.querySelector(`[data-i="${safe}"]`)?.scrollIntoView({ block: "nearest" });
+  }, [safe]);
 
   const go = (h: Hit) => {
     pushRecent(h);
+    restore.current = null;
     onClose();
     router.push(href(h));
   };
 
   let i = -1;
   return createPortal(
-    <div className="fixed inset-0 z-[100] flex items-start justify-center px-3 pt-[12vh]" role="presentation" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="fade-in absolute inset-0 bg-[rgb(20_16_14/0.38)] backdrop-blur-[2px]" aria-hidden />
-      <div role="dialog" aria-modal="true" aria-label="Search" className="pop-in relative w-full max-w-[600px] overflow-hidden rounded-2xl border border-rule bg-surface shadow-[var(--shadow-pop)]">
-        <div className="flex items-center gap-3 border-b border-rule px-4">
-          <svg aria-hidden viewBox="0 0 20 20" className="h-[18px] w-[18px] shrink-0 text-muted" fill="none" stroke="currentColor" strokeWidth="1.8">
+    <div
+      className={`pal${out ? " out" : ""}`}
+      onKeyDown={(e) => {
+        if (e.key !== "Tab" || !box.current) return;
+        const els = [...box.current.querySelectorAll<HTMLElement>("input, button")].filter((el) => el.offsetParent !== null);
+        const first = els[0];
+        const last = els[els.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }}
+    >
+      <div className="pal-back" onClick={close} aria-hidden />
+      <div ref={box} className="pal-box" role="dialog" aria-modal="true" aria-label="Search">
+        <div className="pal-in">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
             <circle cx="9" cy="9" r="6" />
             <path d="m14 14 4 4" strokeLinecap="round" />
           </svg>
           <input
             ref={input}
+            type="search"
+            enterKeyHint="go"
+            spellCheck={false}
+            autoCapitalize="off"
+            autoComplete="off"
+            placeholder="Search heroes, directors, films…"
             value={q}
             onChange={(e) => {
               setQ(e.target.value);
               setActive(0);
+              if (list.current) list.current.scrollTop = 0;
             }}
             onKeyDown={(e) => {
-              if (e.key === "ArrowDown") {
+              if (e.key === "ArrowDown" || e.key === "ArrowUp") {
                 e.preventDefault();
-                setActive((a) => Math.min(flat.length - 1, a + 1));
-              } else if (e.key === "ArrowUp") {
+                if (flat.length) setActive((a) => (Math.min(a, flat.length - 1) + (e.key === "ArrowDown" ? 1 : flat.length - 1)) % flat.length);
+              } else if (e.key === "Enter" && flat[safe]) {
                 e.preventDefault();
-                setActive((a) => Math.max(0, a - 1));
-              } else if (e.key === "Enter" && flat[safeActive]) {
+                go(flat[safe]);
+              } else if (e.key === "Escape") {
                 e.preventDefault();
-                go(flat[safeActive]);
-              } else if (e.key === "Escape") onClose();
+                close();
+              }
             }}
             role="combobox"
             aria-expanded
             aria-controls={`${id}-list`}
-            aria-activedescendant={flat.length ? `${id}-${safeActive}` : undefined}
-            placeholder="Search heroes, films, directors…"
-            className="h-14 w-full bg-transparent text-[16px] text-ink outline-none placeholder:text-muted"
+            aria-activedescendant={flat.length ? `${id}-${safe}` : undefined}
+            aria-label="Search heroes, directors and films"
           />
-          <kbd className="hidden rounded border border-rule px-1.5 py-0.5 text-[11px] text-muted sm:block">Esc</kbd>
+          <kbd className="kbd">Esc</kbd>
+          <button className="pal-x" type="button" onClick={close}>
+            Cancel
+          </button>
         </div>
-        <div ref={list} id={`${id}-list`} role="listbox" className="max-h-[60vh] overflow-y-auto overscroll-contain p-2">
-          {q.trim() && index && !flat.length && <p className="px-3 py-8 text-center text-[14px] text-muted">Nothing called “{q}”. Try a hero, a film or a director.</p>}
-          {!index && q.trim() && <p className="px-3 py-8 text-center text-[14px] text-muted">Loading…</p>}
+        <div ref={list} className="pal-list" id={`${id}-list`} role="listbox" aria-label="Results">
+          {q.trim() && index && !flat.length ? <p className="empty">No hero, director or film called &ldquo;{q}&rdquo;. Check the spelling?</p> : null}
+          {!index && !failed && q.trim() ? <p className="empty">Loading…</p> : null}
+          {failed ? <p className="empty">Search could not load. Check your connection and try again.</p> : null}
           {groups.map((g) => (
-            <div key={g.title} className="mb-1">
-              <p className="label px-3 pb-1 pt-2">{g.title}</p>
+            <div key={g.title} role="group" aria-label={g.title}>
+              <div className="grp" aria-hidden>
+                {g.title}
+              </div>
               {(g.items as Hit[]).map((h) => {
                 i++;
                 const me = i;
-                const on = me === safeActive;
+                const on = me === safe;
                 return (
-                  <button
-                    key={`${h.k}-${h.s}`}
-                    id={`${id}-${me}`}
-                    data-i={me}
-                    role="option"
-                    aria-selected={on}
-                    type="button"
-                    onMouseMove={() => setActive(me)}
-                    onClick={() => go(h)}
-                    className={`flex w-full items-center gap-3 rounded-[10px] px-3 py-2 text-left text-[14px] transition-colors duration-100 ${on ? "bg-surface-2" : ""}`}
-                  >
-                    {h.k === "h" && (
-                      <span className="grid h-7 w-7 shrink-0 place-items-center overflow-hidden rounded-full bg-surface-2 ring-1 ring-rule">
-                        {h.i ? <img src={h.i} alt="" width={28} height={28} className="h-full w-full object-cover object-[50%_18%]" /> : <span className="text-[10px] font-semibold text-ink-2">{h.n.slice(0, 2)}</span>}
+                  <button key={`${h.k}-${h.s}`} id={`${id}-${me}`} data-i={me} type="button" role="option" aria-selected={on} className={on ? "on" : undefined} onMouseMove={() => me !== safe && setActive(me)} onClick={() => go(h)}>
+                    {h.k === "h" ? (
+                      h.i ? (
+                        <img src={h.i} alt="" width={34} height={34} />
+                      ) : (
+                        <span className="mono">{initials(h.n)}</span>
+                      )
+                    ) : h.k === "d" ? (
+                      h.i ? (
+                        <img className="dimg" src={h.i} alt="" width={34} height={34} />
+                      ) : (
+                        <span className="mono sq">{initials(h.n)}</span>
+                      )
+                    ) : (
+                      <span className="ficon">
+                        <Ticket o={h.o} />
                       </span>
                     )}
-                    {h.k === "f" && (
-                      <span className="grid h-7 w-7 shrink-0 place-items-center">
-                        <MiniMarkClient o={h.o} />
-                      </span>
-                    )}
-                    {h.k === "d" && <span className="grid h-7 w-7 shrink-0 place-items-center rounded-[5px] bg-surface-2 text-[10px] font-semibold text-ink-2 ring-1 ring-rule">{h.n.replace(/\./g, " ").split(/\s+/).filter(Boolean).slice(-2).map((w) => w[0]).join("")}</span>}
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate font-medium text-ink">{h.n}</span>
-                      <span className="block truncate text-[12px] text-muted">
-                        {h.k === "h" && (h.r ? `#${h.r} · Tolly Index ${h.x?.toFixed(1)}` : `${h.f} films as lead`)}
-                        {h.k === "f" && `${h.y}${h.h ? ` · ${h.h}` : ""}`}
-                        {h.k === "d" && `${h.c} films${h.r !== null ? ` · ${Math.round(h.r * 100)}% hits` : ""}`}
-                      </span>
-                    </span>
-                    <span className={`text-[12px] text-muted transition-opacity ${on ? "opacity-100" : "opacity-0"}`} aria-hidden>
-                      ↵
+                    <span>
+                      <b>{h.n}</b>
+                      <small>{sub(h)}</small>
                     </span>
                   </button>
                 );
@@ -230,16 +287,13 @@ function Palette({ q, setQ, onClose }: { q: string; setQ: (s: string) => void; o
             </div>
           ))}
         </div>
-        <div className="flex items-center gap-4 border-t border-rule px-4 py-2 text-[11.5px] text-muted">
-          <span><kbd className="font-sans">↑↓</kbd> move</span>
-          <span><kbd className="font-sans">↵</kbd> open</span>
-          <span className="ml-auto hidden sm:inline">Press <kbd className="rounded border border-rule px-1">/</kbd> anywhere to search</span>
+        <div className="pal-foot" aria-hidden>
+          <span>↑ ↓ to move</span>
+          <span>↵ to open</span>
+          <span>⌘K or / anywhere</span>
         </div>
       </div>
     </div>,
     document.body,
   );
 }
-
-/** Warm the index (e.g. on hover of the search button). */
-export const prefetchSearch = () => void loadIndex().catch(() => {});

@@ -1,0 +1,86 @@
+"use client";
+
+/* eslint-disable @next/next/no-img-element -- small local portraits */
+import Link from "next/link";
+import { useEffect, useRef } from "react";
+import { KbdK } from "@/components/search/kbd-k";
+import { prefetchSearch, usePalette } from "@/components/search/command-palette";
+import { EASE, motionOK, tweenText } from "@/components/home2/util";
+import type { HHero } from "@/lib/home/types";
+
+const SearchIcon = ({ size = 18 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
+    <circle cx="9" cy="9" r="6" />
+    <path d="m14 14 4 4" strokeLinecap="round" />
+  </svg>
+);
+
+/** The opening card: the question, how we answer it, search, and the top three on a podium that counts up once. */
+export function Banner({ top, heroes, films }: { top: HHero[]; heroes: number; films: number }) {
+  const { open } = usePalette();
+  const pod = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = pod.current;
+    if (!el || !motionOK() || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(
+      (ents) => {
+        if (!ents.some((x) => x.isIntersecting)) return;
+        io.disconnect();
+        el.querySelectorAll<HTMLElement>(".pod").forEach((p, i) => {
+          const st = p.querySelector<HTMLElement>("strong")!;
+          const d = [140, 0, 260][i];
+          const to = st.textContent ?? "";
+          st.textContent = (parseFloat(to) - 25).toFixed(1);
+          setTimeout(() => tweenText(st, to, st.textContent, 1100), d);
+          p.querySelector(".blk")?.animate([{ transform: "scaleY(.2)", opacity: 0.4 }, { transform: "none", opacity: 1 }], { duration: 620, delay: d, easing: EASE, fill: "backwards" });
+        });
+      },
+      { threshold: 0.4 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const [p1, p2, p3] = top;
+  const podium = (h: HHero, c: string, size: number) => (
+    <Link className={`pod ${c}`} href={`/hero/${h.s}`} aria-label={`No. ${c.slice(1)}: ${h.n}, Tolly Index ${h.idx.toFixed(1)}`}>
+      <img src={h.img ?? ""} alt="" width={size} height={size} style={{ width: size, height: size }} />
+      <b>{h.n}</b>
+      <strong>{h.idx.toFixed(1)}</strong>
+      <span className="blk">{c.slice(1)}</span>
+    </Link>
+  );
+  return (
+    <section className="banner" aria-labelledby="ix-h">
+      <div className="b-text">
+        <span className="kicker">Telugu cinema · since 2000</span>
+        <h1 id="ix-h" className="disp">
+          Who is Tollywood&rsquo;s <em>biggest hero?</em>
+        </h1>
+        <p>
+          Every fan has an answer. Ours comes from {films.toLocaleString("en-IN")} films since 2000: how audiences took them, what they collected, how many fans follow the hero and how his last few releases went. {heroes} heroes,
+          one number each.
+        </p>
+        <button className="bsearch" type="button" onClick={() => open()} onMouseEnter={prefetchSearch} onFocus={prefetchSearch}>
+          <SearchIcon />
+          <span className="t-l">Find your hero, a director or a film…</span>
+          <span className="t-s">Find a hero, director or film</span>
+          <KbdK />
+        </button>
+        <div className="b-cta">
+          <a className="btn1" href="#index">
+            <span className="t-l">See the full ranking →</span>
+            <span className="t-s">Full ranking →</span>
+          </a>
+          <a className="btn2" href="#duel">
+            Compare heroes
+          </a>
+        </div>
+      </div>
+      <div className="podium" ref={pod} aria-label="Top three heroes">
+        {podium(p2, "p2", 84)}
+        {podium(p1, "p1", 104)}
+        {podium(p3, "p3", 84)}
+      </div>
+    </section>
+  );
+}

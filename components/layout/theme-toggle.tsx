@@ -1,7 +1,6 @@
 "use client";
 
-import { useRef, useSyncExternalStore } from "react";
-import { useHoverKey, useSlidingIndicator } from "@/components/ui/use-sliding-indicator";
+import { useLayoutEffect, useRef, useSyncExternalStore } from "react";
 
 type Theme = "system" | "light" | "dark";
 const KEY = "ta-theme";
@@ -24,12 +23,13 @@ function write(t: Theme) {
   listeners.forEach((l) => l());
 }
 
-const OPTIONS: { value: Theme; label: string; icon: React.ReactNode }[] = [
-  { value: "system", label: "Match system", icon: <path d="M3 4h14v9H3zM7 16h6" /> },
-  { value: "light", label: "Light", icon: <><circle cx="10" cy="10" r="3.5" /><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4" /></> },
-  { value: "dark", label: "Dark", icon: <path d="M15.5 12.5A6.5 6.5 0 0 1 7.5 4.5a6.5 6.5 0 1 0 8 8Z" /> },
+const OPTIONS: { value: Theme; label: string }[] = [
+  { value: "light", label: "Light" },
+  { value: "dark", label: "Dark" },
+  { value: "system", label: "System" },
 ];
 
+/** Light / Dark / System. System follows the device; a choice is remembered on this device. */
 export function ThemeToggle() {
   const theme = useSyncExternalStore(
     (l) => {
@@ -40,28 +40,37 @@ export function ThemeToggle() {
     () => "system" as Theme,
   );
   const box = useRef<HTMLDivElement>(null);
-  const { hover, bind } = useHoverKey();
-  const pill = useSlidingIndicator<HTMLDivElement, HTMLSpanElement>(box, theme);
-  const ghost = useSlidingIndicator<HTMLDivElement, HTMLSpanElement>(box, hover && hover !== theme ? hover : null);
+  const pill = useRef<HTMLSpanElement>(null);
+  const placed = useRef(false);
+  useLayoutEffect(() => {
+    const b = box.current?.querySelector<HTMLButtonElement>(`button[data-k="${theme}"]`);
+    const p = pill.current;
+    if (!b || !p || !b.offsetWidth) return;
+    p.classList.toggle("go", placed.current && !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    p.style.transform = `translate(${b.offsetLeft}px, ${b.offsetTop}px)`;
+    p.style.width = `${b.offsetWidth}px`;
+    p.style.height = `${b.offsetHeight}px`;
+    placed.current = true;
+  }, [theme]);
   return (
-    <div ref={box} role="radiogroup" aria-label="Colour theme" {...bind} className="relative inline-flex rounded-full bg-surface-2 p-[3px]">
-      <span ref={ghost} aria-hidden className="slide-ind rounded-full bg-surface/50" />
-      <span ref={pill} aria-hidden className="slide-ind rounded-full bg-surface shadow-[0_0_0_1px_var(--rule)]" />
+    <div
+      ref={box}
+      className="tt"
+      role="radiogroup"
+      aria-label="Colour theme"
+      onKeyDown={(e) => {
+        if (!/^Arrow(Left|Right)$/.test(e.key)) return;
+        e.preventDefault();
+        const i = OPTIONS.findIndex((o) => o.value === theme);
+        const n = OPTIONS[(i + (e.key === "ArrowRight" ? 1 : OPTIONS.length - 1)) % OPTIONS.length].value;
+        write(n);
+        box.current?.querySelector<HTMLButtonElement>(`button[data-k="${n}"]`)?.focus();
+      }}
+    >
+      <span ref={pill} className="pill" aria-hidden />
       {OPTIONS.map((o) => (
-        <button
-          key={o.value}
-          type="button"
-          role="radio"
-          aria-checked={theme === o.value}
-          aria-label={o.label}
-          title={o.label}
-          data-ind={o.value}
-          onClick={() => write(o.value)}
-          className={`relative z-[1] grid h-8 w-8 place-items-center rounded-full transition-colors ${theme === o.value ? "text-ink" : "text-muted hover:text-ink"}`}
-        >
-          <svg aria-hidden viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-            {o.icon}
-          </svg>
+        <button key={o.value} type="button" role="radio" data-k={o.value} aria-checked={theme === o.value} tabIndex={theme === o.value ? 0 : -1} onClick={() => write(o.value)}>
+          {o.label}
         </button>
       ))}
     </div>

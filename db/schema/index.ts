@@ -9,6 +9,7 @@ import {
   numeric,
   pgEnum,
   pgTable,
+  primaryKey,
   real,
   text,
   timestamp,
@@ -468,4 +469,19 @@ export const userRankings = pgTable(
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [index("user_rankings_first_idx").on(t.firstSlug)],
+);
+
+/** Audience poll on the home page's Friday card: one prediction and one rating per device and film. */
+export const filmPolls = pgTable(
+  "film_polls",
+  {
+    filmSlug: text("film_slug").notNull(),
+    deviceId: text("device_id").notNull(),
+    /** "predict" (before release: blockbuster | hit | average | flop) or "rate" (after release: 1–5). */
+    kind: text("kind").notNull(),
+    value: text("value").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.filmSlug, t.deviceId, t.kind] }), index("film_polls_film_idx").on(t.filmSlug, t.kind)],
 );

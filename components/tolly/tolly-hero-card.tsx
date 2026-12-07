@@ -17,7 +17,7 @@ export function TollyHeroCard({ hero, rankedCount, meta, provisional = false }: 
           </h2>
           <p className="mt-0.5 max-w-2xl text-[13px] text-ink-2">His films, box office, form, fame and career in one score out of 100.</p>
         </div>
-        <Link href="/tolly-index" className="text-[13px] font-medium text-wine hover:underline">
+        <Link href="/heroes" className="text-[13px] font-medium text-wine hover:underline">
           Full ranking →
         </Link>
       </div>

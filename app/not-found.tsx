@@ -12,7 +12,7 @@ export default function NotFound() {
       </div>
       <div className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-[14px] font-medium">
         <Link href="/" className="link">Home</Link>
-        <Link href="/tolly-index" className="link">The Tolly Index</Link>
+        <Link href="/directors" className="link">Directors</Link>
         <Link href="/heroes" className="link">All heroes</Link>
         <Link href="/releases" className="link">Releases by year</Link>
       </div>

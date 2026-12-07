@@ -1,0 +1,89 @@
+"use client";
+
+import { useCallback, useEffect, useLayoutEffect, useRef, type KeyboardEvent } from "react";
+import { motionOK } from "@/components/home2/util";
+
+/**
+ * A segmented control with one pill that glides (transform) to the picked button, also between rows when the
+ * buttons wrap. `radio` gives arrow-key radiogroup semantics; otherwise toggle buttons with aria-pressed.
+ */
+export function Seg<K extends string>({
+  options,
+  value,
+  onChange,
+  radio = false,
+  label,
+  className = "",
+  id,
+}: {
+  options: readonly { k: K; label: string }[];
+  value: K;
+  onChange: (k: K) => void;
+  radio?: boolean;
+  label: string;
+  className?: string;
+  id?: string;
+}) {
+  const box = useRef<HTMLDivElement>(null);
+  const pill = useRef<HTMLSpanElement>(null);
+  const placed = useRef(false);
+
+  const place = useCallback(
+    (go: boolean) => {
+      const b = box.current?.querySelector<HTMLButtonElement>(`button[data-k="${value}"]`);
+      const p = pill.current;
+      if (!b || !p || !b.offsetWidth) return;
+      p.classList.toggle("go", go && motionOK());
+      p.style.transform = `translate(${b.offsetLeft}px, ${b.offsetTop}px)`;
+      p.style.width = `${b.offsetWidth}px`;
+      p.style.height = `${b.offsetHeight}px`;
+    },
+    [value],
+  );
+
+  useLayoutEffect(() => {
+    place(placed.current);
+    placed.current = true;
+  }, [place]);
+
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => place(false));
+    ro.observe(el);
+    document.fonts?.ready.then(() => place(false));
+    return () => ro.disconnect();
+  }, [place]);
+
+  const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (!/^Arrow(Left|Right|Up|Down)$/.test(e.key)) return;
+    e.preventDefault();
+    const i = options.findIndex((o) => o.k === value);
+    const n = options[(i + (/Right|Down/.test(e.key) ? 1 : options.length - 1)) % options.length];
+    onChange(n.k);
+    box.current?.querySelector<HTMLButtonElement>(`button[data-k="${n.k}"]`)?.focus();
+  };
+
+  return (
+    <div ref={box} id={id} className={`seg ${className}`} role={radio ? "radiogroup" : "group"} aria-label={label} onKeyDown={onKey}>
+      <span ref={pill} className="pill" aria-hidden />
+      {options.map((o) => {
+        const on = o.k === value;
+        return (
+          <button
+            key={o.k}
+            type="button"
+            data-k={o.k}
+            role={radio ? "radio" : undefined}
+            aria-checked={radio ? on : undefined}
+            aria-pressed={radio ? undefined : on}
+            tabIndex={radio ? (on ? 0 : -1) : undefined}
+            onClick={() => !on && onChange(o.k)}
+          >
+            {o.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+}

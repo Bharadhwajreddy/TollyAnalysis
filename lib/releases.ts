@@ -61,3 +61,18 @@ export function releasesOf(year: number): { released: Release[]; upcoming: Relea
   const order = (a: Release, b: Release) => (b.date ?? `${b.year}-00`).localeCompare(a.date ?? `${a.year}-00`) || a.title.localeCompare(b.title);
   return { released: list.filter(isReleased).sort(order), upcoming: list.filter((r) => !isReleased(r)).sort((a, b) => -order(a, b)) };
 }
+
+/** Dated releases from `daysBefore` days before the data date on, oldest first (the home page's Friday weeks). */
+export function upcomingReleases(daysBefore: number): (Release & { date: string })[] {
+  const from = new Date(`${releasesAsOf}T00:00:00Z`);
+  from.setUTCDate(from.getUTCDate() - daysBefore);
+  const start = from.toISOString().slice(0, 10);
+  return films
+    .filter((r): r is Release & { date: string } => !!r.date && r.date >= start)
+    .sort((a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title));
+}
+
+/** Every release keyed by its slug (title and year), for the audience poll. */
+export function releaseDates(): Map<string, string | null> {
+  return new Map(films.map((r) => [`${r.title}|${r.year}`, r.date]));
+}

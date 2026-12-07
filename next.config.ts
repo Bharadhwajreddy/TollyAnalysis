@@ -11,12 +11,13 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  // One headline score: the Star Score and Rankings pages live on as views of the Index explorer; Trends is part of Years.
+  // One ranking: the Tolly Index, Star Score and Rankings pages all live on the Heroes page; Trends is part of Releases.
   // Not permanent while the site is in beta.
   async redirects() {
     return [
-      { source: "/star-score", destination: "/tolly-index?view=boxoffice", permanent: false },
-      { source: "/rankings", destination: "/tolly-index?view=table", permanent: false },
+      { source: "/star-score", destination: "/heroes", permanent: false },
+      { source: "/rankings", destination: "/heroes", permanent: false },
+      { source: "/tolly-index", destination: "/heroes", permanent: false },
       { source: "/trends", destination: "/releases", permanent: false },
     ];
   },

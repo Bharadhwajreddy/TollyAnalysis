@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { HeroAvatar } from "@/components/hero/hero-avatar";
 import { INITIAL_ROSTER } from "@/lib/constants/roster";
 import { HERO_PHOTOS } from "@/lib/constants/photos";
+import { DIRECTOR_PHOTOS as DP } from "@/lib/director-photos";
+
+const DIRECTOR_PHOTOS = Object.entries(DP);
 
 export const metadata: Metadata = { title: "Photo credits" };
 
@@ -39,6 +42,25 @@ export default function PhotoCreditsPage() {
           No freely licensed portrait found yet (initials shown instead): {without.map((h) => h.name).join(", ")}.
         </p>
       )}
+      <h2 id="directors" className="mt-10 font-serif text-2xl font-bold text-ink">Directors</h2>
+      <p className="mt-1.5 max-w-3xl text-[15px] text-ink-2">Director portraits, also from Wikimedia Commons under free licences. Directors without a free photo are shown with initials.</p>
+      <ul className="mt-5 grid gap-2 sm:grid-cols-2">
+        {DIRECTOR_PHOTOS.map(([slug, c]) => (
+          <li key={slug} className="card flex items-center gap-3 p-3 text-[13px]">
+            {/* eslint-disable-next-line @next/next/no-img-element -- small local portrait */}
+            <img src={c.file} alt="" width={44} height={44} loading="lazy" className="h-11 w-11 shrink-0 rounded-[10px] object-cover object-[50%_18%]" />
+            <div className="min-w-0">
+              <p className="font-semibold text-ink">{c.name}</p>
+              <p className="truncate text-ink-2">
+                {c.author} · {c.license}
+              </p>
+              <a href={c.page} target="_blank" rel="noopener noreferrer nofollow" className="text-wine underline">
+                Wikimedia Commons file
+              </a>
+            </div>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
