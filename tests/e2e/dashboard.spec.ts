@@ -115,11 +115,18 @@ test.describe("Tolly Index", () => {
     await expect(page.locator("main")).not.toContainText(/IMDb|votes/);
   });
 
-  test("film page: the result, the score and where it sits", async ({ page }) => {
+  test("film page: the result, the money, the score, the team and the audience poll", async ({ page }) => {
     await page.goto("/film/baahubali-2-the-conclusion-2017");
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Baahubali 2: The Conclusion");
     await expect(page.getByRole("link", { name: "Prabhas" }).first()).toHaveAttribute("href", "/hero/prabhas");
-    await expect(page.locator("#sits")).toBeVisible();
+    await expect(page.locator("main")).toContainText("Blockbuster");
+    await expect(page.locator("main")).toContainText("Staying power");
+    // The hero and director as they came in, and their record together.
+    const team = page.locator("#team");
+    await expect(team).toContainText("The director");
+    await expect(team).toContainText(/Prabhas and S\. S\. Rajamouli have made 3 films together/);
+    // Released: the poll asks for stars.
+    await expect(page.getByRole("group", { name: /Rate Baahubali 2/ })).toBeVisible();
     await expect(page.locator("main")).not.toContainText(/IMDb|votes/);
   });
   test("careers and contact pages are linked from the footer", async ({ page }) => {
@@ -282,24 +289,30 @@ test.describe("Home page", () => {
     await page.keyboard.press("ArrowRight");
     await expect(page.getByRole("tooltip")).toBeVisible();
   });
-  test("directors: a ledger ranked by hit rate, a pairings matrix, and a page per director", async ({ page }) => {
+  test("directors: a scorecard ranked by hit rate, a pairings matrix, and a page per director", async ({ page }) => {
     await page.goto("/directors");
-    const ledger = page.locator("#ledger");
+    const ledger = page.locator("#ranked");
     await expect(ledger.getByRole("link", { name: /S\. S\. Rajamouli/ }).first()).toBeVisible();
     // Pairings: E. V. V. Satyanarayana × Allari Naresh reads "8 films, 6 hits".
     const cell = page.getByRole("gridcell").getByRole("button", { name: /E\. V\. V\. Satyanarayana × Allari Naresh: 8 films, 6 hits/ });
     await cell.hover();
-    await expect(page.getByRole("tooltip")).toContainText("8 films, 6 hits");
+    // The shared tooltip (aria-hidden: the cell's own label carries the same words).
+    await expect(page.locator("#tip")).toContainText("8 films, 6 hits");
+    // The card under the matrix lists their films.
+    await expect(page.locator(".pm-pick")).toContainText("Kithakithalu");
+    await expect(page.locator("#rising")).toContainText("Up and coming");
     await ledger.getByRole("link", { name: /S\. S\. Rajamouli/ }).first().click();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("S. S. Rajamouli");
     await expect(page).toHaveTitle(/S\. S\. Rajamouli — 12 of 12 hits/);
-    await expect(page.getByRole("img", { name: /S\. S\. Rajamouli: 12 films on a timeline/ })).toBeVisible();
+    await expect(page.getByRole("list", { name: /S\. S\. Rajamouli: 12 films, film by film/ })).toBeVisible();
+    await expect(page.locator("#heroes")).toContainText("Jr NTR");
     await expect(page.getByRole("link", { name: "Jr NTR" }).first()).toHaveAttribute("href", "/hero/jr-ntr");
   });
 
-  test("years: releases per year, a week strip and each year's film list", async ({ page }) => {
+  test("releases: this week, releases per year, a year picker, a type filter and each year's film list", async ({ page }) => {
     await page.goto("/releases");
-    await expect(page.getByRole("img", { name: /Telugu releases per year, 2000 to/ })).toBeVisible();
+    await expect(page.getByRole("figure", { name: /Telugu releases per year, 2000 to/ })).toBeVisible();
+    await expect(page.getByTestId("release-check")).toContainText("Since 2000");
     expect(await page.getByTestId("release-list").locator("li").count()).toBeGreaterThan(30);
     await page.goto("/releases?year=2020#list");
     await expect(page.getByRole("heading", { name: "2020", exact: true })).toBeVisible();
@@ -315,13 +328,13 @@ test.describe("Home page", () => {
   test("search finds heroes, films and directors from anywhere", async ({ page }) => {
     await page.goto("/releases");
     await page.keyboard.press("/");
-    const box = page.getByRole("combobox");
+    const box = page.getByRole("combobox", { name: /Search heroes/ });
     await box.fill("prab");
     await expect(page.getByRole("option", { name: /Prabhas/ }).first()).toBeVisible();
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL(/\/hero\/prabhas$/);
     await page.getByRole("button", { name: "Search heroes, films and directors" }).click();
-    await page.getByRole("combobox").fill("baahu");
+    await page.getByRole("combobox", { name: /Search heroes/ }).fill("baahu");
     await expect(page.getByRole("option").first()).toContainText("Baahubali");
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL(/\/film\/baahubali/);

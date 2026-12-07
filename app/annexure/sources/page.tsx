@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHead } from "@/components/scorecard/page-head";
 import { DATA_SOURCES, IMDB_ATTRIBUTION, TMDB_NOTICE } from "@/lib/legal/data-licences";
 import { getSources } from "@/lib/repositories";
 
@@ -19,13 +20,10 @@ export default async function SourcesPage() {
   const sources = await getSources();
   return (
     <div>
-      <h1 className="font-serif text-3xl font-bold text-ink">5. Data credits</h1>
-      <p className="mt-1.5 max-w-3xl text-[15px] text-ink-2">
-        Every source feeding the benchmarks, how it may be used, and how many claims currently rely on it.
-      </p>
-      <div className="card scroll-x mt-5">
-        <table className="w-full min-w-[720px] text-[13px]">
-          <thead className="bg-surface-2 text-left text-[11px] uppercase tracking-wide text-ink-2">
+      <PageHead lite kicker="Annexure · section 5" title={<>Data credits</>} sub={<>Every source feeding the benchmarks, how it may be used, and how many claims currently rely on it.</>} />
+      <div className="card tblwrap wide" style={{ marginTop: 14 }}>
+        <table className="sc plain">
+          <thead>
             <tr>
               <th scope="col" className="px-3 py-2 font-semibold">Source</th>
               <th scope="col" className="px-3 py-2 font-semibold">Type</th>
@@ -56,14 +54,14 @@ export default async function SourcesPage() {
         </table>
       </div>
 
-      <h2 className="mt-8 text-lg font-semibold text-ink">Data licences and what we owe for each</h2>
+      <h2 className="disp anx-h2">Data licences and what we owe for each</h2>
       <p className="mt-1 max-w-3xl text-[13.5px] text-ink-2">
         Where every number on this site comes from, the licence it is used under, and the conditions that come with it. Raw IMDb and TMDB numbers are never
         shown or published: they only feed the Tolly Index.
       </p>
-      <div className="card scroll-x mt-3">
-        <table className="w-full min-w-[720px] text-[13px]">
-          <thead className="bg-surface-2 text-left text-[11px] uppercase tracking-wide text-ink-2">
+      <div className="card tblwrap wide" style={{ marginTop: 14 }}>
+        <table className="sc plain">
+          <thead>
             <tr>
               <th scope="col" className="px-3 py-2 font-semibold">Source</th>
               <th scope="col" className="px-3 py-2 font-semibold">What we use it for</th>

@@ -5,10 +5,10 @@ import { flushSync } from "react-dom";
 import { EASE, motionOK, scrollToEl } from "@/components/home2/util";
 
 /**
- * Show 5 → 10 → all → 5. Growing: the table height animates and the new rows come in staggered.
+ * Show 5 → 10 → all → 5 (or initial → step → all). Growing: the table height animates and the new rows come in staggered.
  * Shrinking: the table folds up towards the button and the page scrolls so the button stays under the finger.
  */
-export function useShowMore(total: number, initial = 5) {
+export function useShowMore(total: number, initial = 5, step = 10) {
   const [n, setN] = useState(initial);
   const wrap = useRef<HTMLDivElement>(null);
   const btn = useRef<HTMLButtonElement>(null);
@@ -28,8 +28,8 @@ export function useShowMore(total: number, initial = 5) {
     );
   }, [n]);
 
-  const next = n >= total ? initial : n === initial ? Math.min(10, total) : total;
-  const label = n >= total ? "Show fewer" : n === initial ? `Show the top ${Math.min(10, total)}` : `Show all ${total}`;
+  const next = n >= total ? initial : n === initial ? Math.min(step, total) : total;
+  const label = n >= total ? "Show fewer" : n === initial ? `Show the top ${Math.min(step, total)}` : `Show all ${total}`;
 
   const toggle = () => {
     const w = wrap.current;

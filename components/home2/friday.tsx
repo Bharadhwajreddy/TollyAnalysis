@@ -22,16 +22,16 @@ function fridayOf(day: string): string {
   return iso(new Date(d.getTime() + (toFri <= 3 ? toFri : toFri - 7) * DAY));
 }
 const fmt = (day: string, o: Intl.DateTimeFormatOptions) => toDate(day).toLocaleDateString("en-GB", { timeZone: "UTC", ...o });
-const dm = (day: string) => fmt(day, { day: "numeric", month: "short" });
-const wdm = (day: string) => fmt(day, { weekday: "short", day: "numeric", month: "short" });
+export const dm = (day: string) => fmt(day, { day: "numeric", month: "short" });
+export const wdm = (day: string) => fmt(day, { weekday: "short", day: "numeric", month: "short" });
 
-interface Week {
+export interface Week {
   fri: string;
   title: string;
   films: FriFilm[];
 }
 
-function weeksFrom(films: FriFilm[], today: string): Week[] {
+export function weeksFrom(films: FriFilm[], today: string): Week[] {
   const now = fridayOf(today);
   const next = iso(new Date(toDate(now).getTime() + 7 * DAY));
   const map = new Map<string, FriFilm[]>();
@@ -55,7 +55,8 @@ const runtime = (m: number) => `${Math.floor(m / 60)}h ${String(m % 60).padStart
 
 type Ctx = { heroes: Record<string, FriHero>; directors: Record<string, FriDirector>; today: string };
 
-function HeroBlock({ h, many }: { h: FriHero; many: boolean }) {
+/** A hero as the Friday card (and a film page) shows him: rank, hit rate, best run and the films he comes in on. */
+export function HeroBlock({ h, many, l5Label = "Comes in on" }: { h: FriHero; many: boolean; l5Label?: string }) {
   return (
     <div className="fc-who">
       <div className="hd">
@@ -83,14 +84,14 @@ function HeroBlock({ h, many }: { h: FriHero; many: boolean }) {
         </div>
       </div>
       <div className="fc-l5">
-        <span>Comes in on</span>
+        <span>{l5Label}</span>
         <Tickets list={h.last5} label={`${h.n}'s last films`} />
       </div>
     </div>
   );
 }
 
-function DirectorBlock({ d }: { d: FriDirector }) {
+export function DirectorBlock({ d, l5Label = "His last films" }: { d: FriDirector; l5Label?: string }) {
   return (
     <div className="fc-who dirc">
       <div className="hd">
@@ -118,7 +119,7 @@ function DirectorBlock({ d }: { d: FriDirector }) {
             </div>
           </div>
           <div className="fc-l5">
-            <span>His last films</span>
+            <span>{l5Label}</span>
             <Tickets list={d.last5} label={`${d.n}'s last films`} />
           </div>
         </>
@@ -153,6 +154,11 @@ function FilmCard({ f, ctx }: { f: FriFilm; ctx: Ctx }) {
           {f.runtime ? <span>{runtime(f.runtime)}</span> : null}
           <span>{fmt(f.d, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</span>
         </div>
+        {f.page ? (
+          <Link className="fc-open" href={`/film/${f.page}`}>
+            Full film analysis →
+          </Link>
+        ) : null}
       </div>
       {heroes.length || dir ? (
         <div className="fc-grid">

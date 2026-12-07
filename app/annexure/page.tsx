@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHead } from "@/components/scorecard/page-head";
 import Link from "next/link";
 import { DemoBadge } from "@/components/ui/badges";
 import { getCoverage, getMeta } from "@/lib/repositories";
@@ -18,10 +19,7 @@ export default async function AnnexurePage() {
   const [meta, cov] = await Promise.all([getMeta(), getCoverage()]);
   return (
     <div>
-      <h1 className="font-serif text-3xl font-bold text-ink">Annexure &amp; Sources</h1>
-      <p className="mt-1.5 max-w-3xl text-[15px] text-ink-2">
-        Everything behind the dashboard: movie-level evidence, formulas, sources, disputes and the correction workflow.
-      </p>
+      <PageHead lite kicker="Annexure" title={<>Annexure &amp; Sources</>} sub={<>Everything behind the dashboard: movie-level evidence, formulas, sources, disputes and the correction workflow.</>} />
       <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-muted">
         {meta.mode === "demo" && <DemoBadge />}
         <span>

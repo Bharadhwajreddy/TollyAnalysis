@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHead } from "@/components/scorecard/page-head";
 import { getChangeLog } from "@/lib/repositories";
 
 export const metadata: Metadata = { title: "Annexure · Change Log" };
@@ -8,10 +9,7 @@ export default async function ChangeLogPage() {
   const log = await getChangeLog();
   return (
     <div>
-      <h1 className="font-serif text-3xl font-bold text-ink">7. Change Log</h1>
-      <p className="mt-1.5 max-w-3xl text-[15px] text-ink-2">
-        Append-only record of editorial decisions, methodology activations and reviewed corrections.
-      </p>
+      <PageHead lite kicker="Annexure · section 7" title={<>Change Log</>} sub={<>Append-only record of editorial decisions, methodology activations and reviewed corrections.</>} />
       <ol className="mt-5 space-y-2">
         {log.map((e) => (
           <li key={e.id} className="card p-3 text-[13px]">

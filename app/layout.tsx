@@ -9,6 +9,7 @@ import { THEME_GUARD } from "@/components/layout/theme-toggle";
 import { TipLayer } from "@/components/layout/tip-layer";
 import { PaletteProvider } from "@/components/search/command-palette";
 import "./globals.css";
+import "./pages2.css";
 
 const sans = Inter({ variable: "--font-body", subsets: ["latin"], display: "swap" });
 const barlow = Barlow_Condensed({ variable: "--font-barlow", subsets: ["latin"], weight: ["500", "600", "700"], display: "swap" });

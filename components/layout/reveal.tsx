@@ -28,7 +28,7 @@ export function Reveal() {
         }),
       { rootMargin: "0px 0px -6% 0px" },
     );
-    document.querySelectorAll(".home .card, .home .banner, .deeper > h2, .site-foot .wrap > div").forEach((el) => io.observe(el));
+    document.querySelectorAll(".home .card, .home .banner, .deeper > h2, .pg .card, .site-foot .wrap > div").forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, [path]);
   return null;
