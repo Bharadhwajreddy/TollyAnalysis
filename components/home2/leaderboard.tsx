@@ -2,7 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element -- small local portraits */
 import Link from "next/link";
-import { Fragment, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
+import { Fragment, ViewTransition, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
 import { MoreButton, useShowMore } from "@/components/home2/show-more";
 import { Seg } from "@/components/home2/seg";
 import { TicketKey, Tickets } from "@/components/home2/tickets";
@@ -31,11 +31,40 @@ export function Face({ h, className = "" }: { h: { n: string; img: string | null
   return h.img ? <img src={h.img} alt="" width={40} height={40} loading="lazy" decoding="async" className={className} /> : <span className={`mono rd ${className}`}>{initials(h.n)}</span>;
 }
 
-export function Leaderboard({ heroes, asOf }: { heroes: HHero[]; asOf: string }) {
+/** Folds a name for search ("N.T.R." finds "NTR"). */
+export const foldName = (s: string) =>
+  s
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "");
+
+export function Leaderboard({
+  heroes,
+  asOf,
+  all = false,
+  query = "",
+  morph = false,
+  title = "The leaderboard",
+  intro = "Sort it your way. Pick Box office, Hit % or Form and the right-hand column switches with it. Tap any hero to see every film he has done.",
+  tools,
+}: {
+  heroes: HHero[];
+  asOf: string;
+  /** Show every hero at once (the heroes page) instead of 5 → 10 → all. */
+  all?: boolean;
+  /** Search filter: rows keep their position in the full ranking. */
+  query?: string;
+  /** Faces carry a view-transition name so they morph into the hero page (only where each hero appears once). */
+  morph?: boolean;
+  title?: string;
+  intro?: string;
+  tools?: ReactNode;
+}) {
   const [sort, setSort] = useState<SortKey>("idx");
   const [open, setOpen] = useState<string | null>(null);
   const [closing, setClosing] = useState<string | null>(null);
-  const { n: shown, wrap, btn, toggle: toggleMore, label: moreLabel, expanded, show } = useShowMore(heroes.length);
+  const { n: shown, wrap, btn, toggle: toggleMore, label: moreLabel, expanded, show } = useShowMore(heroes.length, all ? heroes.length : 5);
   const body = useRef<HTMLTableSectionElement>(null);
   const flip = useRef<Map<string, { top: number; val: string | null }> | null>(null);
 
@@ -69,7 +98,8 @@ export function Leaderboard({ heroes, asOf }: { heroes: HHero[]; asOf: string })
               : a.rank - b.rank,
     );
   }, [heroes, sort]);
-  const list = sorted.slice(0, shown);
+  const q = foldName(query);
+  const list = sorted.map((h, i) => ({ h, pos: i + 1 })).filter((x, i) => (q ? foldName(x.h.n).includes(q) : i < shown));
 
   /* Re-sort with FLIP: rows glide from where they were; the right-hand number counts to its new value. */
   const changeSort = (k: SortKey) => {
@@ -199,13 +229,14 @@ export function Leaderboard({ heroes, asOf }: { heroes: HHero[]; asOf: string })
         <div>
           <span className="kicker">Tolly Index · updated {updated}</span>
           <h2 id="ixt" className="disp">
-            The leaderboard
+            {title}
           </h2>
-          <p>Sort it your way. Pick Box office, Hit % or Form and the right-hand column switches with it. Tap any hero to see every film he has done.</p>
+          <p>{intro}</p>
         </div>
       </div>
       <div className="ix-bar">
         <Seg options={SORTS} value={sort} onChange={changeSort} radio label="Rank by" className="rankby" id="ix-sort" />
+        {tools}
       </div>
       <div className="tblwrap" ref={wrap}>
         <table className="sc" id="ix-table" data-sort={sort}>
@@ -236,16 +267,29 @@ export function Leaderboard({ heroes, asOf }: { heroes: HHero[]; asOf: string })
             </tr>
           </thead>
           <tbody ref={body}>
-            {list.map((h, i) => {
+            {!list.length && (
+              <tr>
+                <td colSpan={10} className="l empty">
+                  No ranked hero matches &ldquo;{query}&rdquo;.
+                </td>
+              </tr>
+            )}
+            {list.map(({ h, pos }) => {
               const parts = h.n.split(" ");
               const lastWord = parts.pop();
               return (
                 <Fragment key={h.s}>
-                  <tr className={`r${i === 0 ? " top1" : ""}`} tabIndex={0} data-s={h.s} aria-expanded={open === h.s} aria-label={`${i + 1}. ${h.n}: show every film`} onClick={(e) => onRow(e, h.s)} onKeyDown={(e) => onKey(e, h.s)}>
-                    <td className="pos">{i + 1}</td>
+                  <tr className={`r${pos === 1 ? " top1" : ""}`} tabIndex={0} data-s={h.s} aria-expanded={open === h.s} aria-label={`${pos}. ${h.n}: show every film`} onClick={(e) => onRow(e, h.s)} onKeyDown={(e) => onKey(e, h.s)}>
+                    <td className="pos">{pos}</td>
                     <td className="l">
                       <div className="who">
-                        <Face h={h} />
+                        {morph ? (
+                          <ViewTransition name={`face-${h.s}`} share="morph" default="none">
+                            <Face h={h} />
+                          </ViewTransition>
+                        ) : (
+                          <Face h={h} />
+                        )}
                         <span>
                           <b>
                             <Link className="nmlink" href={`/hero/${h.s}`}>

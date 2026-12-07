@@ -6,7 +6,7 @@ test.describe("One ranking", () => {
       await page.goto(path);
       await expect(page).toHaveURL(/\/heroes$/);
     }
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Heroes");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("leaderboard");
   });
 
   test("fan ranking stays hidden unless switched on", async ({ request }) => {
@@ -15,53 +15,74 @@ test.describe("One ranking", () => {
 });
 
 test.describe("Other views", () => {
-  test("compare two heroes", async ({ page }) => {
+  test("compare two heroes: parts, every number, careers, add and remove", async ({ page }) => {
     await page.goto("/compare?heroes=nani,prabhas");
     await expect(page.getByRole("heading", { name: "Careers, film by film" })).toBeVisible();
     await expect(page.locator("#numbers table")).toContainText("Prabhas");
-    await page.getByRole("radio", { name: "Years since debut" }).click();
-    await expect(page.locator("#reels svg[role=img]")).toHaveAttribute("aria-label", /years since debut/);
+    await expect(page.getByRole("list", { name: "Nani against Prabhas, part by part" }).getByRole("listitem")).toHaveCount(5);
+    await page.getByRole("radio", { name: "By year" }).click();
+    await expect(page.locator("#reels [role=img]").first()).toHaveAttribute("aria-label", /films by year/);
+    await page.getByRole("button", { name: "Add a hero" }).click();
+    await expect(page).toHaveURL(/heroes=nani,prabhas,[a-z-]+$/);
+    await expect(page.locator("#numbers thead th")).toHaveCount(4);
     await page.getByRole("button", { name: "Remove Nani" }).click();
-    await expect(page).toHaveURL(/heroes=prabhas$/);
+    await expect(page).toHaveURL(/heroes=prabhas,[a-z-]+$/);
+    await expect(page.locator("main")).not.toContainText(/IMDb|weight/i);
   });
 
   test("compare defaults to the index No. 1 and No. 2", async ({ page }) => {
     await page.goto("/compare");
-    await expect(page.getByRole("group", { name: "Heroes being compared" })).toContainText("#1");
-    await expect(page.getByRole("group", { name: "Heroes being compared" })).toContainText("#2");
+    const sides = page.locator(".csides");
+    await expect(sides).toContainText("No. 1 ·");
+    await expect(sides).toContainText("No. 2 ·");
+    await expect(page.getByRole("group", { name: "Heroes being compared" }).locator("select")).toHaveCount(2);
   });
 
-  test("hero page: one score, the career reel, where he stands and every film with its source", async ({ page }) => {
+  test("hero page: the score, the career, what makes his score and every film", async ({ page }) => {
     await page.goto("/hero/prabhas");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Prabhas");
-    await expect(page.locator("main")).not.toContainText("Star Score");
+    await expect(page.locator("main")).not.toContainText(/Star Score|IMDb|Letterboxd/);
     await expect(page.getByRole("img", { name: /Prabhas/ }).first()).toBeVisible();
-    await expect(page.locator("section:has(#standing)")).toContainText("typical");
-    const films = page.locator("section:has(#films)");
+    await expect(page.locator("#standing")).toContainText("Box office");
+    const films = page.locator("#films");
     await expect(films).toContainText("Baahubali 2: The Conclusion");
-    await films.getByRole("button", { name: /Show details for Baahubali 2/ }).first().click();
-    await expect(films).toContainText("Open the film page");
+    await films.getByRole("radio", { name: "Flops" }).click();
+    await expect(films.locator("tbody")).toContainText("Rebel");
+    await expect(films.locator("tbody")).not.toContainText("Baahubali 2");
+    await expect(films.getByRole("link", { name: "Rebel" })).toHaveAttribute("href", /\/film\/rebel-2012/);
+    await expect(page.locator("#directors").getByRole("link", { name: "S. S. Rajamouli" })).toHaveAttribute("href", "/director/s-s-rajamouli");
+    await expect(page.locator("#compare-with a").first()).toHaveAttribute("href", /^\/compare\?heroes=prabhas,/);
   });
-  test("each film's result names its source (Kithakithalu is a hit)", async ({ page }) => {
+  test("each film links to its film page with its result (Kithakithalu is a hit)", async ({ page }) => {
     await page.goto("/hero/allari-naresh");
-    const films = page.locator("section:has(#films)");
-    await films.getByRole("button", { name: "Show details for Kithakithalu" }).first().click();
-    await expect(films).toContainText("Source:");
-    await expect(films.getByRole("link", { name: "Kithakithalu" }).first()).toHaveAttribute("href", /\/film\/kithakithalu-2006/);
+    const row = page.locator("#films tbody tr", { hasText: "Kithakithalu" });
+    await expect(row).toContainText("Hit");
+    await expect(row.getByRole("link", { name: "Kithakithalu" })).toHaveAttribute("href", /\/film\/kithakithalu-2006/);
   });
-  test("all heroes ledger: search, group and light up a director", async ({ page }) => {
+  test("heroes outside the ranking say why, with no rank", async ({ page }) => {
+    await page.goto("/hero/suriya");
+    await expect(page.locator(".hband")).toContainText("Outside the Telugu ranking");
+    await expect(page.locator("main")).not.toContainText(/No\. \d+ of \d+ · Tolly Index/);
+    await page.goto("/hero/sivaji");
+    await expect(page.locator(".hband")).toContainText("Not ranked yet");
+  });
+  test("the full leaderboard: every hero, rank by, search and the groups outside the ranking", async ({ page }) => {
     await page.goto("/heroes");
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Heroes");
-    expect(await page.locator("#heroes a[href^='/hero/']").count()).toBeGreaterThan(80);
-    await page.getByRole("radio", { name: "Family" }).click();
-    await expect(page).toHaveURL(/group=family/);
-    await expect(page.getByRole("heading", { name: /Mega family/ })).toBeVisible();
-    await page.getByPlaceholder("Find a hero").fill("Satyadev");
-    await expect(page.locator("#heroes a[href^='/hero/']")).toHaveCount(1);
-    await page.getByPlaceholder("Find a hero").fill("");
-    await page.getByRole("combobox", { name: /director/ }).fill("Rajamouli");
-    await page.keyboard.press("Enter");
-    await expect(page.getByRole("button", { name: /Showing S\. S\. Rajamouli/ })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("leaderboard");
+    expect(await page.locator("#index #ix-table tbody tr.r").count()).toBeGreaterThan(40);
+    expect(await page.locator("main a[href^='/hero/']").count()).toBeGreaterThan(80);
+    await expect(page.locator("#not-ranked")).toContainText("Sivaji");
+    await expect(page.locator("#outside")).toContainText("Suriya");
+    await page.locator("#index").getByRole("radio", { name: "Hits" }).click();
+    await expect(page.locator("#ix-valh")).toHaveText("Hits");
+    await page.getByPlaceholder("Find a hero").fill("suri");
+    await expect(page.locator("main tr.r")).toHaveCount(1);
+    await expect(page.locator("#outside")).toContainText("Suriya");
+    await expect(page.locator("#index")).toContainText("No ranked hero matches");
+    await expect(page).toHaveURL(/q=suri/);
+    await page.getByRole("button", { name: "Clear the search" }).click();
+    await page.locator("#outside tr.r", { hasText: "Suriya" }).locator("td.score").click();
+    await expect(page.locator("#outside tr.d")).toContainText("Why he has no rank");
   });
 
   test("correction form validates and submits privately", async ({ page }) => {
@@ -93,12 +114,11 @@ test.describe("Responsive layout", () => {
 test.describe("Tolly Index", () => {
   test("hero page shows the index, its rank, the five parts and all 15 numbers, without weights", async ({ page }) => {
     await page.goto("/hero/allari-naresh");
-    await expect(page.locator("main")).toContainText(/#\d+ of \d+/);
-    const standing = page.locator("section:has(#standing)");
-    await expect(standing).toContainText("Audience");
-    await standing.getByText(/All 15 numbers/).click();
-    await expect(standing.locator("table tbody tr")).toHaveCount(5 + 15);
-    await expect(standing).not.toContainText(/\b37%|weight/i);
+    await expect(page.locator(".hband")).toContainText(/No\. \d+ of \d+/);
+    const standing = page.locator("#standing");
+    for (const p of ["Audience", "Box office", "Recent form", "Fame", "Career"]) await expect(standing).toContainText(p);
+    await expect(standing.locator(".pparts > li")).toHaveCount(5);
+    await expect(page.locator("main")).not.toContainText(/\b37%|weight|IMDb/i);
   });
   test("how it works explains the idea without naming data providers", async ({ page }) => {
     await page.goto("/methodology");
@@ -135,7 +155,7 @@ test.describe("Tolly Index", () => {
 
   test("hero page shows age and profile facts", async ({ page }) => {
     await page.goto("/hero/chiranjeevi");
-    const about = page.locator("section:has(#about)");
+    const about = page.locator("#about");
     await expect(about).toContainText(/22 Aug 1955.*age \d+/);
     await expect(about).toContainText("Padma Vibhushan");
   });
@@ -273,14 +293,13 @@ test.describe("Home page", () => {
     });
   }
 
-  test("the career reel names every film on hover or keyboard, and marks the next film", async ({ page }) => {
+  test("the career bars name every film on hover or tap", async ({ page }) => {
     await page.goto("/hero/vishwak-sen");
-    const reel = page.locator("section#reel, section:has(#reel-t)").first();
-    const graph = reel.getByRole("img").first();
-    await graph.scrollIntoViewIfNeeded();
-    await graph.focus();
-    await page.keyboard.press("ArrowRight");
-    await expect(page.getByRole("tooltip")).toBeVisible();
+    const bar = page.locator("#career .inn i").first();
+    await bar.scrollIntoViewIfNeeded();
+    if (test.info().project.name === "mobile") await bar.tap();
+    else await bar.hover();
+    await expect(page.locator("#tip.on")).toBeVisible();
   });
   test("directors: a ledger ranked by hit rate, a pairings matrix, and a page per director", async ({ page }) => {
     await page.goto("/directors");

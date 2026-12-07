@@ -1,36 +1,40 @@
+/* eslint-disable @next/next/no-img-element -- local portraits */
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ViewTransition, type ReactNode } from "react";
-import { FocusProvider } from "@/components/charts/focus";
-import { FilmToken, MiniMark } from "@/components/entity/tokens";
-import { CareerReel, type ReelDirector } from "@/components/hero/career-reel";
-import { FactorTable, type FactorRow } from "@/components/hero/factor-table";
-import { FilmsTable, type HeroFilmRow } from "@/components/hero/films-table";
-import { Ext, HeroAbout, type AboutRow } from "@/components/hero/hero-about";
-import { HeroHeader } from "@/components/hero/hero-header";
-import { Partners, type PartnerDirector, type PartnerHero } from "@/components/hero/partners";
-import { SectionBar } from "@/components/hero/section-bar";
-import { Standing, type StandingPillar } from "@/components/hero/standing";
-import { SectionTitle } from "@/components/layout/page-header";
-import { GROUPS, groupFact, groupValue, kpiFact, type GroupKey } from "@/components/tolly/tolly-parts";
-import { ChartFrame, Source } from "@/components/ui/chart-frame";
-import { HERO_PHOTOS } from "@/lib/constants/photos";
+import { Clamp } from "@/components/hero/clamp";
+import { FilmsCard, type FilmRow } from "@/components/hero/films-card";
+import { Face } from "@/components/home2/leaderboard";
+import { Tickets, TicketKey } from "@/components/home2/tickets";
+import { initials, inr, pct, verdictOf } from "@/components/home2/util";
+import { Grow } from "@/components/scorecard/grow";
+import { Innings } from "@/components/scorecard/innings";
+import { CountUp } from "@/components/ui/count-up";
+import { groupFact, groupValue, kpiFact } from "@/components/tolly/tolly-parts";
+import { HERO_PHOTOS, heroPhoto } from "@/lib/constants/photos";
 import { compactCount, formatDay, heroFacts, latestFollowers, yearsBetween, type FollowerCount } from "@/lib/data/real/hero-facts";
 import { socialHandles } from "@/lib/data/real/load";
 import { REPORTED_INSTAGRAM } from "@/lib/data/real/reported-social";
+import { directorPhoto } from "@/lib/director-photos";
 import { DATA_MODE } from "@/lib/env";
 import { tollyIndexEnabled } from "@/lib/features";
 import { getFilmFacts } from "@/lib/film-facts";
-import { date, inr, plural } from "@/lib/format";
-import { getLedger, isHit, isJudged, longestStreak, toDot, type FilmAtom } from "@/lib/ledger";
-import { getHeroSummaries, nextFilm, spineEnd } from "@/lib/ledger-rows";
-import { OUTCOME_LABEL, VERDICT_LABEL, type Outcome } from "@/lib/ledger-types";
+import { date } from "@/lib/format";
+import { INDUSTRY, groupOf, mark, plainReason, statsOf } from "@/lib/heroes/data";
+import { PARTS } from "@/lib/heroes/types";
+import { getLedger, isHit, isJudged, longestStreak, type FilmAtom } from "@/lib/ledger";
+import { getHeroSummaries, nextFilm } from "@/lib/ledger-rows";
 import { getPerson } from "@/lib/repositories";
 import { HERO_FACTORS } from "@/lib/tolly";
 import { getTollyHero, getTollyRanking, tollyMeta } from "@/lib/tolly/view";
+import type { PartKey } from "@/lib/home/types";
 
 const real = () => DATA_MODE === "real" && tollyIndexEnabled();
+
+export async function generateStaticParams() {
+  return (await getHeroSummaries()).map((s) => ({ slug: s.slug }));
+}
 
 export async function generateMetadata(props: PageProps<"/hero/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
@@ -42,49 +46,30 @@ export async function generateMetadata(props: PageProps<"/hero/[slug]">): Promis
   const first = films[0]?.year;
   return {
     title: { absolute: `${title} · Tollywood Analysis` },
-    description: `${p.displayName}: all ${films.length} films as lead${first ? ` since ${first}` : ""} on one timeline, with results, reported grosses and where he stands among Telugu heroes.`,
+    description: `${p.displayName}: all ${films.length} films as lead${first ? ` since ${first}` : ""}, film by film, with results, reported grosses and where he stands among Telugu heroes.`,
   };
 }
 
-/** Plain-language names for the five pillars and the 15 numbers (labels only: the weights stay private). */
-const PILLAR_COPY: Record<GroupKey, { label: string; question: string }> = {
-  audience: { label: "Audience", question: "How much people love his films, and keep coming back to them" },
-  boxoffice: { label: "Box office", question: "How often his films hit, and how big" },
-  recent: { label: "Recent form", question: "How his latest films have done" },
-  fame: { label: "Fame", question: "How many people follow him" },
-  career: { label: "Career", question: "How long, steady and busy his career is" },
-};
-const FACTOR_LABEL: Record<string, string> = {
-  audience: "Audience score of his films",
-  success: "Hit rate",
-  hits: "Hit films",
-  blockbusters: "Blockbusters",
-  bigFilms: "₹100-crore films",
-  totalGross: "Total box office",
-  topGross: "Biggest film",
-  avgGross: "Box office per film",
-  recent: "Hit rate, latest films",
-  fame: "Followers",
-  consistency: "Consistency",
-  films: "Films as lead",
-  years: "Years active",
-  peak: "Busiest year",
-  gap: "Release pace",
+const QUESTION: Record<PartKey, string> = {
+  audience: "Do people love his films, and keep coming back to them?",
+  boxoffice: "How often do his films hit, and how big?",
+  recent: "How have his latest films done?",
+  fame: "How many fans follow him?",
+  career: "How long, steady and busy is his career?",
 };
 
-const INDUSTRY: Record<string, string> = { tamil: "Tamil", malayalam: "Malayalam", kannada: "Kannada", hindi: "Hindi" };
-
-const median = (xs: number[]) => {
-  if (!xs.length) return null;
-  const v = [...xs].sort((a, b) => a - b);
-  const m = Math.floor(v.length / 2);
-  return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2;
+const ord = (n: number) => {
+  const s = ["th", "st", "nd", "rd"];
+  const v = n % 100;
+  return `${n}${s[(v - 20) % 10] ?? s[v] ?? s[0]}`;
 };
+const times = (n: number) => (n === 1 ? "once" : n === 2 ? "twice" : `${n} times`);
 
-function resultLabel(f: FilmAtom): string {
-  if (f.outcome === "unknown") return "Not reported";
-  if (f.outcome === "recent") return "Too recent";
-  return f.verdict ? (VERDICT_LABEL[f.verdict] ?? OUTCOME_LABEL[f.outcome]) : OUTCOME_LABEL[f.outcome];
+interface Partner {
+  key: string;
+  slug: string | null;
+  name: string;
+  films: FilmAtom[];
 }
 
 export default async function HeroPage(props: PageProps<"/hero/[slug]">) {
@@ -96,311 +81,424 @@ export default async function HeroPage(props: PageProps<"/hero/[slug]">) {
   if (!me) notFound();
   const films = ledger.byHero.get(slug) ?? [];
   const facts = await Promise.all(films.map((f) => getFilmFacts(f)));
-  const tolly = real() ? getTollyHero(slug) : null;
   const ranked = real() ? getTollyRanking().ranked : [];
-  const { end, partialFrom } = spineEnd();
-
+  const tolly = real() ? getTollyHero(slug) : null;
+  const group = real() ? groupOf(me) : "unranked";
+  const isRanked = group === "ranked" && tolly?.rank != null && tolly.index != null;
+  const st = statsOf(me, films);
   const name = person.displayName;
-  const rank = tolly?.rank ?? null;
-  const at = ranked.findIndex((h) => h.slug === slug);
-  const neighbour = (i: number) => (i >= 0 && i < ranked.length ? { slug: ranked[i].slug, name: ranked[i].name, rank: ranked[i].rank as number } : null);
-  const prev = at >= 0 ? neighbour(at - 1) : null;
-  const next = at >= 0 ? neighbour(at + 1) : null;
+  const photo = heroPhoto(slug);
+  const bySum = new Map(summaries.map((s) => [s.slug, s]));
 
-  // ── Header facts ──
-  const judged = films.filter(isJudged);
-  const hits = judged.filter(isHit);
-  const gross = films.reduce((s, f) => s + (f.gross ?? 0), 0);
-  const first = films[0];
-  const last = films[films.length - 1];
-  const intro = [
-    me.industry === "telugu" ? "Telugu film hero" : `${INDUSTRY[me.industry] ?? "Indian"} film hero, counted for his films released in Telugu`,
-    plural(films.length, "film") + " as lead",
-  ]
-    .filter(Boolean)
-    .join(" · ");
-  const headFacts = [
-    judged.length ? { big: `${hits.length} hits`, small: `of ${judged.length} judged` } : { big: "No results", small: "reported yet" },
-    ...(gross > 0 ? [{ big: inr(gross), small: "reported gross" }] : []),
-    ...(first && last ? [{ big: `${first.year}–${last.year}`, small: "active" }] : []),
-  ];
-  const outside = rank === null ? (tolly?.reason ? sentence(tolly.reason) : me.industry !== "telugu" ? "The index ranks heroes whose films are mostly Telugu originals with full results." : "Not enough of his films have a complete score yet.") : null;
+  const at = isRanked ? ranked.findIndex((h) => h.slug === slug) : -1;
+  const near = (i: number) => (i >= 0 && i < ranked.length ? ranked[i] : null);
+  const prev = at >= 0 ? near(at - 1) : null;
+  const next = at >= 0 ? near(at + 1) : null;
+  const streak = longestStreak(films);
 
-  // ── Career reel ──
-  const dots = films.map(toDot);
-  const start = first ? Math.floor(first.year) - 0.15 : 2000;
-  const byDirector = new Map<string, { slug: string | null; name: string; films: FilmAtom[] }>();
+  /* What makes his score: the five parts, where he sits on each, and the plain numbers behind them. */
+  const parts =
+    isRanked && tolly?.factors
+      ? PARTS.map(([k, label]) => {
+          const v = groupValue(tolly, k).value;
+          const field = ranked.map((h) => groupValue(h, k).value).filter((x): x is number => x !== null);
+          const lines = [groupFact(tolly, k, compactCount), ...HERO_FACTORS.filter((f) => f.group === k && !["hits", "films", "years"].includes(f.key)).map((f) => kpiFact(tolly, f.key, compactCount))].filter((x): x is string => !!x);
+          const seen = new Set<string>();
+          const uniq = lines.flatMap((l) => l.split(" · ")).filter((l) => !seen.has(l) && !!seen.add(l));
+          return { k, label, v, rank: v === null ? null : 1 + field.filter((x) => x > v).length, of: field.length, facts: uniq.slice(0, 4) };
+        })
+      : [];
+  const sortedParts = parts.filter((p) => p.rank !== null).sort((a, b) => (a.rank as number) - (b.rank as number));
+  const best = sortedParts[0];
+
+  /* Films, newest first in the table. */
+  const rows: FilmRow[] = films.map((f, i) => ({
+    s: f.slug,
+    t: f.title,
+    y: f.year,
+    o: f.outcome,
+    verdict: f.outcome === "recent" ? "Too early" : f.outcome === "unknown" ? "Not reported" : verdictOf(mark(f)),
+    gross: f.gross == null ? "—" : facts[i].grossText,
+    budget: f.budget == null ? "—" : facts[i].budgetText,
+    sc: f.score,
+    d: f.director?.name ?? null,
+    ds: f.director?.slug ?? null,
+    co: f.heroes.filter((h) => h.slug !== slug).map((h) => ({ s: h.slug, n: h.name })),
+  }));
+
+  /* Directors and co-stars. */
+  const dirMap = new Map<string, Partner>();
   for (const f of films) {
     if (!f.director) continue;
     const k = f.director.slug ?? f.director.name;
-    const e = byDirector.get(k) ?? { slug: f.director.slug, name: f.director.name, films: [] };
+    const e = dirMap.get(k) ?? { key: k, slug: f.director.slug, name: f.director.name, films: [] };
     e.films.push(f);
-    byDirector.set(k, e);
+    dirMap.set(k, e);
   }
-  const directorList = [...byDirector.entries()]
-    .map(([key, d]) => ({ key, ...d, hits: d.films.filter(isHit).length, judged: d.films.filter(isJudged).length }))
-    .sort((a, b) => b.films.length - a.films.length || b.hits - a.hits || a.films[0].year - b.films[0].year);
-  const reelDirectors: ReelDirector[] = directorList.map((d) => ({ key: d.key, name: d.name, films: d.films.length, hits: d.hits, marks: d.films.map((f) => f.outcome) }));
-
-  const streak = longestStreak(films);
-  const biggest = [...films].filter((f) => f.gross).sort((a, b) => (b.gross ?? 0) - (a.gross ?? 0))[0];
-  const firstHit = films.find(isHit);
-  const latest = [...films].reverse().find((f) => !f.date || f.date <= new Date().toISOString().slice(0, 10)) ?? last;
-  const counts = new Map<Outcome, number>();
-  for (const f of films) {
-    const k: Outcome = f.outcome === "disaster" ? "flop" : f.outcome === "recent" || f.outcome === "ott" ? "unknown" : f.outcome;
-    counts.set(k, (counts.get(k) ?? 0) + 1);
-  }
-  const reelFinding = judged.length
-    ? `${hits.length} of his ${judged.length} films with a known result were hits${streak.length >= 2 && streak.from && streak.to ? `; the longest run was ${streak.length} in a row, ${streak.from.title} to ${streak.to.title}` : ""}.`
-    : `${plural(films.length, "film")} on one timeline; no box-office results have been reported yet.`;
-
-  // ── Where he stands ──
-  const pillars: StandingPillar[] =
-    tolly?.factors && ranked.length
-      ? GROUPS.map((g) => {
-          const field = ranked.map((h) => ({ slug: h.slug, name: h.name, v: groupValue(h, g.key).value })).filter((d): d is { slug: string; name: string; v: number } => d.v !== null);
-          const v = groupValue(tolly, g.key).value;
-          return {
-            key: g.key,
-            label: PILLAR_COPY[g.key].label,
-            question: PILLAR_COPY[g.key].question,
-            value: v,
-            rank: v === null || rank === null ? null : 1 + field.filter((d) => d.v > v).length,
-            of: field.length,
-            fact: groupFact(tolly, g.key, compactCount),
-            median: median(field.map((d) => d.v)),
-            field,
-          };
-        })
-      : [];
-  const rankedPillars = pillars.filter((p) => p.rank !== null).sort((a, b) => (a.rank as number) - (b.rank as number));
-  const best = rankedPillars[0];
-  const worst = rankedPillars[rankedPillars.length - 1];
-  const standFinding =
-    best && worst && best !== worst
-      ? `Strongest on ${best.label.toLowerCase()} (${best.rank === 1 ? "best" : `${ord(best.rank as number)}`} of ${best.of}), weakest on ${worst.label.toLowerCase()} (${ord(worst.rank as number)}). Each dot is a ranked hero; ${name} is in colour.`
-      : `Each dot is a ranked hero; ${name} is in colour.`;
-  const factorRows: FactorRow[] = tolly?.factors
-    ? HERO_FACTORS.map((f) => ({
-        key: f.key,
-        group: PILLAR_COPY[f.group as GroupKey].label,
-        label: FACTOR_LABEL[f.key] ?? f.label,
-        value: tolly.factors?.[f.key].value ?? null,
-        median: median(ranked.map((h) => h.factors?.[f.key].value).filter((x): x is number => x !== null && x !== undefined)),
-        fact: kpiFact(tolly, f.key, compactCount),
-      }))
-    : [];
-
-  // ── Films ──
-  const rows: HeroFilmRow[] = films.map((f, i) => ({
-    dot: dots[i],
-    slug: f.slug,
-    title: f.title,
-    year: f.year,
-    date: f.date,
-    o: f.outcome,
-    result: resultLabel(f),
-    score: f.score,
-    gross: f.gross,
-    grossText: facts[i].grossText,
-    budget: f.budget,
-    budgetText: facts[i].budgetText,
-    multiple: facts[i].multiple,
-    director: f.director,
-    coLeads: f.heroes.filter((h) => h.slug !== slug),
-    why: facts[i].why,
-    source: facts[i].source,
-    language: f.language,
-  }));
-
-  // ── Partners ──
-  const partnerDirectors: PartnerDirector[] = directorList.map((d) => ({ slug: d.slug, name: d.name, films: d.films.map(toDot), hits: d.hits, judged: d.judged }));
-  const coLeads = new Map<string, PartnerHero>();
+  const hitsOf = (fs: FilmAtom[]) => fs.filter(isHit).length;
+  const directors = [...dirMap.values()].sort((a, b) => b.films.length - a.films.length || hitsOf(b.films) - hitsOf(a.films) || a.films[0].year - b.films[0].year);
+  const coMap = new Map<string, Partner>();
   for (const f of films)
     for (const h of f.heroes) {
       if (h.slug === slug) continue;
-      const e = coLeads.get(h.slug) ?? { slug: h.slug, name: h.name, films: [] };
-      e.films.push({ slug: f.slug, title: f.title, year: f.year, o: f.outcome });
-      coLeads.set(h.slug, e);
+      const e = coMap.get(h.slug) ?? { key: h.slug, slug: h.slug, name: h.name, films: [] };
+      e.films.push(f);
+      coMap.set(h.slug, e);
     }
-  const partnerHeroes = [...coLeads.values()].sort((a, b) => b.films.length - a.films.length || a.name.localeCompare(b.name));
-  const compare = at >= 0 ? [at - 2, at - 1, at + 1, at + 2].map(neighbour).filter((x): x is NonNullable<typeof x> => !!x) : [];
-  const topDir = directorList.find((d) => d.films.length >= 2);
-  const partnerFinding = topDir
-    ? `${topDir.name} directed him ${topDir.films.length === 2 ? "twice" : `${topDir.films.length} times`}${topDir.judged ? `, ${topDir.hits === topDir.judged ? (topDir.judged === 1 ? "a hit" : "all hits") : `${topDir.hits} of them hits`}` : ""}. ${directorList.length} directors in all.`
-    : `${plural(directorList.length, "director")}, never the same one twice.`;
+  const costars = [...coMap.values()].sort((a, b) => b.films.length - a.films.length || a.name.localeCompare(b.name));
 
-  // ── About ──
+  /* Compare with: the heroes either side of him in the ranking, or the top of it, plus his most frequent ranked co-star. */
+  const cmpSlugs = new Set<string>();
+  if (at >= 0) [at - 1, at + 1, at - 2, at + 2].map(near).forEach((h) => h && cmpSlugs.add(h.slug));
+  else ranked.slice(0, 2).forEach((h) => cmpSlugs.add(h.slug));
+  const coRanked = costars.find((c) => c.slug && bySum.get(c.slug)?.qualified);
+  if (coRanked?.slug) cmpSlugs.add(coRanked.slug);
+  const compare = [...cmpSlugs]
+    .filter((s) => s !== slug)
+    .slice(0, 4)
+    .map((s) => {
+      const t = getTollyHero(s);
+      const sum = bySum.get(s);
+      return { s, n: sum?.name ?? s, img: sum?.img ?? null, rank: t?.rank ?? null, idx: t?.index ?? null, co: coRanked?.slug === s ? coRanked.films.length : 0 };
+    });
+
   const about = aboutRows(slug, person.wikiArticle ?? null);
-
-  const sections = [
-    { id: "reel", label: "Career reel" },
-    ...(pillars.length ? [{ id: "standing", label: "Where he stands" }] : []),
-    { id: "films", label: "Films" },
-    { id: "partners", label: "Partners" },
-    ...(about.rows.length ? [{ id: "about", label: "About" }] : []),
-  ];
+  const ind = INDUSTRY[me.industry] ?? "Indian";
+  const reason = isRanked ? null : plainReason(me);
+  const firstHit = films.find(isHit);
 
   return (
     <ViewTransition key={slug} enter={{ "nav-forward": "nav-forward", "nav-back": "nav-back", default: "none" }} exit={{ "nav-forward": "nav-forward", "nav-back": "nav-back", default: "none" }} default="none">
-      <div className="mx-auto max-w-[1280px] px-4 pb-8 sm:px-6 lg:px-8">
-        <HeroHeader
-          slug={slug}
-          name={name}
-          intro={intro}
-          index={tolly?.index ?? null}
-          band={tolly?.band ?? null}
-          rank={rank}
-          of={ranked.length}
-          outside={outside}
-          provisional={rank !== null && me.industry !== "telugu"}
-          facts={headFacts}
-          field={ranked.map((h) => h.index as number)}
-          prev={prev}
-          next={next}
-        />
-
-        <SectionBar
-          sections={sections}
-          aside={
-            <Link href={`/compare?heroes=${slug}`} className="text-[13px] font-medium text-accent hover:underline">
-              Compare {name} →
+      <div className="wrap pg hero2">
+        <header className="hband">
+          <nav className="hb-nav" aria-label="Heroes by rank">
+            <Link href="/heroes" transitionTypes={["nav-back"]}>
+              ← Full leaderboard
             </Link>
-          }
-        />
-
-        <FocusProvider>
-          <div className="mt-8">
-            <ChartFrame
-              id="reel"
-              title="Career reel"
-              finding={reelFinding}
-              legend={
-                <span className="flex flex-wrap items-center gap-x-4 gap-y-1">
-                  {(["blockbuster", "hit", "average", "flop", "unknown"] as Outcome[])
-                    .filter((o) => counts.get(o))
-                    .map((o) => (
-                      <span key={o} className="inline-flex items-center gap-1.5">
-                        <MiniMark o={o} />
-                        <b className="tabular font-semibold text-ink-2">{counts.get(o)}</b>
-                        {o === "unknown" ? "not reported" : o === "flop" ? "flop or disaster" : OUTCOME_LABEL[o].toLowerCase()}
-                      </span>
-                    ))}
-                  <span className="text-faint">· taller = bigger reported gross (log scale)</span>
+            <span className="hb-pn">
+              {prev && (
+                <Link href={`/hero/${prev.slug}`} transitionTypes={["nav-back"]} aria-label={`Previous by rank: ${prev.name}, number ${prev.rank}`}>
+                  ‹ <span className="pn-n">#{prev.rank} </span>
+                  <span className="pn-name">{prev.name}</span>
+                </Link>
+              )}
+              {next && (
+                <Link href={`/hero/${next.slug}`} transitionTypes={["nav-forward"]} aria-label={`Next by rank: ${next.name}, number ${next.rank}`}>
+                  <span className="pn-n">#{next.rank} </span>
+                  <span className="pn-name">{next.name}</span> ›
+                </Link>
+              )}
+            </span>
+          </nav>
+          <div className="hb-main">
+            <ViewTransition name={`face-${slug}`} share="morph" default="none">
+              {photo ? <img className="hb-photo" src={photo} alt={`${name}`} width={120} height={120} decoding="async" fetchPriority="high" /> : <span className="hb-photo mono">{initials(name)}</span>}
+            </ViewTransition>
+            <div className="hb-name">
+              <span className="kicker">{ind} hero{group === "outside" ? " · films in Telugu" : ""}</span>
+              <h1 className="disp">{name}</h1>
+              <p>
+                Lead since {st.debut ?? "—"} · {st.films} film{st.films === 1 ? "" : "s"}
+                {upcoming ? ` · next: ${upcoming.title}` : ""}
+              </p>
+            </div>
+            {isRanked ? (
+              <div className="hb-score">
+                <strong>
+                  <CountUp value={tolly!.index!.toFixed(1)} />
+                </strong>
+                <span>
+                  No. {tolly!.rank} of {ranked.length} · Tolly Index
                 </span>
-              }
-              source={<Source>Results and grosses as reported · data as of {date(tollyMeta.asOf)}</Source>}
-            >
-              <CareerReel name={name} films={dots} start={start} end={end} partialFrom={partialFrom} upcoming={upcoming} directors={reelDirectors} />
-              <ul className="mt-6 grid gap-x-8 gap-y-5 border-t border-rule pb-3 pt-5 sm:grid-cols-2 lg:grid-cols-4">
-                {streak.length >= 2 && streak.from && streak.to && (
-                  <Note k="Longest run of hits" big={`${streak.length} in a row`}>
-                    <FilmToken slug={streak.from.slug} title={streak.from.title} year={streak.from.year} o={streak.from.outcome} /> <span className="text-muted">to</span>{" "}
-                    <FilmToken slug={streak.to.slug} title={streak.to.title} year={streak.to.year} o={streak.to.outcome} />
-                  </Note>
-                )}
-                {biggest && (
-                  <Note k="Biggest film" big={inr(biggest.gross)}>
-                    <FilmToken slug={biggest.slug} title={biggest.title} year={biggest.year} o={biggest.outcome} />
-                  </Note>
-                )}
-                {firstHit && (
-                  <Note k="First hit" big={firstHit === first ? "His debut" : `Film ${films.indexOf(firstHit) + 1}`}>
-                    <FilmToken slug={firstHit.slug} title={firstHit.title} year={firstHit.year} o={firstHit.outcome} />
-                  </Note>
-                )}
-                {latest && (
-                  <Note k="Latest film" big={resultLabel(latest)}>
-                    <FilmToken slug={latest.slug} title={latest.title} year={latest.year} o={latest.outcome} />
-                    {upcoming && (
-                      <span className="mt-1 block text-[12.5px] text-muted">
-                        Next: <span className="text-ink-2">{upcoming.title}</span> ({upcoming.year}), shown as <span className="tabular">?</span>
-                      </span>
-                    )}
-                  </Note>
-                )}
-              </ul>
-            </ChartFrame>
+              </div>
+            ) : (
+              <div className="hb-score out">
+                <b>{group === "outside" ? "Outside the Telugu ranking" : "Not ranked yet"}</b>
+                <span>{reason}</span>
+              </div>
+            )}
           </div>
+        </header>
 
-          {pillars.length > 0 && tolly && (
-            <section aria-labelledby="standing" className="mt-24">
-              <SectionTitle id="standing" title="Where he stands" finding={standFinding} />
-              <Standing pillars={pillars} slug={slug} name={name} />
-              <details className="group mt-6">
-                <summary className="inline-flex min-h-10 items-center gap-2 rounded-md text-[14px] font-medium text-ink hover:text-accent">
-                  <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden className="transition-transform duration-[var(--dur-2)] group-open:rotate-90">
-                    <path d="M3.5 1.5 7 5l-3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                  <span className="when-closed">All 15 numbers</span>
-                  <span className="when-open">Hide the 15 numbers</span>
-                </summary>
-                <div className="pop-in mt-4 max-w-4xl">
-                  <p className="mb-3 max-w-2xl text-[13.5px] leading-relaxed text-ink-2">
-                    Each number is out of 100 and says where {name} sits among the {ranked.length} ranked heroes: 100 is the best of them. The five pillars above are built from these.{" "}
-                    <Link href="/methodology" className="link">
-                      How the index works
-                    </Link>
-                  </p>
-                  <FactorTable rows={factorRows} name={name} />
-                </div>
-              </details>
-            </section>
+        <section className="card hstats" aria-label={`${name} in numbers`}>
+          <Stat k="Films" v={String(st.films)} sub={`as lead since ${st.debut ?? "—"}`} />
+          <Stat k="Hits" v={String(st.hits)} sub={`${st.bb} blockbuster${st.bb === 1 ? "" : "s"}`} />
+          <Stat k="Flops" v={String(st.flops)} sub="flops and disasters" />
+          <Stat k="Hit %" v={st.judged ? pct(st.hits / st.judged) : "—"} sub={st.judged ? `of ${st.judged} with a result` : "no results yet"} />
+          <Stat k="Best run" v={String(streak.length)} sub={streak.length === 1 ? "hit in a row" : "hits in a row"} />
+          <Stat k="Biggest film" v={st.biggest ? inr(st.biggest.g) : "—"} small>
+            {st.biggest?.s ? <Link href={`/film/${st.biggest.s}`}>{st.biggest.t}</Link> : (st.biggest?.t ?? "no figures")}
+          </Stat>
+          <Stat k="Box office" v={st.grossN ? inr(st.gross) : "—"} sub={st.grossN ? `from ${st.grossN} film${st.grossN === 1 ? "" : "s"}` : "no figures"} small />
+          <div className="stat l5">
+            <span className="k">Last 5</span>
+            <Tickets list={st.last5} label="Last 5 films" />
+            <span className="sub">newest on the right</span>
+          </div>
+        </section>
+
+        <Grow as="section" className="card sec" id="career" aria-labelledby="career-h">
+          <div className="sec-head">
+            <div>
+              <span className="kicker">Film by film</span>
+              <h2 id="career-h" className="disp">
+                The career
+              </h2>
+              <p>
+                {st.judged
+                  ? `${st.hits} of his ${st.judged} films with a result were hits${streak.length >= 2 && streak.from && streak.to ? `, and his best run was ${streak.length} in a row, from ${streak.from.title} to ${streak.to.title}` : ""}.`
+                  : "No box-office results reported for his films yet."}{" "}
+                One bar per film, oldest on the left. Point at a bar, or tap it, for the film.
+              </p>
+            </div>
+          </div>
+          <div className="cbody">
+            <Innings films={st.career} name={name} className="tall" />
+          </div>
+          {(firstHit || upcoming) && (
+            <p className="cnote">
+              {firstHit && (
+                <>
+                  First hit: <Link href={`/film/${firstHit.slug}`}>{firstHit.title}</Link> ({firstHit.year}){firstHit === films[0] ? ", his debut" : `, film ${films.indexOf(firstHit) + 1}`}.{" "}
+                </>
+              )}
+              {upcoming && (
+                <>
+                  Coming next: <b>{upcoming.title}</b> ({upcoming.year}).
+                </>
+              )}
+            </p>
           )}
+          <TicketKey />
+        </Grow>
 
-          <section aria-labelledby="films" className="mt-24">
-            <SectionTitle id="films" title="Films" finding={`Every film as lead${first ? ` since ${first.year}` : ""}. Open a row for the reported result and where it comes from.`} />
-            <FilmsTable rows={rows} />
-            <p className="mt-3 text-[12px] text-muted">Grosses are reported worldwide figures across all languages, not audited. Film score is our 0–100 score from how audiences rate, find and keep returning to a film.</p>
-          </section>
+        {parts.length > 0 && (
+          <Grow as="section" className="card sec" id="standing" aria-labelledby="standing-h">
+            <div className="sec-head">
+              <div>
+                <span className="kicker">Tolly Index · {tolly!.index!.toFixed(1)}</span>
+                <h2 id="standing-h" className="disp">
+                  What makes his score
+                </h2>
+                <p>
+                  Five parts, each out of 100 and measured against the other {ranked.length - 1} ranked heroes.
+                  {best ? ` His strongest is ${best.label.toLowerCase()}, ${best.rank === 1 ? "the best of anyone" : `${ord(best.rank as number)} of ${best.of}`}.` : ""}
+                </p>
+              </div>
+              <Link className="cmp" href="/methodology">
+                How it works →
+              </Link>
+            </div>
+            <ul className="pparts">
+              {parts.map((p) => (
+                <li key={p.k}>
+                  <div className="pp-top">
+                    <span className="pp-l">
+                      <b>{p.label}</b>
+                      <small>{QUESTION[p.k]}</small>
+                    </span>
+                    <span className="pp-v">
+                      <strong>{p.v == null ? "—" : Math.round(p.v)}</strong>
+                      {p.rank && (
+                        <small>
+                          {ord(p.rank)} of {p.of}
+                        </small>
+                      )}
+                    </span>
+                  </div>
+                  <span className="track pp-t">
+                    <i style={{ "--w": `${p.v ?? 0}%` } as React.CSSProperties} />
+                  </span>
+                  {p.facts.length > 0 && (
+                    <p className="pp-f">
+                      {p.facts.map((f) => (
+                        <span key={f}>{f}</span>
+                      ))}
+                    </p>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </Grow>
+        )}
 
-          <section aria-labelledby="partners" className="mt-24">
-            <SectionTitle id="partners" title="Partners" finding={partnerFinding} />
-            <Partners directors={partnerDirectors} heroes={partnerHeroes} start={start} end={end} partialFrom={partialFrom} compare={compare} slug={slug} />
-          </section>
-        </FocusProvider>
-
-        {about.rows.length > 0 && (
-          <section aria-labelledby="about" className="mt-24">
-            <SectionTitle id="about" title="About" finding="Background from Wikidata and official profiles. None of it counts towards any score." />
-            <div className="max-w-4xl">
-              <HeroAbout rows={about.rows} />
+        {!isRanked && (
+          <section className="card sec why2" aria-labelledby="why-h">
+            <div className="sec-head">
+              <div>
+                <span className="kicker">The Tolly Index</span>
+                <h2 id="why-h" className="disp">
+                  Why he has no rank
+                </h2>
+                <p>{reason} Everything else on this page counts his films the same way as for any ranked hero.</p>
+              </div>
+              <Link className="cmp" href={group === "outside" ? "/heroes#outside" : "/heroes#not-ranked"}>
+                {group === "outside" ? "Other stars outside it →" : "Others not ranked yet →"}
+              </Link>
             </div>
           </section>
         )}
+
+        <section className="card sec" id="films" aria-labelledby="films-h">
+          <div className="sec-head">
+            <div>
+              <span className="kicker">Filmography</span>
+              <h2 id="films-h" className="disp">
+                Every film
+              </h2>
+              <p>Newest first. Grosses are reported worldwide figures, not audited. Film score is our 0 to 100 score from how audiences took the film.</p>
+            </div>
+          </div>
+          <FilmsCard rows={rows} name={name} />
+        </section>
+
+        {directors.length > 0 && (
+          <section className="card sec" id="directors" aria-labelledby="dirs-h">
+            <div className="sec-head">
+              <div>
+                <span className="kicker">Behind the camera</span>
+                <h2 id="dirs-h" className="disp">
+                  Directors he worked with
+                </h2>
+                <p>
+                  {directors[0].films.length >= 2
+                    ? `${directors[0].name} directed him ${times(directors[0].films.length)}, more than anyone. ${directors.length} directors in all.`
+                    : `${directors.length} directors, never the same one twice.`}
+                </p>
+              </div>
+            </div>
+            <Clamp n={8} className="plist" label="directors" id="dir-list">
+              {directors.map((d) => (
+                <PartnerItem key={d.key} p={d} img={d.slug ? directorPhoto(d.slug) : null} href={d.slug ? `/director/${d.slug}` : null} square />
+              ))}
+            </Clamp>
+          </section>
+        )}
+
+        <div className="duo">
+          {costars.length > 0 && (
+            <section className="card sec" id="costars" aria-labelledby="co-h">
+              <div className="sec-head">
+                <div>
+                  <span className="kicker">Shared the poster</span>
+                  <h2 id="co-h" className="disp">
+                    Co-stars
+                  </h2>
+                  <p>Heroes who led a film with him.</p>
+                </div>
+              </div>
+              <Clamp n={5} className="plist one" label="co-stars" id="co-list">
+                {costars.map((c) => (
+                  <PartnerItem key={c.key} p={c} img={c.slug ? (bySum.get(c.slug)?.img ?? null) : null} href={`/hero/${c.slug}`} />
+                ))}
+              </Clamp>
+            </section>
+          )}
+          {compare.length > 0 && (
+            <section className="card sec" id="compare-with" aria-labelledby="cw-h">
+              <div className="sec-head">
+                <div>
+                  <span className="kicker">Head to head</span>
+                  <h2 id="cw-h" className="disp">
+                    Compare with
+                  </h2>
+                  <p>
+                    {isRanked ? "The heroes either side of him in the ranking" : "The top two of the ranking"}
+                    {coRanked ? ", and the co-star he shares most films with." : "."}
+                  </p>
+                </div>
+              </div>
+              <ul className="cwith">
+                {compare.map((c) => (
+                  <li key={c.s}>
+                    <Link href={`/compare?heroes=${slug},${c.s}`}>
+                      <Face h={c} />
+                      <span className="cw-n">
+                        <b>
+                          {name} <span className="vs">vs</span> {c.n}
+                        </b>
+                        <small>{c.co ? `${c.co} film${c.co === 1 ? "" : "s"} together` : c.rank ? `No. ${c.rank} · ${c.idx?.toFixed(1)}` : "not ranked"}</small>
+                      </span>
+                      <span className="go" aria-hidden>
+                        →
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </div>
+
+        {about.length > 0 && (
+          <section className="card sec" id="about" aria-labelledby="about-h">
+            <div className="sec-head">
+              <div>
+                <span className="kicker">Off screen</span>
+                <h2 id="about-h" className="disp">
+                  About {name}
+                </h2>
+                <p>Background from public profiles. None of it counts towards any score.</p>
+              </div>
+            </div>
+            <dl className="about2">
+              {about.map((r) => (
+                <div key={r.k}>
+                  <dt>{r.k}</dt>
+                  <dd>{r.v}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
+        <p className="fine2">
+          Film data updated {date(tollyMeta.asOf)}. <Link href="/methodology">How the score is made →</Link>
+        </p>
       </div>
     </ViewTransition>
   );
 }
 
-function Note({ k, big, children }: { k: string; big: string; children: ReactNode }) {
+function Stat({ k, v, sub, small, children }: { k: string; v: string; sub?: string; small?: boolean; children?: ReactNode }) {
   return (
-    <li className="min-w-0">
-      <p className="label">{k}</p>
-      <p className="num mt-1 text-[19px] font-semibold leading-tight text-ink">{big}</p>
-      <div className="mt-1 text-[13.5px] leading-relaxed">{children}</div>
+    <div className={`stat${small ? " sm" : ""}`}>
+      <span className="k">{k}</span>
+      <strong>{v}</strong>
+      <span className="sub">{children ?? sub}</span>
+    </div>
+  );
+}
+
+function PartnerItem({ p, img, href, square = false }: { p: Partner; img: string | null; href: string | null; square?: boolean }) {
+  const j = p.films.filter(isJudged).length;
+  const h = p.films.filter(isHit).length;
+  return (
+    <li>
+      {img ? <img src={img} alt="" width={44} height={44} loading="lazy" decoding="async" className={square ? "sq" : undefined} /> : <span className={`mono${square ? "" : " rd"}`}>{initials(p.name)}</span>}
+      <span className="pl-n">
+        <b>{href ? <Link href={href}>{p.name}</Link> : p.name}</b>
+        <small>
+          {p.films.length} film{p.films.length === 1 ? "" : "s"}
+          {j ? ` · ${h} hit${h === 1 ? "" : "s"}` : ""} · {p.films[0].year}
+          {p.films.length > 1 ? `–${p.films[p.films.length - 1].year}` : ""}
+        </small>
+      </span>
+      <Tickets list={p.films.slice(-6).map(mark)} label={`Films with ${p.name}`} />
     </li>
   );
 }
 
-const ord = (n: number) => {
-  const s = ["th", "st", "nd", "rd"];
-  const v = n % 100;
-  return `${n}${s[(v - 20) % 10] ?? s[v] ?? s[0]}`;
-};
-
-/** "19 of 23 films complete (83%, needs 90%)" → a sentence a reader can follow. */
-function sentence(reason: string): string {
-  const m = /^(\d+) of (\d+) films complete \((\d+)%, needs (\d+)%\)$/.exec(reason);
-  if (m) return `Not ranked yet: ${m[1]} of his ${m[2]} films have a complete film score, and the index needs ${m[4]}%.`;
-  const n = /^only (\d+) complete films? \(needs (\d+)\)$/.exec(reason);
-  if (n) return `Not ranked yet: only ${n[1]} of his films have a complete film score, and the index needs ${n[2]}.`;
-  return `Not ranked yet: ${reason}.`;
+function Ext({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer nofollow">
+      {children}
+      <span aria-hidden> ↗</span>
+    </a>
+  );
 }
 
-function aboutRows(slug: string, wikiArticle: string | null): { rows: AboutRow[] } {
-  if (DATA_MODE !== "real") return { rows: [] };
+function aboutRows(slug: string, wikiArticle: string | null): { k: string; v: ReactNode }[] {
+  if (DATA_MODE !== "real") return [];
   const f = heroFacts(slug);
   const handles = socialHandles(slug);
   const igUrl = handles?.instagram?.username ? `https://www.instagram.com/${handles.instagram.username}/` : null;
@@ -412,7 +510,7 @@ function aboutRows(slug: string, wikiArticle: string | null): { rows: AboutRow[]
   ]);
   const platform: Record<FollowerCount["platform"], string> = { instagram: "Instagram", x: "X", youtube: "YouTube", facebook: "Facebook" };
   const credit = HERO_PHOTOS[slug];
-  const rows: AboutRow[] = [];
+  const rows: { k: string; v: ReactNode }[] = [];
   if (f?.birthDate)
     rows.push({
       k: f.deathDate ? "Lived" : "Born",
@@ -437,11 +535,11 @@ function aboutRows(slug: string, wikiArticle: string | null): { rows: AboutRow[]
     rows.push({
       k: "Followers",
       v: (
-        <span className="flex flex-wrap gap-x-5 gap-y-1">
+        <span className="ab-row">
           {followers.map((c) => (
-            <span key={c.platform} title={`${c.followers.toLocaleString("en-IN")} on ${formatDay(c.date)} (${c.source})`}>
-              {platform[c.platform]} <b className="tabular font-semibold text-ink">{compactCount(c.followers)}</b>
-              <span className="text-muted"> · {formatDay(c.date)}</span>
+            <span key={c.platform}>
+              {platform[c.platform]} <b>{compactCount(c.followers)}</b>
+              <span className="muted"> · {formatDay(c.date)}</span>
             </span>
           ))}
         </span>
@@ -457,7 +555,7 @@ function aboutRows(slug: string, wikiArticle: string | null): { rows: AboutRow[]
     rows.push({
       k: "Links",
       v: (
-        <span className="flex flex-wrap gap-x-5 gap-y-1">
+        <span className="ab-row">
           {links.map((l) => (
             <Ext key={l.label} href={l.href}>
               {l.label}
@@ -470,10 +568,10 @@ function aboutRows(slug: string, wikiArticle: string | null): { rows: AboutRow[]
     rows.push({
       k: "Photo",
       v: (
-        <span className="text-[13px]">
+        <span>
           {credit.author}, {credit.license === "See file page" ? "free licence" : credit.license} · <Ext href={credit.page}>Wikimedia Commons</Ext>
         </span>
       ),
     });
-  return { rows };
+  return rows;
 }
