@@ -3,7 +3,7 @@
 /* eslint-disable @next/next/no-img-element -- small local portraits */
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Seg } from "@/components/home2/seg";
-import { anim, initials, motionOK, pct } from "@/components/home2/util";
+import { DUR, anim, initials, motionOK, pct } from "@/components/home2/util";
 import type { HPoint } from "@/lib/home/types";
 
 type Mode = "sf" | "lf";
@@ -57,7 +57,7 @@ export function Scatter({ points }: { points: HPoint[] }) {
   };
   useEffect(() => {
     if (!leaving.length) return;
-    const t = setTimeout(() => setLeaving([]), motionOK() ? 260 : 0);
+    const t = setTimeout(() => setLeaving([]), motionOK() ? DUR.base : 0);
     return () => clearTimeout(t);
   }, [leaving]);
   // Dots that join the view pop in; dots in both views glide (CSS transition on left/bottom).
@@ -68,7 +68,7 @@ export function Scatter({ points }: { points: HPoint[] }) {
     let i = 0;
     box.current.querySelectorAll<HTMLElement>(".pdot[data-s]").forEach((b) => {
       if (before.has(b.dataset.s!) || b.classList.contains("gone")) return;
-      anim(b, [{ opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1 }], { duration: 300, delay: 120 + (i++ % 10) * 15, fill: "backwards" });
+      anim(b, [{ opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1 }], { duration: DUR.base, delay: DUR.fast + (i++ % 10) * 15, fill: "backwards" });
     });
   }, [mode]);
 
@@ -76,8 +76,8 @@ export function Scatter({ points }: { points: HPoint[] }) {
   const placeLabels = useCallback(() => {
     const pb = box.current;
     if (!pb) return;
-    const labs = [...pb.querySelectorAll<HTMLElement>(".pdot:not(.gone) .lab")];
-    if (!labs.length || !labs[0].offsetWidth) return;
+    const labs = [...pb.querySelectorAll<HTMLElement>(".pdot:not(.gone) .lab")].filter((l) => l.offsetWidth > 0);
+    if (!labs.length) return;
     const bx = pb.getBoundingClientRect();
     const placed: DOMRect[] = [];
     const dots = [...pb.querySelectorAll<HTMLElement>(".pdot:not(.gone)")].map((d) => [d, d.getBoundingClientRect()] as const);
@@ -99,7 +99,7 @@ export function Scatter({ points }: { points: HPoint[] }) {
     });
   }, []);
   useEffect(() => {
-    const t = setTimeout(placeLabels, motionOK() ? 540 : 0);
+    const t = setTimeout(placeLabels, motionOK() ? DUR.slow + 120 : 0);
     const on = () => setTimeout(placeLabels, 50);
     window.addEventListener("resize", on);
     return () => {
@@ -121,11 +121,15 @@ export function Scatter({ points }: { points: HPoint[] }) {
         style={{ left: `${x}%`, bottom: `${y}%`, ...(gone ? { opacity: 0, pointerEvents: "none" } : {}), "--ec": FORMS.find((q) => q.k === f)!.color } as React.CSSProperties}
         data-tip={gone ? undefined : tip}
         data-tip-l5={gone ? undefined : p.last5.map((q) => q.o).join(",")}
+        data-tip-href={gone ? undefined : `/hero/${p.s}`}
+        data-tip-go-label={gone ? undefined : `Open ${p.n}’s page →`}
+        data-l={LABEL.has(p.n) || undefined}
+        data-top={(p.rank !== null && p.rank <= 5) || undefined}
         aria-label={tip}
         tabIndex={gone ? -1 : undefined}
       >
         {p.img ? <img src={p.img} alt="" loading="lazy" decoding="async" /> : <span className="ini">{initials(p.n)}</span>}
-        {LABEL.has(p.n) && <span className="lab">{p.n}</span>}
+        <span className="lab">{p.n}</span>
       </button>
     );
   };
@@ -156,7 +160,8 @@ export function Scatter({ points }: { points: HPoint[] }) {
             </span>
           ))}
         </div>
-        <div className="pbox" ref={box} role="group" aria-label={sf ? "Heroes by films as lead and share of hits" : "Heroes by fame and film score"}>
+        {/* data-tip-snap: a tap picks the nearest face (within 22 px), not whichever overlapping one is on top. */}
+        <div className="pbox" ref={box} data-tip-snap role="group" aria-label={sf ? "Heroes by films as lead and share of hits" : "Heroes by fame and film score"}>
           {yt.map((t) => (
             <span key={`y${t}`}>
               <div className="gl" style={{ bottom: `${Y(t)}%` }} />
@@ -174,7 +179,7 @@ export function Scatter({ points }: { points: HPoint[] }) {
             </span>
           ))}
           <span className="better">Better ↗</span>
-          <span className="ytitle">{sf ? "Success ratio (%) →" : "Film score →"}</span>
+          <span className="ytitle">{sf ? "Hit % →" : "Film score →"}</span>
           {pts.map((p) => dot(p, false))}
           {leaving.filter((l) => !pts.some((p) => p.s === l.p.s)).map((l) => dot(l.p, true, [l.x, l.y]))}
         </div>

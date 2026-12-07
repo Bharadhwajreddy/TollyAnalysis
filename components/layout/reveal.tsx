@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
+import { DUR, EASE } from "@/components/home2/util";
 
 /**
  * Cards rise into place as they scroll into view. Content is fully visible at rest: cards already on screen
@@ -23,7 +24,7 @@ export function Reveal() {
           }
           if (en.isIntersecting) {
             io.unobserve(el);
-            el.animate([{ opacity: 0.6, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }], { duration: 480, easing: "cubic-bezier(.22,1,.36,1)" });
+            el.animate([{ opacity: 0.6, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }], { duration: DUR.slow, easing: EASE });
           }
         }),
       { rootMargin: "0px 0px -6% 0px" },

@@ -3,6 +3,16 @@
 /*
  * Tollywood Analysis design system ("Stadium" type, "Wine" by day, "Night show" by night).
  *
+ * MOTION: one token set, used by every animation (CSS here and the JS in components/home2/util.ts: DUR, EASE).
+ *   --t-fast  160ms  state changes: fades, presses, colour, a number cross-fading (out, then in)
+ *   --t       280ms  panels and swaps: rows opening, menus, Friday weeks and cards, show more, page arrival
+ *   --t-slow  420ms  things that travel: leaderboard re-sorts, the face morph into a hero page, bars growing
+ *   --ease    cubic-bezier(.22, 1, .36, 1)   the one easing (exits use it too; nothing eases in)
+ *   Count-ups last at most 600ms (COUNT_MAX) and start only when the number is on screen; nothing in the UI runs
+ *   longer than 600ms. Two layers of text are never visible at once: old content leaves before new content
+ *   arrives, or slides away side by side, opaque. Reduced motion: no movement, instant swaps.
+ *   The legacy --dur-* names map onto these three.
+ *
  * Tokens live on :root (Wine). Dark mode follows the system unless <html data-theme> says otherwise;
  * a tiny inline script in the layout applies a saved choice before first paint.
  * The class names below are the approved home prototype's, so its markup ports one to one.
@@ -30,10 +40,16 @@
   --r-bb: #0f6b3c;
   --r-h: #2e9a5a;
   --r-a: #c48d0c;
-  --r-f: #d1493a;
+  --r-f: #c4412f;
   --r-d: #8e2418;
-  --r-u: #9aa29d;
-  --r-n: #4f7dc9;
+  --r-u: #6b726d;
+  --r-n: #3c69b4;
+  /* Ticket letters: picked per fill so each reaches 4.5:1 (dark on the light fills, white on the deep ones) */
+  --r-bb-ink: #ffffff;
+  --r-h-ink: #0b1a10;
+  --r-a-ink: #1d1404;
+  --r-f-ink: #ffffff;
+  --r-d-ink: #ffffff;
   /* Current form (hits among his last five films with a result): colour-blind safe, ≥ 3:1 on --surface */
   --form-in: #1769c2;
   --form-steady: #c47f00;
@@ -50,10 +66,10 @@
   --logo: var(--font-playfair), "Playfair Display", Georgia, serif;
   /* Motion: one easing, three speeds */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-in: cubic-bezier(0.4, 0, 1, 1);
-  --t-fast: 120ms;
-  --t: 200ms;
-  --t-slow: 320ms;
+  --ease-in: var(--ease);
+  --t-fast: 160ms;
+  --t: 280ms;
+  --t-slow: 420ms;
   --hdr: 62px;
   --pad: 24px;
   --scrim: rgb(8 10 12 / 0.42);
@@ -83,14 +99,14 @@
   --slot-d: #4a4f57;
   --shadow-pop: 0 1px 2px rgb(27 22 19 / 0.06), 0 12px 32px rgb(27 22 19 / 0.12);
   --shadow-soft: 0 1px 2px rgb(27 22 19 / 0.04);
-  --dur-1: 120ms;
-  --dur-2: 200ms;
-  --dur-3: 260ms;
-  --dur-4: 380ms;
-  --dur-5: 440ms;
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --dur-1: var(--t-fast);
+  --dur-2: var(--t-fast);
+  --dur-3: var(--t);
+  --dur-4: var(--t-slow);
+  --dur-5: var(--t-slow);
+  --ease-out: var(--ease);
+  --ease-in-out: var(--ease);
+  --ease-exit: var(--ease);
   --line: var(--rule);
   --axis: var(--field-2);
   --wine: var(--accent-ink);
@@ -128,13 +144,19 @@
     --side-a: #e8b84a;
     --side-b: #3a404a;
     --focus: #e8b84a;
-    --r-bb: #3fbf7a;
-    --r-h: #67c98c;
+    /* Night show results: lightness spread so Blockbuster/Hit and Flop/Disaster part clearly (ΔL ≥ 20 in OKLCH) */
+    --r-bb: #178048;
+    --r-h: #7fd6a0;
     --r-a: #e6b33a;
-    --r-f: #f0705f;
-    --r-d: #d4513f;
-    --r-u: #6c7570;
+    --r-f: #f28b7c;
+    --r-d: #b33b2f;
+    --r-u: #8c958f;
     --r-n: #7ea6ec;
+    --r-bb-ink: #ffffff;
+    --r-h-ink: #0b1a10;
+    --r-a-ink: #1d1404;
+    --r-f-ink: #2a0b06;
+    --r-d-ink: #ffffff;
     --form-in: #4a94e6;
     --form-steady: #c98f2a;
     --form-out: #de5a8e;
@@ -171,13 +193,19 @@
   --side-a: #e8b84a;
   --side-b: #3a404a;
   --focus: #e8b84a;
-  --r-bb: #3fbf7a;
-  --r-h: #67c98c;
+  /* Night show results: lightness spread so Blockbuster/Hit and Flop/Disaster part clearly (ΔL ≥ 20 in OKLCH) */
+  --r-bb: #178048;
+  --r-h: #7fd6a0;
   --r-a: #e6b33a;
-  --r-f: #f0705f;
-  --r-d: #d4513f;
-  --r-u: #6c7570;
+  --r-f: #f28b7c;
+  --r-d: #b33b2f;
+  --r-u: #8c958f;
   --r-n: #7ea6ec;
+  --r-bb-ink: #ffffff;
+  --r-h-ink: #0b1a10;
+  --r-a-ink: #1d1404;
+  --r-f-ink: #2a0b06;
+  --r-d-ink: #ffffff;
   --form-in: #4a94e6;
   --form-steady: #c98f2a;
   --form-out: #de5a8e;
@@ -424,6 +452,9 @@ body::before {
   align-items: center;
 }
 .nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   padding: 8px 12px;
   font-size: 14px;
   color: var(--ink-2);
@@ -432,7 +463,7 @@ body::before {
   border-radius: 8px;
   position: relative;
   z-index: 1;
-  transition: color 0.15s;
+  transition: color var(--t-fast);
 }
 @media (hover: hover) {
   .nav a:hover {
@@ -495,7 +526,7 @@ body::before {
   }
 }
 .kbd {
-  font: 600 11px/1 var(--body);
+  font: 600 12px/1 var(--body);
   padding: 3px 6px;
   border-radius: 6px;
   border: 1px solid var(--rule);
@@ -568,35 +599,53 @@ body::before {
   grid-template-columns: 1fr 1fr;
   gap: 2px;
   box-shadow: 0 24px 48px rgb(0 0 0 / 0.18);
-  transform-origin: top center;
   max-height: calc(100dvh - var(--hdr) - env(safe-area-inset-top, 0px));
   overflow-y: auto;
   overscroll-behavior: contain;
+  /* The sheet opens as one unit (its background unrolls from the header), then its rows fade in. */
+  clip-path: inset(0 0 0 0);
   transition:
-    opacity var(--t) var(--ease),
-    transform var(--t) var(--ease),
+    clip-path var(--t) var(--ease),
     visibility 0s;
+}
+.msheet > * {
+  transition: opacity var(--t-fast) var(--ease) 60ms;
 }
 .msheet:not(.open) {
   display: grid;
-  opacity: 0;
-  transform: translateY(-8px) scale(0.98);
+  clip-path: inset(0 0 100% 0);
   visibility: hidden;
   pointer-events: none;
   transition:
-    opacity var(--t-fast) var(--ease-in),
-    transform var(--t-fast) var(--ease-in),
+    clip-path var(--t-fast) var(--ease),
     visibility 0s var(--t-fast);
+}
+.msheet:not(.open) > * {
+  opacity: 0;
+  transition-delay: 0s;
 }
 .msheet a {
   display: flex;
   align-items: center;
-  min-height: 48px;
-  padding: 0 12px;
+  gap: 12px;
+  min-height: 52px;
+  padding: 6px 12px;
   border-radius: 10px;
   text-decoration: none;
   font-weight: 600;
   font-size: 15px;
+  line-height: 1.2;
+}
+.msheet a svg {
+  flex: none;
+  color: var(--accent-ink);
+}
+.msheet a small {
+  display: block;
+  margin-top: 2px;
+  font-weight: 500;
+  font-size: 12.5px;
+  color: var(--muted);
 }
 .msheet a[aria-current="page"] {
   background: var(--surface-2);
@@ -607,6 +656,11 @@ body::before {
 @media (hover: hover) {
   .msheet a:hover {
     background: var(--surface-2);
+  }
+}
+@media (max-width: 480px) {
+  .msheet {
+    grid-template-columns: 1fr;
   }
 }
 .msheet .ms-theme {
@@ -622,24 +676,32 @@ body::before {
   font-weight: 600;
   color: var(--muted);
 }
-@media (min-width: 861px) {
+@media (min-width: 721px) {
   .msheet {
     display: none !important;
   }
 }
+/* Tablets keep the three destinations inline; the menu sheet is for phones only. */
 @media (max-width: 860px) {
+  .site .wrap {
+    gap: 8px;
+  }
+  .nav a {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 720px) {
   .nav {
     display: none;
   }
   .menu-btn {
     display: grid;
   }
-  .site .wrap {
-    gap: 8px;
-  }
   .logo {
     margin-right: auto;
   }
+}
+@media (max-width: 860px) {
   .hsearch {
     width: 44px;
     height: 44px;
@@ -730,8 +792,11 @@ body::before {
 }
 @media (pointer: coarse) {
   .tt button {
-    min-height: 40px;
+    min-height: 44px;
   }
+}
+.site-foot .tt button {
+  min-height: 44px;
 }
 .site-foot .tt {
   background: color-mix(in oklab, var(--head-ink) 8%, transparent);
@@ -856,36 +921,60 @@ main {
     min-height: 44px;
   }
 }
+/* Phones: always one row. Options share the width when they fit and scroll sideways when they do not, with a fade
+   on the side that has more; the picked one is scrolled into view (seg.tsx). */
 @media (max-width: 560px) {
   .seg {
     display: flex;
     width: 100%;
+    padding: 1px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 24px;
+  }
+  .seg::-webkit-scrollbar {
+    display: none;
+  }
+  .seg[data-fr] {
+    mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
+  }
+  .seg[data-fl] {
+    mask-image: linear-gradient(to right, transparent, #000 36px);
+  }
+  .seg[data-fl][data-fr] {
+    mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent);
   }
   .seg button {
-    flex: 1 1 0;
-    min-width: 0;
+    flex: 1 0 auto;
     min-height: 44px;
-    padding: 6px 8px;
-    white-space: normal;
-    text-wrap: balance;
+    padding: 6px 12px;
+    white-space: nowrap;
+    scroll-snap-align: start;
   }
 }
 
 /* ── Result marks: tickets ── */
 .o-blockbuster {
   --c: var(--r-bb);
+  --tc: var(--r-bb-ink);
 }
 .o-hit {
   --c: var(--r-h);
+  --tc: var(--r-h-ink);
 }
 .o-average {
   --c: var(--r-a);
+  --tc: var(--r-a-ink);
 }
 .o-flop {
   --c: var(--r-f);
+  --tc: var(--r-f-ink);
 }
 .o-disaster {
   --c: var(--r-d);
+  --tc: var(--r-d-ink);
 }
 .o-unknown,
 .o-ott {
@@ -1110,7 +1199,7 @@ table.sc {
   width: var(--w);
   background: var(--bar);
   border-radius: 3px;
-  transition: width 0.5s var(--ease);
+  transition: width var(--t-slow) var(--ease);
 }
 .sc tr.d td {
   padding: 0;
@@ -1173,7 +1262,7 @@ table.sc {
   background: var(--c);
   border-radius: 3px 3px 0 0;
   display: block;
-  transition: opacity 0.12s;
+  transition: opacity var(--t-fast);
   transform-origin: 50% 100%;
 }
 .inn i.o-unknown,
@@ -1343,22 +1432,28 @@ table.sc {
     color: var(--ink);
   }
 }
-@media (max-width: 560px) {
-  .rankby.seg {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    width: 100%;
-  }
-  .rankby.seg button {
-    grid-column: span 2;
-    min-height: 44px;
-    padding: 4px 6px;
-    white-space: normal;
-    text-wrap: balance;
-  }
-  .rankby.seg button:nth-child(n + 5) {
-    grid-column: span 3;
-  }
+/* Re-sort (leaderboard.tsx): the moving cells are opaque, rows coming up pass over rows going down. */
+.sc tr.flip td:not(.pos) {
+  position: relative;
+  background: var(--surface);
+  z-index: 2;
+}
+.sc tr.flip.up td:not(.pos) {
+  z-index: 3;
+}
+.sc tr.flip[aria-expanded="true"] td:not(.pos) {
+  background: var(--surface-2);
+}
+.sc tr.flip td.pos {
+  position: relative;
+  z-index: 4;
+  background: var(--surface);
+}
+.scorev strong .u {
+  font-size: 0.6em;
+  font-weight: 600;
+  margin-left: 1px;
+  color: var(--ink-2);
 }
 .valcol .vsub {
   display: block;
@@ -1391,6 +1486,21 @@ table.sc {
     gap: 8px 16px;
     font-size: 12px;
   }
+  /* Seven marks: a 4 + 3 grid in a fixed order, never a centred wrap with an orphan. */
+  .key.key-g {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+    gap: 10px 8px;
+  }
+  .key.key-g > span {
+    gap: 5px;
+  }
+}
+.fc-key.key {
+  margin-top: 12px;
+  padding: 10px 0 0;
+  border-top: 1px dashed var(--rule);
 }
 .leaders {
   display: grid;
@@ -1542,8 +1652,8 @@ table.sc {
     0 2px 6px rgb(0 0 0 / 0.15);
   transition:
     transform var(--t-fast) var(--ease),
-    left 0.5s var(--ease),
-    bottom 0.5s var(--ease),
+    left var(--t-slow) var(--ease),
+    bottom var(--t-slow) var(--ease),
     opacity var(--t) var(--ease);
 }
 .pdot.new {
@@ -1558,9 +1668,23 @@ table.sc {
   inset: -6px;
   border-radius: 50%;
 }
-.pdot.tipon {
-  transform: translate(-50%, 50%) scale(1.4);
-  z-index: 5;
+.pdot.tipon,
+.pbox .pdot.tipon {
+  width: 36px;
+  height: 36px;
+  transform: translate(-50%, 50%);
+  z-index: 6;
+  box-shadow:
+    0 0 0 2.5px var(--ec),
+    0 0 0 5px var(--surface),
+    0 0 0 6.5px var(--ink),
+    0 4px 12px rgb(0 0 0 / 0.25);
+}
+.pdot:not([data-l]) .lab {
+  display: none;
+}
+.pdot.tipon .lab {
+  display: block;
 }
 .pdot img {
   width: 100%;
@@ -1575,8 +1699,11 @@ table.sc {
   place-items: center;
   width: 100%;
   height: 100%;
-  font: 700 10px/1 var(--body);
+  font: 700 12px/1 var(--body);
+  letter-spacing: -0.02em;
   color: var(--ink-2);
+  background: var(--surface-2);
+  border-radius: 50%;
 }
 @media (hover: hover) {
   .pdot:hover {
@@ -1636,7 +1763,7 @@ table.sc {
   top: 8px;
   font-size: 12px;
   font-weight: 600;
-  color: var(--r-h);
+  color: var(--accent-ink);
 }
 .ytitle {
   position: absolute;
@@ -1659,6 +1786,11 @@ table.sc {
   }
   .pdot .lab {
     display: none;
+  }
+  /* Phones: names for the top five, and for whoever is tapped. */
+  .pdot[data-top] .lab,
+  .pdot.tipon .lab {
+    display: block;
   }
   .better {
     right: 6px;
@@ -1701,7 +1833,7 @@ table.sc {
 }
 .fri-head .badge {
   display: inline-block;
-  font: 700 11.5px/1 var(--body);
+  font: 700 12px/1 var(--body);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   padding: 4px 7px;
@@ -1809,7 +1941,7 @@ table.sc {
   font-size: 10px;
 }
 .fri-item .day {
-  font: 700 11px/1 var(--body);
+  font: 700 12px/1 var(--body);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--accent-ink);
@@ -1827,6 +1959,16 @@ table.sc {
   position: absolute;
   inset: 0 0 auto 0;
   pointer-events: none;
+}
+/* Sideways swaps slide whole layers past each other: the stage clips them, so they never overlap. */
+.swap-stage.swap-x {
+  overflow: hidden;
+}
+.fri-stagebox {
+  position: relative;
+}
+.fri-nav .fri-next {
+  display: none;
 }
 .fri-cardwrap > .swap-stage {
   overflow: hidden;
@@ -1909,7 +2051,7 @@ table.sc {
 }
 .fc-who .role {
   display: block;
-  font: 700 11.5px/1 var(--body);
+  font: 700 12px/1 var(--body);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
@@ -1953,12 +2095,23 @@ table.sc {
   line-height: 1;
   font-variant-numeric: tabular-nums lining-nums;
 }
-.fc-stats span {
+.fc-stats span,
+.fc-stats em {
   display: block;
   font-size: 12px;
-  color: var(--muted);
   line-height: 1.25;
-  margin-top: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fc-stats span {
+  margin-top: 4px;
+  font-weight: 650;
+  color: var(--ink-2);
+}
+.fc-stats em {
+  font-style: normal;
+  color: var(--muted);
 }
 .fc-l5 {
   display: flex;
@@ -2124,9 +2277,26 @@ table.sc {
   .fri-nav {
     top: 14px;
     right: var(--pad);
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    width: 94px;
+  }
+  /* Where the arrow goes, in words, so nobody has to tap to find out. */
+  .fri-nav .fri-next {
+    display: block;
+    flex-basis: 100%;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    white-space: nowrap;
   }
   .fc-top {
     padding-right: 0;
+  }
+  /* The chip row shows there is more to the right. */
+  .fri-list {
+    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
   }
 }
 
@@ -2176,7 +2346,17 @@ table.sc {
   transform-origin: left center;
   transform: scaleX(var(--p, 0));
   background: color-mix(in oklab, var(--c, var(--accent)) 22%, transparent);
-  transition: transform 0.6s var(--ease);
+  transition: transform var(--t-slow) var(--ease);
+}
+@starting-style {
+  .poll-opt .fill,
+  .rate-bars .bt i {
+    transform: scaleX(0);
+  }
+}
+.poll-opt .pc.cnt {
+  font-size: 16px;
+  color: var(--ink-2);
 }
 .poll-opt b {
   font-weight: 650;
@@ -2268,7 +2448,7 @@ button.poll-opt[aria-pressed="true"] b::after {
   transform-origin: left center;
   transform: scaleX(var(--p, 0));
   background: var(--accent);
-  transition: transform 0.6s var(--ease);
+  transition: transform var(--t-slow) var(--ease);
 }
 .rate-bars .mine {
   font-weight: 700;
@@ -2594,7 +2774,7 @@ button.poll-opt[aria-pressed="true"] b::after {
   bottom: 0;
   width: var(--w);
   transition:
-    width 0.5s var(--ease),
+    width var(--t-slow) var(--ease),
     background-color var(--t-slow);
 }
 .bf span:first-child i {
@@ -2694,8 +2874,8 @@ button.poll-opt[aria-pressed="true"] b::after {
   cursor: pointer;
   text-align: left;
   transition:
-    background 0.15s,
-    border-color 0.15s;
+    background var(--t-fast),
+    border-color var(--t-fast);
 }
 @media (hover: hover) {
   .bsearch:hover {
@@ -2812,7 +2992,7 @@ button.poll-opt[aria-pressed="true"] b::after {
   box-shadow:
     0 0 0 3px var(--accent),
     0 10px 24px rgb(0 0 0 / 0.3);
-  transition: transform 0.25s var(--ease);
+  transition: transform var(--t) var(--ease);
 }
 @media (hover: hover) {
   .pod:hover img {
@@ -2841,10 +3021,11 @@ button.poll-opt[aria-pressed="true"] b::after {
   border-radius: 10px 10px 0 0;
   display: grid;
   place-items: start center;
-  padding-top: 10px;
+  padding-top: 8px;
   font-family: var(--num);
   font-weight: 700;
   font-size: 30px;
+  line-height: 1;
   color: #1b1305;
   transform-origin: 50% 100%;
 }
@@ -2885,16 +3066,17 @@ button.poll-opt[aria-pressed="true"] b::after {
     font-size: 26px;
   }
   .pod.p1 .blk {
-    height: 74px;
+    height: 76px;
   }
   .pod.p2 .blk {
-    height: 50px;
+    height: 56px;
   }
   .pod.p3 .blk {
-    height: 36px;
+    height: 42px;
   }
   .pod .blk {
     font-size: 22px;
+    padding-top: 8px;
   }
 }
 
@@ -2937,9 +3119,37 @@ button.poll-opt[aria-pressed="true"] b::after {
 }
 .wall {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  grid-template-columns: repeat(8, minmax(0, 1fr));
   gap: 18px 8px;
   padding: 0 var(--pad) 24px;
+}
+@media (min-width: 1100px) {
+  .wall {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+/* Phones: two rows of faces that scroll sideways (snap), instead of eight rows of three. */
+@media (max-width: 640px) {
+  .wall {
+    grid-template-columns: none;
+    grid-template-rows: repeat(2, auto);
+    grid-auto-flow: column;
+    grid-auto-columns: 84px;
+    gap: 14px 6px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--pad);
+    scrollbar-width: none;
+    padding-bottom: 20px;
+    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  }
+  .wall::-webkit-scrollbar {
+    display: none;
+  }
+  .wall a {
+    scroll-snap-align: start;
+  }
 }
 .wall a {
   text-decoration: none;
@@ -2992,6 +3202,53 @@ button.poll-opt[aria-pressed="true"] b::after {
   min-height: 44px;
   color: var(--link);
   font-weight: 600;
+}
+.dtiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 760px) {
+  .dtiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+.dtiles a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: start;
+  gap: 2px 10px;
+  min-height: 76px;
+  padding: 14px;
+  text-decoration: none;
+  transition:
+    transform var(--t-fast) var(--ease),
+    border-color var(--t-fast);
+}
+.dtiles svg {
+  grid-row: span 2;
+  color: var(--accent-ink);
+  margin-top: 1px;
+}
+.dtiles b {
+  font-weight: 650;
+  font-size: 15px;
+  line-height: 1.2;
+}
+.dtiles small {
+  font-size: 12.5px;
+  line-height: 1.3;
+  color: var(--muted);
+}
+@media (hover: hover) {
+  .dtiles a:hover {
+    border-color: color-mix(in oklab, var(--ink) 25%, var(--rule));
+    transform: translateY(-2px);
+  }
+}
+.dtiles a:active {
+  transform: scale(0.98);
 }
 .dgrid {
   display: grid;
@@ -3116,8 +3373,17 @@ button.poll-opt[aria-pressed="true"] b::after {
   margin: 0;
 }
 .site-foot .fine a {
+  display: inline-block;
+  padding: 14px 2px;
+  margin: -14px 0;
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+.site-foot ul a {
+  min-height: 44px;
+}
+.site-foot ul {
+  gap: 0;
 }
 
 /* ── Tooltip ── */
@@ -3347,6 +3613,79 @@ button.poll-opt[aria-pressed="true"] b::after {
     display: none;
   }
 }
+.pal-list mark {
+  background: none;
+  color: inherit;
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.pal-list .pal-more {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 14px 0 58px;
+  border: 0;
+  background: transparent;
+  color: var(--link);
+  font-weight: 600;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+/* Head to head: share */
+.h2h .tools {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.h2h .toast {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 5;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 9px 14px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 13.5px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+  transition:
+    opacity var(--t-fast) var(--ease),
+    transform var(--t-fast) var(--ease);
+}
+.h2h .toast.on {
+  opacity: 1;
+  transform: none;
+}
+.h2h .toast:empty {
+  padding: 0;
+}
+/* Tooltip that leads somewhere (scatter on touch): it takes taps. */
+#tip.live {
+  pointer-events: auto;
+}
+#tip .tip-go {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  margin-top: 4px;
+  color: var(--link);
+  font-weight: 700;
+  text-decoration: none;
+}
 
 /* ── Tablets and phones: the right-hand value always stays on screen ── */
 .l5m {
@@ -3502,12 +3841,9 @@ button.poll-opt[aria-pressed="true"] b::after {
   :root {
     --pad: 16px;
   }
-  .wall {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
 }
 .flash {
-  animation: flash 1.6s ease;
+  animation: flash 600ms var(--ease);
 }
 @keyframes flash {
   0%,
@@ -3619,7 +3955,7 @@ button.poll-opt[aria-pressed="true"] b::after {
   }
   .pb-stats dt {
     white-space: normal;
-    font-size: 11.5px;
+    font-size: 12px;
     line-height: 1.25;
     min-height: 2.5em;
   }
@@ -3634,7 +3970,7 @@ button.poll-opt[aria-pressed="true"] b::after {
   align-items: center;
   gap: 8px;
   width: min(300px, 100%);
-  height: 44px;
+  height: 46px;
   padding: 0 4px 0 14px;
   border: 1px solid var(--rule);
   border-radius: 12px;
@@ -4562,7 +4898,7 @@ button.poll-opt[aria-pressed="true"] b::after {
   width: var(--w);
   border-radius: 5px;
   background: var(--sc);
-  transition: width 0.5s var(--ease);
+  transition: width var(--t-slow) var(--ease);
 }
 .gbar em {
   font-style: normal;
@@ -4948,32 +5284,64 @@ svg[role="img"] {
   max-width: 100%;
 }
 
-/* ── Page transitions (React <ViewTransition>) ── */
+/* ── Page transitions (React <ViewTransition>) ──
+ * Crisp, never double-exposed: the old page goes in the first frame and the new one, opaque from its top (the
+ * scroll is set before its picture is taken: data-scroll-behavior + ScrollKeeper), rises 12px into place.
+ * The hero's face is the one thing that travels: from his leaderboard row into the hero page banner (.morph).
+ * Anything that slides sideways (.nav-forward / .nav-back) lets the old view leave before the new one arrives.
+ */
+::view-transition {
+  pointer-events: none;
+}
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
 }
 ::view-transition-group(site-header) {
   animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+/* The page group does not travel from the old page's box (that would slide the new page in from mid-scroll). */
+::view-transition-group(.page) {
+  animation: none;
 }
 ::view-transition-old(.page) {
-  animation: var(--dur-1) var(--ease-exit) both vt-fade-out;
+  display: none;
 }
 ::view-transition-new(.page) {
-  animation: var(--dur-3) var(--ease-out) 60ms both vt-rise-in;
+  animation: var(--t) var(--ease) both vt-arrive;
 }
 ::view-transition-group(.morph) {
-  animation-duration: var(--dur-5);
-  animation-timing-function: var(--ease-in-out);
+  z-index: 50;
+  animation-duration: var(--t-slow);
+  animation-timing-function: var(--ease);
 }
 ::view-transition-image-pair(.morph) {
   animation-name: vt-via-blur;
 }
+::view-transition-old(.morph) {
+  animation: var(--t-slow) var(--ease) both vt-fade-out;
+}
+::view-transition-new(.morph) {
+  animation: none;
+}
 ::view-transition-old(.swap) {
-  animation: var(--dur-1) var(--ease-exit) both vt-fade-out;
+  animation: var(--t-fast) var(--ease) both vt-fade-out;
 }
 ::view-transition-new(.swap) {
-  animation: var(--dur-3) var(--ease-out) both vt-fade-in;
+  animation: var(--t-fast) var(--ease) var(--t-fast) both vt-fade-in;
+}
+@keyframes vt-arrive {
+  from {
+    opacity: 0.55;
+    transform: translateY(12px);
+  }
 }
 @keyframes vt-fade-out {
   to {
@@ -4997,16 +5365,41 @@ svg[role="img"] {
   }
 }
 ::view-transition-old(.nav-forward) {
-  animation: var(--dur-2) var(--ease-exit) both vt-slide-out-left;
+  animation: var(--t-fast) var(--ease) both vt-slide-out-left;
 }
 ::view-transition-new(.nav-forward) {
-  animation: var(--dur-4) var(--ease-out) both vt-slide-in-right;
+  animation: var(--t) var(--ease) var(--t-fast) both vt-slide-in-right;
 }
 ::view-transition-old(.nav-back) {
-  animation: var(--dur-2) var(--ease-exit) both vt-slide-out-right;
+  animation: var(--t-fast) var(--ease) both vt-slide-out-right;
 }
 ::view-transition-new(.nav-back) {
-  animation: var(--dur-4) var(--ease-out) both vt-slide-in-left;
+  animation: var(--t) var(--ease) var(--t-fast) both vt-slide-in-left;
+}
+/* Theme switch (theme-toggle.tsx): the new theme is revealed in a circle from the button; every pixel is either
+   fully old or fully new. Colour transitions are off while it happens so nothing is caught half-way. */
+.theming,
+.theming *,
+.theming *::before,
+.theming *::after {
+  transition: none !important;
+}
+.vt-theme .site {
+  view-transition-name: none !important;
+}
+.vt-theme::view-transition-old(root) {
+  animation: none;
+}
+.vt-theme::view-transition-new(root) {
+  animation: var(--t) var(--ease) both vt-reveal;
+}
+@keyframes vt-reveal {
+  from {
+    clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 50%));
+  }
+  to {
+    clip-path: circle(var(--vt-r, 150%) at var(--vt-x, 50%) var(--vt-y, 50%));
+  }
 }
 @keyframes vt-slide-out-left {
   to {
@@ -5065,5 +5458,36 @@ svg[role="img"] {
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+  }
+}
+.h2h .tools .shuffle {
+  margin-right: 0;
+}
+.h2h .tools .sharebtn {
+  margin-left: 0;
+  margin-right: -10px;
+}
+/* Name links inside cards: 44px tall to the finger, same look. */
+.leaders b a,
+.fc-who b a,
+.h2h .side b a {
+  display: inline-block;
+  padding: 13px 0;
+  margin: -13px 0;
+  min-width: 44px;
+}
+.logo {
+  min-width: 44px;
+}
+@media (max-width: 640px) {
+  .wall a {
+    align-self: start;
+  }
+  .wall span {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
   }
 }

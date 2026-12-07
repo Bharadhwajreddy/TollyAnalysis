@@ -2,14 +2,25 @@
 
 import { useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { EASE, motionOK, scrollToEl } from "@/components/home2/util";
+import { DUR, EASE, motionOK } from "@/components/home2/util";
+
+/** How far each list was opened, per page, for this tab: going back to a page finds it as it was left. */
+const remembered = new Map<string, number>();
+const memKey = (id: string) => `${typeof location === "undefined" ? "" : location.pathname}#${id}`;
 
 /**
- * Show 5 → 10 → all → 5 (or initial → step → all). Growing: the table height animates and the new rows come in staggered.
- * Shrinking: the table folds up towards the button and the page scrolls so the button stays under the finger.
+ * Show 5 → 10 → all → 5 (or initial → step → all).
+ * Growing: the table height animates and the new rows come in staggered.
+ * Shrinking: the rows go at once and the page moves by the same amount in one step, so the button stays under the
+ * finger and the rows above it stay on screen (no empty frame, no counter-scrolling).
+ * `id` (optional) remembers the choice for the back button.
  */
-export function useShowMore(total: number, initial = 5, step = 10) {
-  const [n, setN] = useState(initial);
+export function useShowMore(total: number, initial = 5, step = 10, id?: string) {
+  const [n, setNState] = useState(() => (id ? Math.min(total, remembered.get(memKey(id)) ?? initial) : initial));
+  const setN = (v: number) => {
+    if (id) remembered.set(memKey(id), v);
+    setNState(v);
+  };
   const wrap = useRef<HTMLDivElement>(null);
   const btn = useRef<HTMLButtonElement>(null);
   const grow = useRef<{ h0: number; prev: number } | null>(null);
@@ -21,10 +32,10 @@ export function useShowMore(total: number, initial = 5, step = 10) {
     if (!g || !w || !motionOK()) return;
     const h1 = w.offsetHeight;
     w.classList.add("anim");
-    const a = w.animate([{ height: `${g.h0}px` }, { height: `${h1}px` }], { duration: Math.min(520, 240 + (h1 - g.h0) / 12), easing: EASE });
+    const a = w.animate([{ height: `${g.h0}px` }, { height: `${h1}px` }], { duration: Math.min(DUR.slow, DUR.base + (h1 - g.h0) / 12), easing: EASE });
     a.onfinish = a.oncancel = () => w.classList.remove("anim");
     [...w.querySelectorAll("tbody tr.r")].slice(g.prev).forEach((tr, i) =>
-      tr.animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 320, delay: Math.min(i, 12) * 28, easing: EASE, fill: "backwards" }),
+      tr.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: DUR.base, delay: Math.min(i, 12) * 20, easing: EASE, fill: "backwards" }),
     );
   }, [n]);
 
@@ -40,34 +51,14 @@ export function useShowMore(total: number, initial = 5, step = 10) {
       setN(next);
       return;
     }
-    const rows = [...w.querySelectorAll<HTMLElement>("tbody tr.r")];
-    let end: Element | undefined = rows[next - 1];
-    if (end?.nextElementSibling?.classList.contains("d")) end = end.nextElementSibling;
-    const h0 = w.offsetHeight;
-    const h1 = end ? end.getBoundingClientRect().bottom - w.getBoundingClientRect().top : h0;
-    if (!motionOK()) {
-      flushSync(() => setN(next));
-      const sec = w.closest("section");
-      if (sec && sec.getBoundingClientRect().top < 0) scrollToEl(sec, { smooth: false });
-      return;
-    }
+    // Shrink: one commit, one scroll correction.
     const y0 = b.getBoundingClientRect().top;
-    w.classList.add("anim");
-    const a = w.animate([{ height: `${h0}px` }, { height: `${h1}px` }], { duration: 360, easing: EASE, fill: "forwards" });
-    let live = true;
-    const hold = () => {
-      if (!live) return;
-      const dy = b.getBoundingClientRect().top - y0;
-      if (Math.abs(dy) > 0.5) window.scrollTo({ top: scrollY + dy, behavior: "instant" });
-      requestAnimationFrame(hold);
-    };
-    requestAnimationFrame(hold);
-    a.onfinish = () => {
-      live = false;
-      flushSync(() => setN(next));
-      a.cancel();
-      w.classList.remove("anim");
-    };
+    flushSync(() => setN(next));
+    const dy = b.getBoundingClientRect().top - y0;
+    if (Math.abs(dy) > 0.5) window.scrollTo({ top: scrollY + dy, behavior: "instant" });
+    if (!motionOK()) return;
+    // The rows that stay settle down into place.
+    w.querySelector("tbody")?.animate([{ transform: "translateY(-10px)", opacity: 0.6 }, { transform: "none", opacity: 1 }], { duration: DUR.base, easing: EASE });
   };
 
   return { n, wrap, btn, toggle, label, expanded: n > initial, show: total > initial };

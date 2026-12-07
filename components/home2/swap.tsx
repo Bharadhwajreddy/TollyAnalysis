@@ -1,14 +1,22 @@
 "use client";
 
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { EASE, motionOK } from "@/components/home2/util";
+import { DUR, EASE, motionOK } from "@/components/home2/util";
+
+/** The x offset (px) a layer was dragged to by a finger, from its inline transform. */
+const dragged = (el: HTMLElement) => {
+  const m = /translateX\((-?[\d.]+)px\)/.exec(el.style.transform);
+  return m ? parseFloat(m[1]) : 0;
+};
 
 /**
- * Swaps its content when `k` changes: the old layer slides out and fades while the new one slides in from the
- * direction of travel (dir = +1: from the right / below; -1: from the left / above), and the box animates to
- * the new height. The leaving layer keeps its state (same React key) until its animation ends.
+ * Swaps its content when `k` changes, never showing two layers' text on top of each other.
+ * - axis "x": the layers sit side by side and slide the full width of the stage (old out one way, new in from the
+ *   other), both opaque, clipped by the stage. A layer a finger has dragged (inline translateX) carries on from there.
+ * - axis "y": the old layer fades out in the first 40% of the time and the new one fades in (rising a little) after.
+ * The stage animates to the new height. The leaving layer keeps its state (same React key) until it is gone.
  */
-export function Swap({ k, dir, axis = "x", dist = 40, duration = 360, className = "", children }: { k: string; dir: number; axis?: "x" | "y"; dist?: number; duration?: number; className?: string; children: ReactNode }) {
+export function Swap({ k, dir, axis = "x", dist = 14, duration = DUR.base, className = "", children }: { k: string; dir: number; axis?: "x" | "y"; dist?: number; duration?: number; className?: string; children: ReactNode }) {
   const [items, setItems] = useState<{ k: string; node: ReactNode; leaving: boolean }[]>(() => [{ k, node: children, leaving: false }]);
   const [cur, setCur] = useState(k);
   const [move, setMove] = useState({ dir, axis, dist, duration });
@@ -38,14 +46,27 @@ export function Swap({ k, dir, axis = "x", dist = 40, duration = 360, className 
       leaving.forEach((l) => done(l.dataset.k!));
       return;
     }
-    const t = (v: number) => (move.axis === "x" ? `translateX(${v}px)` : `translateY(${v}px)`);
-    incoming?.animate([{ opacity: 0, transform: t(move.dir * move.dist) }, { opacity: 1, transform: "none" }], { duration: move.duration, easing: EASE, fill: "backwards" });
-    leaving.forEach((l) => {
-      l.dataset.anim = "1";
-      const a = l.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: t(-move.dir * move.dist * 0.75) }], { duration: move.duration * 0.8, easing: EASE, fill: "forwards" });
-      a.onfinish = () => done(l.dataset.k!);
-    });
-    if (h0 !== null && Math.abs(h0 - h1) > 1) el.animate([{ height: `${h0}px` }, { height: `${h1}px` }], { duration: move.duration, easing: EASE });
+    const { dir: d, duration: dur } = move;
+    if (move.axis === "x") {
+      const W = el.clientWidth;
+      leaving.forEach((l) => {
+        l.dataset.anim = "1";
+        const from = dragged(l);
+        l.style.transform = "";
+        const a = l.animate([{ transform: `translateX(${from}px)` }, { transform: `translateX(${-d * W}px)` }], { duration: dur, easing: EASE, fill: "forwards" });
+        a.onfinish = () => done(l.dataset.k!);
+        incoming?.animate([{ transform: `translateX(${from + d * W}px)` }, { transform: "none" }], { duration: dur, easing: EASE });
+      });
+    } else {
+      const out = dur * 0.4;
+      leaving.forEach((l) => {
+        l.dataset.anim = "1";
+        const a = l.animate([{ opacity: 1 }, { opacity: 0 }], { duration: out, easing: "linear", fill: "forwards" });
+        a.onfinish = () => done(l.dataset.k!);
+      });
+      incoming?.animate([{ opacity: 0, transform: `translateY(${d * move.dist}px)` }, { opacity: 1, transform: "none" }], { duration: dur - out, delay: out, easing: EASE, fill: "backwards" });
+    }
+    if (h0 !== null && Math.abs(h0 - h1) > 1) el.animate([{ height: `${h0}px` }, { height: `${h1}px` }], { duration: dur, easing: EASE });
   }, [cur, move]);
 
   // Keep the remembered height current (content inside a layer can change size, e.g. poll results).
@@ -60,7 +81,7 @@ export function Swap({ k, dir, axis = "x", dist = 40, duration = 360, className 
   }, []);
 
   return (
-    <div ref={stage} className={`swap-stage ${className}`} style={{ position: "relative" }}>
+    <div ref={stage} className={`swap-stage swap-${axis} ${className}`} style={{ position: "relative" }}>
       {items.map((i) => (
         <div key={i.k} data-k={i.k} className={`layer${i.leaving ? " leaving" : ""}`} aria-hidden={i.leaving || undefined} inert={i.leaving || undefined}>
           {i.k === cur && !i.leaving ? children : i.node}

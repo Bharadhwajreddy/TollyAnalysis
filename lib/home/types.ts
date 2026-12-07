@@ -76,6 +76,8 @@ export interface HDirector {
 }
 
 export interface HTopFilm extends HFilm {
+  /** Place in the list (competition rank from lib/rank: ties share a number). */
+  rk?: number;
   b: number | null;
   sc: number | null;
   h: { s: string; n: string; img: string | null }[];

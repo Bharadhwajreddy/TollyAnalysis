@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Ticket } from "@/components/home2/tickets";
+import { DUR } from "@/components/home2/util";
 import type { Outcome } from "@/lib/ledger-types";
 
 type HeroHit = { k: "h"; s: string; n: string; i: string | null; r: number | null; x: number | null; f: number; ind?: string };
@@ -57,7 +58,7 @@ function score(name: string, n: string) {
   if (t.replace(/[^a-z0-9]/g, "").includes(n.replace(/[^a-z0-9]/g, ""))) return 1;
   return 0;
 }
-function pick<T extends Hit>(list: T[], q: string, max: number): T[] {
+function pick<T extends Hit>(list: T[], q: string, max = Infinity): T[] {
   const n = fold(q.trim());
   if (!n) return [];
   return list
@@ -67,6 +68,24 @@ function pick<T extends Hit>(list: T[], q: string, max: number): T[] {
     .slice(0, max)
     .map((r) => r.x);
 }
+
+/** The name with the typed text in bold ("pra" → <b>Pra</b>bhas), at a word start when there is one. */
+function Marked({ name, q }: { name: string; q: string }) {
+  const n = fold(q.trim());
+  const t = fold(name);
+  if (!n || t.length !== name.length) return <>{name}</>;
+  const word = t.search(new RegExp(`(^|[\\s:.-])${n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`));
+  const at = word >= 0 ? (word === 0 && t.startsWith(n) ? 0 : word + 1) : t.indexOf(n);
+  if (at < 0) return <>{name}</>;
+  return (
+    <>
+      {name.slice(0, at)}
+      <mark>{name.slice(at, at + n.length)}</mark>
+      {name.slice(at + n.length)}
+    </>
+  );
+}
+const FILMS_SHOWN = 4;
 
 const href = (h: Hit) => (h.k === "h" ? `/hero/${h.s}` : h.k === "f" ? `/film/${h.s}` : `/director/${h.s}`);
 const initials = (n: string) =>
@@ -132,6 +151,7 @@ function Palette({ initial, onClose }: { initial: string; onClose: () => void })
   const [active, setActive] = useState(0);
   const [out, setOut] = useState(false);
   const [recent] = useState(readRecent);
+  const [allFilms, setAllFilms] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLDivElement>(null);
@@ -154,21 +174,22 @@ function Palette({ initial, onClose }: { initial: string; onClose: () => void })
     if (out) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return onClose();
     setOut(true);
-    setTimeout(onClose, 130);
+    setTimeout(onClose, DUR.fast);
   }, [out, onClose]);
 
-  const groups = useMemo(() => {
+  const groups = useMemo((): { title: string; items: Hit[]; more?: number; total?: number }[] => {
     if (!q.trim()) {
       const top = index?.heroes.filter((h) => h.r).slice(0, 6) ?? [];
       return [...(recent.length ? [{ title: "Recent", items: recent }] : []), { title: "Top heroes", items: top.filter((t) => !recent.some((r) => r.k === "h" && r.s === t.s)) }].filter((g) => g.items.length);
     }
     if (!index) return [];
+    const films = pick(index.films, q);
     return [
-      { title: "Heroes", items: pick(index.heroes, q, 5) },
-      { title: "Directors", items: pick(index.directors, q, 4) },
-      { title: "Films", items: pick(index.films, q, 6) },
+      { title: "Heroes", items: pick(index.heroes, q, 4) },
+      { title: "Directors", items: pick(index.directors, q, 3) },
+      { title: "Films", items: allFilms ? films.slice(0, 40) : films.slice(0, FILMS_SHOWN), more: allFilms ? 0 : Math.max(0, films.length - FILMS_SHOWN), total: films.length },
     ].filter((g) => g.items.length);
-  }, [q, index, recent]);
+  }, [q, index, recent, allFilms]);
   const flat = groups.flatMap((g) => g.items as Hit[]);
   const safe = Math.min(active, Math.max(0, flat.length - 1));
 
@@ -215,10 +236,11 @@ function Palette({ initial, onClose }: { initial: string; onClose: () => void })
             spellCheck={false}
             autoCapitalize="off"
             autoComplete="off"
-            placeholder="Search heroes, directors, films…"
+            placeholder="Search heroes, films…"
             value={q}
             onChange={(e) => {
               setQ(e.target.value);
+              setAllFilms(false);
               setActive(0);
               if (list.current) list.current.scrollTop = 0;
             }}
@@ -278,12 +300,17 @@ function Palette({ initial, onClose }: { initial: string; onClose: () => void })
                       </span>
                     )}
                     <span>
-                      <b>{h.n}</b>
+                      <b>{q.trim() ? <Marked name={h.n} q={q} /> : h.n}</b>
                       <small>{sub(h)}</small>
                     </span>
                   </button>
                 );
               })}
+              {g.more ? (
+                <button type="button" className="pal-more" onClick={() => setAllFilms(true)}>
+                  See all {g.total} films
+                </button>
+              ) : null}
             </div>
           ))}
         </div>

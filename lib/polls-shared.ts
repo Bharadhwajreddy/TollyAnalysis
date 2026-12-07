@@ -2,6 +2,9 @@
 export const PREDICTIONS = ["blockbuster", "hit", "average", "flop"] as const;
 export type Prediction = (typeof PREDICTIONS)[number];
 
+/** Below this many votes a poll shows counts ("Early votes"), not percentages: one vote is not "100%". */
+export const POLL_MIN_SHARE = 10;
+
 export interface PollResults {
   slug: string;
   released: boolean;

@@ -28,22 +28,56 @@ export const LV: Partial<Record<Outcome, number>> = { blockbuster: 5, hit: 4, av
 export const inr = (g: number | null | undefined) => (g == null ? "—" : `₹${Math.round(g).toLocaleString("en-IN")} cr`);
 export const num = (g: number | null | undefined) => (g == null ? "—" : Math.round(g).toLocaleString("en-IN"));
 export const pct = (x: number) => `${Math.round(x * 100)}%`;
-export const initials = (n: string) =>
-  n
+/** First and last initial ("S. S. Rajamouli" → "SR", "Murali Kanth Devasoth" → "MD"); one-word names give two letters. */
+export const initials = (n: string) => {
+  const w = n
+    .replace(/\([^)]*\)/g, " ")
     .replace(/\./g, " ")
     .split(/\s+/)
-    .filter(Boolean)
-    .slice(-2)
-    .map((w) => w[0])
-    .join("")
-    .toUpperCase();
+    .filter((x) => /^[A-Za-z]/.test(x));
+  if (w.length > 1) return (w[0][0] + w[w.length - 1][0]).toUpperCase();
+  // One word ("Suhas", "Sivaji"): two letters, so the faces without a photo can be told apart ("Su", "Si").
+  return w[0] ? w[0][0].toUpperCase() + (w[0][1] ?? "").toLowerCase() : "?";
+};
 export const verdictOf = (f: Pick<HFilm, "o" | "v">) => (f.v ? (VERD[f.v] ?? OUT[f.o][1]) : OUT[f.o][1]);
 /** "Pokiri (2006): Hit · ₹70 cr" — the text of a film's tooltip. */
 export const filmTip = (f: HFilm) => `${f.t}${f.y ? ` (${f.y})` : ""}: ${verdictOf(f)}${f.g ? ` · ${inr(f.g)}` : ""}`;
 
-/* ── Motion ── */
+/* ── Motion ──
+ * The one motion token set (mirrors --t-fast / --t / --t-slow / --ease in app/globals.css; documented there).
+ * fast: state changes, fades, presses · base: panels, slides, swaps · slow: things that travel (re-sorts, morphs).
+ * Count-ups never run longer than COUNT_MAX and start only once their number is on screen.
+ */
+export const DUR = { fast: 160, base: 280, slow: 420 } as const;
+export const COUNT_MAX = 600;
 export const EASE = "cubic-bezier(.22,1,.36,1)";
 export const motionOK = () => typeof window !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/** A touch screen (no hover, coarse pointer). */
+export const coarse = () => typeof window !== "undefined" && window.matchMedia("(hover: none), (pointer: coarse)").matches;
+
+/**
+ * Cross-fades an element's content in place: the old content (`oldHTML`, drawn by a ghost copy outside React's
+ * nodes) fades out, then the element's current content fades in. Never shows both at once.
+ */
+export function fadeSwap(el: HTMLElement, oldHTML: string) {
+  if (!motionOK()) return;
+  const parent = el.parentElement;
+  if (!parent) return;
+  if (getComputedStyle(parent).position === "static") parent.style.position = "relative";
+  const ghost = el.cloneNode(false) as HTMLElement;
+  ghost.innerHTML = oldHTML;
+  ghost.setAttribute("aria-hidden", "true");
+  ghost.removeAttribute("id");
+  const right = parent.clientWidth - (el.offsetLeft + el.offsetWidth);
+  const align = getComputedStyle(el).textAlign;
+  Object.assign(ghost.style, { position: "absolute", top: `${el.offsetTop}px`, margin: "0", pointerEvents: "none", whiteSpace: "nowrap" });
+  if (align === "right" || align === "end" || getComputedStyle(parent).justifyContent === "flex-end") ghost.style.right = `${right}px`;
+  else ghost.style.left = `${el.offsetLeft}px`;
+  if (getComputedStyle(el).textAlign === "center") Object.assign(ghost.style, { left: `${el.offsetLeft}px`, width: `${el.offsetWidth}px` });
+  parent.appendChild(ghost);
+  ghost.animate([{ opacity: 1 }, { opacity: 0 }], { duration: DUR.fast, easing: "linear", fill: "forwards" }).finished.finally(() => ghost.remove());
+  el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: DUR.fast, delay: DUR.fast, easing: "linear", fill: "backwards" });
+}
 export function anim(el: Element | null | undefined, kf: Keyframe[], o: KeyframeAnimationOptions): Animation | null {
   if (!el || !motionOK() || !("animate" in el)) return null;
   return el.animate(kf, { easing: EASE, ...o });
@@ -52,7 +86,8 @@ export function anim(el: Element | null | undefined, kf: Keyframe[], o: Keyframe
 const NUMRE = /^([^\d−-]*)(-?[\d,]*\.?\d+)(.*)$/;
 const tw = new WeakMap<Element, number>();
 /** Counts a number in an element from `from` to `to` (keeps prefix/suffix such as ₹, %, /5). */
-export function tweenText(el: HTMLElement, to: string, from: string | null | undefined, dur = 520) {
+export function tweenText(el: HTMLElement, to: string, from: string | null | undefined, dur: number = DUR.slow) {
+  dur = Math.min(dur, COUNT_MAX);
   const m = NUMRE.exec(to);
   const f = from == null ? null : NUMRE.exec(String(from));
   if (!m || !f || !motionOK()) {
