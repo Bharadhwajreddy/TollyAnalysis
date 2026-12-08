@@ -19,11 +19,13 @@ describe("competition ranks (lib/rank)", () => {
     expect(rankWords(4, true)).toBe("4th, tied");
     expect(rankWords(22)).toBe("22nd");
   });
-  it("gives tied heroes the same Tolly Index rank (Mahesh Babu and Prabhas)", () => {
+  it("splits heroes level on the shown index by the unrounded index (Mahesh Babu 4th, Prabhas 5th)", () => {
     const { ranked } = getTollyRanking();
     const by = new Map(ranked.map((h) => [h.slug, h.rank]));
-    expect(by.get("mahesh-babu")).toBe(by.get("prabhas"));
-    for (const h of ranked) expect(h.rank).toBe(1 + ranked.filter((o) => (o.index as number) > (h.index as number)).length);
+    expect(by.get("mahesh-babu")).toBe(4);
+    expect(by.get("prabhas")).toBe(5);
+    // A higher shown index always means a better rank; ranks never depend on more than the tie-break.
+    for (const h of ranked) for (const o of ranked) if ((o.index as number) > (h.index as number)) expect(o.rank as number).toBeLessThan(h.rank as number);
   });
 });
 

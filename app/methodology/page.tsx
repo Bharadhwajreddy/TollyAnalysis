@@ -71,6 +71,9 @@ export default function MethodologyPage() {
             <p>
               Every ingredient is on the menu, and every film behind every score is one click away. Only the exact quantities stay in the kitchen. <span className="muted">Mee interest ki Johaar.</span>
             </p>
+            <p>
+              Photo finish? We show the score to one decimal, but we rank on the full number. So when two heroes both read 71.2, the one a hair ahead at the third decimal takes the higher place. No shared podium steps here; somebody has to buy the biryani.
+            </p>
           </div>
         </Sec>
       </div>

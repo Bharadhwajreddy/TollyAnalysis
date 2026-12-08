@@ -60,6 +60,18 @@ export interface TollyMeta {
 
 type RawFilm = (typeof filmsData.films)[number] & { aliases?: string[] };
 
+/** The index before rounding: the share-weighted mean of his factors (falls back to the shown index). */
+function precise(h: { index: number | null; factors?: Record<string, { value: number | null; share: number }> | null }): number {
+  let t = 0;
+  let w = 0;
+  for (const f of Object.values(h.factors ?? {})) {
+    if (f.value === null) continue;
+    t += f.value * f.share;
+    w += f.share;
+  }
+  return w > 0 ? t / w : (h.index ?? 0);
+}
+
 export const tollyMeta: TollyMeta = {
   version: filmsData.meta.version,
   asOf: filmsData.meta.asOf,
@@ -111,8 +123,9 @@ const heroes: TollyHeroView[] = (() => {
     career: (h as { career?: TollyHeroView["career"] }).career ?? null,
     followersPending: !!(h as { followersPending?: boolean }).followersPending,
   }));
-  // Ties share a rank (competition ranking, as in the workbook): the one rank every page shows.
-  for (const r of competitionRank(all, (h) => h.index)) r.item.rank = r.rank;
+  // One rank every page shows. Two heroes level on the one-decimal index are split by the unrounded
+  // index (worked out from his factors); only a dead heat at full precision shares a place.
+  for (const r of competitionRank(all, (h) => (h.index === null ? null : h.index + precise(h) / 1e4))) r.item.rank = r.rank;
   return all;
 })();
 
