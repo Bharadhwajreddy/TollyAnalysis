@@ -25,7 +25,7 @@ export default async function CorrectionsQueue(props: PageProps<"/admin/correcti
           <Link
             key={s}
             href={`/admin/corrections?status=${s}${type ? `&type=${type}` : ""}`}
-            className={`whitespace-nowrap rounded-full border px-3 py-1 text-[13px] ${s === status ? "border-wine bg-wine text-white" : "border-line text-ink-2"}`}
+            className={`whitespace-nowrap rounded-full border px-3 py-1 text-[13px] ${s === status ? "border-transparent bg-[var(--accent)] text-[#1b1305]" : "border-line text-ink-2"}`}
           >
             {s.replaceAll("_", " ")}
           </Link>

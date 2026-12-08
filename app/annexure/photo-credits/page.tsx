@@ -9,6 +9,23 @@ const DIRECTOR_PHOTOS = Object.entries(DP);
 
 export const metadata: Metadata = { title: "Photo credits" };
 
+/** Some Commons authors are recorded as a bare link; show a readable source name instead of the raw URL. */
+function credit(author: string) {
+  const urls = author.match(/https?:\/\/[^\s,;]+/g);
+  if (!urls) return author;
+  const host = (u: string) => {
+    try {
+      const h = new URL(u).hostname.replace(/^www\./, "");
+      return /youtube\.com|youtu\.be/.test(h) ? "a YouTube channel" : h;
+    } catch {
+      return "the source site";
+    }
+  };
+  const rest = author.replace(/https?:\/\/[^\s,;]+/g, "").replace(/[\s,;:()]+/g, " ").trim();
+  const src = [...new Set(urls.map(host))].join(", ");
+  return rest ? `${rest} (via ${src})` : `From ${src}`;
+}
+
 export default function PhotoCreditsPage() {
   const withPhoto = INITIAL_ROSTER.filter((h) => HERO_PHOTOS[h.slug]);
   const without = INITIAL_ROSTER.filter((h) => !HERO_PHOTOS[h.slug]);
@@ -25,7 +42,7 @@ export default function PhotoCreditsPage() {
               <div className="min-w-0">
                 <p className="font-semibold text-ink">{h.name}</p>
                 <p className="text-ink-2 [overflow-wrap:anywhere]">
-                  {c.author} · {c.license === "See file page" ? "licence on file page" : c.license}
+                  {credit(c.author)} · {c.license === "See file page" ? "licence on file page" : c.license}
                 </p>
                 <a href={c.page} target="_blank" rel="noopener noreferrer nofollow" className="text-wine underline">
                   Wikimedia Commons file
@@ -50,7 +67,7 @@ export default function PhotoCreditsPage() {
             <div className="min-w-0">
               <p className="font-semibold text-ink">{c.name}</p>
               <p className="text-ink-2 [overflow-wrap:anywhere]">
-                {c.author} · {c.license}
+                {credit(c.author)} · {c.license}
               </p>
               <a href={c.page} target="_blank" rel="noopener noreferrer nofollow" className="text-wine underline">
                 Wikimedia Commons file

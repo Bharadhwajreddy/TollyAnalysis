@@ -18,7 +18,7 @@ export function RecalculateButton({ enabled }: { enabled: boolean }) {
           setBusy(false);
           setMsg(res.ok ? `Recalculated ${body.result.heroes} heroes and ${body.result.films} films.` : body.error ?? "Failed");
         }}
-        className="rounded-md bg-wine px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+        className="btn1 disabled:opacity-50"
       >
         {busy ? "Recalculating…" : "Recalculate all heroes"}
       </button>

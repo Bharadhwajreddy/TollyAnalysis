@@ -91,7 +91,7 @@ export function DataConsole() {
         </label>
         <p className="font-mono text-xs text-muted">POST {TEMPLATES[key].path}</p>
         <textarea value={body} onChange={(e) => setBody(e.target.value)} rows={14} spellCheck={false} className="w-full rounded-md border border-line bg-surface-2 p-3 font-mono text-[12px]" aria-label="JSON body" />
-        <button type="button" onClick={() => send(TEMPLATES[key].path, body, "application/json")} className="rounded-md bg-wine px-4 py-2 text-sm font-semibold text-white">
+        <button type="button" onClick={() => send(TEMPLATES[key].path, body, "application/json")} className="btn1">
           Submit
         </button>
       </section>

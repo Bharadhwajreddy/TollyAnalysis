@@ -56,7 +56,7 @@ export function JobForm() {
           className="mt-1 w-full rounded-lg border border-line bg-surface px-3 py-2 text-[14.5px] text-ink outline-none focus:border-wine"
         />
       </label>
-      <button type="submit" className="rounded-full bg-wine px-5 py-2 text-[14px] font-semibold text-white hover:opacity-90">
+      <button type="submit" className="btn1">
         Send job post
       </button>
       <p className="text-[12.5px] text-muted">This opens your mail app with the details filled in, addressed to {CONTACT_EMAIL}. We check every post before it goes up.</p>

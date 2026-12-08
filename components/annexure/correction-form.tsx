@@ -96,7 +96,7 @@ export function CorrectionForm({ defaultHero = "" }: { defaultHero?: string }) {
         <label>Website<input tabIndex={-1} autoComplete="off" {...register("website")} /></label>
       </div>
       <div className="flex flex-wrap items-center gap-3">
-        <button type="submit" disabled={isSubmitting} className="rounded-md bg-wine px-4 py-2 text-sm font-semibold text-white hover:bg-wine-hover disabled:opacity-60">
+        <button type="submit" disabled={isSubmitting} className="btn1 disabled:opacity-60">
           {isSubmitting ? "Sending…" : "Submit correction"}
         </button>
         <p role="status" aria-live="polite" className={`text-sm ${state.kind === "ok" ? "text-good" : state.kind === "error" ? "text-bad" : ""}`}>
