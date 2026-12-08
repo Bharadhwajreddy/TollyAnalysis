@@ -422,21 +422,24 @@ function Butterfly({ a, b, ca, cb }: { a: CHero; b: CHero; ca: string; cb: strin
           const lead = va != null && vb != null ? Math.sign(va - vb) : 0;
           return (
             <li className="fac" key={k}>
+              {/* Each hero keeps his slot colour on every row (full strength); the winner is marked by weight and a crown. */}
               <div className="row1">
-                <span className={lead > 0 ? "lead" : undefined} data-tw={`pa-${k}`}>
-                  {va == null ? "—" : va.toFixed(1)}
+                <span className={`va s-${ca}${lead > 0 ? " lead" : ""}`}>
+                  <span data-tw={`pa-${k}`}>{va == null ? "—" : va.toFixed(1)}</span>
+                  {lead > 0 && <span className="sr"> ({a.n} wins)</span>}
                 </span>
                 <span className="lb">{l}</span>
-                <span className={lead < 0 ? "lead" : undefined} data-tw={`pb-${k}`}>
-                  {vb == null ? "—" : vb.toFixed(1)}
+                <span className={`vb s-${cb}${lead < 0 ? " lead" : ""}`}>
+                  <span data-tw={`pb-${k}`}>{vb == null ? "—" : vb.toFixed(1)}</span>
+                  {lead < 0 && <span className="sr"> ({b.n} wins)</span>}
                 </span>
               </div>
               <div className="bf" aria-hidden>
                 <span>
-                  <i className={`s-${ca}`} style={{ "--w": `${va ?? 0}%`, opacity: lead < 0 ? 0.45 : 1 } as React.CSSProperties} />
+                  <i className={`s-${ca}`} style={{ "--w": `${va ?? 0}%` } as React.CSSProperties} />
                 </span>
                 <span>
-                  <i className={`s-${cb}`} style={{ "--w": `${vb ?? 0}%`, opacity: lead > 0 ? 0.45 : 1 } as React.CSSProperties} />
+                  <i className={`s-${cb}`} style={{ "--w": `${vb ?? 0}%` } as React.CSSProperties} />
                 </span>
               </div>
               <div className="facts">

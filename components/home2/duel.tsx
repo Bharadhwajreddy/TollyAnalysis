@@ -188,21 +188,24 @@ export function Duel({ heroes }: { heroes: HHero[] }) {
             const vb = r.b?.toFixed(1) ?? "—";
             return (
               <li className="fac" key={r.k}>
+                {/* Each hero keeps his own colour on every row; the row's winner is marked by weight and a crown. */}
                 <div className="row1">
-                  <span className={lead > 0 ? "lead" : undefined} data-tw={va}>
-                    {va}
+                  <span className={`va${lead > 0 ? " lead" : ""}`}>
+                    <span data-tw={va}>{va}</span>
+                    {lead > 0 && <span className="sr"> ({A.n} wins)</span>}
                   </span>
                   <span className="lb">{r.l}</span>
-                  <span className={lead < 0 ? "lead" : undefined} data-tw={vb}>
-                    {vb}
+                  <span className={`vb${lead < 0 ? " lead" : ""}`}>
+                    <span data-tw={vb}>{vb}</span>
+                    {lead < 0 && <span className="sr"> ({B.n} wins)</span>}
                   </span>
                 </div>
                 <div className="bf" aria-hidden>
                   <span>
-                    <i style={{ "--w": `${r.a ?? 0}%`, background: lead > 0 ? "var(--side-a)" : "var(--side-b)" } as React.CSSProperties} />
+                    <i className="ba" style={{ "--w": `${r.a ?? 0}%` } as React.CSSProperties} />
                   </span>
                   <span>
-                    <i style={{ "--w": `${r.b ?? 0}%`, background: lead < 0 ? "var(--side-a)" : "var(--side-b)" } as React.CSSProperties} />
+                    <i className="bb" style={{ "--w": `${r.b ?? 0}%` } as React.CSSProperties} />
                   </span>
                 </div>
                 <div className="facts">

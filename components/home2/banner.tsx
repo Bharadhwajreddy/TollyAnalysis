@@ -18,22 +18,31 @@ const SearchIcon = ({ size = 18 }: { size?: number }) => (
   </svg>
 );
 
-/** The opening card: the question, how we answer it, search, and the top three on a podium that counts up once. */
+/** Count-up delays by place (ms): No. 1 first, then 2 and 3, then 4 and 5. */
+const DELAY = [0, DUR.fast / 2, DUR.fast, DUR.fast * 1.6, DUR.fast * 2];
+
+/** The opening card: the question, how we answer it, search, and the top five on a podium that counts up once. */
 export function Banner({ top, heroes, films }: { top: HHero[]; heroes: number; films: number }) {
   const { open } = usePalette();
-  const pod = useRef<HTMLDivElement>(null);
+  const pod = useRef<HTMLOListElement>(null);
   useEffect(() => {
     const el = pod.current;
     if (!el || played || !motionOK() || !("IntersectionObserver" in window)) return;
+    // The opening's camera is filming the podium: its numbers stay put (the close-ups show them as they are).
+    const intro = document.documentElement.dataset.intro;
+    if (intro === "play" || intro === "cam") {
+      played = true;
+      return;
+    }
     const io = new IntersectionObserver(
       (ents) => {
         if (!ents.some((x) => x.isIntersecting)) return;
         io.disconnect();
         played = true;
-        // The one show-piece: the steps rise (slow token) and the scores count up (capped at COUNT_MAX), 2 then 1 then 3.
+        // The one show-piece: the steps rise (slow token) and the scores count up (capped at COUNT_MAX), 1 first.
         el.querySelectorAll<HTMLElement>(".pod").forEach((p, i) => {
           const st = p.querySelector<HTMLElement>("strong")!;
-          const d = [DUR.fast / 2, 0, DUR.fast][i];
+          const d = DELAY[i];
           const to = st.textContent ?? "";
           st.textContent = (parseFloat(to) - 25).toFixed(1);
           setTimeout(() => tweenText(st, to, st.textContent, COUNT_MAX), d);
@@ -45,15 +54,8 @@ export function Banner({ top, heroes, films }: { top: HHero[]; heroes: number; f
     io.observe(el);
     return () => io.disconnect();
   }, []);
-  const [p1, p2, p3] = top;
-  const podium = (h: HHero, c: string, size: number) => (
-    <Link className={`pod ${c}`} href={`/hero/${h.s}`} aria-label={`No. ${c.slice(1)}: ${h.n}, Tolly Index ${h.idx.toFixed(1)}`}>
-      <img src={h.img ?? ""} alt="" width={size} height={size} style={{ width: size, height: size }} />
-      <b>{h.n}</b>
-      <strong>{h.idx.toFixed(1)}</strong>
-      <span className="blk">{c.slice(1)}</span>
-    </Link>
-  );
+  const five = top.slice(0, 5);
+  const tied = (h: HHero) => top.filter((x) => x.rank === h.rank).length > 1;
   return (
     <section className="banner" aria-labelledby="ix-h">
       <div className="b-text">
@@ -71,21 +73,20 @@ export function Banner({ top, heroes, films }: { top: HHero[]; heroes: number; f
           <span className="t-s">Find a hero, director or film</span>
           <KbdK />
         </button>
-        <div className="b-cta">
-          <a className="btn1" href="#index">
-            <span className="t-l">See the full ranking →</span>
-            <span className="t-s">Full ranking →</span>
-          </a>
-          <a className="btn2" href="#duel">
-            Compare heroes
-          </a>
-        </div>
       </div>
-      <div className="podium" ref={pod} aria-label="Top three heroes">
-        {podium(p2, "p2", 84)}
-        {podium(p1, "p1", 104)}
-        {podium(p3, "p3", 84)}
-      </div>
+      {/* In rank order for screen readers and the keyboard (an ordered list); laid out 4 2 1 3 5 on screen (CSS order). */}
+      <ol className="podium" ref={pod} aria-label="Top five heroes">
+        {five.map((h, i) => (
+          <li key={h.s} className={`pod p${i + 1}`} data-cam={i < 3 ? i + 1 : undefined}>
+            <Link href={`/hero/${h.s}`} aria-label={`${tied(h) ? "Joint " : ""}No. ${h.rank}: ${h.n}, Tolly Index ${h.idx.toFixed(1)}`}>
+              <img src={h.img ?? ""} alt="" width={112} height={112} />
+              <b>{h.n}</b>
+              <strong>{h.idx.toFixed(1)}</strong>
+              <span className="blk">{tied(h) ? `=${h.rank}` : h.rank}</span>
+            </Link>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }

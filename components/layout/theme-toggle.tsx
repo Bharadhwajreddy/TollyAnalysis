@@ -1,12 +1,11 @@
 "use client";
 
-import { useLayoutEffect, useRef, useSyncExternalStore } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { flushSync } from "react-dom";
+import { THEME_KEY } from "@/lib/theme";
 
 type Theme = "system" | "light" | "dark";
-const KEY = "ta-theme";
-
-/** Runs before first paint (inlined in the layout) so a saved theme never flashes. */
-export const THEME_GUARD = `try{var t=localStorage.getItem("${KEY}");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
+const KEY = THEME_KEY;
 
 const listeners = new Set<() => void>();
 function read(): Theme {
@@ -107,6 +106,139 @@ export function ThemeToggle() {
           {o.label}
         </button>
       ))}
+    </div>
+  );
+}
+
+const ICONS: Record<Theme, React.ReactNode> = {
+  light: (
+    <>
+      <circle cx="10" cy="10" r="3.6" />
+      <path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4" />
+    </>
+  ),
+  dark: <path d="M16.5 12.3A7 7 0 0 1 7.7 3.5a7 7 0 1 0 8.8 8.8Z" />,
+  system: (
+    <>
+      <rect x="2.5" y="3.5" width="15" height="10" rx="1.6" />
+      <path d="M7 17h6M10 13.5V17" />
+    </>
+  ),
+};
+const Icon = ({ t }: { t: Theme }) => (
+  <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    {ICONS[t]}
+  </svg>
+);
+const useTheme = () =>
+  useSyncExternalStore(
+    (l) => {
+      listeners.add(l);
+      return () => listeners.delete(l);
+    },
+    read,
+    () => "system" as Theme,
+  );
+
+/**
+ * The header's theme switch (top right on every screen): one icon button showing the current choice, opening a
+ * small menu of Light / Dark / System. A menu button in the ARIA sense: arrows move, Enter or Space picks, Escape or
+ * Tab closes, focus goes back to the button. The new theme is revealed in a circle growing from the button.
+ */
+export function ThemeMenu() {
+  const theme = useTheme();
+  const [open, setOpen] = useState(false);
+  const btn = useRef<HTMLButtonElement>(null);
+  const menu = useRef<HTMLDivElement>(null);
+  const items = () => [...(menu.current?.querySelectorAll<HTMLButtonElement>("[role=menuitemradio]") ?? [])];
+  const close = (refocus: boolean) => {
+    setOpen(false);
+    if (refocus) btn.current?.focus({ preventScroll: true });
+  };
+  const pick = (t: Theme) => {
+    // The menu is gone before the old theme's picture is taken, so only the page is revealed in the circle.
+    flushSync(() => setOpen(false));
+    btn.current?.focus({ preventScroll: true });
+    if (t !== theme && btn.current) write(t, at({ currentTarget: btn.current }));
+  };
+  const focusAt = (i: number) => {
+    const els = items();
+    els[(i + els.length) % els.length]?.focus();
+  };
+  useEffect(() => {
+    if (!open) return;
+    const els = items();
+    (els.find((e) => e.getAttribute("aria-checked") === "true") ?? els[0])?.focus();
+    const onDown = (e: PointerEvent) => {
+      if (!menu.current?.contains(e.target as Node) && !btn.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", onDown);
+    return () => document.removeEventListener("pointerdown", onDown);
+  }, [open]);
+  const [dark, setDark] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    const on = () => setDark(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+  const label = OPTIONS.find((o) => o.value === theme)!.label;
+  const now = theme === "system" ? `System (${dark ? "dark" : "light"} now)` : label;
+  return (
+    <div className="tmenu">
+      <button
+        ref={btn}
+        type="button"
+        className="tbtn"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-controls="tmenu-list"
+        aria-label={`Theme: ${now}`}
+        title={`Theme: ${now}`}
+        onClick={() => (open ? close(false) : setOpen(true))}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+            e.preventDefault();
+            setOpen(true);
+          }
+        }}
+      >
+        <Icon t={theme} />
+      </button>
+      <div
+        ref={menu}
+        id="tmenu-list"
+        className={`tlist${open ? " open" : ""}`}
+        role="menu"
+        aria-label="Colour theme"
+        hidden={!open}
+        onKeyDown={(e) => {
+          const els = items();
+          const i = els.indexOf(document.activeElement as HTMLButtonElement);
+          if (e.key === "ArrowDown") focusAt(i + 1);
+          else if (e.key === "ArrowUp") focusAt(i - 1);
+          else if (e.key === "Home") focusAt(0);
+          else if (e.key === "End") focusAt(-1);
+          else if (e.key === "Escape") close(true);
+          else if (e.key === "Tab") return close(false);
+          else return;
+          e.preventDefault();
+        }}
+      >
+        {OPTIONS.map((o) => (
+          <button key={o.value} type="button" role="menuitemradio" aria-checked={theme === o.value} tabIndex={-1} onClick={() => pick(o.value)}>
+            <Icon t={o.value} />
+            <span>
+              {o.label}
+              {o.value === "system" && <small>Follows your device</small>}
+            </span>
+            <svg className="tick" width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="m4.5 10.5 3.5 3.5 7.5-8" />
+            </svg>
+          </button>
+        ))}
+      </div>
     </div>
   );
 }

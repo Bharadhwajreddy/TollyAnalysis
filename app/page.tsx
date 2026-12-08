@@ -34,7 +34,7 @@ export default async function HomePage() {
 
   return (
     <div className="wrap home" id="top">
-      <Banner top={d.heroes.slice(0, 3)} heroes={d.totals.heroes} films={d.totals.films} />
+      <Banner top={d.heroes.slice(0, 5)} heroes={d.totals.heroes} films={d.totals.films} />
       <Leaderboard heroes={d.heroes} asOf={d.asOf} morph />
       <DirectorsTable dirs={d.dirs} />
       <FilmsTable loved={d.loved} biggest={d.biggest} />
