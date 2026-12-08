@@ -6,7 +6,7 @@ test.describe("Banner and podium", () => {
   test("the banner has search and no duplicate buttons; the podium shows the top five in rank order", async ({ page }) => {
     await page.goto("/");
     const banner = page.locator(".banner");
-    await expect(banner.getByRole("button", { name: /Find/ })).toBeVisible();
+    await expect(banner.getByRole("button", { name: /Type your hero|Find a hero/ })).toBeVisible();
     await expect(banner.getByRole("link", { name: /full ranking/i })).toHaveCount(0);
     await expect(banner.getByRole("link", { name: /Compare heroes/i })).toHaveCount(0);
     const podium = banner.getByRole("list", { name: "Top five heroes" });
