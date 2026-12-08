@@ -64,8 +64,12 @@ function ReleaseRow({ row }: { row: Row }) {
           {film ? (
             <Link href={`/film/${film.slug}`}>{film.title}</Link>
           ) : wiki ? (
-            <a href={wiki} target="_blank" rel="noopener noreferrer" className="ext">
+            <a href={wiki} target="_blank" rel="noopener noreferrer" className="ext" title="Opens its Wikipedia article">
               {r.title}
+              <span className="ext-i" aria-hidden>
+                ↗
+              </span>
+              <span className="sr"> (Wikipedia article, opens in a new tab)</span>
             </a>
           ) : (
             <span>{r.title}</span>
@@ -226,7 +230,7 @@ export default async function ReleasesPage(props: PageProps<"/releases">) {
 
       {home ? <ThisWeek films={home.friday.films} heroes={home.friday.heroes} directors={home.friday.directors} builtOn={todayIST()} /> : null}
 
-      <Sec id="per-year" kicker="Since 2000" title="Releases per year" intro={`${thisYear} so far: ${counts[counts.length - 1].total} releases up to ${asOfShort}. Tap a year for its numbers and tap again to open its films below; with a mouse, point and click.`}>
+      <Sec id="per-year" kicker="Since 2000" title="Releases per year" intro={`${thisYear} so far: ${counts[counts.length - 1].total} releases up to ${asOfShort}. Pick a year to see its numbers and open its films below.`}>
         <div className="pad">
           <YearChart data={counts} selected={year} hrefFor={(y) => href(y, kindFor(counts.find((c) => c.year === y)!))} notes={notes} asOf={asOfShort} />
         </div>

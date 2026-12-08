@@ -59,6 +59,12 @@ export function Dot({ x, y, r, o, ring, faded, delay }: { x: number; y: number; 
   );
 }
 
+/** A title without its subtitle ("Baahubali 2: The Conclusion" → "Baahubali 2"), for chart labels. */
+export function shortTitle(t: string): string {
+  const m = /^(.{3,}?)\s*(?::|\s[–—-]\s)/.exec(t);
+  return m ? m[1] : t;
+}
+
 /**
  * Budget against reported gross, both on log scales, with the break-even diagonal and ×2 / ×5 guides. Points
  * are filled by outcome (shape backs up colour). The films ranked by the active tab get a ring, and the most
@@ -107,7 +113,9 @@ export function BudgetGross({ points, emphasis, hovered, onHover, ariaLabel }: {
       if (out.length >= max) break;
       const p = pos.get(s)!;
       const f = points.find((q) => q.s === s)!;
-      const text = f.t.length > 20 ? `${f.t.slice(0, 18)}…` : f.t;
+      // Labels use the short title ("Baahubali 2: The Conclusion" → "Baahubali 2"); the tooltip has the full one.
+      const short = shortTitle(f.t);
+      const text = short.length > 22 ? `${short.slice(0, 20)}…` : short;
       const tw = text.length * 6.2 + 4;
       const th = 13;
       const cands: [number, number, "start" | "middle" | "end"][] = [

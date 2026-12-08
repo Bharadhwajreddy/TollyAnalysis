@@ -1,24 +1,40 @@
+/* eslint-disable @next/next/no-img-element -- small local portraits */
 import type { Metadata } from "next";
-import { PageHead } from "@/components/scorecard/page-head";
 import Link from "next/link";
-import { INDUSTRY_COLOR } from "@/lib/constants/colors";
-import { getRegistry } from "@/lib/repositories";
+import { initials } from "@/components/home2/util";
+import { PageHead } from "@/components/scorecard/page-head";
+import { DATA_MODE } from "@/lib/env";
+import { tollyIndexEnabled } from "@/lib/features";
+import { plural } from "@/lib/format";
+import { getHeroSummaries } from "@/lib/ledger-rows";
+import { getTollyHero } from "@/lib/tolly/view";
 
-export const metadata: Metadata = { title: "Annexure · Hero detail" };
+export const metadata: Metadata = { title: "Annexure · Film-by-film evidence" };
 
 export default async function HeroIndexPage() {
-  const registry = (await getRegistry()).filter((p) => p.eligibleLeadFilms > 0).sort((a, b) => a.name.localeCompare(b.name));
+  const real = DATA_MODE === "real" && tollyIndexEnabled();
+  const heroes = (await getHeroSummaries())
+    .filter((h) => h.films > 0)
+    .map((h) => ({ ...h, rank: real ? (getTollyHero(h.slug)?.rank ?? null) : null }))
+    .sort((a, b) => a.name.localeCompare(b.name));
   return (
     <div>
-      <PageHead lite kicker="Annexure · section 3–4" title={<>Hero detail &amp; filmography</>} sub={<>Choose a hero to see their eligible titles and film-level evidence: release type and route, audience and commercial
-        evidence, Film Success Score, confidence and sources.</>} />
-      <ul className="mt-5 grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
-        {registry.map((p) => (
-          <li key={p.slug}>
-            <Link href={`/annexure/heroes/${p.slug}`} className="card flex items-center gap-3 p-3 hover:shadow-md">
-              <span aria-hidden className="h-3 w-3 rounded-full" style={{ background: INDUSTRY_COLOR[p.industry] }} />
-              <span className="font-medium text-ink">{p.name}</span>
-              <span className="tabular ml-auto text-xs text-muted">{p.eligibleLeadFilms} films</span>
+      <PageHead
+        lite
+        kicker="Annexure"
+        title={<>Film-by-film evidence</>}
+        sub={<>Pick a hero to see his Tolly Index part by part, and every film he led with its result and where we read it.</>}
+      />
+      <ul className="ev-list">
+        {heroes.map((h) => (
+          <li key={h.slug}>
+            <Link href={`/annexure/heroes/${h.slug}`} className="card">
+              {h.img ? <img src={h.img} alt="" width={36} height={36} loading="lazy" /> : <span className="mono rd">{initials(h.name)}</span>}
+              <b>{h.name}</b>
+              <small>
+                {plural(h.films, "film")}
+                {h.rank ? ` · No. ${h.rank}` : ""}
+              </small>
             </Link>
           </li>
         ))}

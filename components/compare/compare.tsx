@@ -5,7 +5,7 @@ import { Fragment, useLayoutEffect, useRef, useState } from "react";
 import { Face } from "@/components/home2/leaderboard";
 import { Seg } from "@/components/home2/seg";
 import { Ticket, TicketKey, Tickets } from "@/components/home2/tickets";
-import { EASE, filmTip, inr, motionOK, pct, tweenText } from "@/components/home2/util";
+import { DUR, EASE, filmTip, inr, motionOK, pct, tweenText } from "@/components/home2/util";
 import { growMarks } from "@/components/scorecard/grow";
 import { barHeight } from "@/components/scorecard/innings";
 import { PARTS, type CFilm, type CHero, type PickHero } from "@/lib/heroes/types";
@@ -39,7 +39,7 @@ const METRICS: Metric[] = [
   { k: "biggest", label: "Biggest film", get: (h) => h.biggest?.g ?? null, show: (h) => (h.biggest ? inr(h.biggest.g) : "—"), note: (h) => h.biggest?.t ?? null },
   { k: "streak", label: "Best run", sub: "hits in a row", get: (h) => h.streak, show: (h) => String(h.streak) },
   { k: "form", label: "Form", sub: "hits in his last 5", get: (h) => (h.formN ? h.form / h.formN : null), show: (h) => (h.formN ? `${h.form}/${h.formN}` : "—") },
-  ...PARTS.map(([k, label], i): Metric => ({ k, label, group: i === 0 ? "Tolly Index parts" : undefined, get: (h) => h.parts?.[k] ?? null, show: (h) => (h.parts?.[k] == null ? "—" : String(Math.round(h.parts[k] as number))) })),
+  ...PARTS.map(([k, label], i): Metric => ({ k, label, group: i === 0 ? "Tolly Index parts" : undefined, get: (h) => h.parts?.[k] ?? null, show: (h) => (h.parts?.[k] == null ? "—" : (h.parts[k] as number).toFixed(1)) })),
 ];
 
 type Before = { keys: Set<string>; rects: Map<string, DOMRect>; texts: Map<string, string> };
@@ -126,17 +126,32 @@ export function Compare({ pick, heroes: initial, slugs }: { pick: PickHero[]; he
     const b = before.current;
     before.current = null;
     if (!el || !b || !motionOK()) return;
+    let moved = false;
     el.querySelectorAll<HTMLElement>("[data-flip]").forEach((e) => {
       const r0 = b.rects.get(e.dataset.flip!);
       if (!r0) return;
       const r1 = e.getBoundingClientRect();
       const dx = r0.left - r1.left;
       const dy = r0.top - r1.top;
-      if (Math.abs(dx) > 1 || Math.abs(dy) > 1) e.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "none" }], { duration: 280, easing: EASE });
+      // A card that also changes width (2-up to 3-up on a phone) eases its width too, so it never snaps narrower.
+      const dw = Math.abs(r0.width - r1.width) > 1;
+      if (Math.abs(dx) > 1 || Math.abs(dy) > 1 || dw) {
+        moved = true;
+        e.animate(
+          dw
+            ? [
+                { transform: `translate(${dx}px, ${dy}px)`, width: `${r0.width}px` },
+                { transform: "none", width: `${r1.width}px` },
+              ]
+            : [{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "none" }],
+          { duration: DUR.base, easing: EASE },
+        );
+      }
     });
     el.querySelectorAll<HTMLElement>("[data-k]").forEach((e) => {
       if (b.keys.has(e.dataset.k!)) return;
-      e.animate([{ opacity: 0, transform: "translateY(6px) scale(0.98)" }, { opacity: 1, transform: "none" }], { duration: 220, delay: 40, easing: EASE, fill: "backwards" });
+      // New blocks fade in once the others have mostly made room for them.
+      e.animate([{ opacity: 0, transform: "translateY(6px) scale(0.98)" }, { opacity: 1, transform: "none" }], { duration: 220, delay: moved ? 160 : 40, easing: EASE, fill: "backwards" });
       if (e.querySelector(".inn i, .gbar i, .bf i")) growMarks(e, 60);
     });
     el.querySelectorAll<HTMLElement>("[data-tw]").forEach((n) => {

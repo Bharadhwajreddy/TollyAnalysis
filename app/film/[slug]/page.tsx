@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DirectorBlock, HeroBlock } from "@/components/home2/friday";
 import { Poll } from "@/components/home2/poll";
-import { Ticket, Tickets } from "@/components/home2/tickets";
+import { Ticket, TicketKey, Tickets } from "@/components/home2/tickets";
 import { initials, verdictOf } from "@/components/home2/util";
 import { PageHead, Sec } from "@/components/scorecard/page-head";
 import { directorPhoto } from "@/lib/director-photos";
@@ -103,6 +103,9 @@ export default async function FilmPage(props: PageProps<"/film/[slug]">) {
   const yearRank = fr.yearRank ?? 0;
   const yearTop = yearScored.slice(0, 6);
   if (yearRank > 6) yearTop.push(f);
+  // Every ticket gets its key entry right under it (and only the marks that appear there).
+  const teamMarks = [...new Set([...heroes.flatMap((h) => h.last5), ...(director?.films ? director.last5 : []), ...pairs.filter((p) => p.films.length > 1).flatMap((p) => p.films.map(mark))].map((x) => x.o))];
+  const yearMarks = [...new Set(yearTop.map((x) => x.outcome))];
 
   const pillars = facts.pillars
     ? [
@@ -304,6 +307,7 @@ export default async function FilmPage(props: PageProps<"/film/[slug]">) {
               </p>
             ))}
           </div>
+          {teamMarks.length ? <TicketKey present={teamMarks} /> : null}
         </Sec>
       ) : null}
 
@@ -351,6 +355,7 @@ export default async function FilmPage(props: PageProps<"/film/[slug]">) {
                   })}
                 </tbody>
               </table>
+              <TicketKey present={yearMarks} />
             </div>
           ) : (
             <p className="pad muted">No film from {f.year} has a score yet.</p>

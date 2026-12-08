@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- small local portraits */
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ByPointer } from "@/components/ui/by-pointer";
 import { DirectorsTable } from "@/components/home2/tables";
 import { TicketKey, Tickets } from "@/components/home2/tickets";
 import { initials } from "@/components/home2/util";
@@ -111,7 +112,7 @@ export default async function DirectorsPage() {
             <>
               {nm(most).d} and {nm(most).h} made {pairLine(most)}.
               {perfect ? ` ${nm(perfect).d} is ${perfect.hits} for ${perfect.n} with ${nm(perfect).h}.` : ""} These are the {pairs.directors.length} directors and {pairs.heroes.length} heroes with the most repeat
-              films together. Tap or click a pair to see their films.
+              films together. <ByPointer touch="Tap a pair to see their films." mouse="Point at a pair to see their films." />
             </>
           ) : undefined
         }
@@ -128,7 +129,7 @@ export default async function DirectorsPage() {
         id="rising"
         kicker="Not ranked yet"
         title="Up and coming"
-        intro={`Directors with two or more films since ${thisYear - 4} who are still short of ${MIN_JUDGED} results. One or two more releases and they are on the table.`}
+        intro={`Directors with 2 or more films since ${thisYear - 4} who are still short of ${MIN_JUDGED} results. A release or two more and they make the table.`}
       >
         {rising.length ? (
           <>
@@ -162,7 +163,7 @@ export default async function DirectorsPage() {
           <details className="everyone">
             <summary>
               <span className="chev2" aria-hidden />
-              Everyone else: {rest.length} directors with one or two films, or none lately
+              Everyone else: {rest.length} directors with 1 or 2 films, or none lately
             </summary>
             <ul className="evlist">
               {rest.map((d) => (

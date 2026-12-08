@@ -1,17 +1,19 @@
 /* eslint-disable @next/next/no-img-element -- local portraits */
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ByPointer } from "@/components/ui/by-pointer";
 import { notFound } from "next/navigation";
 import { ViewTransition, type ReactNode } from "react";
 import { Clamp } from "@/components/hero/clamp";
-import { FilmsCard, type FilmRow } from "@/components/hero/films-card";
+import { FilmsCard } from "@/components/hero/films-card";
 import { Face } from "@/components/home2/leaderboard";
 import { Tickets, TicketKey } from "@/components/home2/tickets";
-import { initials, inr, pct, verdictOf } from "@/components/home2/util";
+import { initials, inr, pct } from "@/components/home2/util";
 import { Grow } from "@/components/scorecard/grow";
 import { Innings } from "@/components/scorecard/innings";
 import { CountUp } from "@/components/ui/count-up";
-import { groupFact, groupValue, kpiFact } from "@/components/tolly/tolly-parts";
+import { ord, PartsList } from "@/components/tolly/parts-list";
+import { heroParts } from "@/components/tolly/tolly-parts";
 import { HERO_PHOTOS, heroPhoto } from "@/lib/constants/photos";
 import { compactCount, formatDay, heroFacts, latestFollowers, yearsBetween, type FollowerCount } from "@/lib/data/real/hero-facts";
 import { socialHandles } from "@/lib/data/real/load";
@@ -20,15 +22,13 @@ import { directorPhoto } from "@/lib/director-photos";
 import { DATA_MODE } from "@/lib/env";
 import { tollyIndexEnabled } from "@/lib/features";
 import { getFilmFacts } from "@/lib/film-facts";
+import { heroFilmRows } from "@/lib/heroes/film-rows";
 import { date } from "@/lib/format";
 import { INDUSTRY, groupOf, mark, plainReason, statsOf } from "@/lib/heroes/data";
-import { PARTS } from "@/lib/heroes/types";
 import { getLedger, isHit, isJudged, longestStreak, type FilmAtom } from "@/lib/ledger";
 import { getHeroSummaries, nextFilm } from "@/lib/ledger-rows";
 import { getPerson } from "@/lib/repositories";
-import { HERO_FACTORS } from "@/lib/tolly";
 import { getTollyHero, getTollyRanking, tollyMeta } from "@/lib/tolly/view";
-import type { PartKey } from "@/lib/home/types";
 
 const real = () => DATA_MODE === "real" && tollyIndexEnabled();
 
@@ -50,28 +50,6 @@ export async function generateMetadata(props: PageProps<"/hero/[slug]">): Promis
   };
 }
 
-const QUESTION: Record<PartKey, string> = {
-  audience: "Do people love his films, and keep coming back to them?",
-  boxoffice: "How often do his films hit, and how big?",
-  recent: "How have his latest films done?",
-  fame: "How many fans follow him?",
-  career: "How long, steady and busy is his career?",
-};
-
-/** Why a part ranks fewer heroes than the whole table: what those heroes are missing. */
-const MISSING: Record<PartKey, string> = {
-  audience: "audience data yet",
-  boxoffice: "reported grosses yet",
-  recent: "recent results yet",
-  fame: "follower data",
-  career: "career data yet",
-};
-
-const ord = (n: number) => {
-  const s = ["th", "st", "nd", "rd"];
-  const v = n % 100;
-  return `${n}${s[(v - 20) % 10] ?? s[v] ?? s[0]}`;
-};
 const times = (n: number) => (n === 1 ? "once" : n === 2 ? "twice" : `${n} times`);
 
 interface Partner {
@@ -106,34 +84,12 @@ export default async function HeroPage(props: PageProps<"/hero/[slug]">) {
   const streak = longestStreak(films);
 
   /* What makes his score: the five parts, where he sits on each, and the plain numbers behind them. */
-  const parts =
-    isRanked && tolly?.factors
-      ? PARTS.map(([k, label]) => {
-          const v = groupValue(tolly, k).value;
-          const field = ranked.map((h) => groupValue(h, k).value).filter((x): x is number => x !== null);
-          const lines = [groupFact(tolly, k, compactCount), ...HERO_FACTORS.filter((f) => f.group === k && !["hits", "films", "years"].includes(f.key)).map((f) => kpiFact(tolly, f.key, compactCount))].filter((x): x is string => !!x);
-          const seen = new Set<string>();
-          const uniq = lines.flatMap((l) => l.split(" · ")).filter((l) => !seen.has(l) && !!seen.add(l));
-          return { k, label, v, rank: v === null ? null : 1 + field.filter((x) => x > v).length, of: field.length, missing: ranked.length - field.length, facts: uniq.slice(0, 4) };
-        })
-      : [];
+  const parts = isRanked && tolly ? heroParts(tolly, ranked, compactCount) : [];
   const sortedParts = parts.filter((p) => p.rank !== null).sort((a, b) => (a.rank as number) - (b.rank as number));
   const best = sortedParts[0];
 
   /* Films, newest first in the table. */
-  const rows: FilmRow[] = films.map((f, i) => ({
-    s: f.slug,
-    t: f.title,
-    y: f.year,
-    o: f.outcome,
-    verdict: f.outcome === "recent" ? "Too early" : f.outcome === "unknown" ? "Not reported" : verdictOf(mark(f)),
-    gross: f.gross == null ? "—" : facts[i].grossText,
-    budget: f.budget == null ? "—" : facts[i].budgetText,
-    sc: f.score,
-    d: f.director?.name ?? null,
-    ds: f.director?.slug ?? null,
-    co: f.heroes.filter((h) => h.slug !== slug).map((h) => ({ s: h.slug, n: h.name })),
-  }));
+  const rows = heroFilmRows(slug, films, facts);
 
   /* Directors and co-stars. */
   const dirMap = new Map<string, Partner>();
@@ -266,7 +222,7 @@ export default async function HeroPage(props: PageProps<"/hero/[slug]">) {
                 {st.judged
                   ? `${st.hits} of his ${st.judged} films with a result were hits${streak.length >= 2 && streak.from && streak.to ? `, and his best run was ${streak.length} in a row, from ${streak.from.title} to ${streak.to.title}` : ""}.`
                   : "No box-office results reported for his films yet."}{" "}
-                One bar per film, oldest on the left. Tap or click a bar for the film.
+                One bar per film, oldest on the left. <ByPointer touch="Tap a bar to name its film, and again to open it." mouse="Point at a bar to name its film, and click to open it." />
               </p>
             </div>
           </div>
@@ -307,41 +263,7 @@ export default async function HeroPage(props: PageProps<"/hero/[slug]">) {
                 How it works →
               </Link>
             </div>
-            <ul className="pparts">
-              {parts.map((p) => (
-                <li key={p.k}>
-                  <div className="pp-top">
-                    <span className="pp-l">
-                      <b>{p.label}</b>
-                      <small>{QUESTION[p.k]}</small>
-                    </span>
-                    <span className="pp-v">
-                      <strong>{p.v == null ? "—" : Math.round(p.v)}</strong>
-                      {p.rank && (
-                        <small>
-                          {ord(p.rank)} of {p.of}
-                        </small>
-                      )}
-                      {p.rank && p.missing > 0 ? (
-                        <small className="pp-why">
-                          {p.missing} {p.missing === 1 ? "hero has" : "heroes have"} no {MISSING[p.k]}
-                        </small>
-                      ) : null}
-                    </span>
-                  </div>
-                  <span className="track pp-t">
-                    <i style={{ "--w": `${p.v ?? 0}%` } as React.CSSProperties} />
-                  </span>
-                  {p.facts.length > 0 && (
-                    <p className="pp-f">
-                      {p.facts.map((f) => (
-                        <span key={f}>{f}</span>
-                      ))}
-                    </p>
-                  )}
-                </li>
-              ))}
-            </ul>
+            <PartsList parts={parts} />
           </Grow>
         )}
 

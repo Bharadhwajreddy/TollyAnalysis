@@ -5,91 +5,105 @@ import { getSources } from "@/lib/repositories";
 
 export const metadata: Metadata = { title: "Data credits" };
 
+/** How we get at each source, in plain words. */
 const TYPE_LABEL: Record<string, string> = {
   official_api: "Official API",
-  licensed_dataset: "Licensed dataset",
+  licensed_dataset: "Open dataset",
   trade_report: "Trade report",
-  platform_press_release: "Platform press release",
-  manual_editorial: "Manual editorial",
-  user_submission: "User submission (after review)",
-  synthetic_demo: "Synthetic demo",
+  platform_press_release: "Streaming platform's press release",
+  manual_editorial: "Read by our editors",
+  user_submission: "Reader correction, after review",
+  synthetic_demo: "Made-up test data",
 };
 
+const ext = (url: string) => /^https?:/.test(url);
 
 export default async function SourcesPage() {
   const sources = await getSources();
   return (
     <div>
-      <PageHead lite kicker="Annexure · section 5" title={<>Data credits</>} sub={<>Every source feeding the benchmarks, how it may be used, and how many claims currently rely on it.</>} />
-      <div className="card tblwrap wide" style={{ marginTop: 14 }}>
-        <table className="sc plain">
+      <PageHead
+        lite
+        kicker="Annexure"
+        title={<>Data credits</>}
+        sub={<>Where our numbers come from, what we may do with them, and how many film results lean on each source.</>}
+      />
+      {/* On phones each row becomes a small card (labels from data-l), so nothing scrolls sideways. */}
+      <div className="card tblwrap stackwrap" style={{ marginTop: 14 }}>
+        <table className="sc plain stack">
           <thead>
             <tr>
-              <th scope="col" className="px-3 py-2 font-semibold">Source</th>
-              <th scope="col" className="px-3 py-2 font-semibold">Type</th>
-              <th scope="col" className="px-3 py-2 font-semibold">Tier</th>
-              <th scope="col" className="px-3 py-2 text-right font-semibold">Claims</th>
-              <th scope="col" className="px-3 py-2 font-semibold">Licensing / usage note</th>
+              <th scope="col">Source</th>
+              <th scope="col">How we use it</th>
+              <th scope="col" className="num">
+                Results from it
+              </th>
+              <th scope="col">What we take from it</th>
             </tr>
           </thead>
           <tbody>
             {sources.map((s) => (
-              <tr key={s.id} className="border-t border-line align-top">
-                <td className="px-3 py-2 font-medium text-ink">
-                  {s.baseUrl ? (
-                    <a href={s.baseUrl} target="_blank" rel="noopener noreferrer nofollow" className="text-wine underline">
-                      {s.name}
+              <tr key={s.id}>
+                <th scope="row">
+                  {s.baseUrl && ext(s.baseUrl) ? (
+                    <a href={s.baseUrl} target="_blank" rel="noopener noreferrer nofollow">
+                      {s.name} ↗
                     </a>
                   ) : (
                     s.name
                   )}
+                </th>
+                <td data-l="How we use it">{TYPE_LABEL[s.type] ?? s.type}</td>
+                <td data-l="Results from it" className="num">
+                  {s.claimCount ? s.claimCount.toLocaleString("en-IN") : <span className="muted">None: facts only</span>}
                 </td>
-                <td className="px-3 py-2">{TYPE_LABEL[s.type] ?? s.type}</td>
-                <td className="px-3 py-2">Tier {s.reliabilityTier}</td>
-                <td className="tabular px-3 py-2 text-right">{s.claimCount.toLocaleString("en-IN")}</td>
-                <td className="px-3 py-2 text-xs text-ink-2">{s.licensingNote}</td>
+                <td data-l="What we take" className="note">
+                  {s.licensingNote}
+                </td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
 
-      <h2 className="disp anx-h2">Data licences and what we owe for each</h2>
-      <p className="mt-1 max-w-3xl text-[13.5px] text-ink-2">
-        Where every number on this site comes from, the licence it is used under, and the conditions that come with it. Raw IMDb and TMDB numbers are never
-        shown or published: they only feed the Tolly Index.
+      <h2 className="disp anx-h2">Licences, and what we owe each source</h2>
+      <p className="anx-p">
+        The licence behind every number on this site, and the conditions that come with it. Raw IMDb and TMDB numbers are never shown or published: they only
+        feed the Tolly Index.
       </p>
-      <div className="card tblwrap wide" style={{ marginTop: 14 }}>
-        <table className="sc plain">
+      <div className="card tblwrap stackwrap" style={{ marginTop: 14 }}>
+        <table className="sc plain stack">
           <thead>
             <tr>
-              <th scope="col" className="px-3 py-2 font-semibold">Source</th>
-              <th scope="col" className="px-3 py-2 font-semibold">What we use it for</th>
-              <th scope="col" className="px-3 py-2 font-semibold">Licence</th>
-              <th scope="col" className="px-3 py-2 font-semibold">Our obligations</th>
+              <th scope="col">Source</th>
+              <th scope="col">What we use it for</th>
+              <th scope="col">Licence</th>
+              <th scope="col">What we owe</th>
             </tr>
           </thead>
           <tbody>
             {DATA_SOURCES.map((d) => (
-              <tr key={d.name} className="border-t border-line align-top">
-                <td className="px-3 py-2 font-medium text-ink">
+              <tr key={d.name}>
+                <th scope="row">
                   {d.url ? (
-                    <a href={d.url} target="_blank" rel="noopener noreferrer nofollow" className="text-wine underline">
-                      {d.name}
+                    <a href={d.url} target="_blank" rel="noopener noreferrer nofollow">
+                      {d.name} ↗
                     </a>
                   ) : (
                     d.name
                   )}
+                </th>
+                <td data-l="Used for">{d.use}</td>
+                <td data-l="Licence">{d.licence}</td>
+                <td data-l="What we owe" className="note">
+                  {d.obligations}
                 </td>
-                <td className="px-3 py-2 text-ink-2">{d.use}</td>
-                <td className="px-3 py-2 text-ink-2">{d.licence}</td>
-                <td className="px-3 py-2 text-xs text-ink-2">{d.obligations}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <div className="mt-3 space-y-1 text-xs text-muted">
+      <div className="anx-fine">
         <p>{IMDB_ATTRIBUTION}</p>
         <p>{TMDB_NOTICE}</p>
         <p>Film and hero facts from Wikipedia (CC BY-SA 4.0) and Wikidata (CC0). Not affiliated with IMDb, TMDB, Wikimedia or any studio or actor.</p>

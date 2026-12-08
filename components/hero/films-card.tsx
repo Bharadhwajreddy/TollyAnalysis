@@ -19,6 +19,19 @@ export interface FilmRow {
   d: string | null;
   ds: string | null;
   co: { s: string; n: string }[];
+  /** Where the result comes from (the annexure's evidence column). */
+  src?: { label: string; url: string | null } | null;
+}
+
+function Source({ src }: { src: FilmRow["src"] }) {
+  if (!src) return <span className="muted">—</span>;
+  return src.url ? (
+    <a href={src.url} target="_blank" rel="noopener noreferrer nofollow">
+      {src.label} ↗
+    </a>
+  ) : (
+    <>{src.label}</>
+  );
 }
 
 type Filter = "all" | "hits" | "flops" | "none";
@@ -30,7 +43,7 @@ const IN: Record<Filter, (o: Outcome) => boolean> = {
 };
 
 /** Every film as lead, newest first, in the scorecard table, with a sliding filter. */
-export function FilmsCard({ rows, name }: { rows: FilmRow[]; name: string }) {
+export function FilmsCard({ rows, name, evidence = false }: { rows: FilmRow[]; name: string; evidence?: boolean }) {
   const [f, setF] = useState<Filter>("all");
   const body = useRef<HTMLTableSectionElement>(null);
   const bar = useRef<HTMLDivElement>(null);
@@ -101,7 +114,7 @@ export function FilmsCard({ rows, name }: { rows: FilmRow[]; name: string }) {
               <th className="hide-m" title="Our 0–100 score from how audiences took the film">
                 Film score
               </th>
-              <th className="l hide-m">Director</th>
+              <th className="l hide-m">{evidence ? "Result from" : "Director"}</th>
             </tr>
           </thead>
           <tbody ref={body}>
@@ -132,7 +145,13 @@ export function FilmsCard({ rows, name }: { rows: FilmRow[]; name: string }) {
                         ))}
                       </>
                     )}
-                    {r.d && (
+                    {evidence && r.src ? (
+                      <span className="show-m">
+                        {" "}
+                        · <Source src={r.src} />
+                      </span>
+                    ) : null}
+                    {r.d && !evidence && (
                       <span className="show-m">
                         {" "}
                         · dir. {r.ds ? <Link href={`/director/${r.ds}`}>{r.d}</Link> : r.d}
@@ -165,7 +184,7 @@ export function FilmsCard({ rows, name }: { rows: FilmRow[]; name: string }) {
                     </span>
                   )}
                 </td>
-                <td className="l hide-m dcell">{r.d ? r.ds ? <Link href={`/director/${r.ds}`}>{r.d}</Link> : r.d : "—"}</td>
+                <td className="l hide-m dcell">{evidence ? <Source src={r.src} /> : r.d ? r.ds ? <Link href={`/director/${r.ds}`}>{r.d}</Link> : r.d : "—"}</td>
               </tr>
             ))}
           </tbody>

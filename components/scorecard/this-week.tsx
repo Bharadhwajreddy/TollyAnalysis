@@ -2,32 +2,59 @@
 
 /* eslint-disable @next/next/no-img-element -- small local portraits */
 import Link from "next/link";
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useCallback, useMemo, useState, useSyncExternalStore, type KeyboardEvent } from "react";
 import { dm, todayIST, wdm, weeksFrom } from "@/components/home2/friday";
-import { Seg } from "@/components/home2/seg";
 import { Swap } from "@/components/home2/swap";
-import { Tickets } from "@/components/home2/tickets";
-import { initials } from "@/components/home2/util";
+import { TicketKey, Tickets } from "@/components/home2/tickets";
+import { DUR, initials } from "@/components/home2/util";
 import type { FriDirector, FriFilm, FriHero } from "@/lib/home/types";
+import type { Outcome } from "@/lib/ledger-types";
 
 const noop = () => () => {};
 const KIND: Record<FriFilm["kind"], string> = { theatrical: "In theatres", ott: "Direct to OTT", dubbed: "Dubbed" };
 
+const Arrow = ({ left = false }: { left?: boolean }) => (
+  <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    {left ? <path d="M12.5 4.5 7 10l5.5 5.5" /> : <path d="M7.5 4.5 13 10l-5.5 5.5" />}
+  </svg>
+);
+
 /**
- * The week's releases at a glance, in the Friday card's look: every film this week (or the next two), with each
- * tracked hero's last five films as tickets. The full analysis and the audience poll live on the home page.
+ * The week's releases at a glance, in the Friday card's look: every film of the week, with each tracked hero's
+ * last five films as tickets. Weeks move the way they do on the home page: ‹ › arrows (or ← →) with the next
+ * Friday named under them, and the new week slides in from the side it came from. The full analysis and the
+ * audience poll live on the home page.
  */
 export function ThisWeek({ films, heroes, directors, builtOn }: { films: FriFilm[]; heroes: Record<string, FriHero>; directors: Record<string, FriDirector>; builtOn: string }) {
   const today = useSyncExternalStore(noop, todayIST, () => builtOn);
-  const weeks = useMemo(() => weeksFrom(films, today).slice(0, 3), [films, today]);
-  const [k, setK] = useState<string | null>(null);
+  const weeks = useMemo(() => weeksFrom(films, today), [films, today]);
+  const [wi, setWi] = useState(0);
   const [dir, setDir] = useState(1);
-  const cur = weeks.find((w) => w.fri === k) ?? weeks[0];
+  const [said, setSaid] = useState("");
+  const i = Math.min(wi, Math.max(0, weeks.length - 1));
+  const cur = weeks[i];
+  const go = useCallback(
+    (d: number) => {
+      const n = i + d;
+      if (n < 0 || n >= weeks.length) return;
+      setDir(d);
+      setWi(n);
+      setSaid(`${weeks[n].title}, Friday ${dm(weeks[n].fri)}: ${weeks[n].films.length} ${weeks[n].films.length === 1 ? "film" : "films"}`);
+    },
+    [i, weeks],
+  );
   if (!cur) return null;
-  const opts = weeks.map((w) => ({ k: w.fri, label: w.title }));
+  const onKey = (e: KeyboardEvent) => {
+    if ((e.target as HTMLElement)?.closest?.("input, select, textarea")) return;
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      e.preventDefault();
+      go(e.key === "ArrowRight" ? 1 : -1);
+    }
+  };
+  const label = i < weeks.length - 1 ? `Next: ${wdm(weeks[i + 1].fri)}` : weeks.length > 1 ? "Last announced week" : "";
 
   return (
-    <section className="card sec tw" id="this-week" aria-labelledby="tw-h">
+    <section className="card sec tw" id="this-week" aria-labelledby="tw-h" onKeyDown={onKey}>
       <div className="sec-head">
         <div>
           <span className="kicker">Every Friday · {dm(cur.fri)}</span>
@@ -39,19 +66,20 @@ export function ThisWeek({ films, heroes, directors, builtOn }: { films: FriFilm
           </p>
         </div>
         {weeks.length > 1 ? (
-          <Seg
-            options={opts}
-            value={cur.fri}
-            onChange={(v) => {
-              setDir(weeks.findIndex((w) => w.fri === v) > weeks.indexOf(cur) ? 1 : -1);
-              setK(v);
-            }}
-            label="Week"
-            id="tw-week"
-          />
+          <div className="fri-nav tw-nav">
+            <button type="button" onClick={() => go(-1)} disabled={i === 0} aria-label={i > 0 ? `Previous week: Friday ${dm(weeks[i - 1].fri)}` : "Previous week"} title="Previous week (←)">
+              <Arrow left />
+            </button>
+            <button type="button" className="nx" onClick={() => go(1)} disabled={i >= weeks.length - 1} aria-label={i < weeks.length - 1 ? `Next week: Friday ${dm(weeks[i + 1].fri)}` : "Next week"} title="Next week (→)">
+              <Arrow />
+            </button>
+            <span className="fri-next" aria-hidden>
+              {label}
+            </span>
+          </div>
         ) : null}
       </div>
-      <Swap k={cur.fri} dir={dir} axis="x" dist={28} duration={320}>
+      <Swap k={cur.fri} dir={dir} axis="x" duration={DUR.base}>
         <ul className="tw-grid">
           {cur.films.map((f) => {
             const hs = f.heroes.map((s) => heroes[s]).filter(Boolean).slice(0, 2);
@@ -84,6 +112,10 @@ export function ThisWeek({ films, heroes, directors, builtOn }: { films: FriFilm
           })}
         </ul>
       </Swap>
+      <TicketKey className="tw-key" present={[...new Set(cur.films.flatMap((f) => f.heroes.map((s) => heroes[s]).filter(Boolean).slice(0, 2).flatMap((h) => h.last5.map((x) => x.o))))] as Outcome[]} />
+      <p className="sr" aria-live="polite">
+        {said}
+      </p>
       <div className="tw-foot">
         <Link className="cmp" href="/#coming" style={{ margin: 0 }}>
           Full analysis and the audience poll →

@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- small local portraits */
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ByPointer } from "@/components/ui/by-pointer";
 import { notFound } from "next/navigation";
 import { TicketKey, Tickets } from "@/components/home2/tickets";
 import { initials, inr, pct, verdictOf } from "@/components/home2/util";
@@ -131,7 +132,7 @@ export default async function DirectorPage(props: PageProps<"/director/[slug]">)
         </div>
       </section>
 
-      <Sec id="career" kicker="Film by film" title="The career" intro="One bar per film, oldest on the left. Taller bar, better result. Hollow means it is too early to call, or there is no reported result. Tap or click a bar for the film.">
+      <Sec id="career" kicker="Film by film" title="The career" intro={<>One bar per film, oldest on the left. Taller bar, better result. Hollow means it is too early to call, or there is no reported result. <ByPointer touch="Tap a bar to name its film, and again to open it." mouse="Point at a bar to name its film, and click to open it." /></>}>
         <div className="pad">
           <CareerBars films={career} label={`${d.name}: ${plural(films.length, "film")}, film by film`} />
         </div>

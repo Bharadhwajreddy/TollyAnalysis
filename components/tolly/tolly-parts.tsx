@@ -61,7 +61,7 @@ export function kpiFact(hero: Pick<TollyHeroView, "career" | "followers" | "comp
     case "fame":
       return hero.followers ? `${followers(hero.followers.total)} followers` : hero.followersPending ? "follower count being checked" : "no official account";
     case "consistency":
-      return hero.spread !== null ? `film scores vary by ${hero.spread.toFixed(1)}` : null;
+      return hero.spread !== null ? `${hero.spread <= 8 ? "very steady" : hero.spread <= 12 ? "steady" : "up and down"}: most films land within ${Math.max(1, Math.round(hero.spread))} points of his average` : null;
     case "films":
       return c ? plural(c.leadFilms, "film") + " as lead" : null;
     case "years":
@@ -88,6 +88,52 @@ export function groupFact(hero: Pick<TollyHeroView, "career" | "followers" | "co
     case "career":
       return c ? `${plural(c.leadFilms, "film")} · ${c.yearsActive ?? "—"} years` : null;
   }
+}
+
+/** One part of a ranked hero's Tolly Index: its 0–100 value, where he sits, and the plain numbers behind it. */
+export interface HeroPart {
+  k: GroupKey;
+  label: string;
+  /** 0–100, null when he has no data for this part. */
+  v: number | null;
+  rank: number | null;
+  of: number;
+  /** Ranked heroes with no data for this part. */
+  missing: number;
+  facts: string[];
+}
+
+/** The question each part answers. */
+export const PART_QUESTION: Record<GroupKey, string> = {
+  audience: "Do people love his films, and keep coming back to them?",
+  boxoffice: "How often do his films hit, and how big?",
+  recent: "How have his latest films done?",
+  fame: "How many fans follow him?",
+  career: "How long, steady and busy is his career?",
+};
+
+/** Why a part ranks fewer heroes than the whole table: what those heroes are missing. */
+export const PART_MISSING: Record<GroupKey, string> = {
+  audience: "audience data yet",
+  boxoffice: "reported grosses yet",
+  recent: "recent results yet",
+  fame: "follower data",
+  career: "career data yet",
+};
+
+const PART_SKIP: readonly HeroFactorKey[] = ["hits", "films", "years"];
+
+/** The five parts as the hero page shows them. The annexure uses the same list, so both always agree. */
+export function heroParts(hero: TollyHeroView, ranked: readonly TollyHeroView[], followers: (n: number) => string): HeroPart[] {
+  if (!hero.factors) return [];
+  return GROUPS.map(({ key: k, label }) => {
+    const v = groupValue(hero, k).value;
+    const field = ranked.map((h) => groupValue(h, k).value).filter((x): x is number => x !== null);
+    const lines = [groupFact(hero, k, followers), ...HERO_FACTORS.filter((f) => f.group === k && !PART_SKIP.includes(f.key)).map((f) => kpiFact(hero, f.key, followers))].filter((x): x is string => !!x);
+    const seen = new Set<string>();
+    const facts = lines.flatMap((l) => l.split(" · ")).filter((l) => !seen.has(l) && !!seen.add(l));
+    return { k, label, v, rank: v === null ? null : 1 + field.filter((x) => x > v).length, of: field.length, missing: ranked.length - field.length, facts: facts.slice(0, 4) };
+  });
 }
 
 /** One 0–100 bar with its value. */

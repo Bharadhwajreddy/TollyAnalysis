@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { PageHead } from "@/components/scorecard/page-head";
+import { ScrollX } from "@/components/ui/scroll-x";
 import Link from "next/link";
 import { INDUSTRY_COLOR } from "@/lib/constants/colors";
 import { INDUSTRY_LABEL } from "@/lib/constants/metrics";
 import { EDITORIALLY_EXCLUDED_NAMES } from "@/lib/constants/roster";
 import { getRegistry } from "@/lib/repositories";
 
-export const metadata: Metadata = { title: "Annexure · Hero Registry" };
+export const metadata: Metadata = { title: "Annexure · Hero registry" };
 
 const TIER = {
   default: { label: "Default roster", cls: "bg-wine-soft text-wine" },
@@ -18,12 +19,12 @@ export default async function RegistryPage() {
   const registry = (await getRegistry()).sort((a, b) => b.eligibleLeadFilms - a.eligibleLeadFilms || a.name.localeCompare(b.name));
   return (
     <div>
-      <PageHead lite kicker="Annexure · section 2" title={<>Hero Registry</>} sub={<>The master registry built from verified film credits. Only approved principal or co-principal lead credits on eligible titles
+      <PageHead lite kicker="Annexure" title={<>Hero registry</>} sub={<>The master registry built from verified film credits. Only approved principal or co-principal lead credits on eligible titles
         count. Excluded credits are listed with the rule that removed them.</>} />
       <p className="mt-2 text-xs text-muted">
         Editorially excluded from the roster and seed data: {EDITORIALLY_EXCLUDED_NAMES.join(", ")} (see Change Log).
       </p>
-      <div className="card tblwrap wide" style={{ marginTop: 14 }}>
+      <ScrollX label="Hero registry table">
         <table className="sc plain">
           <thead>
             <tr>
@@ -69,7 +70,7 @@ export default async function RegistryPage() {
             ))}
           </tbody>
         </table>
-      </div>
+      </ScrollX>
     </div>
   );
 }

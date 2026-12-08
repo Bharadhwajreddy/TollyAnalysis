@@ -37,7 +37,7 @@ export function HeroesBoard({ ranked, unranked, outside, asOf, initialQuery }: {
         morph
         query={q}
         title="The ranking"
-        intro={`All ${ranked.length} ranked heroes. Rank them your way: the right-hand column follows what you pick. Tap a hero for every film he has done, or his name for his page.`}
+        intro={`All ${ranked.length} ranked heroes. Rank them your way: the right-hand column follows what you pick. Open a row for every film he has done, or follow his name to his page.`}
         tools={
           <label className="hfind">
             <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>

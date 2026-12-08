@@ -1,97 +1,124 @@
 import type { Metadata } from "next";
-import { PageHead } from "@/components/scorecard/page-head";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { FilmographyTable } from "@/components/annexure/filmography-table";
-import { ConfidenceBadge, DemoBadge } from "@/components/ui/badges";
-import { formatMetric, INDUSTRY_LABEL, METRICS } from "@/lib/constants/metrics";
-import type { HeroMetricKey } from "@/lib/calculations/engine";
-import { getHeroFilms, getHeroSnapshots, getMeta, getPerson } from "@/lib/repositories";
+import { FilmsCard } from "@/components/hero/films-card";
+import { PageHead } from "@/components/scorecard/page-head";
+import { PartsList } from "@/components/tolly/parts-list";
+import { heroParts, type GroupKey } from "@/components/tolly/tolly-parts";
+import { compactCount, formatDay } from "@/lib/data/real/hero-facts";
+import { DATA_MODE } from "@/lib/env";
+import { tollyIndexEnabled } from "@/lib/features";
+import { getFilmFacts } from "@/lib/film-facts";
+import { plural } from "@/lib/format";
+import { groupOf, plainReason } from "@/lib/heroes/data";
+import { heroFilmRows } from "@/lib/heroes/film-rows";
+import { getLedger } from "@/lib/ledger";
+import { getHeroSummaries } from "@/lib/ledger-rows";
+import { getPerson } from "@/lib/repositories";
+import { getTollyHero, getTollyRanking, tollyMeta, type TollyHeroView } from "@/lib/tolly/view";
+
+const real = () => DATA_MODE === "real" && tollyIndexEnabled();
 
 export async function generateMetadata(props: PageProps<"/annexure/heroes/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
   const p = await getPerson(slug);
-  return { title: p ? `${p.displayName} · Annexure` : "Hero not found" };
+  return { title: p ? `${p.displayName} · Film-by-film evidence` : "Hero not found" };
 }
 
-const KEYS: HeroMetricKey[] = ["starScore", "hpi", "filmSuccess", "overallSuccessRatio", "audienceIndex", "consistency", "socialReach", "momentum", "releaseGap", "peakFilms", "filmsPerYear"];
+/** What each part was worked out from, in plain numbers (never a weight). */
+function basisOf(t: TollyHeroView): Partial<Record<GroupKey, string>> {
+  const c = t.career;
+  if (!c) return {};
+  return {
+    audience: `${t.complete} of his ${plural(c.leadFilms, "film")} with a full film score`,
+    boxoffice: `${c.judged} of ${plural(c.leadFilms, "film")} with a reported result, ${c.grossFilms} with a reported gross`,
+    recent: c.recentJudged ? `his latest ${plural(c.recentJudged, "film")} with a result` : "no recent results yet",
+    fame: t.followers ? `his official accounts, counted ${formatDay(t.followers.asOf)}` : t.followersPending ? "a follower count we are still checking" : "no official account",
+    career: `${plural(c.leadFilms, "film")} as lead${c.yearsActive !== null ? ` over ${c.yearsActive} years` : ""}`,
+  };
+}
 
-export default async function HeroDetailPage(props: PageProps<"/annexure/heroes/[slug]">) {
+export default async function HeroEvidencePage(props: PageProps<"/annexure/heroes/[slug]">) {
   const { slug } = await props.params;
   const person = await getPerson(slug);
   if (!person) notFound();
-  const [films, snapshots, meta] = await Promise.all([getHeroFilms(slug), getHeroSnapshots("all_time", true), getMeta()]);
-  const snap = snapshots.find((s) => s.slug === slug) ?? null;
+  const [summaries, ledger] = await Promise.all([getHeroSummaries(), getLedger()]);
+  const me = summaries.find((s) => s.slug === slug);
+  const films = ledger.byHero.get(slug) ?? [];
+  const facts = await Promise.all(films.map((f) => getFilmFacts(f)));
+  const ranked = real() ? getTollyRanking().ranked : [];
+  const tolly = real() ? getTollyHero(slug) : null;
+  const isRanked = !!me && real() && groupOf(me) === "ranked" && tolly?.rank != null && tolly.index != null;
+  const parts = isRanked && tolly ? heroParts(tolly, ranked, compactCount) : [];
+  const name = person.displayName;
+  const sourced = facts.filter((f) => f.source).length;
 
   return (
     <div>
       <PageHead
         lite
-        crumb={{ href: "/annexure/heroes", label: "Hero detail" }}
-        kicker="Annexure · hero detail"
-        title={person.displayName}
+        crumb={{ href: "/annexure/heroes", label: "Film-by-film evidence" }}
+        kicker="Annexure · film-by-film evidence"
+        title={name}
         sub={
           <>
-            {INDUSTRY_LABEL[person.industry]} · {person.status.replace("_", " ")} · {films.length} eligible lead films
-            {snap?.isEmerging ? " · emerging" : ""}
+            The numbers behind {name}&apos;s page: his Tolly Index part by part, and every film as lead with where its result comes from.{" "}
+            <Link href={`/hero/${slug}`}>Back to his page →</Link>
           </>
         }
-      >
-        {meta.mode === "demo" && <DemoBadge />}
-      </PageHead>
+      />
 
-      {snap && (
-        <section aria-labelledby="hero-metrics" className="card" style={{ marginTop: 14, padding: "16px var(--pad)" }}>
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 id="hero-metrics" className="text-base font-semibold text-ink">All-time metrics with evidence coverage</h2>
-            <ConfidenceBadge grade={snap.confidence} />
+      {parts.length > 0 && tolly ? (
+        <section className="card sec" aria-labelledby="ev-parts" style={{ marginTop: 14 }}>
+          <div className="sec-head">
+            <div>
+              <span className="kicker">
+                Tolly Index · {tolly.index!.toFixed(1)} · No. {tolly.rank} of {ranked.length}
+              </span>
+              <h2 id="ev-parts" className="disp">
+                The five parts
+              </h2>
+              <p>The same figures as on his page, with what each one was worked out from. Each part is out of 100 and measured against the other ranked heroes.</p>
+            </div>
+            <Link className="cmp" href="/methodology">
+              How it works →
+            </Link>
           </div>
-          <div className="scroll-x mt-3">
-            <table className="w-full min-w-[640px] text-[13px]">
-              <thead className="text-left text-[11px] uppercase tracking-wide text-ink-2">
-                <tr className="border-b border-line">
-                  <th scope="col" className="py-1.5 pr-3 font-semibold">Metric</th>
-                  <th scope="col" className="py-1.5 pr-3 text-right font-semibold">Value</th>
-                  <th scope="col" className="py-1.5 pr-3 text-right font-semibold">Coverage</th>
-                  <th scope="col" className="py-1.5 font-semibold">Derivation</th>
-                </tr>
-              </thead>
-              <tbody>
-                {KEYS.map((k) => {
-                  const r = snap.metrics[k];
-                  return (
-                    <tr key={k} className="border-b border-line last:border-0 align-top">
-                      <th scope="row" className="py-1.5 pr-3 text-left font-medium text-ink">{METRICS[k].label}</th>
-                      <td className="tabular py-1.5 pr-3 text-right font-semibold">{formatMetric(k, r.value)}</td>
-                      <td className="tabular whitespace-nowrap py-1.5 pr-3 text-right text-ink-2">
-                        {r.coverage.numerator}/{r.coverage.denominator}
-                        {r.status !== "ok" && <span className="ml-1 text-[11px] text-warn">{r.status.replace("_", " ")}</span>}
-                      </td>
-                      <td className="py-1.5 text-xs text-ink-2">{r.explanation}</td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-          <p className="mt-2 text-xs text-muted">
-            Methodology {snap.methodologyVersion} · calculated {snap.calculatedAt.slice(0, 10)} · social snapshot {snap.socialSnapshotAt ?? "none"}
-          </p>
+          <PartsList parts={parts} basis={basisOf(tolly)} />
+          <p className="ev-foot">Tolly Index {tollyMeta.version.replace(/^tolly-/, "")} · figures as of {formatDay(tollyMeta.asOf)}</p>
         </section>
-      )}
+      ) : me ? (
+        <section className="card sec" aria-labelledby="ev-why" style={{ marginTop: 14 }}>
+          <div className="sec-head">
+            <div>
+              <span className="kicker">The Tolly Index</span>
+              <h2 id="ev-why" className="disp">
+                Not ranked yet
+              </h2>
+              <p>{plainReason(me)}</p>
+            </div>
+          </div>
+        </section>
+      ) : null}
 
-      <section aria-labelledby="films" className="mt-6">
-        <h2 id="films" className="mb-3 text-lg font-semibold text-ink">Filmography and film-level evidence</h2>
-        {meta.mode === "demo" && (
-          <p className="mb-3 text-xs text-muted">
-            Demo mode: every title below is a fictional placeholder with synthetic evidence, generated only to verify the layout and
-            calculations.
-          </p>
-        )}
-        <FilmographyTable rows={films} />
+      <section className="card sec" aria-labelledby="ev-films">
+        <div className="sec-head">
+          <div>
+            <span className="kicker">Film by film</span>
+            <h2 id="ev-films" className="disp">
+              Every film and its source
+            </h2>
+            <p>
+              {films.length
+                ? `${plural(films.length, "film")} as lead since 2000. ${sourced === films.length ? "Every result" : `${sourced} of the results`} links to where we read it.`
+                : "No films as lead since 2000 in our list yet."}
+            </p>
+          </div>
+        </div>
+        {films.length ? <FilmsCard rows={heroFilmRows(slug, films, facts, { sources: true })} name={name} evidence /> : null}
       </section>
-      <p className="mt-4 text-xs text-muted">
-        Spotted an error? <Link href={`/annexure/corrections?hero=${encodeURIComponent(person.displayName)}`} className="text-wine underline">Suggest a correction</Link>.
+      <p className="ev-foot">
+        Spotted an error? <Link href={`/annexure/corrections?hero=${encodeURIComponent(name)}`}>Suggest a correction</Link>.
       </p>
     </div>
   );

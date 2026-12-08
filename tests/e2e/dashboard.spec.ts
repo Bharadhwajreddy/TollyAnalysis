@@ -186,6 +186,19 @@ test.describe("Legal", () => {
     await expect(page.locator("body")).toContainText("IMDb non-commercial datasets");
     await expect(page.locator("body")).toContainText("CC BY-SA 4.0");
   });
+
+  test("the annexure shows the hero page's five Tolly Index parts, and no legacy score or raw rating", async ({ page }) => {
+    const parts = async (path: string) => {
+      await page.goto(path);
+      return page.locator(".pparts li").evaluateAll((ls) => ls.map((l) => `${l.querySelector("b")?.textContent}=${l.querySelector(".pp-v strong")?.textContent}`));
+    };
+    const hero = await parts("/hero/prabhas");
+    expect(hero).toHaveLength(5);
+    expect(await parts("/annexure/heroes/prabhas")).toEqual(hero);
+    const text = await page.locator("body").innerText();
+    expect(text).not.toMatch(/star score|\d\.\d\/10|imdb/i);
+    await expect(page.locator(".pp-b").first()).toContainText("Worked out from");
+  });
 });
 
 test.describe("Home page", () => {

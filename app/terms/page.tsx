@@ -12,8 +12,8 @@ export default function TermsPage() {
       <PageHead lite kicker="The fine print" title="Terms of use" sub={`Last updated ${UPDATED}. Plain-language terms for using this site.`} />
       <div className="card sec prose legal">
         <Section title="1. What this site is">
-          Tollywood Analysis is an independent, non-commercial analysis of Telugu film careers. Its scores, ranks and verdicts (including the Tolly Index and
-          the Star Score) are opinions produced by a method of our own, built from our research. They are not statements of fact about any person, not
+          Tollywood Analysis is an independent, non-commercial analysis of Telugu film careers. Its scores, ranks and verdicts (including the Tolly Index)
+          are opinions produced by a method of our own, built from our research. They are not statements of fact about any person, not
           audited figures, and not financial or investment information. No studio, actor, platform or data provider endorses this site, and it is not affiliated
           with any of them.
         </Section>

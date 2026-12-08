@@ -192,7 +192,7 @@ export function PairingsGrid({ dirs, heroes, cells, max }: { dirs: PMPerson[]; h
                 <span className="pmm-dn">
                   <Link href={`/director/${d.s}`}>{d.n}</Link>
                   <small>
-                    {plural(total, "film")} with {mine.length === 1 ? "one of these heroes" : `${mine.length} of these heroes`}
+                    {plural(total, "film")} with {mine.length} of these heroes
                   </small>
                 </span>
               </div>

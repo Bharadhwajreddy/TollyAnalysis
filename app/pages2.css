@@ -1727,8 +1727,17 @@ a.yarr:active {
 .rl-t a {
   text-decoration: none;
 }
-.rl-t a.ext {
-  color: var(--ink-2);
+/* A title with no page of ours links to its Wikipedia article: the same ink as every title, marked with a small ↗. */
+.rl-t a.ext .ext-i {
+  margin-left: 3px;
+  font-size: 0.8em;
+  color: var(--muted);
+}
+@media (hover: hover) {
+  .rl-t a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
 }
 .rl-c {
   display: block;
@@ -2775,4 +2784,272 @@ a.yarr:active {
 }
 .cmpt tr.grp td small {
   font-size: 12px;
+}
+
+/* ── Copy by pointer: "tap" on touch screens, "click" with a mouse (components/ui/by-pointer.tsx) ── */
+.by-mouse {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .by-touch {
+    display: none;
+  }
+  .by-mouse {
+    display: inline;
+  }
+}
+
+/* ── Annexure: film-by-film evidence ── */
+.ev-list {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 8px;
+}
+.ev-list a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 10px 12px;
+  text-decoration: none;
+  transition:
+    transform var(--t-fast) var(--ease),
+    border-color var(--t-fast);
+}
+.ev-list img,
+.ev-list .mono {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  flex: none;
+}
+.ev-list b {
+  min-width: 0;
+  font-weight: 650;
+  color: var(--ink);
+}
+.ev-list small {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+@media (hover: hover) {
+  .ev-list a:hover {
+    border-color: color-mix(in oklab, var(--ink) 25%, var(--rule));
+    transform: translateY(-2px);
+  }
+}
+.pp-b {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+.pp-b span {
+  font-weight: 700;
+  color: var(--muted);
+}
+.ev-foot {
+  margin: 0;
+  padding: 0 var(--pad) 16px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+p.ev-foot:last-child {
+  padding: 0;
+  margin-top: 12px;
+}
+
+/* ── Annexure tables: a row header per source; on phones each row stacks into a small card ── */
+.sc.stack tbody th {
+  font: 650 14px/1.3 var(--body);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+  text-align: left;
+  vertical-align: top;
+  border-top: 0;
+  white-space: normal;
+  min-width: 140px;
+}
+.sc.stack tbody tr + tr th {
+  border-top: 1px solid var(--rule);
+}
+.sc.stack tbody th,
+.sc.stack td {
+  border-bottom: 0;
+}
+.sc.stack tbody tr + tr td {
+  border-top: 1px solid var(--rule);
+}
+.sc.stack td.note {
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+.anx-p {
+  margin: 4px 0 0;
+  max-width: 62ch;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.anx-fine {
+  margin-top: 12px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.anx-fine p {
+  margin: 0 0 4px;
+}
+@media (max-width: 640px) {
+  .sc.stack,
+  .sc.stack tbody,
+  .sc.stack tr,
+  .sc.stack tbody th,
+  .sc.stack td {
+    display: block;
+    width: 100%;
+  }
+  .sc.stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .sc.stack tr {
+    padding: 12px var(--pad) 14px;
+  }
+  .sc.stack tbody tr + tr {
+    border-top: 1px solid var(--rule);
+  }
+  .sc.stack tbody tr + tr th,
+  .sc.stack tbody tr + tr td {
+    border-top: 0;
+  }
+  .sc.stack tbody th {
+    padding: 0 0 6px;
+  }
+  .sc.stack td,
+  .sc.stack td.num {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 10px;
+    padding: 3px 0;
+    text-align: left;
+    white-space: normal;
+  }
+  .sc.stack td::before {
+    content: attr(data-l);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+}
+
+/* ── Tables that scroll sideways say so: a fade on the edge with more, and a hint under it ── */
+.sx {
+  position: relative;
+  margin-top: 14px;
+}
+.sx-box {
+  outline-offset: -2px;
+}
+.sx[data-fr] .sx-box {
+  mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+}
+.sx[data-fl] .sx-box {
+  mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent);
+}
+.sx[data-fl][data-fr] .sx-box {
+  mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+}
+.sx-hint {
+  display: none;
+  margin: 0;
+  padding: 8px var(--pad) 10px;
+  border-top: 1px solid var(--rule);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+  text-align: right;
+}
+.sx[data-fr] .sx-hint {
+  display: block;
+}
+/* The annexure's sideways section list on phones fades where there is more (data-fl/data-fr from annexure-nav.tsx). */
+.anx-nav ul[data-fr] {
+  mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
+}
+.anx-nav ul[data-fl] {
+  mask-image: linear-gradient(to left, #000 calc(100% - 36px), transparent);
+}
+.anx-nav ul[data-fl][data-fr] {
+  mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent);
+}
+.ev-cards {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+}
+.ev-cards a {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  height: 100%;
+  padding: 16px;
+  text-decoration: none;
+  transition:
+    transform var(--t-fast) var(--ease),
+    border-color var(--t-fast);
+}
+.ev-cards b {
+  font-weight: 700;
+  color: var(--ink);
+}
+.ev-cards span {
+  font-size: 13.5px;
+  color: var(--ink-2);
+  line-height: 1.4;
+}
+@media (hover: hover) {
+  .ev-cards a:hover {
+    border-color: color-mix(in oklab, var(--ink) 25%, var(--rule));
+    transform: translateY(-2px);
+  }
+}
+
+/* Releases: the week arrows sit in the section head, the same buttons as the home page's Friday card. */
+.tw-nav {
+  position: static;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  width: 94px;
+  flex: none;
+}
+.tw-nav .fri-next {
+  display: block;
+  flex-basis: 100%;
+  text-align: right;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  /* Under the heading on phones: the arrows and the next Friday line up on the left, with the text. */
+  .tw-nav {
+    justify-content: flex-start;
+    width: auto;
+  }
+  .tw-nav .fri-next {
+    text-align: left;
+  }
 }

@@ -9,7 +9,7 @@ export default async function ChangeLogPage() {
   const log = await getChangeLog();
   return (
     <div>
-      <PageHead lite kicker="Annexure · section 7" title={<>Change Log</>} sub={<>Append-only record of editorial decisions, methodology activations and reviewed corrections.</>} />
+      <PageHead lite kicker="Annexure" title={<>Change log</>} sub={<>Append-only record of editorial decisions, methodology activations and reviewed corrections.</>} />
       <ol className="mt-5 space-y-2">
         {log.map((e) => (
           <li key={e.id} className="card p-3 text-[13px]">

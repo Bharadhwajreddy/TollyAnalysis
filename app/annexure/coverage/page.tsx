@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageHead } from "@/components/scorecard/page-head";
+import { ScrollX } from "@/components/ui/scroll-x";
 import { getCoverage, getDashboardData } from "@/lib/repositories";
 
 export const metadata: Metadata = { title: "Annexure · Data Coverage" };
@@ -25,7 +26,7 @@ export default async function CoveragePage() {
   const heroes = [...data.windows.all_time].sort((a, b) => a.coverage - b.coverage);
   return (
     <div>
-      <PageHead lite kicker="Annexure · section 6" title={<>Data Coverage &amp; Missing Data</>} sub={<>Missing values are never converted to zero. They lower coverage, change a film&apos;s scoring status, or suppress a metric.</>} />
+      <PageHead lite kicker="Annexure" title={<>Data coverage</>} sub={<>Missing values are never converted to zero. They lower coverage, change a film&apos;s scoring status, or suppress a metric.</>} />
       <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         <Stat label="Scored (full evidence)" value={c.byStatus.scored} total={c.totalFilms} />
         <Stat label="Provisional (one core component missing)" value={c.byStatus.provisional} total={c.totalFilms} />
@@ -35,11 +36,11 @@ export default async function CoveragePage() {
         <Stat label="Telugu commercial / platform evidence" value={c.withCommercial} total={c.totalFilms} />
         <Stat label="Dubbed titles with only all-language totals" value={c.dubbedAllLanguageOnly} total={c.dubbed} note="Marked unknown for Telugu commercial evidence." />
         <Stat label="OTT titles without platform evidence" value={c.ottUnknownPlatform} total={c.ott} note="Platform outcome unknown — not zero." />
-        <Stat label="Disputed commercial evidence" value={c.disputed} total={c.totalFilms} note="Conservative value used; all claims kept." />
+        <Stat label="Disputed commercial evidence" value={c.disputed} total={c.totalFilms} note="We use the lower figure and keep every report." />
       </div>
 
       <h2 className="disp anx-h2">Coverage by hero (all time, lowest first)</h2>
-      <div className="card tblwrap wide" style={{ marginTop: 14 }}>
+      <ScrollX label="Coverage by hero">
         <table className="sc plain">
           <thead>
             <tr>
@@ -66,7 +67,7 @@ export default async function CoveragePage() {
             ))}
           </tbody>
         </table>
-      </div>
+      </ScrollX>
     </div>
   );
 }
