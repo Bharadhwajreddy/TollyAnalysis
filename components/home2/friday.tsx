@@ -105,28 +105,38 @@ export function DirectorBlock({ d, l5Label = "His last films" }: { d: FriDirecto
         <div style={{ minWidth: 0 }}>
           <span className="role">The director</span>
           <b>{d.s ? <Link href={`/director/${d.s}`}>{d.n}</Link> : d.n}</b>
-          <span className="rk">{d.rank ? `No. ${d.rank} of the directors we rank` : d.films ? "Not ranked yet: fewer than four results" : "No earlier film with a hero we track"}</span>
+          <span className="rk">{d.rank ? `No. ${d.rank} of the directors we rank` : d.films ? "Not ranked yet: needs 4 films with a result" : "No earlier film with a hero we track"}</span>
         </div>
       </div>
       {d.films ? (
         <>
-          <div className="fc-stats">
-            <div>
-              <strong>{d.judged ? pct(d.hits / d.judged) : "—"}</strong>
-              <span>hit rate</span>
-              <em>{d.judged ? `${d.hits} of ${d.judged}` : "no results yet"}</em>
+          {d.judged ? (
+            <div className="fc-stats">
+              <div>
+                <strong>{pct(d.hits / d.judged)}</strong>
+                <span>hit rate</span>
+                <em>
+                  {d.hits} of {d.judged}
+                </em>
+              </div>
+              <div>
+                <strong>{d.films}</strong>
+                <span>{d.films === 1 ? "film" : "films"}</span>
+                <em>with our heroes</em>
+              </div>
+              <div>
+                <strong>{d.hits}</strong>
+                <span>{d.hits === 1 ? "hit" : "hits"}</span>
+                <em>
+                  from {d.judged} {d.judged === 1 ? "result" : "results"}
+                </em>
+              </div>
             </div>
-            <div>
-              <strong>{d.films}</strong>
-              <span>films</span>
-              <em>that we track</em>
-            </div>
-            <div>
-              <strong>{d.hits}</strong>
-              <span>hits</span>
-              <em>{d.judged ? `from ${d.judged} results` : "so far"}</em>
-            </div>
-          </div>
+          ) : (
+            <p className="fc-one">
+              {d.films === 1 ? "One earlier film with a hero we track, and it has no result yet." : `${d.films} earlier films with heroes we track, none with a result yet.`}
+            </p>
+          )}
           <div className="fc-l5">
             <span>{l5Label}</span>
             <Tickets list={d.last5} label={`${d.n}'s last films`} />
@@ -138,7 +148,7 @@ export function DirectorBlock({ d, l5Label = "His last films" }: { d: FriDirecto
 }
 
 /** The analysis card for one film. */
-function FilmCard({ f, ctx }: { f: FriFilm; ctx: Ctx }) {
+function FilmCard({ f, ctx, sizer = false }: { f: FriFilm; ctx: Ctx; sizer?: boolean }) {
   const heroes = f.heroes.map((s) => ctx.heroes[s]).filter(Boolean).slice(0, 2);
   const dir = f.dir ? ctx.directors[f.dir] : undefined;
   const released = f.d <= ctx.today;
@@ -146,7 +156,7 @@ function FilmCard({ f, ctx }: { f: FriFilm; ctx: Ctx }) {
   // Every ticket on the card gets its key entry, right under it.
   const marks = [...new Set([...heroes.flatMap((h) => h.last5), ...(dir?.last5 ?? []), ...f.pairs.flatMap((p) => p.list)].map((x) => x.o))] as Outcome[];
   return (
-    <article className="fri-card" aria-label={f.t}>
+    <article className="fri-card" aria-label={sizer ? undefined : f.t}>
       <div className="fc-top">
         <span className="kicker">
           {verb} {wdm(f.d)}
@@ -208,13 +218,28 @@ function FilmCard({ f, ctx }: { f: FriFilm; ctx: Ctx }) {
   );
 }
 
-/** One week: the films as a list (left, or chips on phones) and the analysis card of the selected one. */
-function WeekPane({ week, ctx, onKeyNav, swipe }: { week: Week; ctx: Ctx; onKeyNav: (e: KeyboardEvent) => void; swipe: SwipeHandlers }) {
+/** Up to this many films, a wide screen shows the week's films as a row above a full-width card (no tall empty column). */
+const COMPACT = 3;
+
+/** Scrolls the chip row (never the page) so the picked chip is clear of the edge fade. */
+function reveal(row: HTMLElement | null, chip: HTMLElement | null) {
+  if (!row || !chip || row.scrollWidth <= row.clientWidth + 1) return;
+  const pad = 32;
+  const l = chip.offsetLeft - pad;
+  const r = chip.offsetLeft + chip.offsetWidth + pad - row.clientWidth;
+  const to = row.scrollLeft > l ? l : row.scrollLeft < r ? r : null;
+  if (to !== null) row.scrollTo({ left: Math.max(0, to), behavior: motionOK() ? "smooth" : "instant" });
+}
+
+/** One week: the films as a list (left, or a row of chips on phones and in short weeks) and the card of the selected one. */
+function WeekPane({ week, ctx, onKeyNav, swipe, ghost = false }: { week: Week; ctx: Ctx; onKeyNav?: (e: KeyboardEvent) => void; swipe?: SwipeHandlers; ghost?: boolean }) {
   const [sel, setSel] = useState(0);
   const [dir, setDir] = useState(1);
   const [axis, setAxis] = useState<"x" | "y">("y");
-  // On phones the films are a row of chips (horizontal tablist); on wider screens a column.
-  const across = useSyncExternalStore(subscribeNarrow, isNarrow, () => false);
+  const compact = week.films.length <= COMPACT;
+  // On phones (and in short weeks) the films are a row of chips (horizontal tablist); on wider screens a column.
+  const narrow = useSyncExternalStore(subscribeNarrow, isNarrow, () => false);
+  const across = narrow || compact;
   const list = useRef<HTMLUListElement>(null);
   const ind = useRef<HTMLLIElement>(null);
   const placed = useRef(false);
@@ -245,15 +270,15 @@ function WeekPane({ week, ctx, onKeyNav, swipe }: { week: Week; ctx: Ctx; onKeyN
 
   const pick = (i: number, focus = false) => {
     if (i === sel || i < 0 || i >= week.films.length) return;
-    setAxis(window.matchMedia("(max-width: 860px)").matches ? "x" : "y");
+    setAxis(across ? "x" : "y");
     setDir(i > sel ? 1 : -1);
     setSel(i);
     const btn = list.current?.querySelectorAll<HTMLButtonElement>(".fri-item")[i];
-    if (focus) btn?.focus();
-    btn?.parentElement?.scrollIntoView({ block: "nearest", inline: "nearest", behavior: motionOK() ? "smooth" : "instant" });
+    if (focus) btn?.focus({ preventScroll: true });
+    if (across) reveal(list.current, btn?.parentElement ?? null);
   };
 
-  /* Arrow keys follow what you see: in the chip row (phones) ← → move between films, in the column ↑ ↓ do.
+  /* Arrow keys follow what you see: in a chip row ← → move between films, in the column ↑ ↓ do.
      Anywhere else ← → change the week. */
   const onKey = (e: KeyboardEvent) => {
     const inList = !!(e.target as HTMLElement).closest(".fri-list");
@@ -265,60 +290,75 @@ function WeekPane({ week, ctx, onKeyNav, swipe }: { week: Week; ctx: Ctx; onKeyN
     } else if (inList && (e.key === "Home" || e.key === "End")) {
       e.preventDefault();
       pick(e.key === "Home" ? 0 : week.films.length - 1, true);
-    } else if (!(inList && (e.key === "ArrowUp" || e.key === "ArrowDown"))) onKeyNav(e);
+    } else if (!(inList && (e.key === "ArrowUp" || e.key === "ArrowDown"))) onKeyNav?.(e);
   };
 
   return (
-    <div className="fri-week" onKeyDown={onKey}>
-      <div className="fri-head">
-        <h3 className="disp">
-          {week.title}
-          {week.title === "This week" ? <span className="badge">Now showing</span> : null}
-        </h3>
-        <span className="when">
-          Friday {dm(week.fri)} · {week.films.length === 1 ? "1 film" : `${week.films.length} films`}
-        </span>
-      </div>
-      <ul className="fri-list scroll-row" ref={list} role="tablist" aria-label={`Films: ${week.title.toLowerCase()}`} aria-orientation={across ? "horizontal" : "vertical"}>
-        <li className="fri-ind" ref={ind} role="presentation" aria-hidden />
-        {week.films.map((x, i) => {
-          const faces = x.heroes.map((s) => ctx.heroes[s]).filter(Boolean).slice(0, 2);
-          const on = i === sel;
-          return (
-            <li key={x.key} role="presentation">
-              <button
-                type="button"
-                role="tab"
-                className="fri-item"
-                aria-selected={on}
-                tabIndex={on ? 0 : -1}
-                onClick={() => pick(i)}
-                onPointerEnter={(e) => {
-                  if (e.pointerType !== "mouse") return;
-                  if (hoverT.current) clearTimeout(hoverT.current);
-                  hoverT.current = setTimeout(() => pick(i), 90);
-                }}
-                onPointerLeave={() => hoverT.current && clearTimeout(hoverT.current)}
-              >
-                <span style={{ minWidth: 0 }}>
-                  {x.d === week.fri ? null : <span className="day">{wdm(x.d)}</span>}
-                  <b>{x.t}</b>
-                  <small>{faces.length ? faces.map((h) => h.n).join(" & ") : x.cast.slice(0, 2).join(", ")}</small>
-                </span>
-                {faces.length ? (
-                  <span className="faces" aria-hidden>
-                    {faces.map((h) => (h.img ? <img key={h.s} src={h.img} alt="" width={30} height={30} loading="lazy" /> : <span key={h.s} className="mono">{initials(h.n)}</span>))}
+    <div className={`fri-week${compact ? " compact" : ""}`} onKeyDown={ghost ? undefined : onKey}>
+      <div className="fri-side">
+        <div className="fri-head">
+          <h3 className="disp">
+            {week.title}
+            {week.title === "This week" ? <span className="badge">Now showing</span> : null}
+          </h3>
+          <span className="when">
+            Friday {dm(week.fri)} · {week.films.length === 1 ? "1 film" : `${week.films.length} films`}
+          </span>
+        </div>
+        <ul className="fri-list" ref={list} role={ghost ? undefined : "tablist"} aria-label={`Films: ${week.title.toLowerCase()}`} aria-orientation={ghost ? undefined : across ? "horizontal" : "vertical"}>
+          <li className="fri-ind" ref={ind} role="presentation" aria-hidden />
+          {week.films.map((x, i) => {
+            const faces = x.heroes.map((s) => ctx.heroes[s]).filter(Boolean).slice(0, 2);
+            const on = i === sel;
+            return (
+              <li key={x.key} role="presentation">
+                <button
+                  type="button"
+                  role="tab"
+                  className="fri-item"
+                  aria-selected={on}
+                  tabIndex={on ? 0 : -1}
+                  onClick={() => pick(i)}
+                  onPointerEnter={(e) => {
+                    if (e.pointerType !== "mouse") return;
+                    if (hoverT.current) clearTimeout(hoverT.current);
+                    hoverT.current = setTimeout(() => pick(i), 90);
+                  }}
+                  onPointerLeave={() => hoverT.current && clearTimeout(hoverT.current)}
+                >
+                  <span style={{ minWidth: 0 }}>
+                    {x.d === week.fri ? null : <span className="day">{wdm(x.d)}</span>}
+                    <b>{x.t}</b>
+                    <small>{faces.length ? faces.map((h) => h.n).join(" & ") : x.cast.slice(0, 2).join(", ")}</small>
                   </span>
-                ) : null}
-              </button>
-            </li>
-          );
-        })}
-      </ul>
-      <div className="fri-cardwrap" role="tabpanel" aria-label={f.t} {...swipe}>
-        <Swap k={f.key} dir={dir} axis={axis} dist={12} duration={DUR.base}>
+                  {faces.length ? (
+                    <span className="faces" aria-hidden>
+                      {faces.map((h) => (h.img ? <img key={h.s} src={h.img} alt="" width={30} height={30} loading="lazy" /> : <span key={h.s} className="mono">{initials(h.n)}</span>))}
+                    </span>
+                  ) : null}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+      <div className="fri-cardwrap" role={ghost ? undefined : "tabpanel"} aria-label={ghost ? undefined : f.t} {...swipe}>
+        {ghost ? (
           <FilmCard f={f} ctx={ctx} />
-        </Swap>
+        ) : (
+          <Swap k={f.key} dir={dir} axis={axis} dist={12} duration={DUR.base}>
+            <FilmCard f={f} ctx={ctx} />
+          </Swap>
+        )}
+        {/* With a mouse, hovering down the list swaps the card: every card of the week sits (invisibly) in the same
+            cell, so the cell is as tall as the tallest and nothing below the section moves while you hover. */}
+        {!ghost && !narrow && week.films.length > 1 ? (
+          <div className="fri-sizer" aria-hidden inert>
+            {week.films.map((x) => (
+              <FilmCard key={x.key} f={x} ctx={ctx} sizer />
+            ))}
+          </div>
+        ) : null}
       </div>
     </div>
   );
@@ -335,12 +375,14 @@ const isNarrow = () => window.matchMedia(narrowQ).matches;
 type SwipeHandlers = { onTouchStart: (e: TouchEvent) => void; onTouchMove: (e: TouchEvent) => void; onTouchEnd: (e: TouchEvent) => void; onTouchCancel: (e: TouchEvent) => void };
 
 /**
- * A sideways swipe on the film card drags the whole week with the finger (with some resistance at the first and last
- * week) and, on release, either carries on to the next week from where the finger left it or springs back.
+ * A sideways swipe on the film card drags the whole week with the finger, with the neighbouring week peeking in
+ * beside it (rubber-band resistance at the first and last week), and on release either carries on to that week from
+ * where the finger left it or springs back.
  */
-function useWeekSwipe(stage: React.RefObject<HTMLDivElement | null>, go: (d: number, from?: boolean) => void, canGo: (d: number) => boolean): SwipeHandlers {
+function useWeekSwipe(stage: React.RefObject<HTMLDivElement | null>, go: (d: number, from?: boolean) => void, canGo: (d: number) => boolean, setPeek: (on: boolean) => void): SwipeHandlers {
   const st = useRef<{ x: number; y: number; dx: number; on: boolean | null } | null>(null);
   const layer = () => stage.current?.querySelector<HTMLElement>(":scope > .swap-stage > .layer:not(.leaving)") ?? null;
+  const ghosts = () => stage.current?.querySelector<HTMLElement>(":scope > .fri-ghosts") ?? null;
   const end = () => {
     const s = st.current;
     st.current = null;
@@ -348,11 +390,23 @@ function useWeekSwipe(stage: React.RefObject<HTMLDivElement | null>, go: (d: num
     if (!s?.on || !l) return;
     const W = stage.current?.clientWidth ?? 360;
     const d = s.dx < 0 ? 1 : -1;
-    if (Math.abs(s.dx) > Math.min(90, W * 0.22) && canGo(d)) go(d, true);
-    else {
+    if (Math.abs(s.dx) > Math.min(90, W * 0.22) && canGo(d)) {
+      // The real week takes over exactly where its peeking copy is (Swap starts it at dx + W).
+      setPeek(false);
+      go(d, true);
+    } else {
       const from = l.style.transform;
       l.style.transform = "";
-      if (motionOK() && from) l.animate([{ transform: from }, { transform: "none" }], { duration: DUR.base, easing: "cubic-bezier(.22,1,.36,1)" });
+      const g = ghosts();
+      const gFrom = g?.style.transform ?? "";
+      if (g) g.style.transform = "";
+      if (motionOK() && from) {
+        const o = { duration: DUR.base, easing: "cubic-bezier(.22,1,.36,1)" };
+        l.animate([{ transform: from }, { transform: "none" }], o);
+        const a = g?.animate([{ transform: gFrom }, { transform: "none" }], o);
+        if (a) a.onfinish = () => setPeek(false);
+        else setPeek(false);
+      } else setPeek(false);
     }
   };
   return {
@@ -370,12 +424,15 @@ function useWeekSwipe(stage: React.RefObject<HTMLDivElement | null>, go: (d: num
       if (s.on === null) {
         if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
         s.on = Math.abs(dx) > Math.abs(dy) * 1.2;
+        if (s.on) setPeek(true);
       }
       if (!s.on) return;
       const l = layer();
       if (!l) return;
-      s.dx = canGo(dx < 0 ? 1 : -1) ? dx : dx * 0.3;
+      s.dx = canGo(dx < 0 ? 1 : -1) ? dx : dx * 0.35;
       l.style.transform = `translateX(${s.dx}px)`;
+      const g = ghosts();
+      if (g) g.style.transform = `translateX(${s.dx}px)`;
     },
     onTouchEnd: end,
     onTouchCancel: end,
@@ -419,7 +476,8 @@ export function Friday({ films, heroes, directors, announced, builtOn }: { films
     [i, weeks],
   );
   const stageBox = useRef<HTMLDivElement>(null);
-  const swipe = useWeekSwipe(stageBox, go, (d) => i + d >= 0 && i + d < weeks.length);
+  const [peek, setPeek] = useState(false);
+  const swipe = useWeekSwipe(stageBox, go, (d) => i + d >= 0 && i + d < weeks.length, setPeek);
   const onKeyNav = (e: KeyboardEvent) => {
     const t = e.target as HTMLElement;
     if (t?.closest?.("input, select, textarea")) return;
@@ -453,13 +511,28 @@ export function Friday({ films, heroes, directors, announced, builtOn }: { films
               <Arrow />
             </button>
             <span className="fri-next" aria-hidden>
-              {i < weeks.length - 1 ? `Next: ${wdm(weeks[i + 1].fri)}` : i > 0 ? `Back: ${wdm(weeks[i - 1].fri)}` : ""}
+              {i < weeks.length - 1 ? `Next: ${wdm(weeks[i + 1].fri)}` : i > 0 ? "Last announced week" : ""}
             </span>
           </div>
           <div ref={stageBox} className="fri-stagebox">
             <Swap k={week.fri} dir={dir} axis="x" duration={DUR.base} className="fri-stage">
               <WeekPane week={week} ctx={ctx} onKeyNav={onKeyNav} swipe={swipe} />
             </Swap>
+            {/* While a finger drags the week, the weeks either side ride along with it, so the space it uncovers is never blank. */}
+            {peek ? (
+              <div className="fri-ghosts" aria-hidden inert>
+                {i > 0 ? (
+                  <div className="fri-ghost prev">
+                    <WeekPane week={weeks[i - 1]} ctx={ctx} ghost />
+                  </div>
+                ) : null}
+                {i < weeks.length - 1 ? (
+                  <div className="fri-ghost next">
+                    <WeekPane week={weeks[i + 1]} ctx={ctx} ghost />
+                  </div>
+                ) : null}
+              </div>
+            ) : null}
           </div>
           <p className="sr" aria-live="polite">
             {said}

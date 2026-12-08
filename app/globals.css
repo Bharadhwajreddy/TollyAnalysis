@@ -1486,15 +1486,22 @@ table.sc {
     gap: 8px 16px;
     font-size: 12px;
   }
-  /* Seven marks: a 4 + 3 grid in a fixed order, never a centred wrap with an orphan. */
+  /* Five or more marks: as many 104px+ columns as fit (three at phone width: B H A / F D N / –), in a fixed order,
+     never a track wider than the card and never a centred wrap with an orphan. */
   .key.key-g {
     display: grid;
-    grid-template-columns: repeat(4, auto);
-    justify-content: space-between;
-    gap: 10px 8px;
+    grid-template-columns: repeat(auto-fill, minmax(min(104px, 100%), 1fr));
+    justify-content: stretch;
+    gap: 8px 12px;
   }
   .key.key-g > span {
     gap: 5px;
+    min-width: 0;
+    white-space: normal;
+    line-height: 1.2;
+  }
+  .key.key-g > span > svg {
+    flex: none;
   }
 }
 .fc-key.key {
@@ -1686,6 +1693,10 @@ table.sc {
 .pdot.tipon .lab {
   display: block;
 }
+/* A name that would collide with the tapped face's own name steps aside while it is shown. */
+.pdot.lab-off .lab {
+  visibility: hidden;
+}
 .pdot img {
   width: 100%;
   height: 100%;
@@ -1808,19 +1819,23 @@ table.sc {
   overflow: hidden;
 }
 .fri-week {
+  /* The tinted side (week title and its films): warm in Wine, the cool raised surface in Night show. */
+  --fri-tint: light-dark(color-mix(in oklab, var(--accent) 8%, var(--surface)), var(--surface-2));
   display: grid;
   grid-template-columns: minmax(270px, 340px) minmax(0, 1fr);
-  grid-template-rows: auto 1fr;
-  grid-template-areas:
-    "head card"
-    "list card";
+  grid-template-areas: "side card";
   min-height: 460px;
 }
-.fri-head {
-  grid-area: head;
-  padding: 20px 20px 12px var(--pad);
-  background: color-mix(in oklab, var(--accent) 8%, var(--surface));
+.fri-side {
+  grid-area: side;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--fri-tint);
   border-right: 1px solid var(--rule);
+}
+.fri-head {
+  padding: 20px 20px 12px var(--pad);
 }
 .fri-head h3 {
   margin: 0;
@@ -1848,13 +1863,10 @@ table.sc {
   font-size: 13px;
 }
 .fri-list {
-  grid-area: list;
   position: relative;
   list-style: none;
   margin: 0;
   padding: 2px 12px 18px;
-  background: color-mix(in oklab, var(--accent) 8%, var(--surface));
-  border-right: 1px solid var(--rule);
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -1951,6 +1963,48 @@ table.sc {
   position: relative;
   min-width: 0;
   touch-action: pan-y;
+  display: grid;
+  align-items: start;
+}
+/* The card and (with a mouse) invisible copies of the week's other cards share one cell: it is as tall as the
+   tallest, so hovering from film to film never moves what is below the section. */
+.fri-cardwrap > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.fri-sizer {
+  display: grid;
+  visibility: hidden;
+  pointer-events: none;
+}
+.fri-sizer > * {
+  grid-area: 1 / 1;
+}
+/* While a finger drags the week, the neighbouring weeks ride along beside it. */
+.fri-stagebox {
+  overflow: hidden;
+}
+.fri-ghosts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.fri-ghost {
+  position: absolute;
+  top: 0;
+  width: 100%;
+}
+.fri-ghost.next {
+  left: 100%;
+}
+.fri-ghost.prev {
+  right: 100%;
+}
+.fc-one {
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink-2);
 }
 .fri-card {
   padding: 22px var(--pad) 24px;
@@ -2224,38 +2278,110 @@ table.sc {
     gap: 10px;
   }
 }
+/* Films as a row of chips: on phones, and on wider screens in a week of up to three films (so a short week never
+   leaves a tall empty column beside its card; the card gets the full width instead). */
+.fri-week.compact {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "side" "card";
+  min-height: 0;
+}
+.fri-week.compact .fri-side {
+  flex-direction: row;
+  align-items: center;
+  border-right: 0;
+  border-bottom: 1px solid var(--rule);
+  padding-right: 128px;
+}
+.fri-week.compact .fri-head {
+  flex: none;
+  max-width: 300px;
+  padding: 18px 24px 18px var(--pad);
+}
+.fri-week.compact .fri-list {
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-direction: row;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  padding: 14px 4px;
+  gap: 8px;
+  mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+}
+.fri-week.compact .fri-list li {
+  flex: 0 0 auto;
+  max-width: 320px;
+}
+.fri-week.compact .fri-item {
+  height: 100%;
+}
+.fri-week.compact .fri-item {
+  min-height: 56px;
+  border: 1px solid var(--rule);
+  background: color-mix(in oklab, var(--surface) 45%, transparent);
+  padding: 8px 12px;
+}
+.fri-week.compact .fri-item[aria-selected="true"] {
+  border-color: transparent;
+  background: transparent;
+}
+.fri-week.compact .fri-ind::before {
+  left: 12px;
+  right: 12px;
+  top: auto;
+  bottom: 0;
+  width: auto;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+}
+.fri-week.compact .fc-top {
+  padding-right: 0;
+}
 @media (max-width: 860px) {
-  .fri-week {
+  .fri-week,
+  .fri-week.compact {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto auto;
-    grid-template-areas: "head" "list" "card";
+    grid-template-areas: "side" "card";
     min-height: 0;
   }
-  .fri-head {
+  .fri-side,
+  .fri-week.compact .fri-side {
+    flex-direction: column;
+    align-items: stretch;
     border-right: 0;
+    border-bottom: 1px solid var(--rule);
+    padding-right: 0;
+  }
+  .fri-head,
+  .fri-week.compact .fri-head {
+    max-width: none;
     padding: 18px 120px 10px var(--pad);
   }
-  .fri-list {
+  /* The tint is on .fri-side, so the mask fades only the chips (no pale or dark block at the edge). Proximity snap,
+     so a picked chip scrolled clear of the fade stays where it was put. */
+  .fri-list,
+  .fri-week.compact .fri-list {
     flex-direction: row;
     overflow-x: auto;
     overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
+    scroll-snap-type: x proximity;
     scroll-padding-inline: var(--pad);
     scrollbar-width: none;
-    padding: 4px var(--pad) 14px;
+    /* Extra room on the right: the last chip, scrolled fully in, ends clear of the 32px fade. */
+    padding: 4px calc(var(--pad) + 24px) 14px var(--pad);
     gap: 8px;
-    border-right: 0;
-    border-bottom: 1px solid var(--rule);
   }
   .fri-list::-webkit-scrollbar {
     display: none;
   }
-  .fri-list li {
+  .fri-list li,
+  .fri-week.compact .fri-list li {
     flex: 0 0 auto;
     scroll-snap-align: start;
     max-width: 78%;
   }
   .fri-item {
+    height: 100%;
     min-height: 56px;
     border: 1px solid var(--rule);
     background: color-mix(in oklab, var(--surface) 45%, transparent);
@@ -2295,8 +2421,9 @@ table.sc {
     padding-right: 0;
   }
   /* The chip row shows there is more to the right. */
-  .fri-list {
-    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  .fri-list,
+  .fri-week.compact .fri-list {
+    mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
   }
 }
 
@@ -2482,6 +2609,16 @@ button.poll-opt[aria-pressed="true"] b::after {
   max-width: 760px;
   margin: 0 auto;
   padding: 26px var(--pad) 22px;
+}
+/* The duel is a centred stage (two corners and a "vs"), so its heading is centred on it too, on purpose. */
+.h2h > .kicker,
+.h2h > h2,
+.h2h > p {
+  text-align: center;
+}
+.h2h > p {
+  max-width: 52ch;
+  margin-inline: auto;
 }
 .h2h h2 {
   margin: 0;
@@ -3317,9 +3454,14 @@ button.poll-opt[aria-pressed="true"] b::after {
     grid-column: 1 / -1;
   }
 }
+/* Phones: the link groups sit two to a row (rows stay 44px tall), not one long column. */
 @media (max-width: 520px) {
   .site-foot .wrap {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px 16px;
+  }
+  .site-foot ul a {
+    line-height: 1.25;
   }
 }
 .site-foot h2 {
@@ -5337,9 +5479,10 @@ svg[role="img"] {
 ::view-transition-new(.swap) {
   animation: var(--t-fast) var(--ease) var(--t-fast) both vt-fade-in;
 }
+/* Opaque from the first frame (the old page is already gone), so a dark banner never washes in pale behind text
+   that is already solid; the rise alone carries the change. */
 @keyframes vt-arrive {
   from {
-    opacity: 0.55;
     transform: translateY(12px);
   }
 }

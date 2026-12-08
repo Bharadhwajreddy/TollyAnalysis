@@ -27,8 +27,8 @@ export function DirectorsTable({ dirs, page = false }: { dirs: HDirector[]; page
               Ranked by hit rate
             </h2>
             <p>
-              Hit rate first. On a tie, more films with a result wins, then more hits, then the bigger box office. Four results before you make the table, so one lucky hit isn&rsquo;t enough. Every film on
-              the right is a ticket, newest last.
+              Hit rate first. On a tie, more films with a result wins, then more hits, then the bigger box office. A director needs at least 4 films with a known result to get in, so one lucky hit isn&rsquo;t
+              enough. Each ticket on the right is one of his films, newest last.
             </p>
           </div>
         ) : (
@@ -39,8 +39,8 @@ export function DirectorsTable({ dirs, page = false }: { dirs: HDirector[]; page
                 Who makes the hits?
               </h2>
               <p>
-                A hero is only as good as the man who says &ldquo;action&rdquo;. These are the directors who deliver most often, counted from their Telugu films since 2000. Four results before you make the
-                table, so one lucky hit isn&rsquo;t enough.
+                A hero is only as good as the man who says &ldquo;action&rdquo;. These are the directors who deliver most often, counted from their Telugu films since 2000. A director needs at least 4 films
+                with a known result to get in, so one lucky hit isn&rsquo;t enough.
               </p>
             </div>
             <Link href="/directors" className="cmp" style={{ margin: 0 }}>

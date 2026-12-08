@@ -36,8 +36,9 @@ export const initials = (n: string) => {
     .split(/\s+/)
     .filter((x) => /^[A-Za-z]/.test(x));
   if (w.length > 1) return (w[0][0] + w[w.length - 1][0]).toUpperCase();
-  // One word ("Suhas", "Sivaji"): two letters, so the faces without a photo can be told apart ("Su", "Si").
-  return w[0] ? w[0][0].toUpperCase() + (w[0][1] ?? "").toLowerCase() : "?";
+  // One word ("Suhas", "Sivaji"): two letters, so the faces without a photo can be told apart; capitals like the
+  // two-word ones ("SU", "SI" beside "SN", "KP").
+  return w[0] ? (w[0][0] + (w[0][1] ?? "")).toUpperCase() : "?";
 };
 export const verdictOf = (f: Pick<HFilm, "o" | "v">) => (f.v ? (VERD[f.v] ?? OUT[f.o][1]) : OUT[f.o][1]);
 /** "Pokiri (2006): Hit · ₹70 cr" — the text of a film's tooltip. */

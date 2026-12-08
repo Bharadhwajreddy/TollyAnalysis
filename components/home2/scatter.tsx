@@ -8,7 +8,7 @@ import type { HPoint } from "@/lib/home/types";
 
 type Mode = "sf" | "lf";
 const MODES = [
-  { k: "sf", label: "Success vs. films" },
+  { k: "sf", label: "Hit % vs. films" },
   { k: "lf", label: "Loved vs. followed" },
 ] as const;
 
@@ -45,7 +45,7 @@ export function Scatter({ points }: { points: HPoint[] }) {
   };
   const tipOf = (p: HPoint) => {
     const f = formOf(p);
-    const form = f === "new" ? "too new to call his form" : `${FORMS.find((x) => x.k === f)!.label.toLowerCase()}: ${p.form} hits in his last ${p.formN}`;
+    const form = f === "new" ? "too new to call his form" : `${FORMS.find((x) => x.k === f)!.label.toLowerCase()}: ${p.form} ${p.form === 1 ? "hit" : "hits"} in his last ${p.formN}`;
     return `${p.n}: ${sf ? `${p.films} films · ${pct(rate(p))} hits` : `film score ${p.filmScore?.toFixed(1)} · fame ${Math.round(p.fame ?? 0)}`} · ${form}`;
   };
 
@@ -98,6 +98,54 @@ export function Scatter({ points }: { points: HPoint[] }) {
       placed.push(best![2]);
     });
   }, []);
+  /* A tapped (or focused) face shows its name: give that name the clearest side, and hide any fixed name that would
+     touch it or sits within 40px of the face, until the face is let go. */
+  useEffect(() => {
+    const pb = box.current;
+    if (!pb) return;
+    let busy = false;
+    const sync = () => {
+      if (busy) return;
+      busy = true;
+      pb.querySelectorAll(".pdot.lab-off").forEach((d) => d.classList.remove("lab-off"));
+      const on = pb.querySelector<HTMLElement>(".pdot.tipon");
+      const lab = on?.querySelector<HTMLElement>(".lab");
+      if (on && lab) {
+        const c = on.getBoundingClientRect();
+        const cx = c.left + c.width / 2;
+        const cy = c.top + c.height / 2;
+        const bx = pb.getBoundingClientRect();
+        const others = [...pb.querySelectorAll<HTMLElement>(".pdot:not(.gone)")].filter((d) => d !== on);
+        const ov = (r: DOMRect, q: DOMRect) => Math.max(0, Math.min(r.right, q.right) - Math.max(r.left, q.left)) * Math.max(0, Math.min(r.bottom, q.bottom) - Math.max(r.top, q.top));
+        let best: [string, number] | null = null;
+        for (const side of ["", "l", "t", "b"]) {
+          lab.className = `lab${side ? ` ${side}` : ""}`;
+          const r = lab.getBoundingClientRect();
+          const k = (r.left < bx.left - 30 || r.right > bx.right + 4 || r.top < bx.top - 4 ? 1e6 : 0) + others.reduce((a, d) => a + ov(r, d.getBoundingClientRect()), 0);
+          if (!best || k < best[1]) best = [side, k];
+          if (k === 0) break;
+        }
+        lab.className = `lab${best![0] ? ` ${best![0]}` : ""}`;
+        const mine = lab.getBoundingClientRect();
+        for (const d of others) {
+          const l = d.querySelector<HTMLElement>(".lab");
+          if (!l || !l.offsetWidth) continue;
+          const r = l.getBoundingClientRect();
+          const dx = Math.max(r.left - cx, 0, cx - r.right);
+          const dy = Math.max(r.top - cy, 0, cy - r.bottom);
+          const pad = new DOMRect(mine.left - 4, mine.top - 4, mine.width + 8, mine.height + 8);
+          if (Math.hypot(dx, dy) < 40 || ov(r, pad) > 0) d.classList.add("lab-off");
+        }
+      } else placeLabels();
+      busy = false;
+    };
+    const mo = new MutationObserver((recs) => {
+      if (recs.some((r) => (r.target as HTMLElement).classList?.contains("pdot") && (r.oldValue?.includes("tipon") ?? false) !== (r.target as HTMLElement).classList.contains("tipon"))) sync();
+    });
+    mo.observe(pb, { subtree: true, attributes: true, attributeFilter: ["class"], attributeOldValue: true });
+    return () => mo.disconnect();
+  }, [placeLabels]);
+
   useEffect(() => {
     const t = setTimeout(placeLabels, motionOK() ? DUR.slow + 120 : 0);
     const on = () => setTimeout(placeLabels, 50);

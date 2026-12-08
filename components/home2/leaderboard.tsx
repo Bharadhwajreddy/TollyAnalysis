@@ -50,7 +50,7 @@ export function Leaderboard({
   query = "",
   morph = false,
   title = "The leaderboard",
-  intro = "Sort it your way. Pick Box office, Hit % or Form and the right-hand column switches with it. Tap any hero to see every film he has done.",
+  intro = "Sort it your way. Pick Box office, Hit % or Form and the right-hand column switches with it. Open any hero to see every film he has done.",
   tools,
 }: {
   heroes: HHero[];
@@ -187,9 +187,11 @@ export function Leaderboard({
     const t = setTimeout(() => {
       const r = d.getBoundingClientRect();
       const tr = d.previousElementSibling;
-      if (r.bottom > innerHeight - 12 && tr) {
+      // Clear of the page's scroll-padding-bottom (72px), so the panel's link is fully in view and focusing or
+      // tapping it never nudges the page first.
+      if (r.bottom > innerHeight - 76 && tr) {
         const hdr = document.querySelector(".site")?.getBoundingClientRect().bottom ?? 0;
-        window.scrollBy({ top: Math.min(r.bottom - innerHeight + 24, tr.getBoundingClientRect().top - hdr - 8), behavior: "smooth" });
+        window.scrollBy({ top: Math.min(r.bottom - innerHeight + 84, tr.getBoundingClientRect().top - hdr - 8), behavior: "smooth" });
       }
     }, DUR.base + 40);
     return () => clearTimeout(t);
@@ -393,7 +395,7 @@ export function Leaderboard({
                     </td>
                     <td className="hide-m">
                       <span className="big">{h.grossN >= 3 ? inr(h.gross) : "—"}</span>
-                      <span className="sub">{h.grossN >= 3 ? `${h.big100} films over ₹100 cr` : "too few figures"}</span>
+                      <span className="sub">{h.grossN >= 3 ? `${h.big100} ${h.big100 === 1 ? "film" : "films"} over ₹100 cr` : "too few figures"}</span>
                     </td>
                     <td className="hide-m hide-t" style={{ whiteSpace: "normal", maxWidth: 170 }}>
                       {h.biggest ? (
