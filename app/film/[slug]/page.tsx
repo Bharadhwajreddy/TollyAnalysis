@@ -12,8 +12,9 @@ import { directorFilms, heroImg, mark } from "@/lib/director-rows";
 import { getDirector } from "@/lib/directors";
 import { getFilmFacts } from "@/lib/film-facts";
 import { FILM_SCOPE, bestOfYear, filmRank } from "@/lib/film-rank";
-import { date, int, multiple, plural } from "@/lib/format";
-import { moneyLine, yearLine } from "@/lib/voice";
+import { date, int, multiple } from "@/lib/format";
+import { filmPairs } from "@/lib/sentences";
+import { moneyLine, pairingLine, yearLine } from "@/lib/voice";
 import type { FriDirector, FriHero } from "@/lib/home/types";
 import { getLedger, isHit, isJudged, longestStreak, type FilmAtom } from "@/lib/ledger";
 import { getHeroSummaries } from "@/lib/ledger-rows";
@@ -40,7 +41,7 @@ export async function generateMetadata(props: PageProps<"/film/[slug]">): Promis
 const LANG: Record<string, string> = { te: "Telugu", ta: "Tamil", ma: "Malayalam", ml: "Malayalam", ka: "Kannada", kn: "Kannada", hi: "Hindi", en: "English" };
 /** "Wikipedia film article" → "the film's Wikipedia article", for "Reported as a hit by …". */
 const sourceName = (label: string) =>
-  ({ "Wikipedia film article": "the film's Wikipedia article", "Wikipedia hero article": "the hero's Wikipedia article", "Telugu Wikipedia": "Telugu Wikipedia", "Trade blog (low confidence)": "a trade blog" })[label] ?? label;
+  ({ "Wikipedia film article": "the film’s Wikipedia article", "Wikipedia hero article": "the hero’s Wikipedia article", "Telugu Wikipedia": "Telugu Wikipedia", "Trade blog (low confidence)": "a trade blog" })[label] ?? label;
 const runtime = (m: number) => `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, "0")}m`;
 const before = (list: FilmAtom[], f: FilmAtom) => {
   const i = list.findIndex((x) => x.slug === f.slug);
@@ -90,13 +91,7 @@ export default async function FilmPage(props: PageProps<"/film/[slug]">) {
       }
     : null;
   // The pairing's whole record, this film included.
-  const pairs = dir
-    ? f.heroes.map((h) => {
-        const together = (ledger.byHero.get(h.slug) ?? []).filter((x) => x.director?.slug === dir.slug);
-        const j = together.filter(isJudged);
-        return { h, films: together, hits: j.filter(isHit).length, judged: j.length };
-      })
-    : [];
+  const pairs = filmPairs(f, dir?.slug ?? null, ledger);
 
   // Same universe and ranking as the home Films list (lib/film-rank): Telugu-made films with a Telugu lead.
   const fr = await filmRank(f.slug);
@@ -263,7 +258,7 @@ export default async function FilmPage(props: PageProps<"/film/[slug]">) {
           ) : (
             <p className="fsub">{facts.scoreStatus === "provisional" ? "Not scored yet: still too fresh, the audience hasn’t made up its mind." : "Not scored: too little audience data on this one so far."}</p>
           )}
-          {pillars.length ? (
+          {f.score !== null && pillars.length ? (
             <div className="parts fparts">
               {pillars.map((p) => (
                 <div className="part" key={p.k} title={`${p.k}: ${p.hint}`}>
@@ -277,7 +272,8 @@ export default async function FilmPage(props: PageProps<"/film/[slug]">) {
             </div>
           ) : null}
           <p className="fsrc">
-            Our own 0–100 score for the film, built from the bars above. Collections don&rsquo;t come into it. <Link href="/methodology">How it works</Link>
+            {f.score !== null ? "Our own 0–100 score for the film, built from the bars above." : "Once the dust settles it gets our own 0–100 film score, from how audiences took it, how many watched and whether they keep talking about it."} Collections don&rsquo;t come into it.{" "}
+            <Link href="/methodology">How it works</Link>
           </p>
         </section>
       </div>
@@ -291,23 +287,16 @@ export default async function FilmPage(props: PageProps<"/film/[slug]">) {
               ))}
               {director ? <DirectorBlock d={director} l5Label="His films before" /> : null}
             </div>
-            {pairs.map((p) => (
-              <p className="fc-pair" key={p.h.slug}>
-                {p.films.length > 1 ? (
-                  <>
-                    <b>
-                      {p.h.name} and {director?.n}
-                    </b>{" "}
-                    have made {plural(p.films.length, "film")} together{p.judged ? `: ${p.hits} ${p.hits === 1 ? "hit" : "hits"} from ${p.judged} with a result.` : "."}
-                    <Tickets list={p.films.map(mark)} label="Their films together" />
-                  </>
-                ) : (
-                  <>
-                    <b>One-time pairing.</b> {p.h.name} hasn&rsquo;t made another film with {director?.n}, not in the films we track.
-                  </>
-                )}
-              </p>
-            ))}
+            {pairs.map((p) => {
+              const self = !!dir && p.h.slug === dir.slug;
+              const line = pairingLine({ hero: p.h.name, director: director?.n ?? "", self, films: p.films.length, hits: p.hits, judged: p.judged, withThis: true, nth: p.nth });
+              return (
+                <p className="fc-pair" key={p.h.slug}>
+                  <b>{line.lead}</b> {line.rest}
+                  {p.films.length > 1 ? <Tickets list={p.films.map(mark)} label={self ? "The films he directed himself" : "Their films together"} /> : null}
+                </p>
+              );
+            })}
           </div>
           {teamMarks.length ? <TicketKey present={teamMarks} /> : null}
         </Sec>
@@ -380,9 +369,6 @@ export default async function FilmPage(props: PageProps<"/film/[slug]">) {
             </a>
           </li>
         ) : null}
-        <li>
-          <Link href="/methodology">How we score films</Link>
-        </li>
         <li>
           <Link href="/annexure/corrections">Suggest a correction</Link>
         </li>

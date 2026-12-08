@@ -106,7 +106,7 @@ export function FilmsCard({ rows, name, evidence = false }: { rows: FilmRow[]; n
             setF(k);
           }}
           radio
-          label={`Filter ${name}'s films`}
+          label={`Filter ${name}’s films`}
           className="fchips"
         />
         <span className="fcount" aria-live="polite">

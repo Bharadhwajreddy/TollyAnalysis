@@ -9,6 +9,7 @@ import { TicketKey, Tickets } from "@/components/home2/tickets";
 import { DUR, initials, motionOK, pct } from "@/components/home2/util";
 import type { Outcome } from "@/lib/ledger-types";
 import type { FriDirector, FriFilm, FriHero, HAnnounced } from "@/lib/home/types";
+import { pairingLine } from "@/lib/voice";
 
 const DAY = 864e5;
 const noop = () => () => {};
@@ -91,7 +92,7 @@ export function HeroBlock({ h, many, l5Label = "Walks in with" }: { h: FriHero; 
       </div>
       <div className="fc-l5">
         <span>{l5Label}</span>
-        <Tickets list={h.last5} label={`${h.n}'s last films`} />
+        <Tickets list={h.last5} label={`${h.n}’s last films`} />
       </div>
     </div>
   );
@@ -139,7 +140,7 @@ export function DirectorBlock({ d, l5Label = "His last films" }: { d: FriDirecto
           )}
           <div className="fc-l5">
             <span>{l5Label}</span>
-            <Tickets list={d.last5} label={`${d.n}'s last films`} />
+            <Tickets list={d.last5} label={`${d.n}’s last films`} />
           </div>
         </>
       ) : null}
@@ -193,21 +194,12 @@ function FilmCard({ f, ctx, sizer = false }: { f: FriFilm; ctx: Ctx; sizer?: boo
       {dir?.s && heroes.length
         ? heroes.map((h) => {
             const p = f.pairs.find((x) => x.hero === h.s);
+            const self = h.s === dir.s;
+            const line = pairingLine({ hero: h.n, director: dir.n, self, films: p?.films ?? 0, hits: p?.hits ?? 0, judged: p?.judged ?? 0, withThis: false });
             return (
               <p className="fc-pair" key={h.s}>
-                {p ? (
-                  <>
-                    <b>
-                      {h.n} and {dir.n}
-                    </b>{" "}
-                    have made {p.films === 1 ? "one film" : `${p.films} films`} together{p.judged ? `: ${p.hits} ${p.hits === 1 ? "hit" : "hits"} from ${p.judged} with a result.` : "."}
-                    <Tickets list={p.list} label="Their films together" />
-                  </>
-                ) : (
-                  <>
-                    <b>First time together.</b> {h.n} and {dir.n} have never teamed up before, at least not in the films we track.
-                  </>
-                )}
+                <b>{line.lead}</b> {line.rest}
+                {p ? <Tickets list={p.list} label={self ? "The films he directed himself" : "Their films together"} /> : null}
               </p>
             );
           })

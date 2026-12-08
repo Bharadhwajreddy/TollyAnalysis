@@ -22,6 +22,12 @@ export interface ChangeEntry {
 const EDITORIAL: ChangeEntry[] = [
   {
     date: "2026-12-08",
+    kind: "method",
+    title: "How stars from next door get a rank, said right",
+    body: "A few pages claimed only Telugu heroes get ranked. Not true, and Thalaivar fans noticed. Everyone plays by the same rules on his films released in Telugu; stars from other industries also wait for a hand check of their Telugu box office. Rajinikanth, Dulquer Salmaan and Karthi have cleared it.",
+  },
+  {
+    date: "2026-12-08",
     kind: "site",
     title: "The site found its voice",
     body: "Every page got rewritten the way a fan would say it, from the banner down to the error page. The numbers didn’t move an inch.",
@@ -53,7 +59,7 @@ const EDITORIAL: ChangeEntry[] = [
   {
     date: "2026-11-23",
     kind: "data",
-    title: "Sharwanand's results checked",
+    title: "Sharwanand’s results checked",
     body: "Every box-office verdict in his career was checked by hand, and Kanam is no longer counted twice.",
   },
   {
@@ -126,7 +132,7 @@ async function approvedCorrections(): Promise<ChangeEntry[]> {
     .map((e) => ({
       date: e.createdAt.slice(0, 10),
       kind: "correction" as const,
-      title: "Corrected after a reader's note",
+      title: "Corrected after a reader’s note",
       body: e.reason.replace(/\s*\(was [^)]*\)\s*$/, "").trim() || "A reader sent a source, an editor checked it, and the number was fixed. Thank you.",
     }));
 }

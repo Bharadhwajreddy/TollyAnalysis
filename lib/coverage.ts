@@ -39,7 +39,8 @@ export interface SiteCoverage {
   withBudgetAndGross: number;
   /** Telugu-made films with a Telugu hero (the universe film pages rank in) and how many of them are scored. */
   telugu: { films: number; scored: number };
-  heroes: { ranked: number; unranked: number; outside: number; total: number };
+  /** `guests`: ranked stars from other industries (they cleared the hand check); `outside`: those still waiting on it. */
+  heroes: { ranked: number; guests: number; unranked: number; outside: number; total: number };
   byHero: HeroCoverage[];
 }
 
@@ -93,6 +94,7 @@ export async function getSiteCoverage(): Promise<SiteCoverage> {
     telugu: { films: telugu.length, scored: telugu.filter((f) => f.score !== null).length },
     heroes: {
       ranked: heroesPage.ranked.length,
+      guests: heroesPage.ranked.filter((h) => h.ind !== "telugu").length,
       unranked: heroesPage.unranked.length,
       outside: heroesPage.outside.length,
       total: heroesPage.ranked.length + heroesPage.unranked.length + heroesPage.outside.length,

@@ -118,10 +118,12 @@ const ICONS: Record<Theme, React.ReactNode> = {
     </>
   ),
   dark: <path d="M16.5 12.3A7 7 0 0 1 7.7 3.5a7 7 0 1 0 8.8 8.8Z" />,
+  // Half sun, half moon: "follows your device", read as light or dark at a glance (a monitor glyph was not).
   system: (
     <>
-      <rect x="2.5" y="3.5" width="15" height="10" rx="1.6" />
-      <path d="M7 17h6M10 13.5V17" />
+      <circle cx="10" cy="10" r="4.6" />
+      <path d="M10 5.4a4.6 4.6 0 0 0 0 9.2Z" fill="currentColor" />
+      <path d="M10 1.8v1.6M10 16.6v1.6M16.6 10h1.6M14.8 5.2l1.1-1.1M14.8 14.8l1.1 1.1" />
     </>
   ),
 };

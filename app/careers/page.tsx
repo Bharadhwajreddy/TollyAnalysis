@@ -15,7 +15,7 @@ export default function CareersPage() {
         <p>
           Future lo website peddaga ayyi, films lo connections dwara emaina offers vasthe ikkade pedathaam. Kaani prasthuthaniki emi levu, sorry! 🙏
         </p>
-        <p className="muted">Nothing open right now. If this site grows and film connections send offers our way, you&apos;ll see them here before anywhere else.</p>
+        <p className="muted">Nothing open right now. If this site grows and film connections send offers our way, you&rsquo;ll see them here before anywhere else.</p>
         </div>
       </Sec>
 
@@ -26,7 +26,7 @@ export default function CareersPage() {
           Memu Germany lo Automotive Engineering Masters chaduvuthunna students. Meeru emaina referrals ivvagaligithe please mail cheyandi, maa CV share chesthaam.
         </p>
         <p className="ph-sub" style={{ fontSize: 14, opacity: 0.75 }}>
-          By day, we&apos;re Automotive Engineering master&apos;s students in Germany. If you can refer us for a role, drop us a mail and our CVs will be in your inbox.
+          By day, we&rsquo;re Automotive Engineering master&rsquo;s students in Germany. If you can refer us for a role, drop us a mail and our CVs will be in your inbox.
         </p>
         <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Referral")}`} className="btn1" style={{ marginTop: 18 }}>
           {CONTACT_EMAIL}
@@ -38,7 +38,7 @@ export default function CareersPage() {
         <p>
           Meeru cinemallo pani chesthunte, e role ki ayina opening unte ee form fill cheyandi. Mee job ni ikkada post chesthaam.
         </p>
-        <p className="muted">Got an opening in any department, from the writers&apos; room to the edit suite? Fill in the form and we&apos;ll post it here, free.</p>
+        <p className="muted">Got an opening in any department, from the writers&rsquo; room to the edit suite? Fill in the form and we&rsquo;ll post it here, free.</p>
         <JobForm />
         </div>
       </Sec>

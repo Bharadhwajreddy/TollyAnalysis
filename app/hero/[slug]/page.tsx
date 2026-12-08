@@ -25,9 +25,11 @@ import { getFilmFacts } from "@/lib/film-facts";
 import { heroFilmRows } from "@/lib/heroes/film-rows";
 import { date } from "@/lib/format";
 import { INDUSTRY, groupOf, mark, plainReason, statsOf } from "@/lib/heroes/data";
-import { getLedger, isHit, isJudged, longestStreak, type FilmAtom } from "@/lib/ledger";
+import { getLedger, isHit, isJudged, longestStreak } from "@/lib/ledger";
 import { getHeroSummaries, nextFilm } from "@/lib/ledger-rows";
 import { getPerson } from "@/lib/repositories";
+import { credit as photoCredit } from "@/lib/photo-credit";
+import { heroPartners, type Partner } from "@/lib/sentences";
 import { getTollyHero, getTollyRanking, tollyMeta } from "@/lib/tolly/view";
 import { andList, heroCareerLine, heroCostarsLine, heroDirectorsLine, heroStandingLine } from "@/lib/voice";
 
@@ -47,18 +49,11 @@ export async function generateMetadata(props: PageProps<"/hero/[slug]">): Promis
   const first = films[0]?.year;
   return {
     title: { absolute: `${title} · Tollywood Analysis` },
-    description: `${p.displayName}: ${films.length === 1 ? "his one film" : `all ${films.length} films`} as lead${first ? ` since ${first}` : ""}, hit or flop, with reported grosses and where he really stands among Telugu heroes.`,
+    description: `${p.displayName}: ${films.length === 1 ? "his one film" : `all ${films.length} films`} as lead${first ? ` since ${first}` : ""}, hit or flop, with reported grosses and where he really stands on the Tolly Index.`,
   };
 }
 
 
-
-interface Partner {
-  key: string;
-  slug: string | null;
-  name: string;
-  films: FilmAtom[];
-}
 
 export default async function HeroPage(props: PageProps<"/hero/[slug]">) {
   const { slug } = await props.params;
@@ -90,26 +85,8 @@ export default async function HeroPage(props: PageProps<"/hero/[slug]">) {
   /* Films, newest first in the table. */
   const rows = heroFilmRows(slug, films, facts);
 
-  /* Directors and co-stars. */
-  const dirMap = new Map<string, Partner>();
-  for (const f of films) {
-    if (!f.director) continue;
-    const k = f.director.slug ?? f.director.name;
-    const e = dirMap.get(k) ?? { key: k, slug: f.director.slug, name: f.director.name, films: [] };
-    e.films.push(f);
-    dirMap.set(k, e);
-  }
-  const hitsOf = (fs: FilmAtom[]) => fs.filter(isHit).length;
-  const directors = [...dirMap.values()].sort((a, b) => b.films.length - a.films.length || hitsOf(b.films) - hitsOf(a.films) || a.films[0].year - b.films[0].year);
-  const coMap = new Map<string, Partner>();
-  for (const f of films)
-    for (const h of f.heroes) {
-      if (h.slug === slug) continue;
-      const e = coMap.get(h.slug) ?? { key: h.slug, slug: h.slug, name: h.name, films: [] };
-      e.films.push(f);
-      coMap.set(h.slug, e);
-    }
-  const costars = [...coMap.values()].sort((a, b) => b.films.length - a.films.length || a.name.localeCompare(b.name));
+  /* Directors and co-stars (shared with the sentence sweep tests). */
+  const { directors, costars } = heroPartners(slug, films);
 
   /* Compare with: the heroes either side of him in the ranking, or the top of it, plus his most frequent ranked co-star. */
   const cmpSlugs = new Set<string>();
@@ -186,7 +163,7 @@ export default async function HeroPage(props: PageProps<"/hero/[slug]">) {
               </div>
             ) : (
               <div className="hb-score out">
-                <b>{group === "outside" ? "Outside the Telugu ranking" : "Not ranked yet"}</b>
+                <b>{group === "outside" && me.heldBack ? "Not ranked yet: hand check running" : "Not ranked yet"}</b>
                 <span>{reason}</span>
               </div>
             )}
@@ -301,7 +278,7 @@ export default async function HeroPage(props: PageProps<"/hero/[slug]">) {
                   Directors he worked with
                 </h2>
                 <p>
-                  {heroDirectorsLine(directors)}
+                  {heroDirectorsLine(directors, { slug, name })}
                 </p>
               </div>
             </div>
@@ -390,7 +367,7 @@ export default async function HeroPage(props: PageProps<"/hero/[slug]">) {
           </section>
         )}
         <p className="fine2">
-          Film data updated {date(tollyMeta.asOf)}. <Link href="/methodology">What goes into the score →</Link>
+          Film data updated {date(tollyMeta.asOf)}.{isRanked ? null : <> <Link href="/methodology">What goes into the score →</Link></>}
         </p>
       </div>
     </ViewTransition>
@@ -502,7 +479,7 @@ function aboutRows(slug: string, wikiArticle: string | null): { k: string; v: Re
       k: "Photo",
       v: (
         <span>
-          {credit.author}, {credit.license === "See file page" ? "free licence" : credit.license} · <Ext href={credit.page}>Wikimedia Commons</Ext>
+          {photoCredit(credit.author)}, {credit.license === "See file page" ? "free licence" : credit.license} · <Ext href={credit.page}>Wikimedia Commons</Ext>
         </span>
       ),
     });

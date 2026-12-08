@@ -7,6 +7,7 @@ import { MoreButton, useShowMore } from "@/components/home2/show-more";
 import { Seg } from "@/components/home2/seg";
 import { TicketKey, Tickets } from "@/components/home2/tickets";
 import { DUR, EASE, LV, coarse, fadeSwap, filmTip, initials, inr, motionOK, pct } from "@/components/home2/util";
+import { ByPointer } from "@/components/ui/by-pointer";
 import type { HHero, PartKey } from "@/lib/home/types";
 import type { Outcome } from "@/lib/ledger-types";
 import { competitionRank, rankWords } from "@/lib/rank";
@@ -50,7 +51,11 @@ export function Leaderboard({
   query = "",
   morph = false,
   title = "The leaderboard",
-  intro = "Your hero not on top? Change the sort and fight it out. Pick Box office, Hit % or Form and the last column follows you. Tap a row for his whole filmography.",
+  intro = (
+    <>
+      Your hero not on top? Change the sort and fight it out. Pick Box office, Hit % or Form and the last column follows you. <ByPointer touch="Tap a row" mouse="Click a row" /> for his whole filmography.
+    </>
+  ),
   tools,
 }: {
   heroes: HHero[];
@@ -62,7 +67,7 @@ export function Leaderboard({
   /** Faces carry a view-transition name so they morph into the hero page (only where each hero appears once). */
   morph?: boolean;
   title?: string;
-  intro?: string;
+  intro?: ReactNode;
   tools?: ReactNode;
 }) {
   const [sort, setSort] = useState<SortKey>("idx");

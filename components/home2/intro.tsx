@@ -3,7 +3,7 @@
 /* eslint-disable @next/next/no-img-element -- tiny local thumbnails inside a short animation */
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { BEAT, INTRO_KEY, LATEST_TAKEOVER, cameraPath, poseTransform, type Box } from "@/lib/intro";
+import { BEAT, INTRO_KEY, LATEST_TAKEOVER, SCROLL_KEYS, cameraPath, poseTransform, type Box } from "@/lib/intro";
 
 const round = (n: number) => Math.round(n * 100) / 100;
 
@@ -34,10 +34,11 @@ function boxOf(n: number, ox: number, oy: number): Box | null {
 /**
  * The opening, on a fresh landing on the home page (once per browser session, never for reduced motion):
  * a clapperboard claps and the heroes' faces burst out of it; then a handheld camera whips onto No. 1 on the podium,
- * jerks across to No. 2 and No. 3 (overshoot, settle, a little shake on each stop, motion blur in between) and pulls
+ * jerks across to No. 2 and No. 3 (overshoot, a hard jolt and roll on each stop, a nudge onto the mark, a streaky whip
+ * in between) and pulls
  * out to the whole page. About 5 seconds; any click, tap, key, scroll or resize skips it.
  *
- * The camera is one Web Animation (transform + filter, composited) on #stage, the wrapper around the header, page
+ * The camera is one Web Animation (transform only, composited) on #stage, the wrapper around the header, page
  * and footer, so nothing is laid out again: when it ends or is skipped the wrapper simply has no transform.
  * If scripts never run, the CSS alone plays the clap and clears the overlay (globals.css, "Opening").
  */
@@ -73,6 +74,8 @@ export function Intro({ faces }: { faces: string[] }) {
       if (e.type === "resize" && window.innerWidth === width) return; // a phone's address bar settling is not a skip
       // A press on the skip button or anywhere on the overlay is fully used up by the skip.
       if (e.type === "pointerdown" && el.contains(e.target as Node)) e.preventDefault();
+      // Space, Page Down, arrows, Home and End skip it without also scrolling the page.
+      if (e.type === "keydown" && SCROLL_KEYS.includes((e as KeyboardEvent).key)) e.preventDefault();
       finish();
     };
     /** Stops everything and gives the page back exactly as it is laid out (the wrapper has no transform left). */
@@ -95,7 +98,7 @@ export function Intro({ faces }: { faces: string[] }) {
       window.dispatchEvent(new Event("ta:intro-end"));
     };
     skip.current = finish;
-    EVENTS.forEach((t) => window.addEventListener(t, onEvent, { capture: true, passive: t !== "pointerdown" }));
+    EVENTS.forEach((t) => window.addEventListener(t, onEvent, { capture: true, passive: t !== "pointerdown" && t !== "keydown" }));
 
     // Where the overlay's own clock is (its CSS started at first paint, before this script woke up).
     const a0 = el.querySelector(".intro-board")?.getAnimations()[0];
@@ -134,27 +137,44 @@ export function Intro({ faces }: { faces: string[] }) {
       const frames = cameraPath(boxes as [Box, Box, Box], { x: vw / 2 - o.left, y: vh / 2 - o.top, s: 1 }, vw, vh);
       const total = BEAT.end - BEAT.whip;
       stage.style.transformOrigin = "0 0";
-      stage.style.willChange = "transform, filter";
+      stage.style.willChange = "transform";
+      // Transform only: the live page is never filtered (a full-page blur costs frames on a mid-range phone).
       const cam = stage.animate(
-        frames.map((f) => ({ offset: Math.min(f.t / total, 1), transform: poseTransform(f, vw, vh, o.left, o.top), filter: `blur(${f.blur}px)` })),
+        frames.map((f) => ({ offset: Math.min(f.t / total, 1), transform: poseTransform(f, vw, vh, o.left, o.top) })),
         { duration: total, easing: "linear" },
       );
       cam.onfinish = () => finish();
       anims.push(cam);
       // The clapperboard's world is swung out of frame the way the camera turns (the page arrives moving right).
       const bg = el.querySelector<HTMLElement>(".intro-bg");
-      if (bg) anims.push(bg.animate([{ transform: "none", opacity: 1, filter: "blur(0px)" }, { transform: "translateX(42%) scale(1.04)", opacity: 0, filter: "blur(16px)" }], { duration: 300, easing: "cubic-bezier(.55,0,.85,.45)", fill: "forwards" }));
-      // Letterbox bars while the camera is "rolling".
+      if (bg) {
+        const out = bg.animate([{ transform: "none", opacity: 1 }, { transform: "translateX(42%) scale(1.04)", opacity: 0 }], { duration: 300, easing: "cubic-bezier(.55,0,.85,.45)", fill: "forwards" });
+        // Gone for good: its faces and sparks stop costing frames while the camera works.
+        out.onfinish = () => (bg.style.visibility = "hidden");
+        anims.push(out);
+      }
+      // The whip-pan: a streak layer over the page (opacity and transform only, on the GPU), strongest at full speed.
+      const smear = el.querySelector<HTMLElement>(".intro-smear");
+      if (smear)
+        anims.push(
+          smear.animate(
+            frames.map((f) => ({ offset: Math.min(f.t / total, 1), opacity: round(Math.min(f.blur / 6, 1) * 0.9), transform: `translateX(${round(f.dir * f.blur * 6)}px) scaleX(${round(1 + f.blur * 0.05)})` })),
+            { duration: total, easing: "linear", fill: "forwards" },
+          ),
+        );
+      // Letterbox bars while the camera is "rolling": in on the whip, held through No. 3, out with the pull-out.
+      // The effect runs linear; each keyframe carries its own curve, so the hold lands on the beat clock.
+      const ease = "cubic-bezier(.22,1,.36,1)";
       el.querySelectorAll<HTMLElement>(".intro-bar").forEach((b) =>
         anims.push(
           b.animate(
             [
-              { transform: "scaleY(0)", offset: 0 },
-              { transform: "scaleY(1)", offset: 280 / total },
-              { transform: "scaleY(1)", offset: (BEAT.out - BEAT.whip + 260) / total },
+              { transform: "scaleY(0)", offset: 0, easing: ease },
+              { transform: "scaleY(1)", offset: 280 / total, easing: "linear" },
+              { transform: "scaleY(1)", offset: (BEAT.out - BEAT.whip + 260) / total, easing: ease },
               { transform: "scaleY(0)", offset: (BEAT.out - BEAT.whip + 640) / total },
             ],
-            { duration: total, easing: "cubic-bezier(.22,1,.36,1)", fill: "forwards" },
+            { duration: total, easing: "linear", fill: "forwards" },
           ),
         ),
       );
@@ -223,6 +243,7 @@ export function Intro({ faces }: { faces: string[] }) {
           <span className="intro-title-tag">Lights. Camera. Numbers.</span>
         </p>
       </div>
+      <span className="intro-smear" aria-hidden />
       <span className="intro-bar t" aria-hidden />
       <span className="intro-bar b" aria-hidden />
       <button type="button" className="intro-skip" onClick={() => skip.current()}>

@@ -5,7 +5,7 @@
  * Replace with the Meta Graph API (FEATURE_INSTAGRAM) when credentials are available.
  */
 export const REPORTED_INSTAGRAM = {
-  source: "Andhravilas — “Tollywood's Instagram Kings: Allu Arjun Leads”",
+  source: "Andhravilas — “Tollywood’s Instagram Kings: Allu Arjun Leads”",
   url: "https://andhravilas.net/tollywood-instagram-kings-allu-arjun-leads/",
   date: "2026-10-03",
   followers: {

@@ -9,7 +9,10 @@ import { plural } from "@/lib/format";
 import { getHeroSummaries } from "@/lib/ledger-rows";
 import { getTollyHero } from "@/lib/tolly/view";
 
-export const metadata: Metadata = { title: "Annexure · Film-by-film evidence" };
+export const metadata: Metadata = {
+  title: "Annexure · Film-by-film evidence",
+  description: "Every ranked hero’s score, opened up: each part and the plain numbers behind it, film by film. No weights, just the receipts.",
+};
 
 export default async function HeroIndexPage() {
   const real = DATA_MODE === "real" && tollyIndexEnabled();

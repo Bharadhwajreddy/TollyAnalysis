@@ -59,7 +59,7 @@ function Breakdown({ parts, total, label }: { parts: Part[]; total: number; labe
 const GROUP_LABEL: Record<HeroCoverage["group"], string> = {
   ranked: "Ranked in the Tolly Index",
   unranked: "Telugu heroes not ranked yet",
-  outside: "Heroes from other industries",
+  outside: "Other industries, waiting on a hand check",
 };
 
 export default async function CoveragePage() {
@@ -173,7 +173,7 @@ export default async function CoveragePage() {
         id="heroes"
         kicker="Hero by hero"
         title="What we have for each hero"
-        intro={`${int(c.heroes.total)} heroes: ${c.heroes.ranked} ranked, ${c.heroes.unranked} Telugu heroes not ranked yet and ${c.heroes.outside} from other industries, as on the Heroes page.`}
+        intro={`${int(c.heroes.total)} heroes: ${c.heroes.ranked} ranked${c.heroes.guests ? ` (${c.heroes.guests} of them from other industries)` : ""}, ${c.heroes.unranked} Telugu heroes not ranked yet and ${c.heroes.outside} stars from other industries still waiting on the hand check of their Telugu box office, as on the Heroes page.`}
       >
         <p className="cov-legend">
           <b>Films</b> as lead · <b>Scored</b>: with a full film score · <b>Result</b>: with a box-office result · <b>Gross</b>: with a reported gross

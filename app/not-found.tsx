@@ -1,5 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { SearchField } from "@/components/search/search-field";
+
+export const metadata: Metadata = {
+  title: { absolute: "Show cancelled · Tollywood Analysis" },
+  description: "This show got cancelled: no film, hero or director lives at this address. Search for the one you came for.",
+};
 
 export default function NotFound() {
   return (

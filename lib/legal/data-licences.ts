@@ -33,7 +33,7 @@ export const DATA_SOURCES: DataSource[] = [
   },
   {
     name: "Wikimedia page views",
-    use: "How many people read each film's English and Telugu article in the last 60 days (the Tolly Index's Stay pillar).",
+    use: "How many people read each film’s English and Telugu article in the last 60 days (the Tolly Index’s Stay pillar).",
     licence: "CC0",
     obligations: "None required; credited as good practice.",
     url: "https://wikitech.wikimedia.org/wiki/Analytics/AQS/Pageviews",
@@ -41,7 +41,7 @@ export const DATA_SOURCES: DataSource[] = [
   {
     name: "Wikimedia Commons",
     use: "Hero photos.",
-    licence: "Each photo's own free licence (CC BY, CC BY-SA or public domain)",
+    licence: "Each photo’s own free licence (CC BY, CC BY-SA or public domain)",
     obligations: "Credit author and licence for every photo (see Photo credits).",
     url: "https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia",
   },
@@ -69,12 +69,12 @@ export const DATA_SOURCES: DataSource[] = [
   {
     name: "Official social-media profiles",
     use: "Heroes' public follower counts on Instagram, X, YouTube and Facebook, read from their verified profiles on a stated date (fame part of the Tolly Index).",
-    licence: "Public facts; each platform's terms apply to how they are collected",
+    licence: "Public facts; each platform’s terms apply to how they are collected",
     obligations: "Only counts shown publicly on verified official profiles, dated; no posts, photos or personal data stored.",
   },
   {
     name: "Press articles",
-    use: "One dated article's reported Instagram follower counts, used until an official count is checked.",
+    use: "One dated article’s reported Instagram follower counts, used until an official count is checked.",
     licence: "Facts reported by the publisher",
     obligations: "Name and link the article and its date.",
     url: "https://andhravilas.net/tollywood-instagram-kings-allu-arjun-leads/",

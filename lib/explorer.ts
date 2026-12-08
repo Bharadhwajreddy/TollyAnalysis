@@ -96,7 +96,7 @@ export function reasonText(industry: string, raw: string | null, films: number):
     if (/box-office record/.test(r)) return "Box-office record being checked";
     const m = r.match(/only (\d+) complete films?/);
     if (m) return `${m[1]} fully scored films so far; 5 needed`;
-    return "Outside the Telugu index";
+    return "Not ranked yet";
   }
   if (!raw) return "Not ranked yet";
   let m = raw.match(/^only (\d+) complete films? \(needs (\d+)\)/);

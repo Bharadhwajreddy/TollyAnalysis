@@ -54,7 +54,7 @@ export const METRICS: Record<HeroMetricKey, MetricMeta> = {
     unit: "",
     decimals: 0,
     higherIsBetter: true,
-    definition: "How many of the hero's films were box-office hits or blockbusters.",
+    definition: "How many of the hero’s films were box-office hits or blockbusters.",
   },
   films: {
     key: "films",
@@ -73,7 +73,7 @@ export const METRICS: Record<HeroMetricKey, MetricMeta> = {
     decimals: 1,
     higherIsBetter: true,
     domainMax: 10,
-    definition: "Simple average of the audience ratings (out of 10) of the hero's films.",
+    definition: "Simple average of the audience ratings (out of 10) of the hero’s films.",
     minSample: 5,
   },
   recentSuccessRatio: {
@@ -84,7 +84,7 @@ export const METRICS: Record<HeroMetricKey, MetricMeta> = {
     decimals: 0,
     higherIsBetter: true,
     domainMax: 100,
-    definition: "Share of hits among the hero's latest five films with a known box-office result.",
+    definition: "Share of hits among the hero’s latest five films with a known box-office result.",
     minSample: 3,
   },
   peakFilms: {
@@ -94,7 +94,7 @@ export const METRICS: Record<HeroMetricKey, MetricMeta> = {
     unit: "",
     decimals: 0,
     higherIsBetter: true,
-    definition: "The highest number of the hero's films released in any single calendar year.",
+    definition: "The highest number of the hero’s films released in any single calendar year.",
   },
   releaseGap: {
     key: "releaseGap",
@@ -209,7 +209,7 @@ export const METRICS: Record<HeroMetricKey, MetricMeta> = {
     decimals: 1,
     higherIsBetter: true,
     domainMax: 100,
-    definition: "Average of the hero's film scores (each film scored out of 100 from audience rating and box office / OTT result).",
+    definition: "Average of the hero’s film scores (each film scored out of 100 from audience rating and box office / OTT result).",
   },
   audienceSuccessRatio: {
     key: "audienceSuccessRatio",
@@ -259,7 +259,7 @@ export const METRICS: Record<HeroMetricKey, MetricMeta> = {
     decimals: 1,
     higherIsBetter: true,
     domainMax: 100,
-    definition: "Latest five films compared with the hero's usual level. 50 = usual, above 50 = doing better lately.",
+    definition: "Latest five films compared with the hero’s usual level. 50 = usual, above 50 = doing better lately.",
   },
 };
 

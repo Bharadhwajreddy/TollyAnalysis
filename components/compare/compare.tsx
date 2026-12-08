@@ -29,7 +29,7 @@ interface Metric {
 }
 const rate = (h: CHero) => (h.judged ? h.hits / h.judged : null);
 const METRICS: Metric[] = [
-  { k: "idx", label: "Tolly Index", sub: "out of 100", get: (h) => h.idx, show: (h) => h.idx?.toFixed(1) ?? "—", note: (h) => (h.rank ? `No. ${h.rank} of ${h.of}` : h.group === "outside" ? "outside the ranking" : "not ranked yet") },
+  { k: "idx", label: "Tolly Index", sub: "out of 100", get: (h) => h.idx, show: (h) => h.idx?.toFixed(1) ?? "—", note: (h) => (h.rank ? `No. ${h.rank} of ${h.of}` : "not ranked yet") },
   { k: "films", label: "Films", sub: "as lead", get: (h) => h.films, show: (h) => String(h.films), note: (h) => (h.debut ? `since ${h.debut}` : null) },
   { k: "hits", label: "Hits", get: (h) => h.hits, show: (h) => String(h.hits), note: (h) => `${h.bb} blockbuster${h.bb === 1 ? "" : "s"}` },
   { k: "flops", label: "Flops", sub: "and disasters", get: (h) => h.flops, show: (h) => String(h.flops), asc: true },
@@ -258,7 +258,7 @@ export function Compare({ pick, heroes: initial, slugs }: { pick: PickHero[]; he
                     </span>
                   </>
                 ) : (
-                  <span className="w nr">{h.group === "outside" ? "Outside the Telugu ranking" : "Not ranked yet"}</span>
+                  <span className="w nr">Not ranked yet</span>
                 )}
               </div>
             </div>
@@ -541,7 +541,7 @@ function Together({ hs, col }: { hs: CHero[]; col: (s: string) => string }) {
           <h2 id="tg-h" className="disp">
             Films together
           </h2>
-          <p>{both.length ? (both.length === 1 ? "One film with two of them sharing the lead." : `${both.length} films with two of them sharing the lead.`) : "Never shared a poster as leads. A multistarrer is still pending."}</p>
+          <p>{both.length ? (both.length === 1 ? "One film with two of them sharing the lead." : `${both.length} films with two of them sharing the lead.`) : "Never shared a poster as leads. Somebody please book that multistarrer."}</p>
         </div>
       </div>
       {both.length > 0 && (

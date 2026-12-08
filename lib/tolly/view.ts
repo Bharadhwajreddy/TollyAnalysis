@@ -44,6 +44,8 @@ export interface TollyHeroView {
   factors: Record<HeroFactorKey, { value: number | null; share: number }> | null;
   career: Omit<HeroCareer, "slug"> | null;
   followersPending: boolean;
+  /** A star from another industry held out of the ranking until his Telugu box-office verdicts are checked by hand. */
+  heldBack: boolean;
 }
 
 export interface TollyMeta {
@@ -122,6 +124,7 @@ const heroes: TollyHeroView[] = (() => {
     factors: (h as { factors?: TollyHeroView["factors"] }).factors ?? null,
     career: (h as { career?: TollyHeroView["career"] }).career ?? null,
     followersPending: !!(h as { followersPending?: boolean }).followersPending,
+    heldBack: !!(h as { heldBack?: boolean }).heldBack,
   }));
   // One rank every page shows. Two heroes level on the one-decimal index are split by the unrounded
   // index (worked out from his factors); only a dead heat at full precision shares a place.

@@ -22,7 +22,9 @@ const real = () => DATA_MODE === "real" && tollyIndexEnabled();
 export async function generateMetadata(props: PageProps<"/annexure/heroes/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
   const p = await getPerson(slug);
-  return { title: p ? `${p.displayName} · Film-by-film evidence` : "Hero not found" };
+  return p
+    ? { title: `${p.displayName} · Film-by-film evidence`, description: `${p.displayName}’s Tolly Index taken apart: each part, what it was worked out from and every film behind it, verdict by verdict.` }
+    : { title: "Hero not found" };
 }
 
 /** What each part was worked out from, in plain numbers (never a weight). */
@@ -62,7 +64,7 @@ export default async function HeroEvidencePage(props: PageProps<"/annexure/heroe
         title={name}
         sub={
           <>
-            The working behind {name}&apos;s page: his Tolly Index part by part, and every film he led with the place its verdict comes from.{" "}
+            The working behind {name}&rsquo;s page: his Tolly Index part by part, and every film he led with the place its verdict comes from.{" "}
             <Link href={`/hero/${slug}`}>Back to his page →</Link>
           </>
         }

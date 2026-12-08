@@ -20,7 +20,7 @@ export function YearChart({ data, selected, hrefFor, notes, asOf }: { data: Year
         ))}
         <ol className="yc-cols">
           {data.map((d) => {
-            const tip = `${d.year}${d.partial ? ` (to ${asOf})` : ""}: ${d.total} releases · ${d.theatrical} in theatres · ${d.ott} direct to OTT · ${d.dubbed} dubbed`;
+            const tip = `${d.year}${d.partial ? ` (to ${asOf})` : ""}: ${[`${d.total} releases`, d.theatrical ? `${d.theatrical} in theatres` : "", d.ott ? `${d.ott} direct to OTT` : "", d.dubbed ? `${d.dubbed} dubbed` : ""].filter(Boolean).join(" · ")}`;
             const on = d.year === selected;
             return (
               <li key={d.year} className={`${on ? "on" : ""}${d.partial ? " partial" : ""}${d.year === last ? " last" : ""}`}>

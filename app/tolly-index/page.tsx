@@ -93,7 +93,7 @@ export default async function TollyIndexPage(props: PageProps<"/tolly-index">) {
     <div className="wrap">
       <PageHeader
         title="The Tolly Index"
-        subtitle={`One score out of 100 for ${ranked.length} Telugu heroes, built from how audiences receive his films, his box office, his recent form, his fame and his career.`}
+        subtitle={`One score out of 100 for ${ranked.length} heroes, built from how audiences receive his films, his box office, his recent form, his fame and his career.`}
         aside={
           <span className="flex flex-col items-start gap-1 sm:items-end">
             <span>Updated {date(tollyMeta.asOf)}</span>
@@ -111,7 +111,7 @@ export default async function TollyIndexPage(props: PageProps<"/tolly-index">) {
       </div>
 
       <section aria-labelledby="outside" className="mt-24">
-        <SectionTitle id="outside" title="Outside the Telugu index" finding={`${outside.length} Tamil, Malayalam and Kannada stars whose films also release in Telugu. Their careers are tracked on Heroes and Compare, but they are not ranked against Telugu heroes while their Telugu box-office records are checked.`} />
+        <SectionTitle id="outside" title="Waiting on a hand check" finding={`${outside.length} Tamil, Malayalam and Kannada stars whose films also release in Telugu. Same rules as any Telugu hero, plus one extra step: their Telugu box-office verdicts are checked by hand before they get a rank.`} />
         <div className="grid gap-10">
           {industries.map((ind) => {
             const hs = outside.filter((h) => h.industry === ind);

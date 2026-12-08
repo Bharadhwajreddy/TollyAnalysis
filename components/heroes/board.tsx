@@ -7,8 +7,10 @@ import { Tickets } from "@/components/home2/tickets";
 import { EASE, inr, motionOK, pct } from "@/components/home2/util";
 import { growMarks } from "@/components/scorecard/grow";
 import { Innings } from "@/components/scorecard/innings";
+import { ByPointer } from "@/components/ui/by-pointer";
 import type { HHero } from "@/lib/home/types";
 import type { OtherHero } from "@/lib/heroes/types";
+import { andList } from "@/lib/voice";
 
 const IND: Record<string, string> = { tamil: "Tamil", malayalam: "Malayalam", kannada: "Kannada", hindi: "Hindi" };
 
@@ -27,6 +29,8 @@ export function HeroesBoard({ ranked, unranked, outside, asOf, initialQuery }: {
   const un = unranked.filter(match);
   const out = outside.filter(match);
   const total = ranked.filter(match).length + un.length + out.length;
+  // Stars from other industries who have cleared the hand check and are ranked like anyone else.
+  const guests = ranked.filter((h) => h.ind !== "telugu");
 
   return (
     <>
@@ -37,7 +41,12 @@ export function HeroesBoard({ ranked, unranked, outside, asOf, initialQuery }: {
         morph
         query={q}
         title="The ranking"
-        intro={`All ${ranked.length} ranked heroes, no favourites. Pick how to rank them and the last column follows. Tap a row for every film he has done, or his name for his page.`}
+        intro={
+          <>
+            All {ranked.length} ranked heroes, no favourites. Pick how to rank them and the last column follows.{" "}
+            <ByPointer touch="Tap a row for every film he has done; his page is one more tap away inside it." mouse="Click a row for every film he has done, or his name for his page." />
+          </>
+        }
         tools={
           <label className="hfind">
             <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
@@ -72,8 +81,8 @@ export function HeroesBoard({ ranked, unranked, outside, asOf, initialQuery }: {
         <OtherGroup
           id="outside"
           kicker={`Tamil, Malayalam and Kannada · ${outside.length}`}
-          title="Outside the Telugu ranking"
-          intro="Stars from next door whose films release in Telugu. We count those films and their verdicts like any other, but the Tolly Index only ranks Telugu heroes."
+          title="Waiting on a hand check"
+          intro={`Stars from next door whose films release in Telugu. Same rules as any Telugu hero, plus one extra step: we check their Telugu box-office verdicts by hand before they get a rank.${guests.length ? ` ${andList(guests.map((h) => h.n))} ${guests.length === 1 ? "has" : "have"} cleared it and ${guests.length === 1 ? "sits" : "sit"} in the ranking above; these are still in the queue.` : ""}`}
           heroes={out}
         />
       )}

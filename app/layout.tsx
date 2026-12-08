@@ -19,12 +19,14 @@ import { getTollyRanking } from "@/lib/tolly/view";
 import "./globals.css";
 import "./pages2.css";
 
-const sans = Inter({ variable: "--font-body", subsets: ["latin"], display: "swap" });
-const barlow = Barlow_Condensed({ variable: "--font-barlow", subsets: ["latin"], weight: ["500", "600", "700"], display: "swap" });
+// "optional": a font that is not ready by first paint (a cold, slow load) waits for the next page instead of swapping in
+// and moving the layout; the metric fallbacks in globals.css stand in. Preloaded, so it is normally there in time.
+const sans = Inter({ variable: "--font-body", subsets: ["latin"], display: "optional" });
+const barlow = Barlow_Condensed({ variable: "--font-barlow", subsets: ["latin"], weight: ["500", "600", "700"], display: "optional" });
 const playfair = Playfair_Display({ variable: "--font-playfair", subsets: ["latin"], weight: ["700"], display: "swap" });
 
 export const metadata: Metadata = {
-  title: { default: "Tollywood Analysis — Who is Tollywood's biggest hero?", template: "%s · Tollywood Analysis" },
+  title: { default: "Tollywood Analysis — Who is Tollywood’s biggest hero?", template: "%s · Tollywood Analysis" },
   description: "Which Telugu hero is really No. 1? Every film since 2000, hit or flop, adds up to one score per hero. Made by fans, checked like a trade analyst would.",
   robots: { index: false, follow: false },
 };

@@ -9,7 +9,7 @@ export default async function CorrectionsPage(props: PageProps<"/annexure/correc
   const hero = typeof sp.hero === "string" ? sp.hero.slice(0, 120) : "";
   return (
     <div className="max-w-2xl">
-      <PageHead lite kicker="Annexure" title={<>Suggest a correction</>} sub={<>Fan-club rumours don&apos;t count; a source link does. Every correction needs one. What you send stays private, and nothing shows up on a public
+      <PageHead lite kicker="Annexure" title={<>Suggest a correction</>} sub={<>Fan-club rumours don&rsquo;t count; a source link does. Every correction needs one. What you send stays private, and nothing shows up on a public
         page until an editor approves it and the fix is listed under What changed.</>} />
       <div className="mt-5">
         <CorrectionForm defaultHero={hero} />

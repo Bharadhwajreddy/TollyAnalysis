@@ -6,7 +6,7 @@ import { serverEnv } from "@/lib/env";
 import { getMeta } from "@/lib/repositories";
 import { getCorrectionStore } from "@/lib/repositories/corrections";
 
-export const metadata: Metadata = { title: "Admin" };
+export const metadata: Metadata = { title: "Admin", description: "Corrections and data checks, for editors only." };
 export const dynamic = "force-dynamic";
 
 export default async function AdminHome() {

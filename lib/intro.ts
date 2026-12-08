@@ -5,9 +5,12 @@ export const INTRO_KEY = "ta-intro-seen";
  * Runs before first paint (inlined in the layout) and decides whether the opening plays: only on a fresh landing on
  * the home page itself (no #section or ?duel= link), once per browser session, and never for reduced motion.
  * html[data-intro] is "play" or "skip"; the CSS hides the overlay on "skip", so it never flashes. A click, tap, key
- * or scroll before the page's scripts have woken up skips it too (the CSS alone hides it).
+ * or scroll before the page's scripts have woken up skips it too (the CSS alone hides it). Space, Page Down, arrows,
+ * Home and End only skip while it plays: they never also scroll the page.
  */
-export const INTRO_GUARD = `try{var d=document.documentElement;d.dataset.intro=location.pathname!=="/"||location.hash||location.search||sessionStorage.getItem("${INTRO_KEY}")||matchMedia("(prefers-reduced-motion: reduce)").matches?"skip":"play";if(d.dataset.intro==="play"){var k=function(){if(d.dataset.intro==="play"){d.dataset.intro="skip";try{sessionStorage.setItem("${INTRO_KEY}","1")}catch(e){}}};["pointerdown","keydown","wheel","touchmove"].forEach(function(t){addEventListener(t,k,{capture:true,passive:true})})}}catch(e){document.documentElement.dataset.intro="skip"}`;
+/** Keys that would scroll the page: while the opening plays they only skip it (the page stays at the top). */
+export const SCROLL_KEYS = [" ", "Spacebar", "PageDown", "PageUp", "ArrowDown", "ArrowUp", "End", "Home"];
+export const INTRO_GUARD = `try{var d=document.documentElement;d.dataset.intro=location.pathname!=="/"||location.hash||location.search||sessionStorage.getItem("${INTRO_KEY}")||matchMedia("(prefers-reduced-motion: reduce)").matches?"skip":"play";if(d.dataset.intro==="play"){var K=${JSON.stringify(SCROLL_KEYS)};var k=function(e){var s=d.dataset.intro;if(s!=="play"&&s!=="cam")return;if(e.type==="keydown"&&K.indexOf(e.key)>=0&&!e.defaultPrevented)e.preventDefault();if(s==="play"){d.dataset.intro="skip";try{sessionStorage.setItem("${INTRO_KEY}","1")}catch(x){}}};addEventListener("keydown",k,{capture:true});["pointerdown","wheel","touchmove"].forEach(function(t){addEventListener(t,k,{capture:true,passive:true})})}}catch(e){document.documentElement.dataset.intro="skip"}`;
 
 /* ── The camera ──
  * After the clap, a handheld "camera" (a transform on the page wrapper, #stage) whips to No. 1 on the podium, then
@@ -42,10 +45,18 @@ export const BEAT = {
 /** If the page wakes up later than this into the overlay's clock, the camera is skipped and the CSS ends the opening. */
 export const LATEST_TAKEOVER = 1250;
 
-/** Frames a podium place (face, name and score): about half the screen high, never closer than 3.2×. */
+/** Height of the letterbox bars on a portrait screen, as a share of its height (globals.css, .intro-bar). */
+export const PORTRAIT_BAR = 0.11;
+
+/**
+ * Frames a podium place (face, name and score): about half the screen high, never closer than 3.2×.
+ * On a portrait screen (a phone) the place's top sits just under the top letterbox bar instead of the centre, so
+ * the close-up is faces and names, not the search field right above the podium.
+ */
 export function frame(b: Box, vw: number, vh: number): Pose {
   const s = Math.min(Math.max(Math.min((0.44 * vw) / b.w, (0.5 * vh) / b.h), 1.6), 3.2);
-  return { x: b.x + b.w / 2, y: b.y + b.h / 2, s };
+  const y = vh > vw * 1.15 ? b.y + (vh / 2 - (PORTRAIT_BAR * vh + 10)) / s : b.y + b.h / 2;
+  return { x: b.x + b.w / 2, y, s };
 }
 
 /** Step response of a damped spring (0 → 1 with overshoot when zeta < 1): a camera operator landing a move. */
@@ -59,8 +70,20 @@ export function spring(t: number, zeta: number, omega: number): number {
 /** Slow handheld drift: a few incommensurate sines, so it never visibly repeats (−1 … 1). */
 const drift = (t: number, p: number) => 0.55 * Math.sin(2 * Math.PI * 0.47 * t + p) + 0.3 * Math.sin(2 * Math.PI * 1.31 * t + 2.1 * p) + 0.15 * Math.sin(2 * Math.PI * 2.93 * t + 0.7 * p);
 
-/** The jolt when the operator stops hard: a fast, quickly dying shake (0 before the stop). */
-const jolt = (t: number, f: number, p: number) => (t < 0 ? 0 : Math.exp(-t / 0.085) * Math.sin(2 * Math.PI * f * t + p));
+/** Micro-jitter while holding: the operator's pulse and breathing in the grip, fast and tiny (−1 … 1). */
+const jitter = (t: number, p: number) => 0.5 * Math.sin(2 * Math.PI * 8.3 * t + p) + 0.3 * Math.sin(2 * Math.PI * 12.7 * t + 1.9 * p) + 0.2 * Math.sin(2 * Math.PI * 17.9 * t + 0.4 * p);
+
+/** How long the landing jolt takes to die down (s): a hard stop that rings for a few cycles, then settles. */
+const JOLT_DECAY = 0.12;
+/** The jolt when the operator stops hard: a fast, damped shake (0 before the stop). */
+const jolt = (t: number, f: number, p: number) => (t < 0 ? 0 : Math.exp(-t / JOLT_DECAY) * Math.sin(2 * Math.PI * f * t + p));
+
+/**
+ * The operator's correction: having stopped a touch off the mark, he nudges onto it ~250 ms after landing, a quick
+ * 40 ms step (0 … 1 of the miss: drifts off after the jolt, then snaps back).
+ */
+const CORRECT_AT = 0.25;
+const correction = (t: number) => (t < 0 ? 0 : t < CORRECT_AT ? 1 - Math.exp(-t / 0.07) : (1 - Math.exp(-CORRECT_AT / 0.07)) * Math.exp(-(t - CORRECT_AT) / 0.04));
 
 interface Move {
   /** Start, in ms on the beat clock. */
@@ -70,8 +93,9 @@ interface Move {
   omega: number;
   /** How far the operator "breathes" out (zoom) in the middle of a whip. */
   breathe: number;
-  /** Shake strength on landing (screen px). */
+  /** Shake strength on landing (screen px), and how far off the mark the operator stops before correcting. */
   shake: number;
+  miss: { x: number; y: number };
 }
 
 export interface CameraFrame {
@@ -82,8 +106,11 @@ export interface CameraFrame {
   dx: number;
   dy: number;
   roll: number;
-  /** Motion blur (px), from the screen speed. */
+  /** Whip strength (0–7, in px of an equivalent motion blur), from the screen speed. The page itself is never
+   *  filtered: the component turns this into a cheap streak overlay (opacity + transform only). */
   blur: number;
+  /** Which way the page is travelling on screen during a whip: 1 right, −1 left. */
+  dir: number;
 }
 
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
@@ -101,11 +128,12 @@ export function cameraPath(targets: [Box, Box, Box], home: Pose, vw: number, vh:
   // Lands on No. 1 coming in from the right and a little wide, as if the camera was swung off the clapperboard.
   const start: Pose = { x: p1.x + (0.32 * vw) / p1.s, y: p1.y - (0.06 * vh) / p1.s, s: p1.s * 0.82 };
   const moves: Move[] = [
-    { at: BEAT.whip, to: p1, zeta: 0.62, omega: 14, breathe: 0, shake: 7 },
-    { at: BEAT.two, to: p2, zeta: 0.64, omega: 15, breathe: 0.1, shake: 6 },
-    { at: BEAT.three, to: p3, zeta: 0.64, omega: 15, breathe: 0.1, shake: 6 },
-    // The pull-out never overshoots (zoom below 1 would show past the page's edges); it lands with a small bump.
-    { at: BEAT.out, to: home, zeta: 1, omega: 10, breathe: 0, shake: 2.5 },
+    // A real operator lands hard: a ~20px jolt with a ~1° roll that rings out over a few cycles, then a nudge.
+    { at: BEAT.whip, to: p1, zeta: 0.6, omega: 14, breathe: 0, shake: 22, miss: { x: 6, y: -3 } },
+    { at: BEAT.two, to: p2, zeta: 0.62, omega: 15, breathe: 0.1, shake: 22, miss: { x: -5, y: 3 } },
+    { at: BEAT.three, to: p3, zeta: 0.62, omega: 15, breathe: 0.1, shake: 22, miss: { x: 5, y: 2 } },
+    // The pull-out stays calm and never overshoots (zoom below 1 would show past the page's edges): a small bump.
+    { at: BEAT.out, to: home, zeta: 1, omega: 10, breathe: 0, shake: 3, miss: { x: 0, y: 0 } },
   ];
   // Where each move starts: wherever the previous one had got to when this one begins.
   const starts: Pose[] = [start];
@@ -132,23 +160,28 @@ export function cameraPath(targets: [Box, Box, Box], home: Pose, vw: number, vh:
     const live = Math.min(Math.max((pose.s - 1) / 0.6, 0), 1);
     // The handheld wobble dies away over the last 200ms, so the camera comes to rest exactly.
     const settle = Math.min(1, Math.max(0, (total - ms) / 200));
-    const dx = settle * (live * 2.6 * drift(tt, 0.3) + shake * jolt(landed, 15, 0));
-    const dy = settle * (live * 2.0 * drift(tt, 1.7) + shake * 0.8 * jolt(landed, 19, 1.1));
-    const roll = settle * (live * 0.22 * drift(tt, 2.9) + 0.35 * (shake / 7) * jolt(landed, 12, 0.4));
+    const k = shake / 20;
+    const fix = correction(landed);
+    const dx = settle * (live * (4 * drift(tt, 0.3) + 0.9 * jitter(tt, 0.8)) + shake * jolt(landed, 11, 0) + m.miss.x * fix);
+    const dy = settle * (live * (3 * drift(tt, 1.7) + 0.7 * jitter(tt, 2.3)) + shake * 0.75 * jolt(landed, 13, 1.1) + m.miss.y * fix);
+    const roll = settle * (live * (0.15 * drift(tt, 2.9) + 0.05 * jitter(tt, 1.3)) + 1.05 * k * jolt(landed, 9, 0.4));
     // Screen speed of the page point under the centre of the screen, in px per second.
     const sx = pose.x * pose.s;
     const sy = pose.y * pose.s;
     let blur = 0;
+    let dir = 1;
     if (prev) {
       const v = Math.hypot(sx - prev.x, sy - prev.y) / (step / 1000);
       blur = Math.min(Math.max((v - 700) / 520, 0), 7);
+      // The page point under the centre moves right on the page, so the page itself slides left on screen.
+      dir = sx >= prev.x ? -1 : 1;
     }
     prev = { x: sx, y: sy };
     if (ms >= total - step / 2) break;
-    out.push({ t: ms, pose, dx, dy, roll, blur: Math.round(blur * 10) / 10 });
+    out.push({ t: ms, pose, dx, dy, roll, blur: Math.round(blur * 10) / 10, dir });
   }
   // The last frame is exactly the page as laid out, so ending (or skipping) never jumps.
-  out.push({ t: total, pose: home, dx: 0, dy: 0, roll: 0, blur: 0 });
+  out.push({ t: total, pose: home, dx: 0, dy: 0, roll: 0, blur: 0, dir: 1 });
   return out;
 }
 

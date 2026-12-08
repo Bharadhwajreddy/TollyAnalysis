@@ -1,5 +1,33 @@
 @import "tailwindcss";
 
+/* Metric fallbacks for the three web fonts, for systems without Arial / Times New Roman (next/font's own fallback
+   faces only try those two, so on Linux the page drew in a wide default face and jumped when the fonts arrived).
+   Same overrides as next/font's, on the metric-compatible families most systems have. */
+@font-face {
+  font-family: "Barlow Metric Fallback";
+  src: local("Arial"), local("Liberation Sans"), local("Arimo"), local("Helvetica"), local("FreeSans");
+  ascent-override: 130.73%;
+  descent-override: 26.15%;
+  line-gap-override: 0%;
+  size-adjust: 76.49%;
+}
+@font-face {
+  font-family: "Inter Metric Fallback";
+  src: local("Arial"), local("Liberation Sans"), local("Arimo"), local("Helvetica"), local("FreeSans");
+  ascent-override: 90.44%;
+  descent-override: 22.52%;
+  line-gap-override: 0%;
+  size-adjust: 107.12%;
+}
+@font-face {
+  font-family: "Playfair Metric Fallback";
+  src: local("Times New Roman"), local("Liberation Serif"), local("Tinos"), local("FreeSerif");
+  ascent-override: 97.25%;
+  descent-override: 22.56%;
+  line-gap-override: 0%;
+  size-adjust: 111.26%;
+}
+
 /*
  * Tollywood Analysis design system ("Stadium" type, "Wine" by day, "Night show" by night).
  *
@@ -64,13 +92,13 @@
   --form-new: #9a8f88;
   --shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px rgb(0 0 0 / 0.04);
   /* Type */
-  --disp: var(--font-barlow), "Barlow Condensed", "Arial Narrow", sans-serif;
+  --disp: var(--font-barlow), "Barlow Metric Fallback", "Barlow Condensed", "Arial Narrow", sans-serif;
   --disp-case: uppercase;
   --disp-track: 0.01em;
   --disp-w: 700;
-  --body: var(--font-body), "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --num: var(--font-barlow), "Barlow Condensed", "Arial Narrow", sans-serif;
-  --logo: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --body: var(--font-body), "Inter Metric Fallback", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --num: var(--font-barlow), "Barlow Metric Fallback", "Barlow Condensed", "Arial Narrow", sans-serif;
+  --logo: var(--font-playfair), "Playfair Metric Fallback", "Playfair Display", Georgia, serif;
   /* Motion: one easing, three speeds */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in: var(--ease);
@@ -103,7 +131,7 @@
   /* Compare: hero slots a and b match the home head to head's hero A and B colours. */
   --slot-a: #7a1f3d;
   --slot-b: #2a6fb0;
-  --slot-c: #9a6a00;
+  --slot-c: #c74a95;
   --slot-d: #4a4f57;
   --shadow-pop: 0 1px 2px rgb(27 22 19 / 0.06), 0 12px 32px rgb(27 22 19 / 0.12);
   --shadow-soft: 0 1px 2px rgb(27 22 19 / 0.04);
@@ -146,9 +174,9 @@
     --head: #1b1f25;
     --head-ink: #f3e7c8;
     --head-bg:
-      radial-gradient(120% 90% at 85% 10%, color-mix(in oklab, var(--accent) 38%, transparent), transparent 60%),
-      radial-gradient(80% 70% at 0% 100%, color-mix(in oklab, var(--head-ink) 10%, transparent), transparent 60%),
-      var(--head);
+      radial-gradient(120% 90% at 85% 10%, rgb(79 143 224 / 0.12), transparent 60%),
+      radial-gradient(80% 70% at 0% 100%, rgb(0 0 0 / 0.35), transparent 60%),
+      linear-gradient(150deg, #1d222a 0%, #16191f 55%, #101318 100%);
     --accent: #e8b84a;
     --accent-ink: #f3cf73;
     --link: #e8b84a;
@@ -178,7 +206,7 @@
     --k-ott: #6cc0d0;
     --slot-a: #e8b84a;
     --slot-b: #4f8fe0;
-    --slot-c: #ec8fab;
+    --slot-c: #e874c8;
     --slot-d: #b9bec6;
     --shadow-pop: 0 1px 2px rgb(0 0 0 / 0.3), 0 16px 40px rgb(0 0 0 / 0.55);
     --shadow-soft: none;
@@ -199,9 +227,9 @@
   --head: #1b1f25;
   --head-ink: #f3e7c8;
   --head-bg:
-    radial-gradient(120% 90% at 85% 10%, color-mix(in oklab, var(--accent) 38%, transparent), transparent 60%),
-    radial-gradient(80% 70% at 0% 100%, color-mix(in oklab, var(--head-ink) 10%, transparent), transparent 60%),
-    var(--head);
+    radial-gradient(120% 90% at 85% 10%, rgb(79 143 224 / 0.12), transparent 60%),
+    radial-gradient(80% 70% at 0% 100%, rgb(0 0 0 / 0.35), transparent 60%),
+    linear-gradient(150deg, #1d222a 0%, #16191f 55%, #101318 100%);
   --accent: #e8b84a;
   --accent-ink: #f3cf73;
   --link: #e8b84a;
@@ -231,7 +259,7 @@
   --k-ott: #6cc0d0;
   --slot-a: #e8b84a;
   --slot-b: #4f8fe0;
-  --slot-c: #ec8fab;
+  --slot-c: #e874c8;
   --slot-d: #b9bec6;
   --shadow-pop: 0 1px 2px rgb(0 0 0 / 0.3), 0 16px 40px rgb(0 0 0 / 0.55);
   --shadow-soft: none;
@@ -573,6 +601,12 @@ body::before {
 .hsearch span {
   padding-right: 22px;
 }
+/* Room for the ⌘K / Ctrl K chip from the first paint (it is drawn only once the browser says it has a keyboard). */
+@media (hover: hover) and (pointer: fine) {
+  .hsearch {
+    min-width: 168px;
+  }
+}
 @media (hover: hover) {
   .hsearch:hover {
     border-color: var(--ink-2);
@@ -714,6 +748,7 @@ body::before {
 @media (max-width: 860px) {
   .hsearch {
     width: 44px;
+    min-width: 0;
     height: 44px;
     padding: 0;
     justify-content: center;
@@ -758,8 +793,8 @@ body::before {
 .tbtn {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   border: 1px solid var(--rule);
   background: var(--surface);
@@ -3449,10 +3484,15 @@ button.poll-opt[aria-pressed="true"] b::after {
 html[data-intro="cam"] .intro {
   animation: intro-out 0.3s 7s linear forwards;
 }
-/* While the camera films, the zoomed page must not grow the scrollable area (the gutter keeps the width as it was). */
+/* While the camera films, the zoomed page must not grow the scrollable area (the gutter keeps the width as it was).
+   The canvas goes black, so the kept scrollbar gutter and anything past the page's edge read as the film's frame. */
+html[data-intro="cam"] .intro-bg {
+  will-change: transform, opacity;
+}
 html[data-intro="cam"] {
   overflow: hidden;
   scrollbar-gutter: stable;
+  background: #000;
 }
 html[data-intro="skip"] .intro,
 html[data-intro="done"] .intro {
@@ -3472,6 +3512,7 @@ html[data-intro="done"] .intro {
 }
 .intro-bg {
   position: absolute;
+  contain: strict;
   inset: 0;
   display: grid;
   place-items: center;
@@ -3482,13 +3523,15 @@ html[data-intro="done"] .intro {
 }
 :root[data-theme="dark"] .intro-bg {
   background:
-    radial-gradient(70% 55% at 50% 44%, rgb(232 184 74 / 0.2), transparent 70%),
+    radial-gradient(70% 55% at 50% 44%, rgb(79 143 224 / 0.16), transparent 70%),
+    radial-gradient(40% 30% at 50% 44%, rgb(232 184 74 / 0.08), transparent 70%),
     linear-gradient(160deg, #15181d 0%, #060708 100%);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .intro-bg {
     background:
-      radial-gradient(70% 55% at 50% 44%, rgb(232 184 74 / 0.2), transparent 70%),
+      radial-gradient(70% 55% at 50% 44%, rgb(79 143 224 / 0.16), transparent 70%),
+    radial-gradient(40% 30% at 50% 44%, rgb(232 184 74 / 0.08), transparent 70%),
       linear-gradient(160deg, #15181d 0%, #060708 100%);
   }
 }
@@ -3736,6 +3779,24 @@ html[data-intro="done"] .intro {
   background: #000;
   transform: scaleY(0);
   pointer-events: none;
+}
+/* Phones: taller bars, matching PORTRAIT_BAR in lib/intro.ts (the camera frames each face just under the top bar). */
+@media (orientation: portrait) and (max-aspect-ratio: 1/1.15) {
+  .intro-bar {
+    height: 11vh;
+  }
+}
+/* The whip-pan: horizontal streaks and dark edges over the moving page, in place of a costly blur of the page itself.
+   Only its opacity and transform animate (components/home2/intro.tsx). */
+.intro-smear {
+  position: absolute;
+  inset: 0 -12%;
+  opacity: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / 0.55), transparent 22%, transparent 78%, rgb(0 0 0 / 0.55)),
+    repeating-linear-gradient(180deg, rgb(255 255 255 / 0.1) 0 1px, transparent 1px 7px, rgb(0 0 0 / 0.08) 7px 9px, transparent 9px 13px),
+    linear-gradient(90deg, transparent, rgb(255 255 255 / 0.08) 40%, rgb(255 255 255 / 0.08) 60%, transparent);
 }
 .intro-bar.t {
   top: 0;

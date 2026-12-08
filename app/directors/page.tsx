@@ -8,6 +8,7 @@ import { initials } from "@/components/home2/util";
 import { PageHead, PhStat, Sec } from "@/components/scorecard/page-head";
 import { PairingsGrid } from "@/components/scorecard/pairings";
 import { pairLine } from "@/lib/pair-line";
+import { pairName } from "@/lib/voice";
 import { directorPhoto } from "@/lib/director-photos";
 import { getDirectorBoard, heroImg, type UpDirector } from "@/lib/director-rows";
 import { MIN_JUDGED } from "@/lib/directors";
@@ -39,7 +40,7 @@ function UpCard({ d }: { d: UpDirector }) {
         </div>
       </div>
       <div className="upc-row">
-        <Tickets list={d.last5} label={`${d.n}'s films`} />
+        <Tickets list={d.last5} label={`${d.n}’s films`} />
         <span className="upc-rate">{d.judged ? `${d.hits} of ${d.judged} ${d.judged === 1 ? "hit" : "hits"}` : "no result yet"}</span>
       </div>
       <p className="upc-need">
@@ -73,7 +74,7 @@ export default async function DirectorsPage() {
 
   const most = [...pairs.cells].sort((a, b) => b.n - a.n || b.hits - a.hits)[0];
   const perfect = [...pairs.cells].sort((a, b) => b.n - a.n).find((c) => c !== most && c.n >= 3 && c.hits === c.n);
-  const nm = (c: (typeof pairs.cells)[number]) => ({ d: pairs.directors[c.d].name, h: pairs.heroes[c.h].name });
+  const nm = (c: (typeof pairs.cells)[number]) => pairName(pairs.directors[c.d].name, pairs.heroes[c.h].name, pairs.directors[c.d].slug === pairs.heroes[c.h].slug);
 
   return (
     <div className="wrap pg">
@@ -110,8 +111,8 @@ export default async function DirectorsPage() {
         intro={
           most ? (
             <>
-              The busiest combination: {nm(most).d} and {nm(most).h}, {pairLine(most)}.
-              {perfect ? ` ${nm(perfect).d} and ${nm(perfect).h} are ${perfect.hits} for ${perfect.n}, not one miss together.` : ""} The grid holds the {pairs.directors.length} directors and {pairs.heroes.length} heroes who
+              The busiest combination: {nm(most)}, {pairLine(most)}.
+              {perfect ? ` ${nm(perfect)}: ${perfect.hits} for ${perfect.n}, not one miss.` : ""} The grid holds the {pairs.directors.length} directors and {pairs.heroes.length} heroes who
               keep coming back to each other. <ByPointer touch="Tap a pair to see their films." mouse="Point at a pair to see their films." />
             </>
           ) : undefined

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { credit } from "@/lib/photo-credit";
 import { PageHead } from "@/components/scorecard/page-head";
 import { HeroAvatar } from "@/components/hero/hero-avatar";
 import { INITIAL_ROSTER } from "@/lib/constants/roster";
@@ -7,24 +8,7 @@ import { DIRECTOR_PHOTOS as DP } from "@/lib/director-photos";
 
 const DIRECTOR_PHOTOS = Object.entries(DP);
 
-export const metadata: Metadata = { title: "Photo credits" };
-
-/** Some Commons authors are recorded as a bare link; show a readable source name instead of the raw URL. */
-function credit(author: string) {
-  const urls = author.match(/https?:\/\/[^\s,;]+/g);
-  if (!urls) return author;
-  const host = (u: string) => {
-    try {
-      const h = new URL(u).hostname.replace(/^www\./, "");
-      return /youtube\.com|youtu\.be/.test(h) ? "a YouTube channel" : h;
-    } catch {
-      return "the source site";
-    }
-  };
-  const rest = author.replace(/https?:\/\/[^\s,;]+/g, "").replace(/[\s,;:()]+/g, " ").trim();
-  const src = [...new Set(urls.map(host))].join(", ");
-  return rest ? `${rest} (via ${src})` : `From ${src}`;
-}
+export const metadata: Metadata = { title: "Photo credits", description: "Who took every hero and director photo on the site, and the free licence each one is used under." };
 
 export default function PhotoCreditsPage() {
   const withPhoto = INITIAL_ROSTER.filter((h) => HERO_PHOTOS[h.slug]);
@@ -53,12 +37,12 @@ export default function PhotoCreditsPage() {
         })}
       </ul>
       {without.length > 0 && (
-        <p className="mt-5 text-sm text-ink-2">
+        <p className="mt-5 max-w-[68ch] text-sm text-ink-2">
           Still hunting for a freely licensed portrait of these heroes, so their initials stand in for now: {without.map((h) => h.name).join(", ")}.
         </p>
       )}
       <h2 id="directors" className="disp anx-h2">Directors</h2>
-      <p className="mt-1.5 max-w-3xl text-[15px] text-ink-2">Director portraits, from the same place under the same kind of free licence. A director without a free photo gets his initials instead.</p>
+      <p className="mt-1.5 max-w-[68ch] text-[15px] text-ink-2">Director portraits, from the same place under the same kind of free licence. A director without a free photo gets his initials instead.</p>
       <ul className="mt-5 grid gap-2 sm:grid-cols-2">
         {DIRECTOR_PHOTOS.map(([slug, c]) => (
           <li key={slug} className="card flex items-center gap-3 p-3 text-[13px]">

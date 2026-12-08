@@ -181,7 +181,7 @@ export function applyStarScore(snaps: HeroSnapshot[], methodVersion: string, fan
       methodVersion,
       explanation:
         value === null
-          ? `Not enough data: only ${Math.round((availWeight / totalWeight) * 100)}% of the score's weight has data.`
+          ? `Not enough data: only ${Math.round((availWeight / totalWeight) * 100)}% of the score’s weight has data.`
           : `Weighted blend of ${available.length} of ${considered.length} KPIs (${Math.round((availWeight / totalWeight) * 100)}% of the weight has data).`,
     };
     s.metrics.starScore = metric;

@@ -109,7 +109,7 @@ export function ThisWeek({ films, heroes, directors, builtOn }: { films: FriFilm
                   <span className="tw-hero" key={h.s}>
                     {h.img ? <img src={h.img} alt="" width={30} height={30} loading="lazy" /> : <span className="mono rd">{initials(h.n)}</span>}
                     <Link href={`/hero/${h.s}`}>{h.n}</Link>
-                    <Tickets list={h.last5} label={`${h.n}'s last films`} />
+                    <Tickets list={h.last5} label={`${h.n}’s last films`} />
                   </span>
                 ))}
               </li>

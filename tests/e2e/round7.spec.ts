@@ -130,6 +130,18 @@ test.describe("Opening", () => {
     expect(await page.evaluate(() => document.activeElement?.tagName)).not.toBe("BODY");
   });
 
+  test("Space skips it without scrolling the page; afterwards Space scrolls as usual", async ({ page }) => {
+    await page.goto("/");
+    await cameraOn(page);
+    // The letterbox bars are still in while the camera is on its stops.
+    await expect.poll(() => page.locator(".intro-bar.t").evaluate((e) => e.getBoundingClientRect().height), { timeout: 3000 }).toBeGreaterThan(10);
+    // The live page is never filtered (the whip is a cheap streak layer).
+    expect(await page.locator("#stage").evaluate((e) => getComputedStyle(e).filter)).toBe("none");
+    await page.keyboard.press("Space");
+    await expect(page.locator("html")).toHaveAttribute("data-intro", "done");
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  });
+
   test("not on other pages, deep links, or with reduced motion", async ({ browser }) => {
     for (const [url, rm] of [
       ["/heroes", "no-preference"],
@@ -158,5 +170,23 @@ test.describe("Gutters", () => {
       expect(left).toBeLessThanOrEqual(max);
       expect(left).toBeGreaterThanOrEqual(40);
     }
+  });
+});
+
+test.describe("Copy truth", () => {
+  test("a self-directed film names the hero directing himself, and a fresh film shows no score bars", async ({ page }) => {
+    await page.goto("/film/cult-2026");
+    await expect(page.locator(".fc-pair").first()).toContainText("Vishwak Sen directed himself here");
+    await expect(page.locator("main")).not.toContainText("Vishwak Sen and Vishwak Sen");
+    await expect(page.locator(".fparts")).toHaveCount(0);
+  });
+
+  test("a perfect record reads as one, and How it works states the true ranking rule", async ({ page }) => {
+    await page.goto("/director/s-s-rajamouli");
+    await expect(page.locator(".ph-sub")).toContainText("Not one miss on the record");
+    await expect(page.locator(".ph-sub")).not.toContainText("hit than miss");
+    await page.goto("/methodology");
+    await expect(page.locator(".rules")).toContainText("Rajinikanth");
+    await expect(page.locator("main")).not.toContainText(/outside the Telugu ranking|only ranks Telugu/);
   });
 });

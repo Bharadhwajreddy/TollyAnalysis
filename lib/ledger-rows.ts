@@ -33,6 +33,8 @@ export interface HeroSummary {
   family: string;
   qualified: boolean;
   reason: string | null;
+  /** A star from another industry whose Telugu box-office verdicts are still being checked by hand. */
+  heldBack: boolean;
 }
 
 let summaries: HeroSummary[] | null = null;
@@ -65,6 +67,7 @@ export async function getHeroSummaries(): Promise<HeroSummary[]> {
       family: h.family,
       qualified: !!t?.qualified && t.rank !== null,
       reason: t?.reason ?? null,
+      heldBack: !!t?.heldBack,
     };
   });
   return summaries;
@@ -91,7 +94,7 @@ export async function heroLedgerRows(filter?: (h: HeroSummary) => boolean) {
       films: (ledger.byHero.get(h.slug) ?? []).map(toDot),
       values: { index: h.index, audience: h.audience, hitRate: h.hitRate === null ? null : h.hitRate * 100, gross: h.gross || null, films: h.films, fame: h.fame },
       bands: { index: h.band },
-      note: h.qualified ? `${h.films} films · ${h.hits} hits` : `${h.films} films · ${h.industry === "telugu" ? "not ranked yet" : "outside the Telugu index"}`,
+      note: h.qualified ? `${h.films} films · ${h.hits} hits` : `${h.films} films · not ranked yet`,
       upcoming: await nextFilm(h.slug),
     })),
   );

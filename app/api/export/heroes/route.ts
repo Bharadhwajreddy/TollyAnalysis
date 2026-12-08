@@ -24,7 +24,7 @@ export async function GET(req: Request) {
     "audience_index", "consistency_index", "social_reach_index", "recent_momentum", "avg_release_gap_months", "peak_films_in_year",
     "films_per_active_year", "evidence_coverage_pct", "confidence", "window", "methodology_version", "calculated_at", "data_mode", "disclaimer",
   ];
-  const disclaimer = meta.mode === "demo" ? "SYNTHETIC DEMO DATA - not real-world figures" : "Editorial benchmark; see methodology and source ledger";
+  const disclaimer = meta.mode === "demo" ? "SYNTHETIC DEMO DATA - not real-world figures" : "Editorial benchmark; see methodology and data credits";
   const rows = snaps.map((s) =>
     [
       s.name, s.industry, s.eligibleFilmCount, s.metrics.starScore.value, s.metrics.hits.value, s.metrics.blockbusters.value, s.metrics.totalGross.value, s.metrics.overallSuccessRatio.value,

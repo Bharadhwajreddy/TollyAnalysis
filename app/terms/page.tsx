@@ -18,7 +18,7 @@ export default function TermsPage() {
           with any of them.
         </Section>
         <Section title="2. Where the data comes from">
-          Every source and its licence is listed on the <Link href="/annexure/sources">source ledger</Link>, and every photo&apos;s
+          Every source and its licence is listed on the <Link href="/annexure/sources">data credits</Link>, and every photo&rsquo;s
           author and licence on <Link href="/annexure/photo-credits">photo credits</Link>. Raw numbers from data
           providers are used only to compute scores and are never republished here.
         </Section>
@@ -28,11 +28,11 @@ export default function TermsPage() {
           <Link href="/annexure/corrections">tell us</Link>.
         </Section>
         <Section title="4. Names and trademarks">
-          Film titles, people&apos;s names, logos and trademarks belong to their owners. They appear here only to identify the films and people discussed.
+          Film titles, people&rsquo;s names, logos and trademarks belong to their owners. They appear here only to identify the films and people discussed.
         </Section>
         <Section title="5. How you may use this site">
-          You&apos;re welcome to read, share and quote individual scores for personal or editorial use, with a credit and a link to the page. Several of our data
-          sources forbid bulk use, so you may not copy the site&apos;s data in bulk, scrape it, or reuse it in a commercial product or another database.
+          You&rsquo;re welcome to read, share and quote individual scores for personal or editorial use, with a credit and a link to the page. Several of our data
+          sources forbid bulk use, so you may not copy the site&rsquo;s data in bulk, scrape it, or reuse it in a commercial product or another database.
         </Section>
         <Section title="6. What you send us">
           Corrections and suggestions you submit may be used to fix the data, edited, or declined. Please do not include personal information about anyone

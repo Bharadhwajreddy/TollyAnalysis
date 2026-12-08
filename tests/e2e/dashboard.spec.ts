@@ -63,7 +63,9 @@ test.describe("Other views", () => {
   });
   test("heroes outside the ranking say why, with no rank", async ({ page }) => {
     await page.goto("/hero/suriya");
-    await expect(page.locator(".hband")).toContainText("Outside the Telugu ranking");
+    // The true rule: same rules as any Telugu hero, plus a hand check of his Telugu box office (never "only Telugu heroes").
+    await expect(page.locator(".hband")).toContainText("Not ranked yet: hand check running");
+    await expect(page.locator("main")).not.toContainText(/only ranks Telugu heroes/);
     await expect(page.locator("main")).not.toContainText(/No\. \d+ of \d+ · Tolly Index/);
     await page.goto("/hero/sivaji");
     await expect(page.locator(".hband")).toContainText("Not ranked yet");
@@ -75,11 +77,19 @@ test.describe("Other views", () => {
     expect(await page.locator("main a[href^='/hero/']").count()).toBeGreaterThan(80);
     await expect(page.locator("#not-ranked")).toContainText("Sivaji");
     await expect(page.locator("#outside")).toContainText("Suriya");
+    // No duplicate CTAs in the banner (Compare and How it works live in the header).
+    await expect(page.locator(".pband a, .pb-links")).toHaveCount(0);
+    // A ranked star from another industry is said to be ranked, not "outside".
+    await expect(page.locator("#outside")).toContainText("Rajinikanth");
     await page.locator("#index").getByRole("radio", { name: "Hits" }).click();
     await expect(page.locator("#ix-valh")).toHaveText("Hits");
     await page.getByPlaceholder("Find a hero").fill("suri");
     await expect(page.locator("main tr.r")).toHaveCount(1);
     await expect(page.locator("#outside")).toContainText("Suriya");
+    // No duplicate CTAs in the banner (Compare and How it works live in the header).
+    await expect(page.locator(".pband a, .pb-links")).toHaveCount(0);
+    // A ranked star from another industry is said to be ranked, not "outside".
+    await expect(page.locator("#outside")).toContainText("Rajinikanth");
     await expect(page.locator("#index")).toContainText("No ranked hero matches");
     await expect(page).toHaveURL(/q=suri/);
     await page.getByRole("button", { name: "Clear the search" }).click();

@@ -54,6 +54,36 @@ describe("the opening's camera (lib/intro)", () => {
     expect(Math.max(...path.filter((f) => f.t > BEAT.two - BEAT.whip && f.t < BEAT.two - BEAT.whip + 250).map((f) => f.blur))).toBeGreaterThan(1);
   });
 
+  it("lands like a real operator: a 16–24px jolt, a 0.8–1.2° roll that rings out, then a nudge onto the mark", () => {
+    for (const beat of [BEAT.whip, BEAT.two, BEAT.three]) {
+      const win = path.filter((f) => f.t > beat - BEAT.whip && f.t < beat - BEAT.whip + 600);
+      const jolt = Math.max(...win.map((f) => Math.hypot(f.dx, f.dy)));
+      expect(jolt).toBeGreaterThanOrEqual(16);
+      expect(jolt).toBeLessThanOrEqual(26);
+      const roll = Math.max(...win.map((f) => Math.abs(f.roll)));
+      expect(roll).toBeGreaterThanOrEqual(0.8);
+      expect(roll).toBeLessThanOrEqual(1.3);
+      // Damped: half a second after the stop it is back to a handheld few px.
+      const late = path.filter((f) => f.t > beat - BEAT.whip + 700 && f.t < beat - BEAT.whip + 850);
+      expect(Math.max(...late.map((f) => Math.hypot(f.dx, f.dy)))).toBeLessThan(8);
+    }
+    // Still alive while holding (micro-jitter): the offset keeps changing frame to frame.
+    const hold = path.filter((f) => f.t > BEAT.two - BEAT.whip - 300 && f.t < BEAT.two - BEAT.whip - 100);
+    expect(new Set(hold.map((f) => f.dx.toFixed(2))).size).toBeGreaterThan(hold.length * 0.8);
+    // The pull-out stays calm.
+    const out = path.filter((f) => f.t > BEAT.out - BEAT.whip + 300);
+    expect(Math.max(...out.map((f) => Math.abs(f.roll)))).toBeLessThan(0.5);
+  });
+
+  it("on a phone, frames each face just under the top bar (not the search field above the podium)", () => {
+    const b = { x: 150, y: 470, w: 90, h: 120 };
+    const p = frame(b, 390, 844);
+    // The place's top edge sits just below the 11vh bar on screen.
+    const top = 844 / 2 - (p.y - b.y) * p.s;
+    expect(top).toBeGreaterThan(0.11 * 844);
+    expect(top).toBeLessThan(0.11 * 844 + 20);
+  });
+
   it("ends exactly on the page as laid out (no transform), and never zooms out past it", () => {
     const last = path.at(-1)!;
     expect(poseTransform(last, vw, vh, 0, 0)).toBe("none");
@@ -70,5 +100,8 @@ describe("the opening's camera (lib/intro)", () => {
     expect(INTRO_GUARD).toContain('location.pathname!=="/"');
     expect(INTRO_GUARD).toContain("prefers-reduced-motion: reduce");
     expect(INTRO_GUARD).toContain("ta-intro-seen");
+    // Space and the other scroll keys skip without scrolling.
+    expect(INTRO_GUARD).toContain("preventDefault");
+    expect(INTRO_GUARD).toContain('" "');
   });
 });

@@ -3,14 +3,14 @@ import { PageHead } from "@/components/scorecard/page-head";
 import { DATA_SOURCES, IMDB_ATTRIBUTION, TMDB_NOTICE } from "@/lib/legal/data-licences";
 import { getSources } from "@/lib/repositories";
 
-export const metadata: Metadata = { title: "Data credits" };
+export const metadata: Metadata = { title: "Data credits", description: "Where every number on the site comes from, what each source’s licence lets us do with it, and how many film verdicts lean on each one." };
 
 /** How we get at each source, in plain words. */
 const TYPE_LABEL: Record<string, string> = {
   official_api: "Official API",
   licensed_dataset: "Open dataset",
   trade_report: "Trade report",
-  platform_press_release: "Streaming platform's press release",
+  platform_press_release: "Streaming platform’s press release",
   manual_editorial: "Read by our editors",
   user_submission: "Reader correction, after review",
   synthetic_demo: "Made-up test data",
@@ -26,7 +26,7 @@ export default async function SourcesPage() {
         lite
         kicker="Annexure"
         title={<>Data credits</>}
-        sub={<>Credit where it&apos;s due. Where our numbers come from, what each licence lets us do with them, and how many film verdicts lean on each source.</>}
+        sub={<>Credit where it&rsquo;s due. Where our numbers come from, what each licence lets us do with them, and how many film verdicts lean on each source.</>}
       />
       {/* On phones each row becomes a small card (labels from data-l), so nothing scrolls sideways. */}
       <div className="card tblwrap stackwrap" style={{ marginTop: 14 }}>

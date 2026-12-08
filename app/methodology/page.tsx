@@ -6,7 +6,9 @@ import { DATA_MODE } from "@/lib/env";
 import { tollyIndexEnabled } from "@/lib/features";
 import { date, int } from "@/lib/format";
 import type { Outcome } from "@/lib/ledger-types";
+import { getHeroSummaries } from "@/lib/ledger-rows";
 import { tollyMeta } from "@/lib/tolly/view";
+import { andList } from "@/lib/voice";
 
 export const metadata: Metadata = { title: "How it works", description: "How the Tolly Index gets cooked: our own research, our own formula, every ingredient named and the quantities kept in the kitchen." };
 
@@ -19,11 +21,13 @@ const INGREDIENTS = [
   { name: "Career", what: "How long he has lasted, how steady his results are, and how regularly he turns up on screen.", te: "Okka cinema wonder aa, leka long run aa?" },
 ];
 
+/** The rules, in order; "OTHER_INDUSTRIES" is filled in from the data (who has cleared the hand check). */
 const RULES = [
   "Only lead roles from 2000 onwards count. Cameos and special appearances don’t, however loud the theatre got.",
   "A film gets a score only when we have enough data on it. Missing data stays missing; we never fill the gap with a guess.",
   "Films from the last two years are marked provisional, because the box office and the audience are both still making up their minds.",
-  "Stars from other industries count only for their films released in Telugu, and they sit outside the Telugu ranking.",
+  "Every hero is counted on the films he led that released in Telugu. He gets a rank once at least 5 of them are fully scored and they make up 90% of his films with a known result.",
+  "OTHER_INDUSTRIES",
   "A hit means the trade called it a hit, super hit or blockbuster, or it grossed at least twice its budget.",
 ];
 
@@ -37,14 +41,17 @@ const MARKS: { o: Outcome; label: string; note: string }[] = [
   { o: "unknown", label: "Not reported", note: "no result, or straight to OTT" },
 ];
 
-export default function MethodologyPage() {
+export default async function MethodologyPage() {
+  // Stars from other industries ranked right now (they cleared the hand check), named from the data, never by hand.
+  const guests = (await getHeroSummaries()).filter((h) => h.qualified && h.industry !== "telugu").sort((a, b) => (a.rank ?? 999) - (b.rank ?? 999)).map((h) => h.name);
+  const otherRule = `Stars from other industries play by the same rules, with one extra step first: we check their Telugu box-office verdicts by hand.${guests.length ? ` ${andList(guests)} ${guests.length === 1 ? "has" : "have"} cleared it and ${guests.length === 1 ? "is" : "are"} ranked like anyone else; the rest are still in the queue.` : ""}`;
   const showTolly = DATA_MODE === "real" && tollyIndexEnabled();
   return (
     <div className="wrap pg">
       <PageHead
         kicker={showTolly ? `How it works · data as of ${date(tollyMeta.asOf)}` : "How it works"}
         title="How it works"
-        sub="Our own research, our own formula, our own Tolly Index: one number out of 100 for every Telugu hero. What goes in, we’ll tell you. How much of each, we won’t."
+        sub="Our own research, our own formula, our own Tolly Index: one number out of 100 for every hero with enough scored films. What goes in, we’ll tell you. How much of each, we won’t."
         aside={
           showTolly ? (
             <>
@@ -72,7 +79,7 @@ export default function MethodologyPage() {
               Every ingredient is on the menu, and every film behind every score is one click away. Only the exact quantities stay in the kitchen. <span className="muted">Mee interest ki Johaar.</span>
             </p>
             <p>
-              Photo finish? We show the score to one decimal, but we rank on the full number. So when two heroes both read 71.2, the one a hair ahead at the third decimal takes the higher place. No shared podium steps here; somebody has to buy the biryani.
+              Photo finish? We show the score to one decimal, but we rank on the full number. So when two heroes both read 71.2, the one a hair ahead once you look past the decimal we show takes the higher place. No shared podium steps here; somebody has to buy the biryani.
             </p>
           </div>
         </Sec>
@@ -108,7 +115,7 @@ export default function MethodologyPage() {
 
         <Sec id="how" kicker="Fair play" title="Rules that keep it fair">
           <ul className="rules">
-            {RULES.map((r) => (
+            {RULES.map((r) => (r === "OTHER_INDUSTRIES" ? otherRule : r)).map((r) => (
               <li key={r}>{r}</li>
             ))}
           </ul>

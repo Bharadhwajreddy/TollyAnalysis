@@ -165,7 +165,8 @@ export default async function ReleasesPage(props: PageProps<"/releases">) {
       if (!h && film && k.length >= 5)
         h = film.heroes.find((fh) => {
           const hk = personKey(fh.name);
-          return hk.startsWith(k) || k.startsWith(hk) || hk.includes(k.slice(0, 6));
+          // ...or the full name with the family name in front ("Nandamuri Balakrishna" for Balakrishna).
+          return hk.startsWith(k) || k.startsWith(hk) || hk.includes(k.slice(0, 6)) || (hk.length >= 5 && k.endsWith(hk));
         });
       if (h) {
         if (!heroes.some((x) => x.slug === h.slug)) heroes.push(h);
@@ -242,7 +243,8 @@ export default async function ReleasesPage(props: PageProps<"/releases">) {
             <span className="kicker">The films of</span>
             <YearPicker year={year} years={[...counts].reverse().map((c) => ({ y: c.year, n: c.total, partial: c.partial }))} hrefs={hrefs} />
             <p>
-              <b>{cur.total}</b> releases{cur.partial ? ` up to ${asOfShort}` : ""}: {cur.theatrical} in theatres · {cur.ott} direct to OTT · {cur.dubbed} dubbed into Telugu.
+              <b>{cur.total}</b> releases{cur.partial ? ` up to ${asOfShort}` : ""}:{" "}
+              {[cur.theatrical ? `${cur.theatrical} in theatres` : null, cur.ott ? `${cur.ott} direct to OTT` : null, cur.dubbed ? `${cur.dubbed} dubbed into Telugu` : null].filter(Boolean).join(" · ")}.
               {tracked.length
                 ? ` ${plural(tracked.length, "film")} with a hero we track${
                     trackedJudged.length === 1

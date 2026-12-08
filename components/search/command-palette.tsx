@@ -101,7 +101,7 @@ const sub = (h: Hit) =>
   h.k === "h"
     ? h.r
       ? `No. ${h.r} · Tolly Index ${h.x?.toFixed(1)}`
-      : `${h.f} ${h.f === 1 ? "film" : "films"} · ${!h.ind || h.ind === "telugu" ? "not ranked yet" : "outside the Telugu ranking"}`
+      : `${h.f} ${h.f === 1 ? "film" : "films"} · not ranked yet`
     : h.k === "d"
       ? `${h.rk ? `No. ${h.rk} director · ` : `${h.c} ${h.c === 1 ? "film" : "films"} · `}${h.j ? `${h.hi} of ${h.j} hits` : "no verdicts yet"}`
       : `${h.y}${h.h ? ` · ${h.h}` : ""}`;

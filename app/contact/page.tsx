@@ -8,10 +8,10 @@ export const metadata: Metadata = { title: "Contact us", description: "Wrong num
 export default function ContactPage() {
   return (
     <div className="wrap pg read">
-      <PageHead lite kicker="Write to us" title="Contact us" sub="Saw something off? Tell us, and we'll fix it." />
+      <PageHead lite kicker="Write to us" title="Contact us" sub="Saw something off? Tell us, and we’ll fix it." />
       <section className="card sec prose" aria-label="How to reach us" style={{ paddingTop: 22 }}>
         <p>
-          A wrong figure, a missing film, a button that does nothing, an idea we should steal: mail us, whatever it is. We&apos;ll get on it as fast as two people with
+          A wrong figure, a missing film, a button that does nothing, an idea we should steal: mail us, whatever it is. We&rsquo;ll get on it as fast as two people with
           day jobs can.
         </p>
         <p>

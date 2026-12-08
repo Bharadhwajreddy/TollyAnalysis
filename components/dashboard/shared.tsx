@@ -28,7 +28,7 @@ export function MetricTooltip({ hero, metric, color }: { hero: HeroView; metric:
       </div>
       <p className="leading-snug text-muted">{meta.definition}</p>
       <p className="leading-snug text-ink-2">{mv.e}</p>
-      <p className="font-medium text-wine">Double-tap to open {hero.name}&apos;s page</p>
+      <p className="font-medium text-wine">Double-tap to open {hero.name}&rsquo;s page</p>
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-1.5">
         <span className="text-muted">
           Based on {mv.n} of {mv.d}{mv.s === "low_sample" && <span className="ml-1 font-medium text-warn">· small sample</span>}
@@ -79,7 +79,7 @@ export function IndustryLegend({
           </li>
         );
       })}
-      <li className="text-muted">Ring colour = hero&apos;s home industry (other-language heroes count only through films released in Telugu)</li>
+      <li className="text-muted">Ring colour = hero&rsquo;s home industry (other-language heroes count only through films released in Telugu)</li>
     </ul>
   );
 }

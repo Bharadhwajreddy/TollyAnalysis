@@ -31,7 +31,7 @@ const norm = (t: string) =>
     .replace(/[^a-z0-9]+/g, "")
     .trim();
 
-interface Ledger {
+export interface Ledger {
   films: FilmAtom[];
   bySlug: Map<string, FilmAtom>;
   byId: Map<string, FilmAtom>;
@@ -82,7 +82,8 @@ export async function getLedger(): Promise<Ledger> {
       budget: fm.commercial.budgetCrore,
       score: t && t.status === "complete" ? t.index : null,
       heroes: [...heroes].sort((a, b) => a.name.localeCompare(b.name)),
-      director: rawDir ? { slug: dslug && directorPages.has(dslug) ? dslug : null, name: rawDir } : null,
+      // A stray full stop after a name ("Raghu Jaya.") is a typo in the source; initials ("Teja K.") keep theirs.
+      director: rawDir ? { slug: dslug && directorPages.has(dslug) ? dslug : null, name: rawDir.trim().replace(/(?<=[a-z]{2})\.$/, "") } : null,
       language: f.originalLanguage,
       dubbed: f.teluguRelease.releaseType === "dubbed",
       route: f.teluguRelease.route,

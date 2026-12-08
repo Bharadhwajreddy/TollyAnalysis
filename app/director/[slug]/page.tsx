@@ -14,6 +14,7 @@ import { date, plural } from "@/lib/format";
 import { directorBlurb, directorHeroesLine } from "@/lib/voice";
 import { getLedger, isHit, isJudged, longestStreak } from "@/lib/ledger";
 import { releasesAsOf } from "@/lib/releases";
+import { directorHeroes, directorTeluguFilms } from "@/lib/sentences";
 
 /** "3 of 4 hits", or "a hit" / "not a hit" for a single film. */
 const hitsOf = (hits: number, judged: number) => (judged === 1 ? (hits ? "a hit" : "not a hit") : `${hits} of ${judged} hits`);
@@ -35,7 +36,7 @@ export default async function DirectorPage(props: PageProps<"/director/[slug]">)
   const rankedCount = all.filter((x) => x.ranked).length;
 
   // His Telugu films since 2000, from the same ledger every page uses.
-  const films = (ledger.byDirector.get(d.slug) ?? []).filter((f) => f.language === "te" && f.year >= 2000);
+  const films = directorTeluguFilms(ledger, d.slug);
   const judged = films.filter(isJudged);
   const hits = judged.filter(isHit).length;
   const streak = longestStreak(films);
@@ -45,11 +46,7 @@ export default async function DirectorPage(props: PageProps<"/director/[slug]">)
   const img = directorPhoto(d.slug);
   const years = d.firstYear === d.lastYear ? String(d.firstYear) : `${d.firstYear}–${d.lastYear}`;
 
-  const byHero = new Map<string, { s: string; n: string; films: typeof films }>();
-  for (const f of films) for (const h of f.heroes) byHero.set(h.slug, { s: h.slug, n: h.name, films: [...(byHero.get(h.slug)?.films ?? []), f] });
-  const heroes = [...byHero.values()]
-    .map((h) => ({ ...h, img: heroImg(h.s), judged: h.films.filter(isJudged).length, hits: h.films.filter(isHit).length }))
-    .sort((a, b) => b.films.length - a.films.length || b.hits - a.hits || a.n.localeCompare(b.n));
+  const heroes = directorHeroes(films).map((h) => ({ ...h, img: heroImg(h.s) }));
   const newest = [...films].reverse();
   const career = films.map(mark);
   const blockbusters = judged.filter((f) => f.outcome === "blockbuster").length;
@@ -137,7 +134,7 @@ export default async function DirectorPage(props: PageProps<"/director/[slug]">)
           kicker="His heroes"
           title="The heroes he works with"
           intro={
-            directorHeroesLine(heroes)
+            directorHeroesLine(heroes, d.slug)
           }
         >
           <ul className="wkgrid">

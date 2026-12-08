@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { AdminLogin } from "@/components/admin/admin-login";
 import { serverEnv } from "@/lib/env";
 
-export const metadata: Metadata = { title: "Admin sign in", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Admin sign in", description: "Sign-in for the small team that checks readers’ corrections.", robots: { index: false, follow: false } };
 // Reads ADMIN_TOKEN at request time, not build time.
 export const dynamic = "force-dynamic";
 

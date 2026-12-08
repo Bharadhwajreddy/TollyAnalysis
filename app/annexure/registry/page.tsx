@@ -84,7 +84,7 @@ export default async function RegistryPage() {
         <ul>
           <li>He is the hero of the film, alone or sharing the lead with another hero.</li>
           <li>The film came out in Telugu, made in Telugu or dubbed, on or after 1 January 2000.</li>
-          <li>Supporting parts, cameos, guest spots and unreleased films are listed under each hero, but they don&apos;t count, however good the cameo was.</li>
+          <li>Supporting parts, cameos, guest spots and unreleased films are listed under each hero, but they don&rsquo;t count, however good the cameo was.</li>
         </ul>
         <p className="reg-note">
           {EDITORIALLY_EXCLUDED_NAMES.join(", ")} {EDITORIALLY_EXCLUDED_NAMES.length === 1 ? "is" : "are"} not on the registry, by an editorial decision.

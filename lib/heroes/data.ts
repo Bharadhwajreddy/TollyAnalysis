@@ -46,13 +46,30 @@ export function statsOf(s: Pick<HeroSummary, "slug" | "name" | "industry" | "deb
 /** Which list a hero sits in: ranked, a Telugu hero not ranked yet, or a star from another industry. */
 export const groupOf = (s: Pick<HeroSummary, "qualified" | "industry">): HeroGroup => (s.qualified ? "ranked" : s.industry === "telugu" ? "unranked" : "outside");
 
-/** Why a hero has no rank, in words a fan can follow. */
-export function plainReason(s: Pick<HeroSummary, "industry" | "reason" | "name">): string {
+/**
+ * Why a hero has no rank, in words a fan can follow. The rule is the same for everyone: a hero is counted on the films
+ * he led that released in Telugu since 2000, and ranked once at least 5 of them are fully scored and they make up 90%
+ * of his films with a known result. A star from another industry clears one more gate first: an editor checks the
+ * box-office verdicts of 90% of his counted films by hand (`heldBack` until then). Rajinikanth, Dulquer Salmaan and
+ * Karthi cleared it and are ranked like anyone else.
+ */
+export function plainReason(s: Pick<HeroSummary, "industry" | "reason" | "name"> & { heldBack?: boolean }): string {
+  const r = s.reason ?? "";
+  const checking = /box-office record/i.test(r);
+  const why = checking ? "" : scoreReason(r);
   if (s.industry !== "telugu") {
     const ind = INDUSTRY[s.industry];
-    return `${ind ? `${ind} cinema is his home ground.` : "He comes from another industry."} We count his films that release in Telugu, hits and flops alike, but the Tolly Index only ranks Telugu heroes, so he watches this one from the stands.`;
+    const home = `${ind ? `${ind} cinema is his home ground.` : "He comes from another industry."} We count his films that release in Telugu, hits and flops alike, and rank him on the same rules as any Telugu hero, plus one extra step: a hand check of his Telugu box-office verdicts, film by film.`;
+    if (checking) return `${home} His check isn’t finished yet, so for now he watches from the stands.`;
+    if (s.heldBack) return `${home} ${why} His hand check is still running too.`;
+    return `${home} His check is done. ${why}`;
   }
-  const r = s.reason ?? "";
+  if (checking) return "We are still going through his box-office record verdict by verdict. He joins the ranking once that check is done.";
+  return why;
+}
+
+/** The film-score half of the reason (how many of his films are fully scored, against what the ranking needs). */
+function scoreReason(r: string): string {
   const m = /^(\d+) of (\d+) films complete \((\d+)%, needs (\d+)%\)$/.exec(r);
   if (m) {
     const [have, of, share, need] = [m[1], m[2], m[3], m[4]].map(Number);
@@ -69,7 +86,6 @@ export function plainReason(s: Pick<HeroSummary, "industry" | "reason" | "name">
   const z = /^no complete films \(needs (\d+)\)$/.exec(r);
   if (z) return `None of his films has a full film score yet, and we start ranking at ${z[1]}. Give him a few releases.`;
   if (/no Telugu lead films/i.test(r)) return "No Telugu film with him as the lead since 2000 in our list, so there is nothing to score yet.";
-  if (/box-office record/i.test(r)) return "We are still going through his box-office record verdict by verdict. He joins the ranking once that check is done.";
   return r ? `Not ranked yet: ${r}.` : "Not enough of his films have a full score yet.";
 }
 
