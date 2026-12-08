@@ -3053,3 +3053,212 @@ p.ev-foot:last-child {
     text-align: left;
   }
 }
+
+/* ── Round 3: phone widths ── */
+.fl-y {
+  display: none;
+}
+/* Director films: the year folds into the meta line, the title wraps and the gross keeps its full figure. */
+@media (max-width: 400px) {
+  .sc.fl .who > .yr {
+    display: none;
+  }
+  .sc.fl .fl-y {
+    display: inline;
+  }
+  .sc.fl th small {
+    display: none;
+  }
+  .sc.fl td.l,
+  .sc.fl .who,
+  .sc.fl .who > span {
+    min-width: 0;
+  }
+  .sc.fl .nmlink {
+    overflow-wrap: anywhere;
+  }
+  .sc.fl td:last-child,
+  .sc.fl th:last-child {
+    width: 1%;
+    white-space: nowrap;
+  }
+  .sc.fl .big {
+    font-size: 16px;
+  }
+}
+/* Heroes he works with: one card a row on the narrowest phones. */
+.wkgrid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+}
+@media (max-width: 359px) {
+  .wk {
+    gap: 10px;
+    padding: 12px;
+  }
+  .wk-n {
+    font-size: 22px;
+  }
+}
+/* Last-5 tickets wrap rather than spill out of a half-width cell. */
+.statrow .tix,
+.stat.l5 .tix {
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+/* Releases, how the total adds up: on phones the three parts share one cell, so the total stays in view. */
+.sc.recon .rc-m {
+  display: none;
+}
+@media (max-width: 520px) {
+  .sc.recon .rc-d {
+    display: none;
+  }
+  .sc.recon .rc-m {
+    display: table-cell;
+    color: var(--ink-2);
+  }
+  .sc.recon th.rc-m {
+    white-space: normal;
+    color: var(--muted);
+  }
+  .sc.recon td.l .sub {
+    display: block !important;
+  }
+}
+/* Every filter option is at least a thumb wide, "All" included. */
+.seg button {
+  min-width: 44px;
+}
+/* Pairing lists: a long film title wraps instead of losing its end to an ellipsis. */
+.pm-films a {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  line-height: 1.25;
+  padding-block: 4px;
+}
+/* Phone footer: short labels keep the two columns on one line each, and "About us" fills both columns below. */
+.site-foot .ft-s {
+  display: none;
+}
+@media (max-width: 520px) {
+  .site-foot .ft-l {
+    display: none;
+  }
+  .site-foot .ft-s {
+    display: inline;
+  }
+  .site-foot .ft-us {
+    grid-column: 1 / -1;
+  }
+  .site-foot .ft-us ul {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 16px;
+  }
+  .site-foot .ft-us .ft-mail {
+    grid-column: 1 / -1;
+  }
+}
+/* Friday, phones: the arrows sit on a plate of the side's own tint, so a week title sliding in passes under the plate, never visibly under the buttons. */
+.fri {
+  --fri-tint: light-dark(color-mix(in oklab, var(--accent) 8%, var(--surface)), var(--surface-2));
+}
+@media (max-width: 860px) {
+  .fri > .fri-nav::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -14px;
+    bottom: 0;
+    left: -10px;
+    right: calc(var(--pad) * -1);
+    background: linear-gradient(to right, transparent, var(--fri-tint) 10px);
+    pointer-events: none;
+  }
+}
+/* Annexure: the index footnote inside its card keeps the card's content padding. */
+.card > p.ev-foot:last-child {
+  margin-top: 0;
+  padding: 2px var(--pad) 18px;
+}
+/* Footnote links stay inline, so their line is no taller than the rest; the padding still gives a thumb-sized target. */
+.pg .fine2 a,
+.deeper .fine2 a {
+  display: inline;
+  min-height: 0;
+  padding-block: 12px;
+}
+/* Hero films, narrow phones: a gross range breaks after its dash, so the table fits without scrolling. */
+@media (max-width: 400px) {
+  .films2 td.gcell {
+    white-space: normal;
+  }
+  .films2 td.gcell .big {
+    display: inline-block;
+    line-height: 1.15;
+  }
+  #fb-table th:last-child {
+    white-space: normal;
+  }
+  #fb-table th:last-child small {
+    white-space: nowrap;
+  }
+}
+/* The narrowest phones: filter options a little tighter, so short sets fit on one row. */
+@media (max-width: 360px) {
+  .seg button {
+    padding-inline: 10px;
+  }
+}
+/* Compare, two heroes on a phone: both columns stay in view; the Last-5 tickets shrink and wrap like the three-hero view. */
+@media (max-width: 560px) {
+  .cmpt.n2 td:not(.mk) {
+    white-space: normal;
+  }
+  .cmpt.n2 .big {
+    white-space: nowrap;
+  }
+  .cmpt.n2 .tk2 {
+    width: 20px;
+    height: 14px;
+  }
+  .cmpt.n2 td.l5c .tix {
+    gap: 2px;
+    row-gap: 3px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+@media (max-width: 400px) {
+  .cmpt.n2 td:not(.mk) {
+    padding-inline: 4px;
+  }
+  .cmpt.n2 td.mk {
+    min-width: 92px;
+  }
+}
+/* Annexure stacked tables: the visually hidden header row takes no width of its own. */
+@media (max-width: 640px) {
+  .sc.stack thead th {
+    display: block;
+    width: 1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+}
+/* Ranking tables on the narrowest phones: the name column is as wide as its content needs, not a fixed 190px. */
+@media (max-width: 359px) {
+  #ix-table td.l,
+  .sc.oth td.l,
+  #dir-table td.l:not(.hw) {
+    min-width: 0;
+  }
+}
+/* Hero films on a tablet: the budget column steps aside so the table fits without scrolling. */
+@media (max-width: 960px) {
+  .films2 .fb-bud {
+    display: none;
+  }
+}

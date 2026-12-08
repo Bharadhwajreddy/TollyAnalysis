@@ -312,13 +312,14 @@ export default async function ReleasesPage(props: PageProps<"/releases">) {
             <thead>
               <tr>
                 <th className="l">Year</th>
-                <th>Wikipedia list</th>
-                <th>
+                <th className="rc-d">Wikipedia list</th>
+                <th className="rc-d">
                   + Telugu<small>it misses</small>
                 </th>
-                <th>
+                <th className="rc-d">
                   + Dubbed<small>into Telugu</small>
                 </th>
+                <th className="rc-m">Wikipedia + missed + dubbed</th>
                 <th>= All</th>
               </tr>
             </thead>
@@ -331,9 +332,12 @@ export default async function ReleasesPage(props: PageProps<"/releases">) {
                     </Link>
                     {c.partial ? <span className="sub" style={{ display: "inline" }}> so far</span> : null}
                   </td>
-                  <td>{c.wikipedia}</td>
-                  <td>{c.extra ? `+${c.extra}` : "—"}</td>
-                  <td>{c.dubbed ? `+${c.dubbed}` : "—"}</td>
+                  <td className="rc-d">{c.wikipedia}</td>
+                  <td className="rc-d">{c.extra ? `+${c.extra}` : "—"}</td>
+                  <td className="rc-d">{c.dubbed ? `+${c.dubbed}` : "—"}</td>
+                  <td className="rc-m">
+                    {c.wikipedia} + {c.extra} + {c.dubbed}
+                  </td>
                   <td>
                     <span className="big">{c.total}</span>
                   </td>
@@ -341,9 +345,12 @@ export default async function ReleasesPage(props: PageProps<"/releases">) {
               ))}
               <tr className="r tot">
                 <td className="l">Since {first}</td>
-                <td>{int(counts.reduce((s, c) => s + c.wikipedia, 0))}</td>
-                <td>+{int(counts.reduce((s, c) => s + c.extra, 0))}</td>
-                <td>+{int(counts.reduce((s, c) => s + c.dubbed, 0))}</td>
+                <td className="rc-d">{int(counts.reduce((s, c) => s + c.wikipedia, 0))}</td>
+                <td className="rc-d">+{int(counts.reduce((s, c) => s + c.extra, 0))}</td>
+                <td className="rc-d">+{int(counts.reduce((s, c) => s + c.dubbed, 0))}</td>
+                <td className="rc-m">
+                  {int(counts.reduce((s, c) => s + c.wikipedia, 0))} + {int(counts.reduce((s, c) => s + c.extra, 0))} + {int(counts.reduce((s, c) => s + c.dubbed, 0))}
+                </td>
                 <td>
                   <span className="big">{int(all)}</span>
                 </td>

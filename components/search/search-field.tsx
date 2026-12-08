@@ -3,7 +3,9 @@
 import { prefetchSearch, usePalette } from "@/components/search/command-palette";
 
 /** A large search field that opens the command palette (so search behaves the same everywhere). */
-export function SearchField({ placeholder = "Find a hero, a film or a director", className = "" }: { placeholder?: string; className?: string }) {
+const LONG = "Find a hero, a film or a director";
+
+export function SearchField({ placeholder = LONG, className = "" }: { placeholder?: string; className?: string }) {
   const { open } = usePalette();
   return (
     <button
@@ -17,7 +19,14 @@ export function SearchField({ placeholder = "Find a hero, a film or a director",
         <circle cx="9" cy="9" r="6" />
         <path d="m14 14 4 4" strokeLinecap="round" />
       </svg>
-      <span className="flex-1 truncate">{placeholder}</span>
+      {placeholder === LONG ? (
+        <span className="flex-1 truncate">
+          <span className="max-[359px]:hidden">{LONG}</span>
+          <span className="hidden max-[359px]:inline">Find a hero or film</span>
+        </span>
+      ) : (
+        <span className="flex-1 truncate">{placeholder}</span>
+      )}
       <kbd className="hidden rounded-md border border-rule bg-surface-2 px-1.5 py-px font-sans text-[11px] sm:inline">/</kbd>
     </button>
   );

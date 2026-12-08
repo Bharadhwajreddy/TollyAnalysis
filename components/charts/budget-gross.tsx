@@ -303,7 +303,7 @@ export function BudgetGross({ points, emphasis, hovered, onHover, ariaLabel }: {
             Budget, reported (log scale) →
           </text>
           <text x={M.l - 8} y={M.t - 6} textAnchor="start" className="fill-ink-2 text-[12px] font-medium">
-            ↑ Gross, reported worldwide (log scale)
+            {width < 400 ? "↑ Gross, worldwide (log scale)" : "↑ Gross, reported worldwide (log scale)"}
           </text>
           {/* guides */}
           {LINES.map((l) => {

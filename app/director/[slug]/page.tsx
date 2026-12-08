@@ -200,7 +200,15 @@ export default async function DirectorPage(props: PageProps<"/director/[slug]">)
                           <Tickets list={[mark(f)]} label="Result" />
                           <span className="sub">
                             {f.outcome === "unknown" ? "Not reported" : verdictOf(mark(f))}
-                            {f.date ? <span className="fl-d"> · {date(f.date, { year: false })}</span> : null}
+                            {f.date ? (
+                              <span className="fl-d">
+                                {" "}
+                                · {date(f.date, { year: false })}
+                                <span className="fl-y"> {f.year}</span>
+                              </span>
+                            ) : (
+                              <span className="fl-y"> · {f.year}</span>
+                            )}
                           </span>
                         </span>
                         {f.heroes.length ? (

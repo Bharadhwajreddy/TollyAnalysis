@@ -34,6 +34,19 @@ function Source({ src }: { src: FilmRow["src"] }) {
   );
 }
 
+/** A range ("₹612–702 cr") may break after its dash on a narrow phone, never inside a figure. */
+function Range({ v }: { v: string }) {
+  const i = v.indexOf("–");
+  if (i < 0) return <>{v}</>;
+  return (
+    <>
+      <span className="nw">{v.slice(0, i + 1)}</span>
+      <wbr />
+      <span className="nw">{v.slice(i + 1)}</span>
+    </>
+  );
+}
+
 type Filter = "all" | "hits" | "flops" | "none";
 const IN: Record<Filter, (o: Outcome) => boolean> = {
   all: () => true,
@@ -110,7 +123,7 @@ export function FilmsCard({ rows, name, evidence = false }: { rows: FilmRow[]; n
               <th>
                 Gross<small>reported</small>
               </th>
-              <th className="hide-m">Budget</th>
+              <th className="hide-m fb-bud">Budget</th>
               <th className="hide-m" title="Our 0–100 score from how audiences took the film">
                 Film score
               </th>
@@ -168,10 +181,12 @@ export function FilmsCard({ rows, name, evidence = false }: { rows: FilmRow[]; n
                     <span>{r.verdict}</span>
                   </span>
                 </td>
-                <td>
-                  <span className="big">{r.gross}</span>
+                <td className="gcell">
+                  <span className="big">
+                    <Range v={r.gross} />
+                  </span>
                 </td>
-                <td className="hide-m">{r.budget}</td>
+                <td className="hide-m fb-bud">{r.budget}</td>
                 <td className="hide-m">
                   {r.sc == null ? (
                     <span className="muted">—</span>
