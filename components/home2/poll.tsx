@@ -31,7 +31,9 @@ const pctS = (n: number, total: number) => `${Math.round(share(n, total) * 100)}
 const count = (n: number, one: string) => `${n.toLocaleString("en-IN")} ${n === 1 ? one : `${one}s`}`;
 /** Shares only mean something once enough people have voted: below POLL_MIN_SHARE we show counts. */
 const enough = (total: number) => total >= POLL_MIN_SHARE;
-const EARLY = `Early votes: shares appear from ${POLL_MIN_SHARE}`;
+/** Below POLL_MIN_SHARE votes the bars show counts; this says when percentages take over. */
+const EARLY = `Percentages show once ${POLL_MIN_SHARE} people have called it.`;
+const EARLY_R = `Percentages show once ${POLL_MIN_SHARE} people have rated it.`;
 
 /** Apply a vote locally (optimistic): move this device's vote from its old value to the new one. */
 function applyVote(d: PollResults, kind: "predict" | "rate", value: string): PollResults {
@@ -137,8 +139,8 @@ export function Poll({ slug, released, title }: { slug: string; released: boolea
           <p className="q">Will {title} be a blockbuster, a hit, average or a flop? Make your call. You can change it any time before release.</p>
           {predBars}
           <div className="poll-foot" aria-live="polite">
-            <span>{data ? (p!.total ? `${count(p!.total, "call")} so far${enough(p!.total) ? "" : ` · ${EARLY}`}` : "No calls yet. Be the first.") : "Loading the votes…"}</span>
-            {data?.mine.predict ? <span>Your call: {LABEL[data.mine.predict]} · tap another to change it</span> : null}
+            <span>{data ? (p!.total ? `${count(p!.total, "call")} so far.${enough(p!.total) ? "" : ` ${EARLY}`}` : "No calls yet. Be the first.") : "Loading the votes…"}</span>
+            {data?.mine.predict ? <span>Your call: {LABEL[data.mine.predict]}. Pick another to change it.</span> : null}
           </div>
         </>
       ) : (
@@ -168,7 +170,7 @@ export function Poll({ slug, released, title }: { slug: string; released: boolea
             </div>
           ) : null}
           <div className="poll-foot" aria-live="polite">
-            <span>{data ? (r!.total ? `${count(r!.total, "rating")}${enough(r!.total) ? (r!.avg != null ? ` · average ${r!.avg.toFixed(1)} out of 5` : "") : ` so far · ${EARLY}`}` : "No ratings yet. Be the first.") : "Loading the votes…"}</span>
+            <span>{data ? (r!.total ? `${count(r!.total, "rating")}${enough(r!.total) ? (r!.avg != null ? `, averaging ${r!.avg.toFixed(1)} out of 5` : "") : ` so far. ${EARLY_R}`}` : "No ratings yet. Be the first.") : "Loading the votes…"}</span>
             {myRate ? <span>You gave it {myRate} out of 5</span> : null}
           </div>
           {p && p.total ? (
@@ -178,7 +180,7 @@ export function Poll({ slug, released, title }: { slug: string; released: boolea
               <div className="poll-foot">
                 <span>
                   {count(p.total, "call")}
-                  {enough(p.total) ? "" : ` · ${EARLY}`}
+                  {enough(p.total) ? "" : `. ${EARLY}`}
                 </span>
               </div>
             </>
