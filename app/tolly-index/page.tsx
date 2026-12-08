@@ -90,7 +90,7 @@ export default async function TollyIndexPage(props: PageProps<"/tolly-index">) {
   const industries = [...new Set(outside.map((h) => h.industry))];
 
   return (
-    <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+    <div className="wrap">
       <PageHeader
         title="The Tolly Index"
         subtitle={`One score out of 100 for ${ranked.length} Telugu heroes, built from how audiences receive his films, his box office, his recent form, his fame and his career.`}

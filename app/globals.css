@@ -27,14 +27,21 @@
   --ink-2: #5b4b45;
   --muted: #74645c;
   --rule: #e6ddd0;
-  --head: #3a1d22;
-  --head-ink: #f6ebe4;
+  /* Wine: the head surfaces (banner, page bands, footer) are a deep wine (hue ~340°, the old site's #7a1f3d family).
+     Gold is an accent on them (kicker, highlight, podium), never a wash: a gold glow over wine reads as brown. */
+  --head: #4a1226;
+  --head-ink: #f8ecee;
+  --head-bg:
+    radial-gradient(110% 95% at 88% 0%, rgb(181 53 95 / 0.5), transparent 62%),
+    radial-gradient(90% 80% at 0% 100%, rgb(24 3 12 / 0.4), transparent 65%),
+    linear-gradient(150deg, #6a1d36 0%, #561529 48%, #3c0d1c 100%);
   --accent: #d8a86b;
   --accent-ink: #7a1f3d;
   --link: #7a1f3d;
   --bar: #7a1f3d;
+  /* Head to head: hero A is always --side-a, hero B always --side-b (bars, rings, numbers, dots). */
   --side-a: #7a1f3d;
-  --side-b: #d4c4b8;
+  --side-b: #2a6fb0;
   --focus: #7a1f3d;
   /* Box-office result marks */
   --r-bb: #0f6b3c;
@@ -93,8 +100,9 @@
   --k-theatrical: var(--ink-2);
   --k-dubbed: #b0832a;
   --k-ott: #2b7a8c;
+  /* Compare: hero slots a and b match the home head to head's hero A and B colours. */
   --slot-a: #7a1f3d;
-  --slot-b: #1f5f8b;
+  --slot-b: #2a6fb0;
   --slot-c: #9a6a00;
   --slot-d: #4a4f57;
   --shadow-pop: 0 1px 2px rgb(27 22 19 / 0.06), 0 12px 32px rgb(27 22 19 / 0.12);
@@ -137,12 +145,16 @@
     --rule: #262b33;
     --head: #1b1f25;
     --head-ink: #f3e7c8;
+    --head-bg:
+      radial-gradient(120% 90% at 85% 10%, color-mix(in oklab, var(--accent) 38%, transparent), transparent 60%),
+      radial-gradient(80% 70% at 0% 100%, color-mix(in oklab, var(--head-ink) 10%, transparent), transparent 60%),
+      var(--head);
     --accent: #e8b84a;
     --accent-ink: #f3cf73;
     --link: #e8b84a;
     --bar: #e8b84a;
     --side-a: #e8b84a;
-    --side-b: #3a404a;
+    --side-b: #4f8fe0;
     --focus: #e8b84a;
     /* Night show results: lightness spread so Blockbuster/Hit and Flop/Disaster part clearly (ΔL ≥ 20 in OKLCH) */
     --r-bb: #178048;
@@ -164,9 +176,9 @@
     --shadow: none;
     --k-dubbed: #e0b85c;
     --k-ott: #6cc0d0;
-    --slot-a: #ec8fab;
-    --slot-b: #7fb6e0;
-    --slot-c: #e0b85c;
+    --slot-a: #e8b84a;
+    --slot-b: #4f8fe0;
+    --slot-c: #ec8fab;
     --slot-d: #b9bec6;
     --shadow-pop: 0 1px 2px rgb(0 0 0 / 0.3), 0 16px 40px rgb(0 0 0 / 0.55);
     --shadow-soft: none;
@@ -186,12 +198,16 @@
   --rule: #262b33;
   --head: #1b1f25;
   --head-ink: #f3e7c8;
+  --head-bg:
+    radial-gradient(120% 90% at 85% 10%, color-mix(in oklab, var(--accent) 38%, transparent), transparent 60%),
+    radial-gradient(80% 70% at 0% 100%, color-mix(in oklab, var(--head-ink) 10%, transparent), transparent 60%),
+    var(--head);
   --accent: #e8b84a;
   --accent-ink: #f3cf73;
   --link: #e8b84a;
   --bar: #e8b84a;
   --side-a: #e8b84a;
-  --side-b: #3a404a;
+  --side-b: #4f8fe0;
   --focus: #e8b84a;
   /* Night show results: lightness spread so Blockbuster/Hit and Flop/Disaster part clearly (ΔL ≥ 20 in OKLCH) */
   --r-bb: #178048;
@@ -213,9 +229,9 @@
   --shadow: none;
   --k-dubbed: #e0b85c;
   --k-ott: #6cc0d0;
-  --slot-a: #ec8fab;
-  --slot-b: #7fb6e0;
-  --slot-c: #e0b85c;
+  --slot-a: #e8b84a;
+  --slot-b: #4f8fe0;
+  --slot-c: #ec8fab;
   --slot-d: #b9bec6;
   --shadow-pop: 0 1px 2px rgb(0 0 0 / 0.3), 0 16px 40px rgb(0 0 0 / 0.55);
   --shadow-soft: none;
@@ -357,11 +373,18 @@ p {
     transform: none !important;
   }
 }
+/* The page column. Side gutters grow from 16px on phones to 60px on wide screens, and the column is capped at
+   1540px of content, so at 1440 the gutters are ~58px and at 1920 ~190px (half of what they were). Long text keeps
+   its own measure (ch-based max-widths), so wide screens get wider cards and more columns, not longer lines. */
+:root {
+  --gut: clamp(16px, 7vw - 42px, 60px);
+  --wrap-max: 1540px;
+}
 .wrap {
-  max-width: 1240px;
+  max-width: calc(var(--wrap-max) + 2 * var(--gut));
   margin: 0 auto;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-left: max(var(--gut), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gut), env(safe-area-inset-right, 0px));
 }
 .tnum {
   font-variant-numeric: tabular-nums lining-nums;
@@ -663,19 +686,6 @@ body::before {
     grid-template-columns: 1fr;
   }
 }
-.msheet .ms-theme {
-  grid-column: 1 / -1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 6px;
-  padding: 12px 12px 0;
-  border-top: 1px solid var(--rule);
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--muted);
-}
 @media (min-width: 721px) {
   .msheet {
     display: none !important;
@@ -737,6 +747,117 @@ body::before {
 @media (hover: none), (pointer: coarse) {
   .kbd.k {
     display: none;
+  }
+}
+
+/* ── Theme switch in the header (top right on every screen): an icon button and a small menu ── */
+.tmenu {
+  position: relative;
+  flex: none;
+}
+.tbtn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    border-color var(--t-fast),
+    background-color var(--t-fast);
+}
+.tbtn[aria-expanded="true"] {
+  background: var(--surface-2);
+  border-color: var(--ink-2);
+}
+@media (hover: hover) {
+  .tbtn:hover {
+    border-color: var(--ink-2);
+  }
+}
+@media (max-width: 860px), (pointer: coarse) {
+  .tbtn {
+    width: 44px;
+    height: 44px;
+  }
+}
+.tlist {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 45;
+  min-width: 212px;
+  padding: 6px;
+  border-radius: 14px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  box-shadow: var(--shadow-pop);
+  transform-origin: calc(100% - 18px) 0;
+}
+.tlist.open {
+  animation: tlist-in var(--t-fast) var(--ease) both;
+}
+@keyframes tlist-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
+}
+.tlist[hidden] {
+  display: none;
+}
+.tlist button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.tlist button > svg:first-child {
+  flex: none;
+  color: var(--ink-2);
+}
+.tlist button span {
+  flex: 1;
+  line-height: 1.2;
+}
+.tlist small {
+  display: block;
+  margin-top: 1px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.tlist .tick {
+  flex: none;
+  color: var(--accent-ink);
+  opacity: 0;
+}
+.tlist button[aria-checked="true"] {
+  background: var(--surface-2);
+}
+.tlist button[aria-checked="true"] .tick {
+  opacity: 1;
+}
+.tlist button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+@media (hover: hover) {
+  .tlist button:hover {
+    background: var(--surface-2);
   }
 }
 
@@ -2610,6 +2731,11 @@ button.poll-opt[aria-pressed="true"] b::after {
   margin: 0 auto;
   padding: 26px var(--pad) 22px;
 }
+@media (min-width: 1280px) {
+  .h2h {
+    max-width: 880px;
+  }
+}
 /* The duel is a centred stage (two corners and a "vs"), so its heading is centred on it too, on purpose. */
 .h2h > .kicker,
 .h2h > h2,
@@ -2690,7 +2816,6 @@ button.poll-opt[aria-pressed="true"] b::after {
 }
 .pick.b .pdt {
   background: var(--side-b);
-  box-shadow: inset 0 0 0 1.5px var(--ink-2);
 }
 .picks .vs {
   font-family: var(--disp);
@@ -2786,7 +2911,7 @@ button.poll-opt[aria-pressed="true"] b::after {
   font-variant-numeric: tabular-nums lining-nums;
 }
 .side.r strong {
-  color: var(--ink-2);
+  color: var(--side-b);
 }
 .side .w {
   font-size: 12px;
@@ -2882,9 +3007,41 @@ button.poll-opt[aria-pressed="true"] b::after {
   text-transform: uppercase;
   color: var(--ink-2);
 }
-.fac .lead {
-  font-weight: 700;
-  color: var(--side-a);
+/* The numbers wear their hero's colour on every row; the row's winner is heavier and gets a small crown. */
+.fac .row1 .va,
+.fac .row1 .vb {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 500;
+  color: var(--sc, var(--side-a));
+}
+.fac .row1 .vb {
+  flex-direction: row-reverse;
+  color: var(--sc, var(--side-b));
+}
+.fac .row1 .lead {
+  font-weight: 800;
+}
+.fac .row1 .lead::after {
+  content: "";
+  width: 12px;
+  height: 10px;
+  flex: none;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath d='M0 2.2 3.2 5 6 0l2.8 5L12 2.2 10.8 10H1.2Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath d='M0 2.2 3.2 5 6 0l2.8 5L12 2.2 10.8 10H1.2Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+@media (forced-colors: active) {
+  .fac .row1 .lead::after {
+    background: CanvasText;
+  }
+}
+.bf i.ba {
+  background: var(--side-a);
+}
+.bf i.bb {
+  background: var(--side-b);
 }
 .bf {
   display: grid;
@@ -2910,9 +3067,7 @@ button.poll-opt[aria-pressed="true"] b::after {
   top: 0;
   bottom: 0;
   width: var(--w);
-  transition:
-    width var(--t-slow) var(--ease),
-    background-color var(--t-slow);
+  transition: width var(--t-slow) var(--ease);
 }
 .bf span:first-child i {
   right: 0;
@@ -2962,13 +3117,10 @@ button.poll-opt[aria-pressed="true"] b::after {
   overflow: hidden;
   color: var(--head-ink);
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: 20px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 28px;
   padding: 40px 44px 0;
-  background:
-    radial-gradient(120% 90% at 85% 10%, color-mix(in oklab, var(--accent) 38%, transparent), transparent 60%),
-    radial-gradient(80% 70% at 0% 100%, color-mix(in oklab, var(--head-ink) 10%, transparent), transparent 60%),
-    var(--head);
+  background: var(--head-bg);
   box-shadow: 0 20px 50px rgb(0 0 0 / 0.16);
 }
 .banner .kicker {
@@ -3046,12 +3198,6 @@ button.poll-opt[aria-pressed="true"] b::after {
   color: inherit;
   border-color: color-mix(in oklab, var(--head-ink) 35%, transparent);
 }
-.b-cta {
-  display: flex;
-  gap: 10px;
-  margin-top: 14px;
-  flex-wrap: wrap;
-}
 .btn1,
 .btn2 {
   display: inline-flex;
@@ -3081,38 +3227,55 @@ button.poll-opt[aria-pressed="true"] b::after {
     background: color-mix(in oklab, var(--head-ink) 10%, transparent);
   }
 }
-.btn1 .t-s {
-  display: none;
-}
-@media (max-width: 560px) {
-  .b-cta {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-  .btn1,
-  .btn2 {
-    padding: 0 10px;
-  }
-  .btn1 .t-l {
-    display: none;
-  }
-  .btn1 .t-s {
-    display: inline;
-  }
-}
-@media (max-width: 339px) {
-  .b-cta {
-    grid-template-columns: 1fr;
-  }
-}
+/* The podium: the top five, laid out 4 2 1 3 5 (the list itself is in rank order). Sizes follow the podium's own
+   width (container units), so the same five read clearly from a 320px phone (~52px a place) to 1920. */
 .podium {
+  container-type: inline-size;
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   align-items: end;
-  gap: 10px;
+  gap: 8px;
   align-self: end;
 }
 .pod {
+  min-width: 0;
+}
+.pod.p1 {
+  order: 3;
+  --sz: clamp(48px, 19cqi, 120px);
+  --step: clamp(66px, 20cqi, 116px);
+  --num-sz: clamp(19px, 6.4cqi, 36px);
+}
+.pod.p2 {
+  order: 2;
+  --sz: clamp(40px, 15cqi, 92px);
+  --step: clamp(52px, 14.5cqi, 84px);
+  --num-sz: clamp(17px, 5.4cqi, 30px);
+}
+.pod.p3 {
+  order: 4;
+  --sz: clamp(40px, 15cqi, 92px);
+  --step: clamp(42px, 11cqi, 64px);
+  --num-sz: clamp(17px, 5.4cqi, 30px);
+}
+.pod.p4 {
+  order: 1;
+  --sz: clamp(34px, 12.5cqi, 76px);
+  --step: clamp(34px, 8cqi, 48px);
+  --num-sz: clamp(15px, 4.6cqi, 26px);
+  --blk-sz: clamp(14px, 3.8cqi, 22px);
+}
+.pod.p5 {
+  order: 5;
+  --sz: clamp(34px, 12.5cqi, 76px);
+  --step: clamp(28px, 6.4cqi, 38px);
+  --num-sz: clamp(15px, 4.6cqi, 26px);
+  --blk-sz: clamp(14px, 3.8cqi, 22px);
+}
+.pod > a {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -3123,60 +3286,123 @@ button.poll-opt[aria-pressed="true"] b::after {
   border-radius: 12px 12px 0 0;
 }
 .pod img {
+  width: var(--sz);
+  height: var(--sz);
   border-radius: 50%;
   object-fit: cover;
   object-position: 50% 18%;
+  background: color-mix(in oklab, var(--head-ink) 12%, transparent);
   box-shadow:
-    0 0 0 3px var(--accent),
+    0 0 0 3px var(--ring, var(--accent)),
     0 10px 24px rgb(0 0 0 / 0.3);
   transition: transform var(--t) var(--ease);
 }
+/* Medal rings for the top three; 4 and 5 wear a quiet cream ring. */
+.pod.p2 {
+  --ring: #d9d6d2;
+}
+.pod.p3 {
+  --ring: #d6a27a;
+}
+.pod.p4,
+.pod.p5 {
+  --ring: color-mix(in oklab, var(--head-ink) 55%, transparent);
+}
 @media (hover: hover) {
-  .pod:hover img {
+  .pod > a:hover img {
     transform: translateY(-4px) scale(1.03);
   }
 }
 .pod b {
-  margin-top: 10px;
+  margin-top: clamp(6px, 2cqi, 10px);
   font-weight: 600;
-  font-size: 15px;
-  line-height: 1.2;
+  font-size: clamp(11.5px, 3.1cqi, 15px);
+  line-height: 1.15;
   text-align: center;
   text-wrap: balance;
+  overflow-wrap: anywhere;
+  max-width: 100%;
 }
 .pod strong {
   font-family: var(--num);
   font-weight: 700;
-  font-size: 34px;
+  font-size: var(--num-sz);
   line-height: 1.05;
   color: var(--accent);
   font-variant-numeric: tabular-nums lining-nums;
 }
+.pod.p4 strong,
+.pod.p5 strong {
+  color: color-mix(in oklab, var(--accent) 80%, var(--head-ink));
+}
 .pod .blk {
   width: 100%;
-  margin-top: 8px;
+  height: var(--step);
+  margin-top: clamp(4px, 1.6cqi, 8px);
   border-radius: 10px 10px 0 0;
   display: grid;
   place-items: start center;
-  padding-top: 8px;
+  padding-top: clamp(4px, 1.4cqi, 8px);
   font-family: var(--num);
   font-weight: 700;
-  font-size: 30px;
+  font-size: var(--blk-sz, clamp(16px, 5.2cqi, 30px));
   line-height: 1;
   color: #1b1305;
   transform-origin: 50% 100%;
 }
 .pod.p1 .blk {
-  height: 110px;
   background: linear-gradient(#e4bd6a, #c8963a);
 }
 .pod.p2 .blk {
-  height: 74px;
   background: linear-gradient(#d9d6d2, #aeaaa5);
 }
 .pod.p3 .blk {
-  height: 52px;
   background: linear-gradient(#d6a27a, #a8714b);
+}
+/* 4 and 5: frosted steps in the banner's own colour, clearly lower than the medals. */
+.pod.p4 .blk,
+.pod.p5 .blk {
+  background: linear-gradient(color-mix(in oklab, var(--head-ink) 24%, transparent), color-mix(in oklab, var(--head-ink) 12%, transparent));
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--head-ink) 30%, transparent);
+  color: var(--head-ink);
+}
+/* Narrow podiums (phones): names in the condensed face so "Mahesh Babu" or "Chiranjeevi" fits a ~52px place. */
+@container (max-width: 440px) {
+  .pod b {
+    font-family: var(--num);
+    font-size: 13.5px;
+    letter-spacing: 0.01em;
+    line-height: 1.05;
+  }
+  .pod img {
+    box-shadow:
+      0 0 0 2px var(--ring, var(--accent)),
+      0 6px 14px rgb(0 0 0 / 0.3);
+  }
+}
+/* The opening's camera lands on a face: a quick flash of light around it. */
+.pod.cam-on img {
+  animation: cam-flash 0.7s var(--ease) both;
+}
+@keyframes cam-flash {
+  0% {
+    box-shadow:
+      0 0 0 3px var(--ring, var(--accent)),
+      0 0 0 0 color-mix(in oklab, var(--ring, var(--accent)) 70%, transparent),
+      0 10px 24px rgb(0 0 0 / 0.3);
+  }
+  35% {
+    box-shadow:
+      0 0 0 3px var(--ring, var(--accent)),
+      0 0 0 10px color-mix(in oklab, var(--ring, var(--accent)) 35%, transparent),
+      0 10px 24px rgb(0 0 0 / 0.3);
+  }
+  100% {
+    box-shadow:
+      0 0 0 3px var(--ring, var(--accent)),
+      0 0 0 18px transparent,
+      0 10px 24px rgb(0 0 0 / 0.3);
+  }
 }
 @media (max-width: 560px) {
   .banner {
@@ -3185,36 +3411,365 @@ button.poll-opt[aria-pressed="true"] b::after {
   .banner p {
     font-size: 15.5px;
   }
+  /* The podium uses the banner's full width on phones. */
+  .podium {
+    margin-inline: calc(12px - var(--pad));
+    gap: 4px;
+  }
 }
 @media (max-width: 860px) {
   .banner {
     grid-template-columns: 1fr;
     padding: 28px var(--pad) 0;
-    gap: 4px;
+    gap: 10px;
   }
   .b-text {
     padding-bottom: 18px;
   }
-  .pod img {
-    width: 64px !important;
-    height: 64px !important;
+}
+
+/* ── Opening (components/home2/intro.tsx, lib/intro.ts) ──
+ * The one piece of motion allowed past 600ms: it plays once per browser session, on a fresh landing on the home
+ * page, never for reduced motion, and any click, tap, key or scroll skips it.
+ * 0.0s the board drops in · 0.55s the arm claps · 0.95s faces burst out · 1.5s the camera whips onto No. 1 ·
+ * 2.5s No. 2 · 3.4s No. 3 · 4.3s pull out · 5.25s done.
+ * Without scripts the CSS alone plays the clap and clears the overlay at ~2.3s (the camera needs the script). With
+ * them, html[data-intro="cam"] swaps that exit for a late safety one, and the script runs the rest.
+ * html[data-intro="skip"] (set before first paint) hides it at once. */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  cursor: pointer;
+  color: #f8ecee;
+  -webkit-tap-highlight-color: transparent;
+  animation: intro-out 0.45s 1.85s cubic-bezier(0.7, 0, 0.3, 1) forwards;
+}
+html[data-intro="cam"] .intro {
+  animation: intro-out 0.3s 7s linear forwards;
+}
+/* While the camera films, the zoomed page must not grow the scrollable area (the gutter keeps the width as it was). */
+html[data-intro="cam"] {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+html[data-intro="skip"] .intro,
+html[data-intro="done"] .intro {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    display: none;
   }
-  .pod strong {
-    font-size: 26px;
+}
+@keyframes intro-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
   }
-  .pod.p1 .blk {
-    height: 76px;
+}
+.intro-bg {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(70% 55% at 50% 44%, rgb(181 53 95 / 0.55), transparent 70%),
+    radial-gradient(60% 50% at 50% 100%, rgb(216 168 107 / 0.12), transparent 70%),
+    linear-gradient(160deg, #4a1226 0%, #16040b 100%);
+}
+:root[data-theme="dark"] .intro-bg {
+  background:
+    radial-gradient(70% 55% at 50% 44%, rgb(232 184 74 / 0.2), transparent 70%),
+    linear-gradient(160deg, #15181d 0%, #060708 100%);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .intro-bg {
+    background:
+      radial-gradient(70% 55% at 50% 44%, rgb(232 184 74 / 0.2), transparent 70%),
+      linear-gradient(160deg, #15181d 0%, #060708 100%);
   }
-  .pod.p2 .blk {
-    height: 56px;
+}
+.intro-stage {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: 0;
+  height: 0;
+}
+.intro-board {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  top: 0;
+  width: clamp(178px, 32vmin, 264px);
+  transform: translate(-50%, -50%);
+  animation:
+    intro-board-in 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.3) both,
+    intro-shake 0.32s 0.97s linear;
+  filter: drop-shadow(0 18px 30px rgb(0 0 0 / 0.5));
+}
+@keyframes intro-board-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -80%) scale(0.7) rotate(-8deg);
   }
-  .pod.p3 .blk {
-    height: 42px;
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
   }
-  .pod .blk {
-    font-size: 22px;
-    padding-top: 8px;
+}
+@keyframes intro-shake {
+  0%,
+  100% {
+    translate: 0 0;
   }
+  25% {
+    translate: 0 5px;
+  }
+  60% {
+    translate: 0 -2px;
+  }
+}
+.intro-arm,
+.intro-arm-base {
+  height: clamp(20px, 3.6vmin, 30px);
+  border-radius: 4px;
+  border: 2px solid #f8ecee;
+  background: repeating-linear-gradient(-55deg, #f8ecee 0 16px, #1b0a10 16px 32px);
+}
+.intro-arm {
+  transform-origin: 6% 100%;
+  transform: rotate(-30deg);
+  animation: intro-clap 0.5s 0.55s cubic-bezier(0.6, 0, 0.9, 0.4) forwards;
+}
+@keyframes intro-clap {
+  0% {
+    transform: rotate(-30deg);
+  }
+  45% {
+    transform: rotate(-36deg);
+  }
+  84% {
+    transform: rotate(0deg);
+  }
+  92% {
+    transform: rotate(-4deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+.intro-arm-base {
+  margin-top: 2px;
+  background: repeating-linear-gradient(55deg, #f8ecee 0 16px, #1b0a10 16px 32px);
+}
+.intro-slate {
+  margin-top: 2px;
+  display: grid;
+  border: 2px solid #f8ecee;
+  border-radius: 4px 4px 8px 8px;
+  background: #1b0a10;
+  font-family: var(--disp);
+  text-transform: uppercase;
+  font-size: clamp(15px, 2.6vmin, 20px);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+}
+.intro-slate > span {
+  padding: 0.45em 0.7em;
+  border-bottom: 1px solid rgb(248 236 238 / 0.3);
+  white-space: nowrap;
+}
+.intro-slate > span:last-child {
+  border-bottom: 0;
+}
+.intro-slate i {
+  display: block;
+  font-family: var(--body);
+  font-style: normal;
+  font-size: 0.5em;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: #e8b84a;
+}
+.intro-slate-row {
+  display: grid !important;
+  grid-template-columns: 1fr 1.5fr;
+  padding: 0 !important;
+}
+.intro-slate-row > span {
+  padding: 0.45em 0.7em;
+}
+.intro-slate-row > span + span {
+  border-left: 1px solid rgb(248 236 238 / 0.3);
+}
+.intro-flash {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  width: 40vmin;
+  height: 40vmin;
+  margin: -20vmin 0 0 -20vmin;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 236 200 / 0.85) 0%, rgb(232 184 74 / 0.35) 40%, transparent 70%);
+  opacity: 0;
+  animation: intro-flash 0.7s 0.95s ease-out forwards;
+}
+@keyframes intro-flash {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.2);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(3.4);
+  }
+}
+.intro-ball,
+.intro-spark {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.intro-ball {
+  z-index: 2;
+  width: clamp(40px, var(--sz), 88px);
+  height: clamp(40px, var(--sz), 88px);
+  margin: calc(clamp(40px, var(--sz), 88px) / -2) 0 0 calc(clamp(40px, var(--sz), 88px) / -2);
+  overflow: hidden;
+  background: #4a1226;
+  box-shadow:
+    0 0 0 2px #e8b84a,
+    0 8px 20px rgb(0 0 0 / 0.45);
+  animation: intro-burst 2.2s calc(0.97s + var(--i) * 16ms) cubic-bezier(0.16, 0.9, 0.3, 1) forwards;
+}
+.intro-ball img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.intro-spark {
+  z-index: 1;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  background: #f0c98a;
+  box-shadow: 0 0 10px 2px rgb(240 201 138 / 0.7);
+  animation: intro-burst 1.5s calc(0.95s + var(--i) * 10ms) cubic-bezier(0.1, 0.9, 0.3, 1) forwards;
+}
+@keyframes intro-burst {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.1);
+  }
+  6% {
+    opacity: 1;
+  }
+  42% {
+    opacity: 1;
+    transform: translate(var(--dx), var(--dy)) scale(1);
+  }
+  72% {
+    opacity: 1;
+    transform: translate(calc(var(--dx) * 1.05), calc(var(--dy) * 1.05 + 8px)) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--dx) * 1.9), calc(var(--dy) * 1.9 + 30px)) scale(0.75);
+  }
+}
+.intro-title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(44% + clamp(100px, 20vmin, 158px));
+  z-index: 4;
+  margin: 0;
+  padding: 0 16px;
+  text-align: center;
+  text-shadow: 0 2px 18px rgb(20 4 10 / 0.9);
+  animation: intro-title 0.6s 1.15s ease-out both;
+}
+@keyframes intro-title {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.intro-title-name {
+  display: block;
+  font: 700 clamp(26px, 5.4vmin, 46px) / 1.1 var(--logo);
+  letter-spacing: -0.01em;
+}
+.intro-title-name i {
+  font-style: normal;
+  color: #e8b84a;
+}
+.intro-title-tag {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--disp);
+  font-weight: 700;
+  font-size: clamp(13px, 2.2vmin, 17px);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #e8b84a;
+}
+/* Letterbox bars while the camera rolls (the script scales them in and out). */
+.intro-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: clamp(26px, 7vh, 76px);
+  background: #000;
+  transform: scaleY(0);
+  pointer-events: none;
+}
+.intro-bar.t {
+  top: 0;
+  transform-origin: 50% 0;
+}
+.intro-bar.b {
+  bottom: 0;
+  transform-origin: 50% 100%;
+}
+.intro-skip {
+  position: absolute;
+  z-index: 5;
+  right: max(16px, env(safe-area-inset-right, 0px));
+  bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid rgb(248 236 238 / 0.4);
+  border-radius: 999px;
+  background: rgb(20 4 10 / 0.55);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: #f8ecee;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .intro-skip:hover {
+    border-color: #f8ecee;
+  }
+}
+.intro-skip:focus-visible {
+  outline: 2px solid #e8b84a;
+  outline-offset: 2px;
 }
 
 /* ── The rest of the home page ── */
@@ -4000,10 +4555,7 @@ button.poll-opt[aria-pressed="true"] b::after {
   margin-top: 18px;
   border-radius: 22px;
   color: var(--head-ink);
-  background:
-    radial-gradient(120% 90% at 85% 10%, color-mix(in oklab, var(--accent) 38%, transparent), transparent 60%),
-    radial-gradient(80% 70% at 0% 100%, color-mix(in oklab, var(--head-ink) 10%, transparent), transparent 60%),
-    var(--head);
+  background: var(--head-bg);
   box-shadow: 0 20px 50px rgb(0 0 0 / 0.16);
 }
 .pband {
@@ -4996,9 +5548,6 @@ button.poll-opt[aria-pressed="true"] b::after {
 }
 .bf i[class^="s-"] {
   background: var(--sc);
-}
-.bfly .fac .lead {
-  color: var(--ink);
 }
 .gparts {
   list-style: none;

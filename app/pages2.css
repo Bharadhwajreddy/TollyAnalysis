@@ -44,10 +44,7 @@
   align-items: end;
   gap: 18px 40px;
   padding: 34px 40px 32px;
-  background:
-    radial-gradient(110% 120% at 92% 0%, color-mix(in oklab, var(--accent) 34%, transparent), transparent 58%),
-    radial-gradient(80% 70% at 0% 100%, color-mix(in oklab, var(--head-ink) 9%, transparent), transparent 60%),
-    var(--head);
+  background: var(--head-bg);
   box-shadow: 0 20px 50px rgb(0 0 0 / 0.14);
 }
 .phead .kicker {

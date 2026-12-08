@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { ThemeToggle } from "@/components/layout/theme-toggle";
+import { ThemeMenu } from "@/components/layout/theme-toggle";
 import { prefetchSearch, usePalette } from "@/components/search/command-palette";
 import { KbdK } from "@/components/search/kbd-k";
 
@@ -27,7 +27,8 @@ const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matc
 
 /**
  * The header: logo, three destinations (a soft highlight slides between them on hover, an accent underline
- * marks the current one), search with its shortcut, and "How it works". Phones: logo, search and a menu sheet.
+ * marks the current one), search with its shortcut, "How it works" and, top right on every screen, the theme switch.
+ * Phones: logo, search, theme and a menu sheet.
  */
 export function SiteHeader() {
   const path = usePathname();
@@ -161,6 +162,7 @@ export function SiteHeader() {
           <Link className="how" href="/methodology" aria-current={howOn ? "page" : undefined}>
             How it works
           </Link>
+          <ThemeMenu />
           <button ref={menuBtn} className="menu-btn" type="button" aria-label={menu ? "Close menu" : "Open menu"} aria-expanded={menu} aria-controls="msheet" onClick={() => (menu ? closeMenu() : setMenuAt(path))}>
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
               <path className="m1" d="M3 6h14" />
@@ -184,10 +186,6 @@ export function SiteHeader() {
               </Link>
             );
           })}
-          <div className="ms-theme">
-            <span>Theme</span>
-            <ThemeToggle />
-          </div>
         </nav>
       </header>
       <div className={`scrim${menu ? " on" : ""}`} aria-hidden onClick={() => closeMenu()} />
