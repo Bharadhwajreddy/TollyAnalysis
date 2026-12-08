@@ -9,7 +9,7 @@ const CARDS = [
   { href: "/annexure/sources", title: "Data credits", body: "Where our numbers come from, the licence behind each source, and what we owe it." },
   { href: "/annexure/registry", title: "Hero registry", body: "Every hero we track, how many lead films count for him, and the credits we left out, with the reason." },
   { href: "/annexure/coverage", title: "Data coverage", body: "What we know and what we are still missing. A missing number is never counted as zero." },
-  { href: "/annexure/changelog", title: "Change log", body: "Every editorial decision, method change and correction we accepted, in order." },
+  { href: "/annexure/changelog", title: "What changed", body: "New heroes, data refreshes, changes to how we score and corrections we accepted, newest first." },
   { href: "/annexure/corrections", title: "Suggest a correction", body: "Seen something wrong? Send it with a source. An editor reads every one before anything changes." },
 ];
 

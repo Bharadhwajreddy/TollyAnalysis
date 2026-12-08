@@ -44,13 +44,38 @@ export function PairingsGrid({ dirs, heroes, cells, max }: { dirs: PMPerson[]; h
   /** Phone list: the chip that was tapped and where it sat, so it stays under the finger. */
   const pin = useRef<{ key: string; y: number } | null>(null);
   const [more, setMore] = useState(false);
+  /** Per director row, how many of his pairings sit scrolled out of view to the left and to the right. */
+  const [edge, setEdge] = useState<{ l: number[]; r: number[] }>({ l: [], r: [] });
   const cur = sel ? at.get(`${sel.d}|${sel.h}`) : undefined;
 
   /* Tablets: the matrix scrolls sideways. Start with the picked pair in view, and say that there is more. */
   useEffect(() => {
     const w = wrap.current;
     if (!w) return;
-    const check = () => setMore(w.scrollWidth > w.clientWidth + 8 && w.scrollWidth - w.clientWidth - w.scrollLeft > 8);
+    const check = () => {
+      setMore(w.scrollWidth > w.clientWidth + 8 && w.scrollWidth - w.clientWidth - w.scrollLeft > 8);
+      // A row whose heroes are all off to one side would look empty: count what is hidden on each side.
+      const th = w.querySelector<HTMLElement>("tbody th")?.offsetWidth ?? 0;
+      // The sticky count column (64px, see .pm-rest) shows only while the matrix scrolls.
+      const rest = w.scrollWidth > w.clientWidth + 1 ? 64 : 0;
+      const from = w.scrollLeft + th;
+      const to = w.scrollLeft + w.clientWidth - rest;
+      const l: number[] = [];
+      const r: number[] = [];
+      w.querySelectorAll<HTMLTableRowElement>("tbody tr").forEach((tr) => {
+        let a = 0;
+        let b = 0;
+        tr.querySelectorAll<HTMLElement>("button.pm-c").forEach((btn) => {
+          const td = btn.closest("td") as HTMLElement;
+          const mid = td.offsetLeft + td.offsetWidth / 2;
+          if (mid < from) a++;
+          else if (mid > to) b++;
+        });
+        l.push(a);
+        r.push(b);
+      });
+      setEdge((p) => (p.l.join() === l.join() && p.r.join() === r.join() ? p : { l, r }));
+    };
     const b = firstKey ? w.querySelector<HTMLElement>(`button[data-c="${firstKey}"]`) : null;
     if (b && w.scrollWidth > w.clientWidth) {
       // Centre the picked cell in the part of the matrix not covered by the sticky director column.
@@ -109,7 +134,7 @@ export function PairingsGrid({ dirs, heroes, cells, max }: { dirs: PMPerson[]; h
   return (
     <>
       <div className={`pm-wrap tblwrap${more ? " more" : ""}`} ref={wrap}>
-        <table className="pm" role="grid" ref={grid} aria-label="Films made by each director and hero together">
+        <table className="pm" role="grid" ref={grid} aria-label="Films made by each director and hero together" data-rest={edge.r.some(Boolean) ? "" : undefined}>
           <thead>
             <tr>
               <th className="pm-corner" scope="col">
@@ -126,6 +151,9 @@ export function PairingsGrid({ dirs, heroes, cells, max }: { dirs: PMPerson[]; h
                   </Link>
                 </th>
               ))}
+              <th className="pm-rest" aria-hidden>
+                <small>more</small>
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -136,6 +164,11 @@ export function PairingsGrid({ dirs, heroes, cells, max }: { dirs: PMPerson[]; h
                     {d.img ? <img src={d.img} alt="" width={30} height={30} loading="lazy" /> : <span className="mono">{initials(d.n)}</span>}
                     <span>{d.n}</span>
                   </Link>
+                  {edge.l[di] ? (
+                    <span className="pm-lh" aria-hidden>
+                      ← {edge.l[di]}
+                    </span>
+                  ) : null}
                 </th>
                 {heroes.map((h, hi) => {
                   const c = at.get(`${di}|${hi}`);
@@ -170,6 +203,9 @@ export function PairingsGrid({ dirs, heroes, cells, max }: { dirs: PMPerson[]; h
                     </td>
                   );
                 })}
+                <td className="pm-rest" aria-hidden>
+                  {edge.r[di] ? <span>{edge.r[di]} →</span> : null}
+                </td>
               </tr>
             ))}
           </tbody>

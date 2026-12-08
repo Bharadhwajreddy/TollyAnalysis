@@ -1,29 +1,46 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PageHead } from "@/components/scorecard/page-head";
-import { getChangeLog } from "@/lib/repositories";
+import { getWhatChanged, type ChangeEntry } from "@/lib/changelog";
+import { date } from "@/lib/format";
 
-export const metadata: Metadata = { title: "Annexure · Change Log" };
+export const metadata: Metadata = {
+  title: "Annexure · What changed",
+  description: "What changed on Tollywood Analysis and when: data refreshes, new heroes, method changes and corrections.",
+};
+// Approved reader corrections appear as soon as an editor approves them.
 export const dynamic = "force-dynamic";
 
+const KIND: Record<ChangeEntry["kind"], string> = {
+  data: "Data",
+  site: "Site",
+  method: "Method",
+  correction: "Correction",
+};
+
 export default async function ChangeLogPage() {
-  const log = await getChangeLog();
+  const log = await getWhatChanged();
   return (
     <div>
-      <PageHead lite kicker="Annexure" title={<>Change log</>} sub={<>Append-only record of editorial decisions, methodology activations and reviewed corrections.</>} />
-      <ol className="mt-5 space-y-2">
-        {log.map((e) => (
-          <li key={e.id} className="card p-3 text-[13px]">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-              <time className="tabular font-mono text-[11px] text-muted" dateTime={e.createdAt}>
-                {e.createdAt.replace("T", " ").slice(0, 16)} UTC
-              </time>
-              <span className="rounded bg-wine-soft px-1.5 py-0.5 font-mono text-[11px] text-wine">{e.action}</span>
-              <span className="text-ink-2">
-                {e.entityType} · <code className="font-mono text-[11px]">{e.entityId}</code>
-              </span>
-              {e.actor && <span className="ml-auto text-xs text-muted">by {e.actor}</span>}
+      <PageHead
+        lite
+        kicker="Annexure"
+        title={<>What changed</>}
+        sub={
+          <>
+            New heroes, fresh data, changes to how we score, and corrections, newest first. Spotted something wrong? <Link href="/annexure/corrections">Tell us</Link>.
+          </>
+        }
+      />
+      <ol className="card clog">
+        {log.map((e, i) => (
+          <li key={`${e.date}-${i}`}>
+            <time dateTime={e.date}>{date(e.date)}</time>
+            <div>
+              <span className={`clog-k k-${e.kind}`}>{KIND[e.kind]}</span>
+              <h2>{e.title}</h2>
+              <p>{e.body}</p>
             </div>
-            <p className="mt-1 text-ink">{e.reason}</p>
           </li>
         ))}
       </ol>

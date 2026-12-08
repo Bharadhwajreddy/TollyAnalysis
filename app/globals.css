@@ -2154,9 +2154,7 @@ table.sc {
   display: block;
   font-size: 12px;
   line-height: 1.25;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: break-word;
 }
 .fc-stats span {
   margin-top: 4px;
@@ -2166,6 +2164,8 @@ table.sc {
 .fc-stats em {
   font-style: normal;
   color: var(--muted);
+  /* Sub-labels ("with our heroes", "from 11 results") wrap onto a second line on narrow cards instead of being cut. */
+  text-wrap: balance;
 }
 .fc-l5 {
   display: flex;

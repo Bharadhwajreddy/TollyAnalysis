@@ -2,6 +2,7 @@ import "server-only";
 import { connection } from "next/server";
 import { runEngine, type EngineOutput, type HeroSnapshot } from "@/lib/calculations/engine";
 import { creditIneligibility } from "@/lib/calculations/eligibility";
+import { leftOutDetail, leftOutKind } from "@/lib/left-out";
 import { METHODOLOGY, type MethodologyVersion } from "@/lib/constants/methodology";
 import { INITIAL_ROSTER } from "@/lib/constants/roster";
 import { generateDemoDataset } from "@/lib/data/demo/generate";
@@ -180,26 +181,31 @@ export async function getHeroFilms(slug: string): Promise<FilmEvidenceRow[]> {
   });
 }
 
-/** Registry: every person with eligible and excluded credit counts. */
+/** Registry: every person, the lead films that count for him and the films left out, with a reader-facing reason. */
 export async function getRegistry() {
   const l = await load();
   const filmById = new Map(l.dataset.films.map((f) => [f.id, f]));
   return l.dataset.people.map((p) => {
     const credits = l.dataset.credits.filter((c) => c.personId === p.id);
-    const excluded = credits
-      .map((c) => ({ c, reason: creditIneligibility(c, filmById.get(c.filmId)!) }))
-      .filter((x) => x.reason !== null)
-      .map((x) => ({ title: filmById.get(x.c.filmId)!.title, roleScope: x.c.roleScope, reason: x.reason as string, note: x.c.evidenceNote }));
-    const eligible = l.engine.heroFilms.get(p.id)?.length ?? 0;
+    const leftOut = credits
+      .filter((c) => creditIneligibility(c, filmById.get(c.filmId)!) !== null)
+      .map((c) => {
+        const f = filmById.get(c.filmId)!;
+        const date = f.teluguRelease.releaseDate;
+        return {
+          title: f.title,
+          year: date ? Number(date.slice(0, 4)) : null,
+          kind: leftOutKind(c.evidenceNote, c.roleScope),
+          detail: leftOutDetail(c.evidenceNote),
+        };
+      })
+      .sort((a, b) => (b.year ?? 0) - (a.year ?? 0) || a.title.localeCompare(b.title));
     return {
       slug: p.slug,
       name: p.displayName,
       industry: p.industry,
-      status: p.status,
-      visibility: p.visibility,
-      eligibleLeadFilms: eligible,
-      tier: eligible >= l.methodology.minEligibleFilmsForDefaultRoster ? "default" : eligible > 0 ? "emerging" : "unverified",
-      excluded,
+      leadFilms: l.engine.heroFilms.get(p.id)?.length ?? 0,
+      leftOut,
     };
   });
 }

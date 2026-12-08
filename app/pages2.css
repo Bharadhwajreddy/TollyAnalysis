@@ -449,7 +449,60 @@
 /* ── Pairings ── */
 .pm-wrap {
   padding: 0 0 6px;
-  mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
+}
+/* The last column sticks to the right edge: on tablets, where the matrix scrolls, it says how many of the row's
+   pairings sit further right ("3 →"), so a row is never blank just because its heroes are off screen. */
+.pm .pm-rest {
+  position: sticky;
+  right: 0;
+  z-index: 1;
+  width: 44px;
+  min-width: 44px;
+  padding: 0 var(--pad) 0 0;
+  text-align: right;
+  background: linear-gradient(to right, transparent, var(--surface) 20px);
+  border-bottom-color: transparent;
+}
+.pm thead .pm-rest {
+  border-bottom: 1px solid var(--rule);
+  vertical-align: bottom;
+  padding-bottom: 8px;
+}
+.pm:not([data-rest]) .pm-rest {
+  display: none;
+}
+/* Wide screens: hero columns a little narrower, so all fourteen fit without scrolling. */
+@media (min-width: 1200px) {
+  .pm thead th a {
+    width: 60px;
+  }
+  .pm td {
+    width: 60px;
+  }
+  .pm-hn {
+    max-width: 60px;
+  }
+}
+.pm .pm-rest {
+  width: 64px;
+  min-width: 64px;
+  padding-right: 14px;
+}
+.pm .pm-rest span,
+.pm .pm-rest small,
+.pm .pm-lh {
+  font: 700 12px/1 var(--body);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.pm tbody tr.on .pm-rest {
+  background: linear-gradient(to right, transparent, color-mix(in oklab, var(--accent) 5%, var(--surface)) 20px);
+}
+.pm .pm-lh {
+  position: absolute;
+  right: 6px;
+  bottom: 4px;
 }
 table.pm {
   border-collapse: separate;
@@ -3259,6 +3312,507 @@ p.ev-foot:last-child {
 /* Hero films on a tablet: the budget column steps aside so the table fits without scrolling. */
 @media (max-width: 960px) {
   .films2 .fb-bud {
+    display: none;
+  }
+}
+
+/* ── Annexure · hero registry: one row per hero; the films left out fold away behind a one-line toggle ── */
+.reg-rules ul {
+  margin: 0;
+  padding: 0 var(--pad) 0 calc(var(--pad) + 18px);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.reg-rules li + li {
+  margin-top: 4px;
+}
+.reg-note {
+  margin: 12px var(--pad) 20px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.reg-sec .sec-head {
+  padding-bottom: 12px;
+}
+.sc.reg tbody th {
+  font: 650 14px/1.3 var(--body);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+  text-align: left;
+  background: none;
+  border-top: 0;
+  border-bottom: 1px solid var(--rule);
+  white-space: normal;
+  padding: 4px 12px;
+  vertical-align: middle;
+}
+.sc.reg th:first-child,
+.sc.reg td:first-child {
+  padding-left: var(--pad);
+}
+.sc.reg tbody th a,
+.sc.cov-t tbody th a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+}
+.sc.reg td {
+  vertical-align: middle;
+  padding-block: 4px;
+}
+.sc.reg tbody tr:last-child th {
+  border-bottom: 0;
+}
+.sc.reg thead th:nth-child(1) {
+  width: 34%;
+}
+.sc.reg thead th:nth-child(2) {
+  width: 110px;
+}
+.sc.reg td.num b {
+  font-family: var(--num);
+  font-size: 19px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--ink);
+}
+.reg-u {
+  display: none;
+}
+.sc.reg td.reg-lo {
+  padding-left: 24px;
+  white-space: normal;
+}
+.reg-none {
+  color: var(--muted);
+  font-size: 13.5px;
+}
+.reg-x > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+  border-radius: 8px;
+}
+.reg-x > summary::-webkit-details-marker {
+  display: none;
+}
+.reg-x > summary::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform var(--t-fast) var(--ease);
+  margin-right: 2px;
+}
+.reg-x[open] > summary::before {
+  transform: rotate(45deg);
+}
+.reg-why {
+  color: var(--link);
+}
+@media (hover: hover) {
+  .reg-x > summary:hover .reg-why {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+.reg-x > summary:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.reg-x-body {
+  padding: 2px 0 12px;
+  max-width: 68ch;
+}
+.reg-g + .reg-g {
+  margin-top: 10px;
+}
+.reg-g b {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.reg-g p {
+  margin: 2px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.reg-d {
+  color: var(--muted);
+}
+@media (max-width: 640px) {
+  /* Phones: each hero is a small card. Name and lead films on one line, the toggle under them. */
+  .sc.reg,
+  .sc.reg tbody {
+    display: block;
+  }
+  .sc.reg thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .sc.reg tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 12px;
+    padding: 4px var(--pad) 0;
+    border-top: 1px solid var(--rule);
+  }
+  .sc.reg tbody th,
+  .sc.reg td,
+  .sc.reg td.num,
+  .sc.reg th:first-child,
+  .sc.reg td:first-child,
+  .sc.reg td:last-child {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+  .sc.reg td.num {
+    white-space: nowrap;
+  }
+  .reg-u {
+    display: inline;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .sc.reg td.reg-lo {
+    grid-column: 1 / -1;
+    padding: 0;
+  }
+}
+
+/* ── Annexure · data coverage: a stacked bar per question, the parts listed under it, then hero by hero ── */
+.cov-bd {
+  padding: 0 var(--pad);
+}
+.cov-bar {
+  display: flex;
+  gap: 2px;
+  height: 14px;
+  border-radius: 7px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.cov-bar i {
+  display: block;
+  flex: 0 0 var(--w);
+  min-width: 3px;
+  background: var(--c);
+}
+.cov-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+.cov-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 9px 0;
+  border-top: 1px solid color-mix(in oklab, var(--rule) 70%, transparent);
+}
+.cov-k {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.cov-k b {
+  display: block;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--ink);
+}
+.cov-k small {
+  display: block;
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+.cov-sw {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: var(--c);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 12%, transparent);
+}
+.cov-k .tk2 {
+  flex: none;
+  width: 30px;
+  height: 20px;
+}
+.cov-n {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  text-align: right;
+}
+.cov-n strong {
+  font-family: var(--num);
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--ink);
+}
+.cov-n small {
+  min-width: 3.2em;
+  font-size: 12.5px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.cov-sub {
+  margin: 6px var(--pad) 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+.cov-sub b {
+  color: var(--ink);
+}
+.cov-sub ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+.cov-sub p {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.cov-foot {
+  margin: 14px var(--pad) 22px;
+  max-width: 72ch;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.cov-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px var(--pad) 0;
+}
+.cov-stats > div {
+  padding: 12px 14px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  min-width: 0;
+}
+.cov-stats strong {
+  display: block;
+  font-family: var(--num);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--ink);
+}
+.cov-stats span {
+  display: block;
+  margin-top: 4px;
+  font-size: 12.5px;
+  line-height: 1.3;
+  color: var(--ink-2);
+}
+.cov-legend {
+  margin: -4px var(--pad) 12px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.cov-legend b {
+  color: var(--ink-2);
+}
+.sc.cov-t tbody th {
+  font: 600 13.5px/1.3 var(--body);
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: left;
+  color: var(--ink);
+  background: none;
+  border-top: 0;
+  border-bottom: 1px solid color-mix(in oklab, var(--rule) 70%, transparent);
+  white-space: normal;
+  padding: 0 12px 0 var(--pad);
+}
+.sc.cov-t td {
+  padding-block: 0;
+  border-bottom: 1px solid color-mix(in oklab, var(--rule) 70%, transparent);
+}
+.sc.cov-t th:first-child {
+  padding-left: var(--pad);
+}
+.sc.cov-t thead th:first-child {
+  width: 44%;
+}
+.sc.cov-t tr.cov-grp th {
+  padding: 16px 12px 6px var(--pad);
+  font: 700 12px/1.2 var(--body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  border-bottom: 1px solid var(--rule);
+}
+@media (max-width: 640px) {
+  .cov-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cov-stats > div {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .cov-stats span {
+    margin: 0;
+  }
+  .cov-list li {
+    align-items: flex-start;
+  }
+  .sc.cov-t thead th:first-child {
+    width: auto;
+  }
+  .sc.cov-t thead th.num {
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .sc.cov-t th.num,
+  .sc.cov-t td.num {
+    padding-inline: 6px;
+  }
+  .sc.cov-t th.num:last-child,
+  .sc.cov-t td.num:last-child {
+    padding-right: var(--pad);
+  }
+}
+
+/* ── Annexure · what changed: a dated list, date on the left, a small kind tag over each line ── */
+.clog {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 4px 0;
+}
+.clog li {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 16px;
+  padding: 14px var(--pad);
+}
+.clog li + li {
+  border-top: 1px solid color-mix(in oklab, var(--rule) 70%, transparent);
+}
+.clog time {
+  padding-top: 2px;
+  font-family: var(--num);
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.clog-k {
+  display: inline-block;
+  font: 700 12px/1 var(--body);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+}
+.clog-k.k-correction {
+  color: var(--ink-2);
+}
+.clog h2 {
+  margin: 4px 0 0;
+  font: 650 16px/1.3 var(--body);
+  color: var(--ink);
+}
+.clog p {
+  margin: 3px 0 0;
+  max-width: 68ch;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+@media (max-width: 560px) {
+  .clog li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .clog time {
+    font-size: 14px;
+  }
+}
+@media (max-width: 420px) {
+  /* Small phones: each hero is a line of its own with his four numbers under it ("20 films · 19 scored …"). */
+  .sc.cov-t,
+  .sc.cov-t tbody {
+    display: block;
+  }
+  .sc.cov-t thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .sc.cov-t tr {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    justify-content: start;
+    column-gap: 14px;
+    padding: 0 var(--pad) 8px;
+    border-bottom: 1px solid color-mix(in oklab, var(--rule) 70%, transparent);
+  }
+  .sc.cov-t tr.cov-grp {
+    display: block;
+    padding: 0;
+  }
+  .sc.cov-t tbody th,
+  .sc.cov-t th:first-child {
+    grid-column: 1 / -1;
+    padding: 0;
+    border: 0;
+  }
+  .sc.cov-t tr.cov-grp th {
+    display: block;
+    padding: 16px var(--pad) 6px;
+    border: 0;
+  }
+  .sc.cov-t td.num,
+  .sc.cov-t td.num:last-child {
+    display: block;
+    padding: 0;
+    border: 0;
+    text-align: left;
+    font-weight: 650;
+    color: var(--ink);
+  }
+  .sc.cov-t td.num::after {
+    content: " " attr(data-l);
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .cov-legend {
     display: none;
   }
 }

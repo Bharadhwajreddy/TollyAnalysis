@@ -9,7 +9,7 @@ export const ANNEXURE_SECTIONS = [
   { href: "/annexure/sources", label: "Data credits" },
   { href: "/annexure/registry", label: "Hero registry" },
   { href: "/annexure/coverage", label: "Data coverage" },
-  { href: "/annexure/changelog", label: "Change log" },
+  { href: "/annexure/changelog", label: "What changed" },
   { href: "/annexure/corrections", label: "Suggest a correction" },
   { href: "/annexure/photo-credits", label: "Photo credits" },
 ];

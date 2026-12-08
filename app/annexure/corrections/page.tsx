@@ -10,7 +10,7 @@ export default async function CorrectionsPage(props: PageProps<"/annexure/correc
   return (
     <div className="max-w-2xl">
       <PageHead lite kicker="Annexure" title={<>Suggest a correction</>} sub={<>Every correction needs a source link. Submissions are private and never appear on public pages until an editor approves them
-        and records the change in the Change Log.</>} />
+        and the fix is listed under What changed.</>} />
       <div className="mt-5">
         <CorrectionForm defaultHero={hero} />
       </div>

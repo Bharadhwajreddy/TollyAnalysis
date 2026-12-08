@@ -104,7 +104,7 @@ test.describe("Other views", () => {
 });
 
 test.describe("Responsive layout", () => {
-  for (const path of ["/", "/heroes", "/hero/prabhas", "/hero/allari-naresh", "/hero/sivaji", "/compare", "/compare?heroes=prabhas,jr-ntr,ram-charan,nani", "/releases", "/directors", "/director/s-s-rajamouli", "/films", "/film/baahubali-2-the-conclusion-2017", "/methodology", "/annexure", "/annexure/registry", "/annexure/heroes/nani", "/annexure/corrections", "/annexure/sources", "/terms", "/privacy", "/careers", "/contact"]) {
+  for (const path of ["/", "/heroes", "/hero/prabhas", "/hero/allari-naresh", "/hero/sivaji", "/compare", "/compare?heroes=prabhas,jr-ntr,ram-charan,nani", "/releases", "/directors", "/director/s-s-rajamouli", "/films", "/film/baahubali-2-the-conclusion-2017", "/methodology", "/annexure", "/annexure/registry", "/annexure/coverage", "/annexure/changelog", "/annexure/heroes/nani", "/annexure/corrections", "/annexure/sources", "/terms", "/privacy", "/careers", "/contact"]) {
     test(`no horizontal page overflow on ${path}`, async ({ page }) => {
       await page.goto(path);
       const [scrollW, clientW] = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
@@ -198,6 +198,33 @@ test.describe("Legal", () => {
     const text = await page.locator("body").innerText();
     expect(text).not.toMatch(/star score|\d\.\d\/10|imdb/i);
     await expect(page.locator(".pp-b").first()).toContainText("Worked out from");
+  });
+
+  test("data coverage counts match How it works, the home page and the heroes page", async ({ page }) => {
+    const stat = (label: string) => page.locator(".ph-stat").filter({ has: page.locator("span", { hasText: new RegExp(`^${label}$`) }) }).locator("strong");
+    await page.goto("/methodology");
+    const scored = await stat("films scored").innerText();
+    const provisional = await stat("provisional").innerText();
+    await page.goto("/");
+    const films = (await page.locator("main").innerText()).match(/from ([\d,]+) films since 2000/)?.[1];
+    await page.goto("/annexure/coverage");
+    await expect(stat("films scored")).toHaveText(scored);
+    await expect(stat("provisional")).toHaveText(provisional);
+    await expect(stat("films we track")).toHaveText(films ?? "missing");
+    const text = await page.locator("main").innerText();
+    expect(text).not.toMatch(/imdb|letterboxd|real-snapshot|importer|seed data|pending/i);
+  });
+
+  test("hero registry: one compact row per hero, the films left out folded behind a toggle", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/annexure/registry");
+    expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThan(15000);
+    const first = page.locator(".reg details").first();
+    await expect(first).not.toHaveAttribute("open", "");
+    await first.locator("summary").click();
+    await expect(first.locator(".reg-g").first()).toBeVisible();
+    await page.goto("/annexure/changelog");
+    expect(await page.locator("main").innerText()).not.toMatch(/real-snapshot|importer|pending editorial review|seed data/i);
   });
 });
 
