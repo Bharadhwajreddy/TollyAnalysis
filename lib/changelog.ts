@@ -23,6 +23,12 @@ const EDITORIAL: ChangeEntry[] = [
   {
     date: "2026-12-08",
     kind: "site",
+    title: "The site found its voice",
+    body: "Every page got rewritten the way a fan would say it, from the banner down to the error page. The numbers didn’t move an inch.",
+  },
+  {
+    date: "2026-12-08",
+    kind: "site",
     title: "Clearer reference pages",
     body: "The hero registry, Data coverage and this page were rewritten in plain words. Every count on Data coverage now matches the home page and How it works.",
   },
@@ -30,85 +36,85 @@ const EDITORIAL: ChangeEntry[] = [
     date: "2026-12-07",
     kind: "site",
     title: "A new look",
-    body: "The whole site moved to a new design: every film result is a coloured ticket, each week's releases get a Friday card, and there is a darker night-show theme.",
+    body: "The whole site got a new look. Every film result is now a coloured ticket stub, each week’s releases get their own Friday card, and there’s a darker night-show theme for second-show people.",
   },
   {
     date: "2026-11-25",
     kind: "data",
     title: "Heroes from next door, and directors",
-    body: "Fifteen more Tamil, Malayalam and Kannada stars joined. Like every hero from another industry, they count only for their films released in Telugu. Directors got their own pages.",
+    body: "Fifteen more Tamil, Malayalam and Kannada stars walked in. Like every hero from next door, they count only for their films released in Telugu. Directors got pages of their own too.",
   },
   {
     date: "2026-11-25",
     kind: "site",
     title: "Releases, year by year",
-    body: "A new Releases page counts the Telugu films of every year since 2000. Films that skip cinemas and go straight to streaming now follow a stricter rule.",
+    body: "A new Releases page counts every year’s Telugu films since 2000. Films that skip theatres and go straight to streaming now have to pass a stricter rule.",
   },
   {
     date: "2026-11-23",
     kind: "data",
     title: "Sharwanand's results checked",
-    body: "Every box-office result in his career was checked by hand, and Kanam is no longer counted twice.",
+    body: "Every box-office verdict in his career was checked by hand, and Kanam is no longer counted twice.",
   },
   {
     date: "2026-11-19",
     kind: "method",
     title: "Box-office figures cleaned up",
-    body: "Distributor shares and net figures no longer pass for a worldwide gross, and dubbed films' grosses stay out of box-office totals.",
+    body: "Distributor shares and net figures can no longer pass themselves off as worldwide gross, and dubbed films’ grosses stay out of box-office totals.",
   },
   {
     date: "2026-11-19",
     kind: "site",
     title: "Most loved and biggest films",
-    body: "The home page gained two film lists, Most loved and Biggest box office, counting films made in Telugu only. Vishwak Sen's and Dulquer Salmaan's results were checked by hand.",
+    body: "The home page got two film lists, Most loved and Biggest box office, counting films made in Telugu only. Vishwak Sen’s and Dulquer Salmaan’s verdicts were checked by hand.",
   },
   {
     date: "2026-11-18",
     kind: "data",
     title: "The first heroes from other industries",
-    body: "Rajinikanth, Suriya, Karthi and Dulquer Salmaan joined, counted only for their films released in Telugu.",
+    body: "Rajinikanth, Suriya, Karthi and Dulquer Salmaan joined, counted only for their films released in Telugu. Thalaivar fans, welcome.",
   },
   {
     date: "2026-11-17",
     kind: "data",
     title: "Data refreshed to 17 November",
-    body: "Hindi films with a Telugu hero in the lead now count, and films releasing soon show up on hero pages, without a score until they are out.",
+    body: "Hindi films with a Telugu hero in the lead now count, and upcoming films show up on hero pages, with no score until they release.",
   },
   {
     date: "2026-11-16",
     kind: "data",
     title: "Missing big films added",
-    body: "A few big films missing from hero careers were added, and every film score now comes with a short explanation.",
+    body: "A few big films that had gone missing from hero careers are back, and every film score now comes with a short explanation.",
   },
   {
     date: "2026-11-14",
     kind: "method",
     title: "Tolly Index, third edition",
-    body: "The hero index now looks at the whole career in five parts: how audiences took his films, the box office, recent form, fame and the career itself.",
+    body: "The hero index now reads the whole career in five parts: how audiences took his films, the box office, recent form, fame and the career itself.",
   },
   {
     date: "2026-11-13",
     kind: "method",
     title: "Fame joins the index",
-    body: "Follower counts from each hero's official accounts now feed a Fame part, and any two heroes can be compared head to head.",
+    body: "Follower counts from each hero’s official accounts now feed a Fame part, and any two heroes can finally go head to head.",
   },
   {
     date: "2026-11-07",
     kind: "site",
     title: "Terms and privacy",
-    body: "Proper terms of use, a privacy policy, and a credit for every source we use.",
+    body: "Proper terms of use and a privacy policy, plus a credit for every source we lean on.",
   },
   {
     date: "2026-11-06",
     kind: "site",
     title: "More about each hero",
-    body: "Hero pages now show age, birthplace, film family and awards.",
+    body: "Hero pages now show age, birthplace, film family and awards. None of it counts towards the score.",
   },
   {
     date: "2026-10-19",
     kind: "method",
     title: "The Tolly Index goes live",
-    body: "One number out of 100 for every Telugu hero, from how his films did with audiences and at the box office since 2000.",
+    body: "Day one. One number out of 100 for every Telugu hero, from how his films did with audiences and at the box office since 2000.",
   },
 ];
 
@@ -121,7 +127,7 @@ async function approvedCorrections(): Promise<ChangeEntry[]> {
       date: e.createdAt.slice(0, 10),
       kind: "correction" as const,
       title: "Corrected after a reader's note",
-      body: e.reason.replace(/\s*\(was [^)]*\)\s*$/, "").trim() || "A reader sent a source, an editor checked it, and the figure was fixed.",
+      body: e.reason.replace(/\s*\(was [^)]*\)\s*$/, "").trim() || "A reader sent a source, an editor checked it, and the number was fixed. Thank you.",
     }));
 }
 
@@ -132,7 +138,7 @@ export async function getWhatChanged(): Promise<ChangeEntry[]> {
     date: tollyMeta.asOf,
     kind: "data",
     title: "Film data refreshed",
-    body: `Films, release dates and box-office results refreshed from Wikipedia and Wikidata: ${int(ledger.films.length)} films and ${int(leads)} lead roles, with every score worked out again.`,
+    body: `Films, release dates and box-office verdicts refreshed from Wikipedia and Wikidata: ${int(ledger.films.length)} films and ${int(leads)} lead roles, and every score worked out again from scratch.`,
   };
   return [...corrections, refresh, ...EDITORIAL].sort((a, b) => b.date.localeCompare(a.date));
 }

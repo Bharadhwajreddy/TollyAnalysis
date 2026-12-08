@@ -34,10 +34,10 @@ export function CorrectionForm({ defaultHero = "" }: { defaultHero?: string }) {
     });
     const body = await res.json().catch(() => ({}));
     if (res.ok) {
-      setState({ kind: "ok", message: `Thank you. Reference ${String(body.id).slice(0, 8)}. Your submission is private until an editor reviews it.` });
+      setState({ kind: "ok", message: `Got it, thank you. Reference ${String(body.id).slice(0, 8)}. Your submission is private until an editor reviews it, and no number moves before that.` });
       reset({ correctionType: "film_credit_role", heroName: "", website: "" });
     } else {
-      setState({ kind: "error", message: body.error ?? "Something went wrong. Please try again." });
+      setState({ kind: "error", message: body.error ?? "That didn’t go through. Please try once more." });
     }
   };
 

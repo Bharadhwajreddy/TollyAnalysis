@@ -3,7 +3,7 @@
 import { prefetchSearch, usePalette } from "@/components/search/command-palette";
 
 /** A large search field that opens the command palette (so search behaves the same everywhere). */
-const LONG = "Find a hero, a film or a director";
+const LONG = "Search a hero, a film or a director";
 
 export function SearchField({ placeholder = LONG, className = "" }: { placeholder?: string; className?: string }) {
   const { open } = usePalette();

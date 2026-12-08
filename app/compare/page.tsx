@@ -6,7 +6,7 @@ import { getHeroSummaries } from "@/lib/ledger-rows";
 
 export const metadata: Metadata = {
   title: "Compare heroes",
-  description: "Two to four heroes side by side: the five parts of the Tolly Index, every number, the last five films, their careers film by film, and the films and directors they share.",
+  description: "Put your hero next to his rival, or line up four. The Tolly Index part by part, every number, the last five Fridays, careers bar by bar, and the films and directors they share.",
 };
 
 export default async function ComparePage(props: PageProps<"/compare">) {
@@ -36,7 +36,7 @@ export default async function ComparePage(props: PageProps<"/compare">) {
           </>
         }
       >
-        <p>Pick two, three or four heroes and see where they really differ: the parts of the score, every number, how their last five went and how their careers ran, film by film.</p>
+        <p>The fan-club argument, minus the shouting. Pick two, three or four heroes and see where they really differ: the parts of the score, every number, how their last five went and how their careers ran, film by film.</p>
       </PageBand>
       <Compare pick={pick} heroes={heroes} slugs={heroes.map((h) => h.s)} />
     </div>

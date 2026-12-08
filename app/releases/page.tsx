@@ -17,7 +17,7 @@ import { KIND_LABEL, releaseCounts, releasesAsOf, releasesOf, type Release, type
 
 export const metadata: Metadata = {
   title: "Releases",
-  description: "Every Telugu film released since 2000, year by year: in theatres, straight to OTT and dubbed into Telugu, month by month, with this Friday's releases on top.",
+  description: "Every Telugu release since 2000, year by year and month by month: theatre releases, straight-to-OTT films and dubbed ones, with this Friday’s films on top.",
 };
 
 const MONTH = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -215,8 +215,8 @@ export default async function ReleasesPage(props: PageProps<"/releases">) {
         }
         sub={
           <>
-            Every Telugu film released in theatres or straight to OTT since {first}, plus films dubbed into Telugu: {int(all)} in all. Releases went from {low.total} in {low.year} to {peak.total} in {peak.year}. Updated
-            every week as new films open.
+            Every Telugu film that hit theatres or went straight to OTT since {first}, plus the dubbed ones: {int(all)} in all. The quietest year had {low.total} ({low.year}), the busiest had {peak.total} ({peak.year}). New
+            films get added every week as they open.
           </>
         }
         aside={
@@ -230,7 +230,7 @@ export default async function ReleasesPage(props: PageProps<"/releases">) {
 
       {home ? <ThisWeek films={home.friday.films} heroes={home.friday.heroes} directors={home.friday.directors} builtOn={todayIST()} /> : null}
 
-      <Sec id="per-year" kicker="Since 2000" title="Releases per year" intro={`${thisYear} so far: ${counts[counts.length - 1].total} releases up to ${asOfShort}. Pick a year to see its numbers and open its films below.`}>
+      <Sec id="per-year" kicker="Since 2000" title="Releases per year" intro={`${thisYear} has had ${counts[counts.length - 1].total} releases up to ${asOfShort}, and the year isn’t done yet. Tap any year to open its films below.`}>
         <div className="pad">
           <YearChart data={counts} selected={year} hrefFor={(y) => href(y, kindFor(counts.find((c) => c.year === y)!))} notes={notes} asOf={asOfShort} />
         </div>
@@ -243,7 +243,15 @@ export default async function ReleasesPage(props: PageProps<"/releases">) {
             <YearPicker year={year} years={[...counts].reverse().map((c) => ({ y: c.year, n: c.total, partial: c.partial }))} hrefs={hrefs} />
             <p>
               <b>{cur.total}</b> releases{cur.partial ? ` up to ${asOfShort}` : ""}: {cur.theatrical} in theatres · {cur.ott} direct to OTT · {cur.dubbed} dubbed into Telugu.
-              {tracked.length ? ` ${plural(tracked.length, "film")} with a hero we track${trackedJudged.length ? `, ${trackedHits} of ${trackedJudged.length} with a result were hits` : ""}.` : ""}
+              {tracked.length
+                ? ` ${plural(tracked.length, "film")} with a hero we track${
+                    trackedJudged.length === 1
+                      ? `; the one with a verdict ${trackedHits ? "was a hit" : "wasn’t a hit"}`
+                      : trackedJudged.length
+                        ? `; ${trackedHits} of the ${trackedJudged.length} with a verdict ${trackedHits === 1 ? "was a hit" : "were hits"}`
+                        : ""
+                  }.`
+                : ""}
             </p>
           </div>
           <TypeLinks
@@ -257,7 +265,7 @@ export default async function ReleasesPage(props: PageProps<"/releases">) {
           />
         </div>
         {rows.length === 0 ? (
-          <p className="pad muted">No films of this type in {year}.</p>
+          <p className="pad muted">No {year} films in this category. Try All.</p>
         ) : (
           <div className="months" data-testid="release-list">
             {openMonths.map(([m, l]) => (
@@ -302,8 +310,8 @@ export default async function ReleasesPage(props: PageProps<"/releases">) {
         title="How the total adds up"
         intro={
           <>
-            We start from Wikipedia&rsquo;s list of Telugu films for each year (CC BY-SA 4.0), add the Telugu films that list misses from our own film data and by hand, and add the films dubbed into Telugu. Older years and dubbed
-            films are less complete: small releases are sometimes not recorded anywhere. Spotted a missing film? <Link href="/contact">Tell us</Link>.
+            We start with Wikipedia&rsquo;s list of Telugu films for each year (CC BY-SA 4.0), add the Telugu films it misses from our own film data and by hand, then add the films dubbed into Telugu. Older years and dubbed
+            films are patchier, because some small releases never got written down anywhere. Know a film we missed? <Link href="/contact">Tell us</Link>.
           </>
         }
       >

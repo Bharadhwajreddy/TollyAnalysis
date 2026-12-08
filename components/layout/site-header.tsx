@@ -13,13 +13,13 @@ const NAV = [
   { href: "/compare", label: "Compare", match: ["/compare"] },
 ];
 const MENU = [
-  { href: "/", label: "Home", note: "The leaderboard and this Friday", icon: "M3 9.5 10 4l7 5.5V16a1 1 0 0 1-1 1h-3.5v-4.5h-5V17H4a1 1 0 0 1-1-1Z" },
-  { href: "/heroes", label: "Heroes", note: "Every hero, ranked", icon: "M10 9.5a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4ZM3.8 17c.6-3.2 3.1-5 6.2-5s5.6 1.8 6.2 5" },
-  { href: "/directors", label: "Directors", note: "Who delivers hits most often", icon: "M3 8h14v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1ZM3 8l1.2-4 13 1.4L17 8M7.5 4.4 6.6 8M12 4.9 11.2 8" },
-  { href: "/compare", label: "Compare", note: "Line up two to four heroes", icon: "M6 3v14M14 3v14M3 7h6M11 13h6" },
-  { href: "/films", label: "Films", note: "The best-loved and the biggest", icon: "M4 3h12v14H4ZM4 7h12M4 13h12M7 3v4M7 13v4M13 3v4M13 13v4" },
-  { href: "/releases", label: "Releases", note: "Every Friday since 2000", icon: "M4 5h12v11H4ZM4 8.5h12M7.5 3v3.5M12.5 3v3.5" },
-  { href: "/methodology", label: "How it works", note: "How the score is made", icon: "M10 17a7 7 0 1 0 0-14 7 7 0 0 0 0 14ZM8 8a2 2 0 1 1 2.8 1.8c-.5.3-.8.7-.8 1.2v.5M10 14v.2" },
+  { href: "/", label: "Home", note: "Leaderboard, plus what opens Friday", icon: "M3 9.5 10 4l7 5.5V16a1 1 0 0 1-1 1h-3.5v-4.5h-5V17H4a1 1 0 0 1-1-1Z" },
+  { href: "/heroes", label: "Heroes", note: "Your hero’s rank, no spin", icon: "M10 9.5a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4ZM3.8 17c.6-3.2 3.1-5 6.2-5s5.6 1.8 6.2 5" },
+  { href: "/directors", label: "Directors", note: "The men who make the hits", icon: "M3 8h14v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1ZM3 8l1.2-4 13 1.4L17 8M7.5 4.4 6.6 8M12 4.9 11.2 8" },
+  { href: "/compare", label: "Compare", note: "Your hero against his rivals", icon: "M6 3v14M14 3v14M3 7h6M11 13h6" },
+  { href: "/films", label: "Films", note: "Cult classics and collection kings", icon: "M4 3h12v14H4ZM4 7h12M4 13h12M7 3v4M7 13v4M13 3v4M13 13v4" },
+  { href: "/releases", label: "Releases", note: "Every Friday, all the way to 2000", icon: "M4 5h12v11H4ZM4 8.5h12M7.5 3v3.5M12.5 3v3.5" },
+  { href: "/methodology", label: "How it works", note: "What goes into the score", icon: "M10 17a7 7 0 1 0 0-14 7 7 0 0 0 0 14ZM8 8a2 2 0 1 1 2.8 1.8c-.5.3-.8.7-.8 1.2v.5M10 14v.2" },
 ];
 
 const isActive = (path: string, match: string[]) => match.some((m) => (m.endsWith("/") ? path.startsWith(m) : path === m || path.startsWith(`${m}/`)));

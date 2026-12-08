@@ -192,15 +192,15 @@ export function Scatter({ points }: { points: HPoint[] }) {
           </h2>
           <p>
             {sf
-              ? "Some heroes sign everything. Some wait years for the right script. Further right means more films, higher means more of them worked. Top right is where everyone wants to be."
-              : "Do the biggest fan followings go with the best-loved films? Further right means more followers, higher means audiences love his films more."}
+              ? "Some heroes sign three films a year, some vanish for three years chasing one script. Further right, more films. Higher up, more of them hit. Top right is where every fan wants his hero standing."
+              : "Biggest fan army, best-loved films? Not always. Further right means more followers on his official accounts, higher means audiences love his films more. The gap between the two is where fan wars begin."}
           </p>
         </div>
         <Seg options={MODES} value={mode} onChange={change} label="Chart" id="par-tab" />
       </div>
       <div className="pareto">
         <div className="legend" id="par-legend">
-          <p className="lgd-note">The ring shows his current form: how many of his last five films with a result were hits.</p>
+          <p className="lgd-note">The ring around each face is his current form: hits among his last five films with a result.</p>
           {FORMS.map((f) => (
             <span key={f.k}>
               <i className={`lgd-i${f.k === "new" ? " new" : ""}`} style={{ "--ec": f.color } as React.CSSProperties} />

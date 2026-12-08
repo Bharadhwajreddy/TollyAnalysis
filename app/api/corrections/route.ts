@@ -7,7 +7,7 @@ export async function POST(request: Request) {
   const limit = rateLimit(`corr:${clientIp(request.headers)}`, 5, 10 * 60_000);
   if (!limit.ok)
     return NextResponse.json(
-      { error: "Too many submissions. Please try again later." },
+      { error: "That is a lot of corrections in a row. Please try again in a little while." },
       { status: 429, headers: { "Retry-After": String(limit.retryAfterSec) } },
     );
 

@@ -62,7 +62,7 @@ export default async function HeroEvidencePage(props: PageProps<"/annexure/heroe
         title={name}
         sub={
           <>
-            The numbers behind {name}&apos;s page: his Tolly Index part by part, and every film as lead with where its result comes from.{" "}
+            The working behind {name}&apos;s page: his Tolly Index part by part, and every film he led with the place its verdict comes from.{" "}
             <Link href={`/hero/${slug}`}>Back to his page →</Link>
           </>
         }
@@ -78,7 +78,7 @@ export default async function HeroEvidencePage(props: PageProps<"/annexure/heroe
               <h2 id="ev-parts" className="disp">
                 The five parts
               </h2>
-              <p>The same figures as on his page, with what each one was worked out from. Each part is out of 100 and measured against the other ranked heroes.</p>
+              <p>The same figures as on his page, this time with what each one was worked out from. Every part is out of 100, graded against the other ranked heroes.</p>
             </div>
             <Link className="cmp" href="/methodology">
               How it works →
@@ -110,15 +110,15 @@ export default async function HeroEvidencePage(props: PageProps<"/annexure/heroe
             </h2>
             <p>
               {films.length
-                ? `${plural(films.length, "film")} as lead since 2000. ${sourced === films.length ? "Every result" : `${sourced} of the results`} links to where we read it.`
-                : "No films as lead since 2000 in our list yet."}
+                ? `${plural(films.length, "film")} as lead since 2000. ${sourced === films.length ? (films.length === 1 ? "Its verdict links" : "Every verdict links") : `${sourced} of the verdicts link`} to the page we read ${sourced === 1 ? "it" : "them"} on.`
+                : "No film with him as the lead since 2000 in our list yet."}
             </p>
           </div>
         </div>
         {films.length ? <FilmsCard rows={heroFilmRows(slug, films, facts, { sources: true })} name={name} evidence /> : null}
       </section>
       <p className="ev-foot">
-        Spotted an error? <Link href={`/annexure/corrections?hero=${encodeURIComponent(name)}`}>Suggest a correction</Link>.
+        Think we got one wrong? <Link href={`/annexure/corrections?hero=${encodeURIComponent(name)}`}>Suggest a correction</Link>.
       </p>
     </div>
   );

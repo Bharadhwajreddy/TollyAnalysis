@@ -62,7 +62,7 @@ export default async function RegistryPage() {
         lite
         kicker="Annexure"
         title={<>Hero registry</>}
-        sub={<>Every hero we track, how many of his films count as a lead role, and the films we left out, with the reason. Open a hero for his film-by-film evidence.</>}
+        sub={<>The full roster. For every hero we track: how many of his films count as a lead role, and which ones we left out and why. Open a hero for his film-by-film evidence.</>}
         aside={
           <>
             <PhStat accent v={int(rows.length)} l="heroes" />
@@ -82,9 +82,9 @@ export default async function RegistryPage() {
           </div>
         </div>
         <ul>
-          <li>He plays the lead, or shares the lead with another hero.</li>
+          <li>He is the hero of the film, alone or sharing the lead with another hero.</li>
           <li>The film came out in Telugu, made in Telugu or dubbed, on or after 1 January 2000.</li>
-          <li>Supporting parts, cameos, guest spots and films not yet released are listed under each hero, but they do not count.</li>
+          <li>Supporting parts, cameos, guest spots and unreleased films are listed under each hero, but they don&apos;t count, however good the cameo was.</li>
         </ul>
         <p className="reg-note">
           {EDITORIALLY_EXCLUDED_NAMES.join(", ")} {EDITORIALLY_EXCLUDED_NAMES.length === 1 ? "is" : "are"} not on the registry, by an editorial decision.
@@ -99,7 +99,7 @@ export default async function RegistryPage() {
               <h2 id={`reg-${g.ind}`} className="disp">
                 {INDUSTRY[g.ind] ?? g.ind} heroes
               </h2>
-              {g.ind !== "telugu" ? <p>Only his films released in Telugu count.</p> : null}
+              {g.ind !== "telugu" ? <p>Only his films that released in Telugu count here.</p> : null}
             </div>
           </div>
           <table className="sc plain reg">

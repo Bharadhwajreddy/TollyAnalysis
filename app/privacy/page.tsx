@@ -2,18 +2,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHead } from "@/components/scorecard/page-head";
 
-export const metadata: Metadata = { title: "Privacy policy" };
+export const metadata: Metadata = { title: "Privacy policy", description: "No visitor accounts, no ads, no tracking scripts. What little we keep, why we keep it, and how to get it deleted." };
 
 const UPDATED = "7 November 2026";
 
 export default function PrivacyPage() {
   return (
     <div className="wrap pg read">
-      <PageHead lite kicker="Your data" title="Privacy policy" sub={`Last updated ${UPDATED}. What we collect, why, and your rights.`} />
+      <PageHead lite kicker="Your data" title="Privacy policy" sub={`Last updated ${UPDATED}. What we collect (very little), why, and your rights.`} />
       <div className="card sec prose legal">
         <Section title="The short version">
-          No accounts for visitors, no advertising, no analytics or tracking scripts, and nothing is sold. We only keep what you choose to send us, and an
-          anonymous cookie if you vote.
+          No visitor accounts, no ads, no analytics or tracking scripts, and we sell nothing to anybody. We keep only what you choose to send us, plus an
+          anonymous cookie if you vote. That&apos;s the whole list.
         </Section>
         <Section title="What we collect">
           <ul>

@@ -124,7 +124,7 @@ export function FilmsCard({ rows, name, evidence = false }: { rows: FilmRow[]; n
                 Gross<small>reported</small>
               </th>
               <th className="hide-m fb-bud">Budget</th>
-              <th className="hide-m" title="Our 0–100 score from how audiences took the film">
+              <th className="hide-m" title="Our 0–100 read on how audiences took the film; collections don’t count">
                 Film score
               </th>
               <th className="l hide-m">{evidence ? "Result from" : "Director"}</th>
@@ -134,7 +134,7 @@ export function FilmsCard({ rows, name, evidence = false }: { rows: FilmRow[]; n
             {!list.length && (
               <tr>
                 <td colSpan={7} className="l empty">
-                  None of his films {f === "hits" ? "is a hit" : f === "flops" ? "flopped" : "is missing a result"}. Nice.
+                  {f === "hits" ? "No hit on the record yet. The fans are still waiting for that Friday." : f === "flops" ? "Not one flop on the record. Very nice." : "Every film here has a verdict. Nothing missing."}
                 </td>
               </tr>
             )}

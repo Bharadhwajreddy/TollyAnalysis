@@ -17,7 +17,7 @@ import { releasesAsOf } from "@/lib/releases";
 
 export const metadata: Metadata = {
   title: "Directors",
-  description: "Telugu film directors since 2000, ranked by hit rate: every film as a ticket, the heroes they work with, and which hero and director pairs deliver.",
+  description: "Which Telugu directors actually deliver? Every director since 2000 ranked by hit rate, the heroes they keep coming back to, and the combinations that never miss.",
 };
 
 function UpCard({ d }: { d: UpDirector }) {
@@ -43,7 +43,7 @@ function UpCard({ d }: { d: UpDirector }) {
         <span className="upc-rate">{d.judged ? `${d.hits} of ${d.judged} ${d.judged === 1 ? "hit" : "hits"}` : "no result yet"}</span>
       </div>
       <p className="upc-need">
-        {need} more {need === 1 ? "result" : "results"} to make the table
+        {need === 1 ? "One verdict away from the table" : `${need} verdicts away from the table`}
         {heroes.length ? (
           <>
             {" · with "}
@@ -86,8 +86,8 @@ export default async function DirectorsPage() {
         }
         sub={
           <>
-            {int(board.total)} directors made {int(board.films)} Telugu films with a hero we track. {ranked.length} of them have at least {MIN_JUDGED} results, so they make the table. Here is how often each one
-            delivers, who they deliver with, and who is coming up next.
+            Heroes get the whistles, but somebody has to make the film work. {int(board.total)} directors made {int(board.films)} Telugu films with a hero we track, and {ranked.length} of them have the {MIN_JUDGED}{" "}
+            verdicts it takes to make the table. Below: who delivers, which heroes they deliver with, and the new names knocking on the door.
           </>
         }
         aside={
@@ -110,9 +110,9 @@ export default async function DirectorsPage() {
         intro={
           most ? (
             <>
-              {nm(most).d} and {nm(most).h} made {pairLine(most)}.
-              {perfect ? ` ${nm(perfect).d} is ${perfect.hits} for ${perfect.n} with ${nm(perfect).h}.` : ""} These are the {pairs.directors.length} directors and {pairs.heroes.length} heroes with the most repeat
-              films together. <ByPointer touch="Tap a pair to see their films." mouse="Point at a pair to see their films." />
+              The busiest combination: {nm(most).d} and {nm(most).h}, {pairLine(most)}.
+              {perfect ? ` ${nm(perfect).d} and ${nm(perfect).h} are ${perfect.hits} for ${perfect.n}, not one miss together.` : ""} The grid holds the {pairs.directors.length} directors and {pairs.heroes.length} heroes who
+              keep coming back to each other. <ByPointer touch="Tap a pair to see their films." mouse="Point at a pair to see their films." />
             </>
           ) : undefined
         }
@@ -129,7 +129,7 @@ export default async function DirectorsPage() {
         id="rising"
         kicker="Not ranked yet"
         title="Up and coming"
-        intro={`Directors with 2 or more films since ${thisYear - 4} who are still short of ${MIN_JUDGED} results. A release or two more and they make the table.`}
+        intro={`New names to watch: directors with 2 or more films since ${thisYear - 4} who are still short of ${MIN_JUDGED} verdicts. One or two more Fridays and they are on the table.`}
       >
         {rising.length ? (
           <>
@@ -156,7 +156,7 @@ export default async function DirectorsPage() {
             ) : null}
           </>
         ) : (
-          <p className="pad muted">Nobody new this year.</p>
+          <p className="pad muted">No new names knocking right now. Check back after a few Fridays.</p>
         )}
         <TicketKey />
         {rest.length ? (
@@ -181,7 +181,7 @@ export default async function DirectorsPage() {
       </Sec>
 
       <p className="fine2">
-        Telugu films (bilinguals included) since 2000 with a hero we track as lead; dubbed films are left out. A hit is a hit, super hit or blockbuster. Data as of {date(releasesAsOf)}.{" "}
+        Counted: Telugu films since 2000, bilinguals included, with a tracked hero in the lead. Dubbed films sit this one out. Hits, super hits and blockbusters all count as hits. Data as of {date(releasesAsOf)}.{" "}
         <Link href="/methodology">How we count →</Link>
       </p>
     </div>

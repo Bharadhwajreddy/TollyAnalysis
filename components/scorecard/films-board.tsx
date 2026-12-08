@@ -54,10 +54,10 @@ const pick = <T extends string>(v: string | null, ok: readonly { k: T }[], d: T)
 const mult = (x: number) => `${x >= 10 ? Math.round(x) : x.toFixed(1)}×`;
 
 const INTRO: Record<Tab, string> = {
-  loved: "Ranked by film score: how much audiences like a film, how many found it, and whether they still come back to it. Not by collections.",
-  biggest: "The big numbers: reported worldwide gross, all languages.",
-  efficient: `Gross divided by budget, for films that cost at least ₹${MIN_BUDGET} crore. Small budgets are reported loosely and give silly multiples, so they stay on the chart but not in this list.`,
-  misses: "Films whose reported gross fell furthest short of their budget, in crore. A gross below budget is not always a loss: satellite, digital and dubbing rights are not counted.",
+  loved: "Ranked by film score, so collections don’t get a vote here. What counts is how much audiences liked the film, how many found it, and whether they still go back to it.",
+  biggest: "The poster numbers: reported worldwide gross with all languages added up. Reported, not audited.",
+  efficient: `Paisa vasool, measured: gross divided by budget, for films that cost at least ₹${MIN_BUDGET} crore. Tiny budgets get reported loosely and throw up silly multiples, so they stay on the chart but out of this list.`,
+  misses: "The ones that hurt: reported gross furthest short of the budget, in crore. A gross below budget isn’t always a loss, because satellite, digital and dubbing rights aren’t counted here.",
 };
 
 /**
@@ -153,13 +153,13 @@ export function FilmsBoard({ films }: { films: BoardFilm[] }) {
             </h2>
             <p>
               {money.length
-                ? `Of ${money.length.toLocaleString("en-IN")} ${scope} with both figures reported, ${above.toLocaleString("en-IN")} grossed at least their budget and ${five.toLocaleString("en-IN")} made five times it or more. Both axes are log scales; the dashed lines are 2× and 5× budget, and the ringed films lead the list below.`
-                : "No films in this selection have both a reported budget and gross."}
+                ? `${money.length.toLocaleString("en-IN")} ${scope} have both a budget and a gross on record. ${above.toLocaleString("en-IN")} of them grossed at least their budget, and ${five.toLocaleString("en-IN")} made five times it or more. Both axes are log scales, the dashed lines mark 2× and 5× budget, and the ringed films are the top of the list below.`
+                : "Nothing in this selection has both a reported budget and a reported gross."}
             </p>
           </div>
         </div>
         <div className="pad bgwrap">
-          {money.length ? <BudgetGross points={points} emphasis={emphasis} hovered={hovered} onHover={setHovered} ariaLabel={`Budget against reported gross for ${money.length} ${scope}. ${above} grossed at least their budget.`} /> : <p className="muted">Try another decade or all languages.</p>}
+          {money.length ? <BudgetGross points={points} emphasis={emphasis} hovered={hovered} onHover={setHovered} ariaLabel={`Budget against reported gross for ${money.length} ${scope}. ${above} grossed at least their budget.`} /> : <p className="muted">Try another decade, or switch to all languages.</p>}
         </div>
         <DotKey />
       </section>
@@ -266,7 +266,7 @@ export function FilmsBoard({ films }: { films: BoardFilm[] }) {
               ))}
             </tbody>
           </table>
-          {ranked.length === 0 ? <p className="pad muted">No films match this selection.</p> : null}
+          {ranked.length === 0 ? <p className="pad muted">No films in this corner. Widen the decade or the languages.</p> : null}
         </div>
         <MoreButton btn={btn} show={show} expanded={expanded} label={label} toggle={toggle} controls="fb-table" />
       </section>

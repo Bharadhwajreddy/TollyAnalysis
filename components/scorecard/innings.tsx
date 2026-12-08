@@ -15,7 +15,7 @@ const LEVELS: [number, string][] = [
  * with the result levels drawn as labelled gridlines. Each bar names its film on hover or tap.
  */
 export function Innings({ films, name, axis = true, levels = true, className = "" }: { films: HFilm[]; name: string; axis?: boolean; levels?: boolean; className?: string }) {
-  if (!films.length) return <p className="hint">No films as lead yet.</p>;
+  if (!films.length) return <p className="hint">No films as lead yet. Watch this space.</p>;
   return (
     <div className={`innw${levels ? " lv" : ""} ${className}`}>
       {levels && (

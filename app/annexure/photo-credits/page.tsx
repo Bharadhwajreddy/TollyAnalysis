@@ -31,8 +31,8 @@ export default function PhotoCreditsPage() {
   const without = INITIAL_ROSTER.filter((h) => !HERO_PHOTOS[h.slug]);
   return (
     <div>
-      <PageHead lite kicker="Annexure" title={<>Photo credits</>} sub={<>Hero portraits come from Wikimedia Commons under free licences (Creative Commons, public domain or government open licences).
-        Each photo is credited below with a link to its original file page, where the full licence is shown.</>} />
+      <PageHead lite kicker="Annexure" title={<>Photo credits</>} sub={<>No studio stills, no fan-page crops. Every hero portrait comes from Wikimedia Commons under a free licence (Creative Commons, public domain or a government
+        open licence), and each one is credited below with a link to its original file page, where the full licence lives.</>} />
       <ul className="mt-5 grid gap-2 sm:grid-cols-2">
         {withPhoto.map((h) => {
           const c = HERO_PHOTOS[h.slug];
@@ -54,11 +54,11 @@ export default function PhotoCreditsPage() {
       </ul>
       {without.length > 0 && (
         <p className="mt-5 text-sm text-ink-2">
-          No freely licensed portrait found yet (initials shown instead): {without.map((h) => h.name).join(", ")}.
+          Still hunting for a freely licensed portrait of these heroes, so their initials stand in for now: {without.map((h) => h.name).join(", ")}.
         </p>
       )}
       <h2 id="directors" className="disp anx-h2">Directors</h2>
-      <p className="mt-1.5 max-w-3xl text-[15px] text-ink-2">Director portraits, also from Wikimedia Commons under free licences. Directors without a free photo are shown with initials.</p>
+      <p className="mt-1.5 max-w-3xl text-[15px] text-ink-2">Director portraits, from the same place under the same kind of free licence. A director without a free photo gets his initials instead.</p>
       <ul className="mt-5 grid gap-2 sm:grid-cols-2">
         {DIRECTOR_PHOTOS.map(([slug, c]) => (
           <li key={slug} className="card flex items-center gap-3 p-3 text-[13px]">

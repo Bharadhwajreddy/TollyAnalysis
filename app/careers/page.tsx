@@ -3,19 +3,19 @@ import { PageHead, Sec } from "@/components/scorecard/page-head";
 import { JobForm } from "@/components/site/job-form";
 import { CONTACT_EMAIL } from "@/lib/constants/site";
 
-export const metadata: Metadata = { title: "Careers", description: "Jobs in Telugu cinema, and a word about us." };
+export const metadata: Metadata = { title: "Careers", description: "Film jobs posted free, the day we have any, and a small request from the two fans who run this site." };
 
 export default function CareersPage() {
   return (
     <div className="wrap pg read">
-      <PageHead lite kicker="Work in films" title="Careers" sub="Jobs in films, posted here. And a small request from us." />
+      <PageHead lite kicker="Work in films" title="Careers" sub="Film jobs, posted free. And one small favour to ask." />
 
       <Sec id="openings" kicker="Right now" title="Openings">
         <div className="prose">
         <p>
           Future lo website peddaga ayyi, films lo connections dwara emaina offers vasthe ikkade pedathaam. Kaani prasthuthaniki emi levu, sorry! 🙏
         </p>
-        <p className="muted">No openings right now. When film offers come our way, they&apos;ll be listed here first.</p>
+        <p className="muted">Nothing open right now. If this site grows and film connections send offers our way, you&apos;ll see them here before anywhere else.</p>
         </div>
       </Sec>
 
@@ -26,7 +26,7 @@ export default function CareersPage() {
           Memu Germany lo Automotive Engineering Masters chaduvuthunna students. Meeru emaina referrals ivvagaligithe please mail cheyandi, maa CV share chesthaam.
         </p>
         <p className="ph-sub" style={{ fontSize: 14, opacity: 0.75 }}>
-          We&apos;re Automotive Engineering master&apos;s students in Germany. If you can refer us for a role, please write to us and we&apos;ll send our CVs.
+          By day, we&apos;re Automotive Engineering master&apos;s students in Germany. If you can refer us for a role, drop us a mail and our CVs will be in your inbox.
         </p>
         <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Referral")}`} className="btn1" style={{ marginTop: 18 }}>
           {CONTACT_EMAIL}
@@ -38,7 +38,7 @@ export default function CareersPage() {
         <p>
           Meeru cinemallo pani chesthunte, e role ki ayina opening unte ee form fill cheyandi. Mee job ni ikkada post chesthaam.
         </p>
-        <p className="muted">If you have an opening in any department of film-making, fill in this form and we&apos;ll post it here, free.</p>
+        <p className="muted">Got an opening in any department, from the writers&apos; room to the edit suite? Fill in the form and we&apos;ll post it here, free.</p>
         <JobForm />
         </div>
       </Sec>

@@ -50,7 +50,7 @@ export function Leaderboard({
   query = "",
   morph = false,
   title = "The leaderboard",
-  intro = "Sort it your way. Pick Box office, Hit % or Form and the right-hand column switches with it. Open any hero to see every film he has done.",
+  intro = "Your hero not on top? Change the sort and fight it out. Pick Box office, Hit % or Form and the last column follows you. Tap a row for his whole filmography.",
   tools,
 }: {
   heroes: HHero[];
@@ -250,7 +250,7 @@ export function Leaderboard({
           <div className="det">
             <div>
               <h4>{h.n}: every film, one bar each</h4>
-              <p className="hint">Oldest film on the left. Taller bar, better result. Hollow means it is too early to call.</p>
+              <p className="hint">Debut on the left, latest on the right. The taller the bar, the bigger the result. A hollow bar means the verdict isn&rsquo;t in yet.</p>
               <div className="inn">
                 {h.career.map((f, i) => (
                   <i key={i} className={`o-${f.o}`} style={{ height: `${LV[f.o] ? 14 + (LV[f.o] as number) * 17 : 24}%` }} data-tip={filmTip(f)} />
@@ -264,7 +264,7 @@ export function Leaderboard({
             </div>
             <div>
               <h4>What makes his {h.idx.toFixed(1)}</h4>
-              <p className="hint">Each part is out of 100, measured against the other ranked heroes.</p>
+              <p className="hint">Every part is out of 100, graded against the other ranked heroes, not on some fixed scale.</p>
               <div className="parts">
                 {P5.map(([k, l]) => (
                   <div className="part" key={k}>
@@ -277,7 +277,7 @@ export function Leaderboard({
                 ))}
               </div>
               <Link className="hlink" href={`/hero/${h.s}`}>
-                Open {h.n}&rsquo;s page →
+                Go to {h.n}&rsquo;s page →
               </Link>
             </div>
           </div>
@@ -307,16 +307,16 @@ export function Leaderboard({
             <tr>
               <th>#</th>
               <th className="l">Hero</th>
-              <th className="hide-m" title="Films as lead since 2000">
+              <th className="hide-m" title="Films where he is the hero, since 2000">
                 Films
               </th>
               <th className="hide-m" title="Hits, super hits and blockbusters">
                 Hits
               </th>
-              <th className="hide-m hide-t" title="Flops and disasters">
+              <th className="hide-m hide-t" title="Flops and disasters, the ones fans skip in arguments">
                 Flops
               </th>
-              <th className="hide-m" title="Hits among films with a known result">
+              <th className="hide-m" title="Share of hits, counting only films whose result is known">
                 Hit %
               </th>
               <th className="hide-m">
@@ -333,7 +333,7 @@ export function Leaderboard({
             {!list.length && (
               <tr>
                 <td colSpan={10} className="l empty">
-                  No ranked hero matches &ldquo;{query}&rdquo;.
+                  No ranked hero matches &ldquo;{query}&rdquo;. Try a shorter piece of the name.
                 </td>
               </tr>
             )}
@@ -439,7 +439,7 @@ export function Leaderboard({
         {[
           ["Most hits", most, `${most.films} films`, String(most.hits)],
           ["Best hit rate", best, `${best.hits} of ${best.judged} films`, pct(rate(best))],
-          ["Longest run of hits", run, "hits in a row", String(run.streak)],
+          ["Longest hit streak", run, "back-to-back hits", String(run.streak)],
           ["Biggest box office", bo, `${bo.grossN} films with a figure`, inr(bo.gross)],
         ].map(([lbl, h, meta, val], i) => {
           const hh = h as HHero;

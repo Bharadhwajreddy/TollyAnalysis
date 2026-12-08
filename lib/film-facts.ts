@@ -93,7 +93,7 @@ export async function getFilmFacts(f: FilmAtom): Promise<FilmFacts> {
     music: d?.music ?? null,
     runtime: d?.runtimeMin ?? null,
     genres: cleanGenres(d?.genres ?? []),
-    why: f.outcome === "recent" ? "Released recently: the result is not settled yet." : f.outcome === "ott" ? "Premiered straight on a streaming service, so there is no box-office result." : why,
+    why: f.outcome === "recent" ? "Fresh release: the box office hasn’t settled, so no verdict yet." : f.outcome === "ott" ? "Went straight to streaming, so there’s no box-office verdict to give." : why,
     quoted: !!sentence && why === sentence && aboutResult(sentence),
     reportedOnly: !!sentence && why === sentence && !aboutResult(sentence),
     source: f.outcome === "recent" || f.outcome === "ott" ? null : trade && src ? { label: SOURCE_TEXT[src] ?? "Reported", url: d?.verdictUrl ?? wiki } : c?.basis === "gross_to_budget" ? { label: "Reported gross ÷ budget (Wikipedia)", url: wiki } : null,

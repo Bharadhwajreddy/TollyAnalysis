@@ -62,7 +62,12 @@ export function ThisWeek({ films, heroes, directors, builtOn }: { films: FriFilm
             {cur.title === "This week" ? "This Friday at the movies" : cur.title}
           </h2>
           <p>
-            {cur.films.length === 1 ? "One film opens" : `${cur.films.length} films open`} in the week of Friday {dm(cur.fri)}. For each hero we track, the tickets are his last five films, newest on the right.
+            {cur.films.length === 1
+              ? `Just one film opens in the week of Friday ${dm(cur.fri)}, so it has the screens to itself.`
+              : cur.films.length >= 5
+                ? `${cur.films.length} films fight for screens in the week of Friday ${dm(cur.fri)}. Busy one.`
+                : `${cur.films.length} films open in the week of Friday ${dm(cur.fri)}.`}{" "}
+            Next to each hero we track: his last five films, newest on the right.
           </p>
         </div>
         {weeks.length > 1 ? (
@@ -118,7 +123,7 @@ export function ThisWeek({ films, heroes, directors, builtOn }: { films: FriFilm
       </p>
       <div className="tw-foot">
         <Link className="cmp" href="/#coming" style={{ margin: 0 }}>
-          Full analysis and the audience poll →
+          Full breakdown, and your prediction →
         </Link>
       </div>
     </section>

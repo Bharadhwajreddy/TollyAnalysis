@@ -16,10 +16,10 @@ import { getDashboardData } from "@/lib/repositories";
 
 /** The end of the page: where to go next, one verb each (the heroes list is "Pick your hero", just above). */
 const DIG = [
-  { href: "/directors", verb: "Directors' table", note: "Who delivers hits most often", icon: "M3 8h14v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1ZM3 8l1.2-4 13 1.4L17 8M7.5 4.4 6.6 8M12 4.9 11.2 8" },
-  { href: "/compare", verb: "Line them up", note: "Two to four heroes, every number", icon: "M6 3v14M14 3v14M3 7h6M11 13h6" },
-  { href: "/films", verb: "The films", note: "Best-loved and biggest", icon: "M4 3h12v14H4ZM4 7h12M4 13h12M7 3v4M7 13v4M13 3v4M13 13v4" },
-  { href: "/releases", verb: "Every Friday since 2000", note: "Theatres, OTT and dubbed", icon: "M4 5h12v11H4ZM4 8.5h12M7.5 3v3.5M12.5 3v3.5" },
+  { href: "/directors", verb: "Directors' table", note: "The men behind the hits", icon: "M3 8h14v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1ZM3 8l1.2-4 13 1.4L17 8M7.5 4.4 6.6 8M12 4.9 11.2 8" },
+  { href: "/compare", verb: "Line them up", note: "Up to four, head to head", icon: "M6 3v14M14 3v14M3 7h6M11 13h6" },
+  { href: "/films", verb: "The films", note: "Classics and collection kings", icon: "M4 3h12v14H4ZM4 7h12M4 13h12M7 3v4M7 13v4M13 3v4M13 13v4" },
+  { href: "/releases", verb: "Every Friday since 2000", note: "Theatre, OTT, dubbed: all of it", icon: "M4 5h12v11H4ZM4 8.5h12M7.5 3v3.5M12.5 3v3.5" },
 ];
 
 /** Today in India, at render time (the Friday section re-checks the date in the browser). */
@@ -45,7 +45,7 @@ export default async function HomePage() {
       <section className="card sec" id="wall" aria-labelledby="wall-h">
         <div className="sec-head">
           <div>
-            <span className="kicker">The cast</span>
+            <span className="kicker">Fan club</span>
             <h2 id="wall-h" className="disp">
               Pick your hero
             </h2>
@@ -67,7 +67,7 @@ export default async function HomePage() {
 
       <section className="deeper" id="deeper" aria-labelledby="deeper-h">
         <h2 id="deeper-h" className="disp">
-          Keep digging
+          More to argue about
         </h2>
         <div className="dtiles">
           {DIG.map((t) => (
@@ -81,7 +81,7 @@ export default async function HomePage() {
           ))}
         </div>
         <p className="fine2">
-          Film data updated {updated}. <Link href="/methodology">Curious how the score is made? →</Link>
+          Film data updated {updated}. <Link href="/methodology">Want to know what goes into the score? →</Link>
         </p>
       </section>
     </div>

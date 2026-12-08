@@ -26,7 +26,7 @@ export default async function SourcesPage() {
         lite
         kicker="Annexure"
         title={<>Data credits</>}
-        sub={<>Where our numbers come from, what we may do with them, and how many film results lean on each source.</>}
+        sub={<>Credit where it&apos;s due. Where our numbers come from, what each licence lets us do with them, and how many film verdicts lean on each source.</>}
       />
       {/* On phones each row becomes a small card (labels from data-l), so nothing scrolls sideways. */}
       <div className="card tblwrap stackwrap" style={{ marginTop: 14 }}>
@@ -68,8 +68,8 @@ export default async function SourcesPage() {
 
       <h2 className="disp anx-h2">Licences, and what we owe each source</h2>
       <p className="anx-p">
-        The licence behind every number on this site, and the conditions that come with it. Raw IMDb and TMDB numbers are never shown or published: they only
-        feed the Tolly Index.
+        Every number here comes with a licence, and every licence comes with conditions. Raw IMDb and TMDB numbers are never shown or published anywhere on the
+        site: they go into the Tolly Index and stay there.
       </p>
       <div className="card tblwrap stackwrap" style={{ marginTop: 14 }}>
         <table className="sc plain stack">

@@ -10,7 +10,7 @@ import { OUTCOME_VAR, type Outcome } from "@/lib/ledger-types";
 
 export const metadata: Metadata = {
   title: "Annexure · Data coverage",
-  description: "How many films have a score, a box-office result and a reported gross, and what we are still waiting for.",
+  description: "How many films have a score, a verdict and a reported gross, and the gaps we are still filling. Missing numbers never count as zero.",
 };
 
 const share = (n: number, of: number) => (of ? `${Math.round((n / of) * 100)}%` : "—");
@@ -69,9 +69,9 @@ export default async function CoveragePage() {
 
   const scoreParts: Part[] = [
     { key: "complete", label: "Scored", note: "Enough data for a full film score.", n: ix.complete, color: "var(--accent)" },
-    { key: "provisional", label: "Provisional", note: "Released in the last two years: the box office and the audience are still deciding.", n: ix.provisional, color: "color-mix(in oklab, var(--accent) 45%, var(--surface))" },
-    { key: "incomplete", label: "Waiting for data", note: "Shown without a score until the missing piece turns up. We never guess it.", n: ix.incomplete, color: "var(--muted)" },
-    { key: "excluded", label: "Not a Telugu film", note: "Turned out to be made in another language, so it stays out of the scores.", n: ix.excluded, color: "var(--rule)" },
+    { key: "provisional", label: "Provisional", note: "Out in the last two years, so the box office and the audience are still making up their minds.", n: ix.provisional, color: "color-mix(in oklab, var(--accent) 45%, var(--surface))" },
+    { key: "incomplete", label: "Waiting for data", note: "Shown without a score until the missing piece turns up. We never guess the gap.", n: ix.incomplete, color: "var(--muted)" },
+    { key: "excluded", label: "Not a Telugu film", note: "Turned out to be made in another language, so it sits out of the scores.", n: ix.excluded, color: "var(--rule)" },
   ];
 
   const o = c.outcomes;
@@ -84,7 +84,7 @@ export default async function CoveragePage() {
     { key: "disaster", label: "Disaster", n: o.disaster, color: OUTCOME_VAR.disaster, mark: mk("disaster") },
     { key: "recent", label: "Too new to call", n: o.recent, color: "var(--rule)", mark: mk("recent") },
     { key: "ott", label: "Straight to streaming", note: "No box office to report.", n: o.ott, color: "var(--rule)", mark: mk("ott") },
-    { key: "unknown", label: "Result not reported", note: "No trade report we trust yet.", n: o.unknown, color: "var(--rule)", mark: mk("unknown") },
+    { key: "unknown", label: "Result not reported", note: "No trade report we trust has called it yet.", n: o.unknown, color: "var(--rule)", mark: mk("unknown") },
   ];
 
   const groups = (["ranked", "unranked", "outside"] as const).map((g) => ({ g, rows: c.byHero.filter((h) => h.group === g) }));
@@ -95,7 +95,7 @@ export default async function CoveragePage() {
         lite
         kicker={`Annexure · data as of ${date(c.asOf)}`}
         title={<>Data coverage</>}
-        sub={<>What we know about every film, and what we are still waiting for. A missing number is never counted as zero: the film waits, or sits out that one part.</>}
+        sub={<>What we know about every film, and what we are still chasing. A missing number never sneaks in as a zero: the film waits, or sits out that one part.</>}
         aside={
           <>
             <PhStat accent v={int(c.films)} l="films we track" />
@@ -105,7 +105,7 @@ export default async function CoveragePage() {
         }
       />
 
-      <Sec id="scores" kicker="Film scores" title="How many films have a score" intro={`The Tolly Index looks at ${int(ix.total)} films. These are the same counts as on How it works.`}>
+      <Sec id="scores" kicker="Film scores" title="How many films have a score" intro={`The Tolly Index looks at ${int(ix.total)} films. Same counts as on How it works, so nobody can catch us out between pages.`}>
         <Breakdown parts={scoreParts} total={ix.total} label="Film scores" />
         {c.waiting.length ? (
           <div className="cov-sub">
@@ -122,13 +122,13 @@ export default async function CoveragePage() {
         ) : null}
         {twins > 0 ? (
           <p className="cov-foot">
-            Why {int(ix.total)} here and {int(c.films)} films on the home page? A few films turn up twice in our sources, under two spellings or as the Telugu and Tamil
-            versions of one shoot. The film list keeps a page for each; the Tolly Index scores the film once.
+            Why {int(ix.total)} here but {int(c.films)} films on the home page? A few films show up twice in our sources, under two spellings or as the Telugu and Tamil
+            versions of one shoot. The film list keeps a page for each; the Tolly Index scores the film once, because counting it twice would be cheating.
           </p>
         ) : null}
       </Sec>
 
-      <Sec id="results" kicker="Box office" title="How many films have a result" intro={`Out of the ${int(c.films)} films we track, ${int(c.judged)} have a box-office result we can use.`}>
+      <Sec id="results" kicker="Box office" title="How many films have a result" intro={`Out of the ${int(c.films)} films we track, ${int(c.judged)} have a box-office verdict we are willing to stand behind.`}>
         <Breakdown parts={resultParts} total={c.films} label="Box-office results" />
         <div className="cov-stats">
           <div>
@@ -144,7 +144,7 @@ export default async function CoveragePage() {
             <span>with both a budget and a gross</span>
           </div>
         </div>
-        <p className="cov-foot">Hit rates on hero and director pages count only films with a result. A gross we cannot confirm stays blank; it never counts as zero.</p>
+        <p className="cov-foot">Hit rates on hero and director pages count only films with a verdict. A gross we cannot confirm stays blank; it never counts as zero.</p>
       </Sec>
 
       <Sec id="ranks" kicker="Films and Telugu films" title="Which films get a rank">

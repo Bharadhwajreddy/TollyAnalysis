@@ -12,10 +12,10 @@ export default function NotFound() {
           Page not found
         </span>
         <h1 id="nf-h" className="disp" style={{ margin: 0, fontSize: "clamp(34px, 5vw, 56px)", lineHeight: 1 }}>
-          No film by that name. No hero either.
+          This show got cancelled.
         </h1>
         <p className="muted" style={{ maxWidth: "56ch", fontSize: 16, margin: "14px 0 0" }}>
-          The page you followed doesn&rsquo;t exist, or it moved. Search for what you were after:
+          No film, hero or director lives at this address. The link may be old, or the page moved to another screen. Search for what you came for:
         </p>
         <div style={{ marginTop: 18, maxWidth: 520 }}>
           <SearchField />

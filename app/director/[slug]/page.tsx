@@ -11,6 +11,7 @@ import { directorPhoto } from "@/lib/director-photos";
 import { heroImg, mark } from "@/lib/director-rows";
 import { getDirector, getDirectors, MIN_JUDGED } from "@/lib/directors";
 import { date, plural } from "@/lib/format";
+import { directorBlurb, directorHeroesLine } from "@/lib/voice";
 import { getLedger, isHit, isJudged, longestStreak } from "@/lib/ledger";
 import { releasesAsOf } from "@/lib/releases";
 
@@ -23,7 +24,7 @@ export async function generateMetadata(props: PageProps<"/director/[slug]">): Pr
   if (!d) return { title: "Director not found" };
   return {
     title: d.judged ? `${d.name} — ${d.hits} of ${d.judged} hits` : `${d.name}, director`,
-    description: `${d.name}: ${plural(d.films.length, "Telugu film")} with a tracked hero, ${d.firstYear}–${d.lastYear}, every one with its result and reported gross, and the heroes he made them with.`,
+    description: `${d.name}: ${plural(d.films.length, "Telugu film")} with a hero we track, ${d.firstYear === d.lastYear ? d.firstYear : `${d.firstYear}–${d.lastYear}`}. Every hit and miss, the reported grosses and the heroes he keeps going back to.`,
   };
 }
 
@@ -62,16 +63,7 @@ export default async function DirectorPage(props: PageProps<"/director/[slug]">)
         kicker={`Director · ${years}`}
         title={d.name}
         sub={
-          d.ranked ? (
-            <>
-              No. {d.rank} of the {rankedCount} directors we rank. {plural(films.length, "Telugu film")} with {plural(heroes.length, "hero", "heroes")} we track
-              {blockbusters ? `, ${plural(blockbusters, "blockbuster")} among them` : ""}.
-            </>
-          ) : (
-            <>
-              Not on the table yet: {d.judged} of the {MIN_JUDGED} results a director needs. {plural(films.length, "Telugu film")} with {plural(heroes.length, "hero", "heroes")} we track.
-            </>
-          )
+          directorBlurb({ ranked: d.ranked, rank: d.rank ?? null, rankedCount, hits, judged: d.ranked ? judged.length : d.judged, minJudged: MIN_JUDGED, films: films.length, heroes: heroes.length, blockbusters })
         }
         aside={
           <>
@@ -92,7 +84,7 @@ export default async function DirectorPage(props: PageProps<"/director/[slug]">)
           <strong>{hits}</strong>
           <span className="meta">
             {flops ? `${plural(flops, "flop")} · ` : ""}
-            {films.length - judged.length ? `${films.length - judged.length} without a result` : "every film has a result"}
+            {films.length - judged.length ? `${films.length - judged.length} still without a verdict` : "every film has a verdict"}
           </span>
         </div>
         <div className="st">
@@ -132,7 +124,7 @@ export default async function DirectorPage(props: PageProps<"/director/[slug]">)
         </div>
       </section>
 
-      <Sec id="career" kicker="Film by film" title="The career" intro={<>One bar per film, oldest on the left. Taller bar, better result. Hollow means it is too early to call, or there is no reported result. <ByPointer touch="Tap a bar to name its film, and again to open it." mouse="Point at a bar to name its film, and click to open it." /></>}>
+      <Sec id="career" kicker="Film by film" title="The career" intro={<>One bar per film, debut on the left. The taller the bar, the bigger the result. A hollow bar is too new to call, or nobody reported a verdict. <ByPointer touch="Tap a bar to name its film, and again to open it." mouse="Point at a bar to name its film, and click to open it." /></>}>
         <div className="pad">
           <CareerBars films={career} label={`${d.name}: ${plural(films.length, "film")}, film by film`} />
         </div>
@@ -145,9 +137,7 @@ export default async function DirectorPage(props: PageProps<"/director/[slug]">)
           kicker="His heroes"
           title="The heroes he works with"
           intro={
-            heroes[0].films.length > 1
-              ? `Most often with ${heroes[0].n}: ${plural(heroes[0].films.length, "film")}, ${plural(heroes[0].hits, "hit")}.`
-              : "One film each, so far."
+            directorHeroesLine(heroes)
           }
         >
           <ul className="wkgrid">
@@ -170,7 +160,7 @@ export default async function DirectorPage(props: PageProps<"/director/[slug]">)
         </Sec>
       ) : null}
 
-      <Sec id="films" kicker="Every film" title="Films" intro={`Newest first. ${judged.length < films.length ? "Films too recent to judge, direct to OTT or with no reported result don't count towards the hit rate." : ""}`}>
+      <Sec id="films" kicker="Every film" title="Films" intro={`Newest first.${judged.length < films.length ? " Films too fresh to judge, straight-to-OTT releases and anything without a reported verdict stay out of the hit rate." : ""}`}>
         <div className="tblwrap">
           <table className="sc fl">
             <thead>
@@ -253,8 +243,8 @@ export default async function DirectorPage(props: PageProps<"/director/[slug]">)
       </Sec>
 
       <p className="fine2">
-        Telugu films (bilinguals included) since 2000 with one of the heroes we track as lead; dubbed films are left out. A hit is a hit, super hit or blockbuster. Grosses are worldwide, as reported; where reports
-        differ we take the lower figure. Data as of {date(releasesAsOf)}. <Link href="/annexure/corrections">Spotted a mistake? →</Link>
+        Counted: Telugu films since 2000, bilinguals included, with one of our tracked heroes in the lead. Dubbed films sit this one out. Hits, super hits and blockbusters all count as hits. Grosses are worldwide as
+        reported, and when reports disagree we take the lower one. Data as of {date(releasesAsOf)}. <Link href="/annexure/corrections">Spotted a mistake? →</Link>
       </p>
     </div>
   );

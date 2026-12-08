@@ -13,6 +13,7 @@ import { getDirector } from "@/lib/directors";
 import { getFilmFacts } from "@/lib/film-facts";
 import { FILM_SCOPE, bestOfYear, filmRank } from "@/lib/film-rank";
 import { date, int, multiple, plural } from "@/lib/format";
+import { moneyLine, yearLine } from "@/lib/voice";
 import type { FriDirector, FriHero } from "@/lib/home/types";
 import { getLedger, isHit, isJudged, longestStreak, type FilmAtom } from "@/lib/ledger";
 import { getHeroSummaries } from "@/lib/ledger-rows";
@@ -32,7 +33,7 @@ export async function generateMetadata(props: PageProps<"/film/[slug]">): Promis
   const who = f.heroes.map((h) => h.name).join(", ");
   return {
     title: `${f.title} (${f.year})`,
-    description: `${f.title} (${f.year})${who ? ` starring ${who}` : ""}${f.director ? `, directed by ${f.director.name}` : ""}: the result, reported gross and budget, film score, where its hero and director stood, and what the audience says.`,
+    description: `${f.title} (${f.year})${who ? ` starring ${who}` : ""}${f.director ? `, directed by ${f.director.name}` : ""}. Hit or flop, what it collected against its budget, how audiences took it, and the form its hero and director walked in with.`,
   };
 }
 
@@ -198,7 +199,7 @@ export default async function FilmPage(props: PageProps<"/film/[slug]">) {
           ) : facts.why ? (
             <p className="fwhy">{facts.why}</p>
           ) : (
-            <p className="fwhy muted">No box-office verdict has been reported for this film, so it doesn&rsquo;t count towards any hit rate.</p>
+            <p className="fwhy muted">Nobody we trust has called this one at the box office yet, so it stays out of every hit rate until someone does.</p>
           )}
           {facts.source && !facts.reportedOnly ? (
             <p className="fsrc">
@@ -240,7 +241,8 @@ export default async function FilmPage(props: PageProps<"/film/[slug]">) {
               </span>
             </div>
           ) : null}
-          <p className="fsrc">All languages, as reported; not audited. Where reports differ we take the lower figure.</p>
+          {moneyLine(facts.multiple) ? <p className="fsub">{moneyLine(facts.multiple)}</p> : null}
+          <p className="fsrc">All languages added up, as reported, not audited. When two reports disagree we go with the lower figure. No inflated posters here.</p>
         </section>
 
         <section className="card fbox" aria-labelledby="score-h">
@@ -259,7 +261,7 @@ export default async function FilmPage(props: PageProps<"/film/[slug]">) {
               </p>
             </>
           ) : (
-            <p className="fsub">{facts.scoreStatus === "provisional" ? "Not scored yet: the film is too new for a settled score." : "Not scored: not enough audience data for this film yet."}</p>
+            <p className="fsub">{facts.scoreStatus === "provisional" ? "Not scored yet: still too fresh, the audience hasn’t made up its mind." : "Not scored: too little audience data on this one so far."}</p>
           )}
           {pillars.length ? (
             <div className="parts fparts">
@@ -275,17 +277,17 @@ export default async function FilmPage(props: PageProps<"/film/[slug]">) {
             </div>
           ) : null}
           <p className="fsrc">
-            Our own 0–100 score of how much audiences like a film, how many found it, and whether they keep coming back. <Link href="/methodology">How it works</Link>
+            Our own 0–100 score for the film, built from the bars above. Collections don&rsquo;t come into it. <Link href="/methodology">How it works</Link>
           </p>
         </section>
       </div>
 
       {heroes.length || director ? (
-        <Sec id="team" kicker="Where they stood" title="The hero and the director" intro={`Their records going into ${f.title}: the films before it, the hit rate and the run they were on.`}>
+        <Sec id="team" kicker="Where they stood" title="The hero and the director" intro={`The form they walked into ${f.title} with: their films before it, their hit rate and the run they were on.`}>
           <div className="fri-card fteam">
             <div className="fc-grid" style={{ marginTop: 0 }}>
               {heroes.map((h) => (
-                <HeroBlock key={h.s} h={h} many={heroes.length > 1} l5Label="Came in on" />
+                <HeroBlock key={h.s} h={h} many={heroes.length > 1} l5Label="Walked in with" />
               ))}
               {director ? <DirectorBlock d={director} l5Label="His films before" /> : null}
             </div>
@@ -301,7 +303,7 @@ export default async function FilmPage(props: PageProps<"/film/[slug]">) {
                   </>
                 ) : (
                   <>
-                    <b>Their only film together.</b> {p.h.name} has made no other film with {director?.n}, in the films we track.
+                    <b>One-time pairing.</b> {p.h.name} hasn&rsquo;t made another film with {director?.n}, not in the films we track.
                   </>
                 )}
               </p>
@@ -312,7 +314,7 @@ export default async function FilmPage(props: PageProps<"/film/[slug]">) {
       ) : null}
 
       <div className="fgrid two">
-        <Sec id="year" kicker="That year" title={`Best of ${f.year}`} intro={yearRank ? `${f.title} is ${yearRank === 1 ? "the best-loved film" : `No. ${yearRank}`} of ${yearScored.length} scored ${FILM_SCOPE} that year.` : `The best-loved ${FILM_SCOPE} of ${f.year}, by film score.`} aside={<Link className="cmp" style={{ margin: 0 }} href={`/releases?year=${f.year}#list`}>Every film of {f.year} →</Link>}>
+        <Sec id="year" kicker="That year" title={`Best of ${f.year}`} intro={yearLine(f.title, f.year, yearRank || null, yearScored.length, FILM_SCOPE)} aside={<Link className="cmp" style={{ margin: 0 }} href={`/releases?year=${f.year}#list`}>Every film of {f.year} →</Link>}>
           {yearTop.length ? (
             <div className="tblwrap">
               <table className="sc">
@@ -358,7 +360,7 @@ export default async function FilmPage(props: PageProps<"/film/[slug]">) {
               <TicketKey present={yearMarks} />
             </div>
           ) : (
-            <p className="pad muted">No film from {f.year} has a score yet.</p>
+            <p className="pad muted">No film from {f.year} has a score yet. Give the audience time.</p>
           )}
         </Sec>
 

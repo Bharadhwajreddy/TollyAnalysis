@@ -12,7 +12,7 @@ import { initials, inr, pct } from "@/components/home2/util";
 import { Grow } from "@/components/scorecard/grow";
 import { Innings } from "@/components/scorecard/innings";
 import { CountUp } from "@/components/ui/count-up";
-import { ord, PartsList } from "@/components/tolly/parts-list";
+import { PartsList } from "@/components/tolly/parts-list";
 import { heroParts } from "@/components/tolly/tolly-parts";
 import { HERO_PHOTOS, heroPhoto } from "@/lib/constants/photos";
 import { compactCount, formatDay, heroFacts, latestFollowers, yearsBetween, type FollowerCount } from "@/lib/data/real/hero-facts";
@@ -29,6 +29,7 @@ import { getLedger, isHit, isJudged, longestStreak, type FilmAtom } from "@/lib/
 import { getHeroSummaries, nextFilm } from "@/lib/ledger-rows";
 import { getPerson } from "@/lib/repositories";
 import { getTollyHero, getTollyRanking, tollyMeta } from "@/lib/tolly/view";
+import { andList, heroCareerLine, heroCostarsLine, heroDirectorsLine, heroStandingLine } from "@/lib/voice";
 
 const real = () => DATA_MODE === "real" && tollyIndexEnabled();
 
@@ -46,11 +47,11 @@ export async function generateMetadata(props: PageProps<"/hero/[slug]">): Promis
   const first = films[0]?.year;
   return {
     title: { absolute: `${title} · Tollywood Analysis` },
-    description: `${p.displayName}: all ${films.length} films as lead${first ? ` since ${first}` : ""}, film by film, with results, reported grosses and where he stands among Telugu heroes.`,
+    description: `${p.displayName}: ${films.length === 1 ? "his one film" : `all ${films.length} films`} as lead${first ? ` since ${first}` : ""}, hit or flop, with reported grosses and where he really stands among Telugu heroes.`,
   };
 }
 
-const times = (n: number) => (n === 1 ? "once" : n === 2 ? "twice" : `${n} times`);
+
 
 interface Partner {
   key: string;
@@ -85,8 +86,6 @@ export default async function HeroPage(props: PageProps<"/hero/[slug]">) {
 
   /* What makes his score: the five parts, where he sits on each, and the plain numbers behind them. */
   const parts = isRanked && tolly ? heroParts(tolly, ranked, compactCount) : [];
-  const sortedParts = parts.filter((p) => p.rank !== null).sort((a, b) => (a.rank as number) - (b.rank as number));
-  const best = sortedParts[0];
 
   /* Films, newest first in the table. */
   const rows = heroFilmRows(slug, films, facts);
@@ -219,10 +218,7 @@ export default async function HeroPage(props: PageProps<"/hero/[slug]">) {
                 The career
               </h2>
               <p>
-                {st.judged
-                  ? `${st.hits} of his ${st.judged} films with a result were hits${streak.length >= 2 && streak.from && streak.to ? `, and his best run was ${streak.length} in a row, from ${streak.from.title} to ${streak.to.title}` : ""}.`
-                  : "No box-office results reported for his films yet."}{" "}
-                One bar per film, oldest on the left. <ByPointer touch="Tap a bar to name its film, and again to open it." mouse="Point at a bar to name its film, and click to open it." />
+                {heroCareerLine({ hits: st.hits, judged: st.judged, streak })} One bar per film, debut on the left. <ByPointer touch="Tap a bar to name its film, and again to open it." mouse="Point at a bar to name its film, and click to open it." />
               </p>
             </div>
           </div>
@@ -255,8 +251,7 @@ export default async function HeroPage(props: PageProps<"/hero/[slug]">) {
                   What makes his score
                 </h2>
                 <p>
-                  Five parts, each out of 100 and measured against the other {ranked.length - 1} ranked heroes.
-                  {best ? ` His strongest is ${best.label.toLowerCase()}, ${best.rank === 1 ? "the best of anyone" : `${ord(best.rank as number)} of ${best.of}`}.` : ""}
+                  {heroStandingLine(parts, ranked.length - 1)}
                 </p>
               </div>
               <Link className="cmp" href="/methodology">
@@ -275,10 +270,10 @@ export default async function HeroPage(props: PageProps<"/hero/[slug]">) {
                 <h2 id="why-h" className="disp">
                   Why he has no rank
                 </h2>
-                <p>{reason} Everything else on this page counts his films the same way as for any ranked hero.</p>
+                <p>{reason} Rank or no rank, every film on this page is counted exactly the way it is for the No. 1.</p>
               </div>
               <Link className="cmp" href={group === "outside" ? "/heroes#outside" : "/heroes#not-ranked"}>
-                {group === "outside" ? "Other stars outside it →" : "Others not ranked yet →"}
+                {group === "outside" ? "Other stars from next door →" : "Others waiting for a rank →"}
               </Link>
             </div>
           </section>
@@ -291,7 +286,7 @@ export default async function HeroPage(props: PageProps<"/hero/[slug]">) {
               <h2 id="films-h" className="disp">
                 Every film
               </h2>
-              <p>Newest first. Grosses are reported worldwide figures, not audited. Film score is our 0 to 100 score from how audiences took the film.</p>
+              <p>Newest first. Grosses are the reported worldwide figures and nobody audits them, so take poster numbers with a pinch of salt. Film score is our 0 to 100 read on how audiences took the film.</p>
             </div>
           </div>
           <FilmsCard rows={rows} name={name} />
@@ -306,9 +301,7 @@ export default async function HeroPage(props: PageProps<"/hero/[slug]">) {
                   Directors he worked with
                 </h2>
                 <p>
-                  {directors[0].films.length >= 2
-                    ? `${directors[0].name} directed him ${times(directors[0].films.length)}, more than anyone. ${directors.length} directors in all.`
-                    : `${directors.length} directors, never the same one twice.`}
+                  {heroDirectorsLine(directors)}
                 </p>
               </div>
             </div>
@@ -329,7 +322,7 @@ export default async function HeroPage(props: PageProps<"/hero/[slug]">) {
                   <h2 id="co-h" className="disp">
                     Co-stars
                   </h2>
-                  <p>Heroes who led a film with him.</p>
+                  <p>{heroCostarsLine(costars)}</p>
                 </div>
               </div>
               <Clamp n={5} className="plist one" label="co-stars" id="co-list">
@@ -348,8 +341,8 @@ export default async function HeroPage(props: PageProps<"/hero/[slug]">) {
                     Compare with
                   </h2>
                   <p>
-                    {isRanked ? "The heroes either side of him in the ranking" : "The top two of the ranking"}
-                    {coRanked ? ", and the co-star he shares most films with." : "."}
+                    {isRanked ? "The heroes breathing down his neck, and the ones he is chasing" : "No rank yet, so line him up against the top two"}
+                    {coRanked ? ", plus the co-star he has shared the most posters with." : "."}
                   </p>
                 </div>
               </div>
@@ -383,7 +376,7 @@ export default async function HeroPage(props: PageProps<"/hero/[slug]">) {
                 <h2 id="about-h" className="disp">
                   About {name}
                 </h2>
-                <p>Background from public profiles. None of it counts towards any score.</p>
+                <p>The off-screen bits, from public profiles. A famous surname earns no points here; none of this touches the score.</p>
               </div>
             </div>
             <dl className="about2">
@@ -397,7 +390,7 @@ export default async function HeroPage(props: PageProps<"/hero/[slug]">) {
           </section>
         )}
         <p className="fine2">
-          Film data updated {date(tollyMeta.asOf)}. <Link href="/methodology">How the score is made →</Link>
+          Film data updated {date(tollyMeta.asOf)}. <Link href="/methodology">What goes into the score →</Link>
         </p>
       </div>
     </ViewTransition>
@@ -516,8 +509,7 @@ function aboutRows(slug: string, wikiArticle: string | null): { k: string; v: Re
   return rows;
 }
 
-/** "A", "A and B", "A, B and C". */
-const andList = (xs: string[]) => (xs.length < 2 ? (xs[0] ?? "") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
+
 
 /**
  * Wikidata says only "relative"; how they are related, where we know it. Anyone not listed here reads as

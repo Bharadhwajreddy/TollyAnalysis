@@ -10,7 +10,7 @@ import { getDashboardData } from "@/lib/repositories";
 
 export const metadata: Metadata = {
   title: "Heroes",
-  description: "The full Tolly Index leaderboard: every ranked Telugu hero, sortable by score, box office, hit rate, hits and form, plus the heroes not ranked yet and the stars from other industries.",
+  description: "The full Tolly Index leaderboard. Every ranked Telugu hero, sortable by score, box office, hit rate, hits or form, plus the heroes still waiting for a rank and the stars from next door.",
 };
 
 export default async function HeroesPage(props: PageProps<"/heroes">) {
@@ -47,7 +47,7 @@ export default async function HeroesPage(props: PageProps<"/heroes">) {
         }
       >
         <p>
-          Every hero we track, all in one place. {top ? `${top.n} is on top right now. ` : ""}Sort by score, box office, hit rate, hits or form, find your hero, and open any row for his whole career.
+          Every hero we track, under one roof. {top ? `${top.n} holds the top spot right now; fans of the others, the sort buttons are right there. ` : ""}Search for your hero, re-sort the table any way you like, and open any row for his whole career.
         </p>
         <p className="pb-links">
           <Link href="/compare">Compare heroes →</Link>

@@ -132,9 +132,9 @@ export function Duel({ heroes }: { heroes: HHero[] }) {
       <div className="h2h" ref={root}>
         <span className="kicker">Head to head</span>
         <h2 id="duel-h" className="disp">
-          Settle the debate
+          Settle it, once and for all
         </h2>
-        <p>Your hero or his? Pick any two and see who wins on each part of the Tolly Index. Then send it to the group chat.</p>
+        <p>Every group chat has this fight once a week. Pick any two heroes, see who takes each part of the Tolly Index, then forward it to the friend who won&rsquo;t stop arguing.</p>
         <div className="picks">
           <span className="pick a">
             <span className="pdt" />

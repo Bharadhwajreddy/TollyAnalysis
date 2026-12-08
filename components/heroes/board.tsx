@@ -37,7 +37,7 @@ export function HeroesBoard({ ranked, unranked, outside, asOf, initialQuery }: {
         morph
         query={q}
         title="The ranking"
-        intro={`All ${ranked.length} ranked heroes. Rank them your way: the right-hand column follows what you pick. Open a row for every film he has done, or follow his name to his page.`}
+        intro={`All ${ranked.length} ranked heroes, no favourites. Pick how to rank them and the last column follows. Tap a row for every film he has done, or his name for his page.`}
         tools={
           <label className="hfind">
             <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
@@ -56,7 +56,7 @@ export function HeroesBoard({ ranked, unranked, outside, asOf, initialQuery }: {
       />
       {q && (
         <p className="hcount" role="status">
-          {total ? `${total} hero${total === 1 ? "" : "es"} match “${q}”.` : `No hero matches “${q}”. Try part of the name, like “NTR” or “Babu”.`}
+          {total ? `${total} ${total === 1 ? "hero matches" : "heroes match"} “${q}”.` : `No hero matches “${q}”. Try a piece of the name, like “NTR” or “Babu”.`}
         </p>
       )}
       {(!q || un.length > 0) && (
@@ -64,7 +64,7 @@ export function HeroesBoard({ ranked, unranked, outside, asOf, initialQuery }: {
           id="not-ranked"
           kicker={`Telugu heroes · ${unranked.length}`}
           title="Not ranked yet"
-          intro="Telugu heroes we track whose films are not all scored yet. Each one joins the ranking as soon as enough of his films have a full film score."
+          intro="Telugu heroes we track who are still in the waiting room: not enough of their films have a full score yet. Each one walks into the ranking the day enough of them do."
           heroes={un}
         />
       )}
@@ -73,7 +73,7 @@ export function HeroesBoard({ ranked, unranked, outside, asOf, initialQuery }: {
           id="outside"
           kicker={`Tamil, Malayalam and Kannada · ${outside.length}`}
           title="Outside the Telugu ranking"
-          intro="Stars from other industries whose films release in Telugu. We count those films and their results, but the Tolly Index only ranks Telugu heroes."
+          intro="Stars from next door whose films release in Telugu. We count those films and their verdicts like any other, but the Tolly Index only ranks Telugu heroes."
           heroes={out}
         />
       )}
@@ -185,14 +185,14 @@ function OtherGroup({ id, kicker, title, intro, heroes }: { id: string; kicker: 
                           <div className="det">
                             <div>
                               <h4>{h.n}: every film, one bar each</h4>
-                              <p className="hint">Oldest film on the left. Taller bar, better result. Hollow means it is too early to call.</p>
+                              <p className="hint">Debut on the left, latest on the right. The taller the bar, the bigger the result. A hollow bar means the verdict isn&rsquo;t in yet.</p>
                               <Innings films={h.career} name={h.n} levels={false} />
                             </div>
                             <div>
                               <h4>Why he has no rank</h4>
                               <p className="why">{h.why}</p>
                               <Link className="hlink" href={`/hero/${h.s}`}>
-                                Open {h.n}&rsquo;s page →
+                                Go to {h.n}&rsquo;s page →
                               </Link>
                             </div>
                           </div>

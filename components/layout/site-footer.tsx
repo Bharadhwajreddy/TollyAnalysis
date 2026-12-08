@@ -7,7 +7,7 @@ import { tollyMeta } from "@/lib/tolly/view";
 /** Each link: [href, label, shorter label for phones]. */
 const COLS: { title: string; links: [string, string, string?][] }[] = [
   {
-    title: "Explore",
+    title: "Around the site",
     links: [
       ["/heroes", "All heroes"],
       ["/directors", "Directors"],
@@ -25,9 +25,9 @@ export function SiteFooter() {
     <footer className="site-foot">
       <div className="wrap">
         <div>
-          <span className="kicker">Careers · context · evidence</span>
-          <h2 className="disp">Argue with the numbers on your side.</h2>
-          <p style={{ opacity: 0.75 }}>Every Telugu hero&rsquo;s career since 2000, film by film.</p>
+          <span className="kicker">Fan-made · number-checked</span>
+          <h2 className="disp">Next fan fight, bring receipts.</h2>
+          <p style={{ opacity: 0.75 }}>Every Telugu hero&rsquo;s career since 2000, one Friday at a time.</p>
           <div className="ft-theme">
             <span>Theme</span>
             <ThemeToggle />
@@ -60,7 +60,7 @@ export function SiteFooter() {
           </div>
         ))}
         <p className="fine">
-          Scores are our opinion from our own research and formula. Independent and non-commercial; not affiliated with any studio or actor. Film data as of {date(tollyMeta.asOf)}. Sources are listed on the{" "}
+          The scores are our opinion, worked out with our own research and our own formula. We are independent and non-commercial, and no studio, actor or fan club is behind us. Film data as of {date(tollyMeta.asOf)}. Sources are listed on the{" "}
           <Link href="/annexure/sources">data credits</Link> page.
         </p>
       </div>

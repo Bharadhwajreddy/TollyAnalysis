@@ -8,23 +8,23 @@ import { date, int } from "@/lib/format";
 import type { Outcome } from "@/lib/ledger-types";
 import { tollyMeta } from "@/lib/tolly/view";
 
-export const metadata: Metadata = { title: "How it works", description: "How the Tolly Index is made: our own research, our own formula." };
+export const metadata: Metadata = { title: "How it works", description: "How the Tolly Index gets cooked: our own research, our own formula, every ingredient named and the quantities kept in the kitchen." };
 
 /** The ingredients of the Tolly Index, without the quantities. */
 const INGREDIENTS = [
-  { name: "Audience", what: "How much people love his films, how many watched them, and how long they keep talking about them.", te: "Theatre lo whistles kottara, leka interval lone intiki vellipoyara?" },
-  { name: "Box office", what: "How often his films hit, how big the hits were, and how much they collected.", te: "Collections poster meeda kaadu, trade reports lo chusam." },
-  { name: "Recent form", what: "How his latest films did. Old glory counts, but today counts more.", te: "Paata hits meeda enni rojulu bathukutham bro?" },
-  { name: "Fame", what: "How many fans follow him on his official accounts.", te: "Fans entha mandi unnaro lekkapettam. Bots ni kaadu." },
-  { name: "Career", what: "How steady, long and busy his career has been.", te: "Okka cinema wonder aa, leka long run aa?" },
+  { name: "Audience", what: "Did people love his films, did enough of them actually watch, and are they still talking about them years later?", te: "Theatre lo whistles kottara, leka interval lone intiki vellipoyara?" },
+  { name: "Box office", what: "How often his films hit, how big those hits were, and what the collections added up to.", te: "Collections poster meeda kaadu, trade reports lo chusam." },
+  { name: "Recent form", what: "How his latest films did. Old glory counts, but this year’s Fridays count more.", te: "Paata hits meeda enni rojulu bathukutham bro?" },
+  { name: "Fame", what: "How many people follow him on his official accounts. Fan pages don’t count, only his own handles.", te: "Fans entha mandi unnaro lekkapettam. Bots ni kaadu." },
+  { name: "Career", what: "How long he has lasted, how steady his results are, and how regularly he turns up on screen.", te: "Okka cinema wonder aa, leka long run aa?" },
 ];
 
 const RULES = [
-  "Only lead roles count, from 2000 onwards. Cameos and special appearances don't.",
-  "A film is scored only when we have enough data on it. Missing data is shown as missing, never guessed.",
-  "Films from the last two years are marked provisional: the box office and the audience are still deciding.",
-  "Heroes from other industries count only for their films released in Telugu, and sit outside the Telugu index.",
-  "A hit is a hit, super hit or blockbuster, as reported by the trade, or a gross of at least twice the budget.",
+  "Only lead roles from 2000 onwards count. Cameos and special appearances don’t, however loud the theatre got.",
+  "A film gets a score only when we have enough data on it. Missing data stays missing; we never fill the gap with a guess.",
+  "Films from the last two years are marked provisional, because the box office and the audience are both still making up their minds.",
+  "Stars from other industries count only for their films released in Telugu, and they sit outside the Telugu ranking.",
+  "A hit means the trade called it a hit, super hit or blockbuster, or it grossed at least twice its budget.",
 ];
 
 const MARKS: { o: Outcome; label: string; note: string }[] = [
@@ -44,7 +44,7 @@ export default function MethodologyPage() {
       <PageHead
         kicker={showTolly ? `How it works · data as of ${date(tollyMeta.asOf)}` : "How it works"}
         title="How it works"
-        sub="Our own research, our own formula, our own Tolly Index: one number out of 100 for every Telugu hero."
+        sub="Our own research, our own formula, our own Tolly Index: one number out of 100 for every Telugu hero. What goes in, we’ll tell you. How much of each, we won’t."
         aside={
           showTolly ? (
             <>
@@ -60,8 +60,8 @@ export default function MethodologyPage() {
         <Sec id="what" kicker="The research" title="What we did">
           <div className="prose">
             <p>
-              We researched thousands of Telugu films: how they did at the box office, how much audiences loved them, how long people kept talking about them, and how many fans follow each hero. From that we made our
-              own formula, and from it the <b>Tolly Index</b>.
+              We went through thousands of Telugu films the way a fan goes through his hero&rsquo;s filmography before a fight: how each one did at the box office, how much audiences loved it, how long people kept talking
+              about it, and how many fans follow each hero. Out of all that came our own formula, and out of the formula came the <b>Tolly Index</b>.
             </p>
           </div>
         </Sec>
@@ -69,13 +69,13 @@ export default function MethodologyPage() {
           <blockquote className="quote">Idhe mana app ki secret masala kada bro, idhi cheppesthe inkem undhi! Biryani hotel vaadu recipe bayataki chepthada? Memu kuda anthe.</blockquote>
           <div className="prose">
             <p>
-              We tell you every ingredient and show you every film behind every score. The exact quantities stay ours. <span className="muted">Mee interest ki Johaar.</span>
+              Every ingredient is on the menu, and every film behind every score is one click away. Only the exact quantities stay in the kitchen. <span className="muted">Mee interest ki Johaar.</span>
             </p>
           </div>
         </Sec>
       </div>
 
-      <Sec id="ingredients" kicker="Five ingredients" title="What goes into the pot" intro="Each is scored 0 to 100 against the other ranked heroes.">
+      <Sec id="ingredients" kicker="Five ingredients" title="What goes into the pot" intro="Each one is marked 0 to 100 against the other ranked heroes. English for the explanation, Telugu for the feeling.">
         <ol className="ingr">
           {INGREDIENTS.map((g, i) => (
             <li key={g.name}>
@@ -89,7 +89,7 @@ export default function MethodologyPage() {
       </Sec>
 
       <div className="twocol">
-        <Sec id="marks" kicker="Reading the site" title="Every film is a ticket" intro="Wherever a film appears, its result is a ticket stub in one colour scale, newest on the right. The letter says it too, so the tickets read without colour.">
+        <Sec id="marks" kicker="Reading the site" title="Every film is a ticket" intro={<>Everywhere on the site, a film&rsquo;s result is a ticket stub on one colour scale, lined up newest on the right. Each stub carries a letter too, so it reads fine without the colours. <span className="muted">Ticket chusi result cheppeyochu.</span></>}>
           <div className="marks">
             {MARKS.map((m) => (
               <figure key={m.o}>
@@ -110,12 +110,12 @@ export default function MethodologyPage() {
             ))}
           </ul>
           <div className="prose">
-            <p className="muted">Scores are our opinion from our own method, not facts about anyone.</p>
+            <p className="muted">The scores are our opinion from our own method, not facts about anyone. Fight with the numbers, not with each other. Rules andariki okkate, mana hero ki kuda.</p>
           </div>
         </Sec>
       </div>
 
-      <Sec id="wrong" kicker="Thappulunte cheppandi" title="Something looks wrong?" intro={<>Tell us. We fix it and the numbers update. <span className="muted">Thappulunte kshaminchandi, chepthe sarididdukuntaam.</span></>}>
+      <Sec id="wrong" kicker="Thappulunte cheppandi" title="Something looks wrong?" intro={<>Tell us, with a source. We fix it, and every number that leans on it updates. <span className="muted">Thappulunte kshaminchandi, chepthe sarididdukuntaam.</span></>}>
         <div className="btnrow">
           <Link href="/annexure/corrections" className="pbtn pri">
             Suggest a correction

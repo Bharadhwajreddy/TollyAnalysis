@@ -36,7 +36,7 @@ export async function GET(_req: NextRequest, ctx: RouteContext<"/api/poll/[slug]
 /** One prediction (before release) or one rating (after release) per device; voting again replaces it. */
 export async function POST(req: NextRequest, ctx: RouteContext<"/api/poll/[slug]">) {
   const limit = rateLimit(`poll:${clientIp(req.headers)}`, 60, 60 * 60_000);
-  if (!limit.ok) return NextResponse.json({ error: "Too many votes from this network. Try again later." }, { status: 429, headers: { "retry-after": String(limit.retryAfterSec) } });
+  if (!limit.ok) return NextResponse.json({ error: "Easy, bro. Too many votes from this network; try again in a bit." }, { status: 429, headers: { "retry-after": String(limit.retryAfterSec) } });
   // JSON only: a cross-site form cannot send it without a CORS preflight.
   if (!req.headers.get("content-type")?.includes("application/json")) return NextResponse.json({ error: "Send JSON" }, { status: 415 });
   const f = await film(ctx);
@@ -44,8 +44,8 @@ export async function POST(req: NextRequest, ctx: RouteContext<"/api/poll/[slug]
   const parsed = voteSchema.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "Invalid vote" }, { status: 400 });
   const released = isReleased(f.date);
-  if (parsed.data.kind === "predict" && released) return NextResponse.json({ error: "This film is out: rate it instead." }, { status: 409 });
-  if (parsed.data.kind === "rate" && !released) return NextResponse.json({ error: "You can rate it once it is released." }, { status: 409 });
+  if (parsed.data.kind === "predict" && released) return NextResponse.json({ error: "This one is already in theatres, so rate it instead of predicting." }, { status: 409 });
+  if (parsed.data.kind === "rate" && !released) return NextResponse.json({ error: "Stars open once the film releases. For now, make your prediction." }, { status: 409 });
 
   const jar = await cookies();
   let deviceId = jar.get(DEVICE_COOKIE)?.value;

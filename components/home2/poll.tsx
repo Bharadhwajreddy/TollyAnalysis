@@ -32,8 +32,8 @@ const count = (n: number, one: string) => `${n.toLocaleString("en-IN")} ${n === 
 /** Shares only mean something once enough people have voted: below POLL_MIN_SHARE we show counts. */
 const enough = (total: number) => total >= POLL_MIN_SHARE;
 /** Below POLL_MIN_SHARE votes the bars show counts; this says when percentages take over. */
-const EARLY = `Percentages show once ${POLL_MIN_SHARE} people have called it.`;
-const EARLY_R = `Percentages show once ${POLL_MIN_SHARE} people have rated it.`;
+const EARLY = `Percentages kick in once ${POLL_MIN_SHARE} people have called it.`;
+const EARLY_R = `Percentages kick in once ${POLL_MIN_SHARE} people have rated it.`;
 
 /** Apply a vote locally (optimistic): move this device's vote from its old value to the new one. */
 function applyVote(d: PollResults, kind: "predict" | "rate", value: string): PollResults {
@@ -87,13 +87,13 @@ export function Poll({ slug, released, title }: { slug: string; released: boolea
     try {
       const r = await fetch(`/api/poll/${slug}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ kind, value: kind === "rate" ? Number(value) : value }) });
       const j = await r.json().catch(() => null);
-      if (!r.ok || !j) throw new Error(j?.error ?? "Could not save your vote. Try again.");
+      if (!r.ok || !j) throw new Error(j?.error ?? "Your vote didn’t go through. Try once more?");
       cache.set(slug, j as PollResults);
       setData(j as PollResults);
     } catch (e) {
       cache.set(slug, before);
       setData(before);
-      setErr(e instanceof Error ? e.message : "Could not save your vote.");
+      setErr(e instanceof Error ? e.message : "Your vote didn’t go through. Try once more?");
     }
   };
 
@@ -136,16 +136,16 @@ export function Poll({ slug, released, title }: { slug: string; released: boolea
       <h4 className="disp">What&rsquo;s your call?</h4>
       {!released ? (
         <>
-          <p className="q">Will {title} be a blockbuster, a hit, average or a flop? Make your call. You can change it any time before release.</p>
+          <p className="q">Blockbuster, hit, average or flop: where does {title} land? Put your name down. You can change your mind any time before release.</p>
           {predBars}
           <div className="poll-foot" aria-live="polite">
-            <span>{data ? (p!.total ? `${count(p!.total, "call")} so far.${enough(p!.total) ? "" : ` ${EARLY}`}` : "No calls yet. Be the first.") : "Loading the votes…"}</span>
-            {data?.mine.predict ? <span>Your call: {LABEL[data.mine.predict]}. Pick another to change it.</span> : null}
+            <span>{data ? (p!.total ? `${count(p!.total, "call")} so far.${enough(p!.total) ? "" : ` ${EARLY}`}` : "No calls yet. Go first, and be the one who called it.") : "Loading the votes…"}</span>
+            {data?.mine.predict ? <span>Your call: {LABEL[data.mine.predict]}. Changed your mind? Pick another.</span> : null}
           </div>
         </>
       ) : (
         <>
-          <p className="q">Seen it? Rate {title} out of five. You can change your rating any time.</p>
+          <p className="q">Watched it? Give {title} your stars out of five. Second viewing changed your mind? Re-rate any time.</p>
           <div className="stars" role="group" aria-label={`Rate ${title}`} onMouseLeave={() => setHover(0)}>
             {[1, 2, 3, 4, 5].map((v) => (
               <button key={v} type="button" className={v <= lit ? "on" : undefined} aria-label={`${v} out of 5`} aria-pressed={myRate === v} disabled={!data} onMouseEnter={() => setHover(v)} onFocus={() => setHover(v)} onBlur={() => setHover(0)} onClick={() => vote("rate", String(v))}>
@@ -170,12 +170,12 @@ export function Poll({ slug, released, title }: { slug: string; released: boolea
             </div>
           ) : null}
           <div className="poll-foot" aria-live="polite">
-            <span>{data ? (r!.total ? `${count(r!.total, "rating")}${enough(r!.total) ? (r!.avg != null ? `, averaging ${r!.avg.toFixed(1)} out of 5` : "") : ` so far. ${EARLY_R}`}` : "No ratings yet. Be the first.") : "Loading the votes…"}</span>
+            <span>{data ? (r!.total ? `${count(r!.total, "rating")}${enough(r!.total) ? (r!.avg != null ? `, averaging ${r!.avg.toFixed(1)} out of 5` : "") : ` so far. ${EARLY_R}`}` : "No ratings yet. Seen it? Start us off.") : "Loading the votes…"}</span>
             {myRate ? <span>You gave it {myRate} out of 5</span> : null}
           </div>
           {p && p.total ? (
             <>
-              <p className="poll-sub">What people predicted before release</p>
+              <p className="poll-sub">What people predicted before it opened</p>
               {predBars}
               <div className="poll-foot">
                 <span>

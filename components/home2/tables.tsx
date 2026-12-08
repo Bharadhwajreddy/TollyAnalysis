@@ -27,8 +27,8 @@ export function DirectorsTable({ dirs, page = false }: { dirs: HDirector[]; page
               Ranked by hit rate
             </h2>
             <p>
-              Hit rate first. On a tie, more films with a result wins, then more hits, then the bigger box office. A director needs at least 4 films with a known result to get in, so one lucky hit isn&rsquo;t
-              enough. Each ticket on the right is one of his films, newest last.
+              Sorted by hit rate. If two are level, the one with more judged films goes first, then more hits, then the bigger box office. Four films with a known result gets you on the table, so nobody rides one lucky
+              hit. The tickets on the right are his films, newest at the end.
             </p>
           </div>
         ) : (
@@ -39,8 +39,8 @@ export function DirectorsTable({ dirs, page = false }: { dirs: HDirector[]; page
                 Who makes the hits?
               </h2>
               <p>
-                A hero is only as good as the man who says &ldquo;action&rdquo;. These are the directors who deliver most often, counted from their Telugu films since 2000. A director needs at least 4 films
-                with a known result to get in, so one lucky hit isn&rsquo;t enough.
+                Fans fight over heroes, but half the time the real mass is behind the camera. These directors deliver most often, counting their Telugu films since 2000. It takes 4 films with a known result to get
+                on the table, so one lucky Sankranti hit won&rsquo;t do it.
               </p>
             </div>
             <Link href="/directors" className="cmp" style={{ margin: 0 }}>
@@ -63,7 +63,7 @@ export function DirectorsTable({ dirs, page = false }: { dirs: HDirector[]; page
               </th>
               <th className="hide-m hide-t">Biggest film</th>
               <th className="l5col">Last 5</th>
-              <th className="l hide-m hide-t">Heroes most worked with</th>
+              <th className="l hide-m hide-t">His regular heroes</th>
             </tr>
           </thead>
           <tbody>
@@ -186,8 +186,8 @@ export function FilmsTable({ loved, biggest }: { loved: HTopFilm[]; biggest: HTo
           </h2>
           <p>
             {tab === "loved"
-              ? "Not ranked by collections. Ranked by how much people loved the film, how many watched it, and whether we still talk about it years later. Telugu-made films only."
-              : "The big numbers. Reported worldwide gross across all languages, Telugu-made films only."}
+              ? "Forget the collection posters for a minute. This list goes by love: how much people liked the film and how many found it, plus whether it still gets rewatched and quoted years later. Telugu-made films only."
+              : "Now the posters. Reported worldwide gross with every language added up, Telugu-made films only. Reported, mind you, not audited."}
           </p>
         </div>
         <Seg options={TABS} value={tab} onChange={change} label="List" id="films-tab" />

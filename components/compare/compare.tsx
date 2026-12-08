@@ -176,7 +176,7 @@ export function Compare({ pick, heroes: initial, slugs }: { pick: PickHero[]; he
             <h2 id="cp-h" className="disp">
               Who&rsquo;s in?
             </h2>
-            <p>Up to four heroes. Swap anyone with the menus; the link updates so you can share it.</p>
+            <p>Up to four heroes. Swap anyone with the menus, and the link changes with you, so you can drop it straight in the group chat.</p>
           </div>
         </div>
         <div className="cslots" role="group" aria-label="Heroes being compared">
@@ -274,8 +274,8 @@ export function Compare({ pick, heroes: initial, slugs }: { pick: PickHero[]; he
               Part by part
             </h2>
             <p>
-              Each part is out of 100, measured against every ranked hero. The longer bar wins the part.
-              {heroes.length > ranked.length ? ` ${heroes.filter((h) => !h.parts).map((h) => h.n).join(" and ")} ${heroes.length - ranked.length === 1 ? "is" : "are"} not ranked, so there are no parts to show.` : ""}
+              Each part is out of 100, graded against every ranked hero. Longer bar takes the part.
+              {heroes.length > ranked.length ? ` ${heroes.filter((h) => !h.parts).map((h) => h.n).join(" and ")} ${heroes.length - ranked.length === 1 ? "isn’t" : "aren’t"} ranked yet, so there are no parts to show for ${heroes.length - ranked.length === 1 ? "him" : "them"}.` : ""}
             </p>
           </div>
         </div>
@@ -286,7 +286,7 @@ export function Compare({ pick, heroes: initial, slugs }: { pick: PickHero[]; he
         ) : ranked.length > 2 ? (
           <Grouped hs={ranked} slotOf={(h) => col(h.s)} />
         ) : (
-          <p className="cempty">Pick at least two ranked heroes to compare the parts of the score.</p>
+          <p className="cempty">This needs two ranked heroes in the ring. Swap one in with the menus above.</p>
         )}
       </section>
 
@@ -297,7 +297,7 @@ export function Compare({ pick, heroes: initial, slugs }: { pick: PickHero[]; he
             <h2 id="num-h" className="disp">
               Every number
             </h2>
-            <p>The leader on each row is marked. Hits are hits, super hits and blockbusters; flops include disasters.</p>
+            <p>Whoever leads a row gets the mark. Hits means hits, super hits and blockbusters; flops include the disasters nobody wants to bring up.</p>
           </div>
         </div>
         {/* On phones with three or four heroes each number gets its own row: the label on top, one value per hero
@@ -373,7 +373,7 @@ export function Compare({ pick, heroes: initial, slugs }: { pick: PickHero[]; he
             <h2 id="reels-h" className="disp">
               Careers, film by film
             </h2>
-            <p>{mode === "film" ? "Lined up from each hero's first film, so the 10th bar is everyone's 10th film." : "On the calendar, so you can see who was hot in the same years."} Taller bar, better result.</p>
+            <p>{mode === "film" ? "Lined up from each hero’s debut, so the 10th bar is everyone’s 10th film." : "On the calendar, so you can see who ruled which years."} Taller bar, bigger result.</p>
           </div>
         </div>
         <div className="ix-bar">
@@ -538,7 +538,7 @@ function Together({ hs, col }: { hs: CHero[]; col: (s: string) => string }) {
           <h2 id="tg-h" className="disp">
             Films together
           </h2>
-          <p>{both.length ? `${both.length} film${both.length === 1 ? "" : "s"} with two of them in the lead.` : "They have never led a film together."}</p>
+          <p>{both.length ? (both.length === 1 ? "One film with two of them sharing the lead." : `${both.length} films with two of them sharing the lead.`) : "Never shared a poster as leads. A multistarrer is still pending."}</p>
         </div>
       </div>
       {both.length > 0 && (
@@ -585,7 +585,7 @@ function Directors({ hs, col }: { hs: CHero[]; col: (s: string) => string }) {
           <h2 id="dc-h" className="disp">
             Directors in common
           </h2>
-          <p>{common.length ? `${common.length} director${common.length === 1 ? "" : "s"} worked with more than one of them.` : "No director has worked with more than one of them."}</p>
+          <p>{common.length ? (common.length === 1 ? "One director has worked with more than one of them." : `${common.length} directors have worked with more than one of them.`) : "No director has worked with more than one of them. Separate camps."}</p>
         </div>
       </div>
       {common.length > 0 && (

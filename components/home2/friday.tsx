@@ -57,7 +57,7 @@ const runtime = (m: number) => `${Math.floor(m / 60)}h ${String(m % 60).padStart
 type Ctx = { heroes: Record<string, FriHero>; directors: Record<string, FriDirector>; today: string };
 
 /** A hero as the Friday card (and a film page) shows him: rank, hit rate, best run and the films he comes in on. */
-export function HeroBlock({ h, many, l5Label = "Comes in on" }: { h: FriHero; many: boolean; l5Label?: string }) {
+export function HeroBlock({ h, many, l5Label = "Walks in with" }: { h: FriHero; many: boolean; l5Label?: string }) {
   return (
     <div className="fc-who">
       <div className="hd">
@@ -105,7 +105,7 @@ export function DirectorBlock({ d, l5Label = "His last films" }: { d: FriDirecto
         <div style={{ minWidth: 0 }}>
           <span className="role">The director</span>
           <b>{d.s ? <Link href={`/director/${d.s}`}>{d.n}</Link> : d.n}</b>
-          <span className="rk">{d.rank ? `No. ${d.rank} of the directors we rank` : d.films ? "Not ranked yet: needs 4 films with a result" : "No earlier film with a hero we track"}</span>
+          <span className="rk">{d.rank ? `No. ${d.rank} of the directors we rank` : d.films ? "Not ranked yet: needs 4 judged films" : "No earlier film with our heroes on record"}</span>
         </div>
       </div>
       {d.films ? (
@@ -134,7 +134,7 @@ export function DirectorBlock({ d, l5Label = "His last films" }: { d: FriDirecto
             </div>
           ) : (
             <p className="fc-one">
-              {d.films === 1 ? "One earlier film with a hero we track, and it has no result yet." : `${d.films} earlier films with heroes we track, none with a result yet.`}
+              {d.films === 1 ? "One earlier film with a hero we track, and the verdict on it is still pending." : `${d.films} earlier films with heroes we track, and not one verdict in yet.`}
             </p>
           )}
           <div className="fc-l5">
@@ -177,7 +177,7 @@ function FilmCard({ f, ctx, sizer = false }: { f: FriFilm; ctx: Ctx; sizer?: boo
         </div>
         {f.page ? (
           <Link className="fc-open" href={`/film/${f.page}`}>
-            Full film analysis →
+            Open the film page →
           </Link>
         ) : null}
       </div>
@@ -189,7 +189,7 @@ function FilmCard({ f, ctx, sizer = false }: { f: FriFilm; ctx: Ctx; sizer?: boo
           {dir ? <DirectorBlock d={dir} /> : null}
         </div>
       ) : null}
-      {!heroes.length ? <p className="fc-none">None of the lead cast is a hero we track yet, so there is no record to show. Make your call anyway.</p> : null}
+      {!heroes.length ? <p className="fc-none">No hero we track in the lead, so there&rsquo;s no past record to lean on. Pure gut feeling then. Make your call anyway.</p> : null}
       {dir?.s && heroes.length
         ? heroes.map((h) => {
             const p = f.pairs.find((x) => x.hero === h.s);
@@ -205,7 +205,7 @@ function FilmCard({ f, ctx, sizer = false }: { f: FriFilm; ctx: Ctx; sizer?: boo
                   </>
                 ) : (
                   <>
-                    <b>A first.</b> {h.n} has not worked with {dir.n} before, in the films we track.
+                    <b>First time together.</b> {h.n} and {dir.n} have never teamed up before, at least not in the films we track.
                   </>
                 )}
               </p>
@@ -495,10 +495,10 @@ export function Friday({ films, heroes, directors, announced, builtOn }: { films
           <h2 id="com-h" className="disp">
             This Friday at the movies
           </h2>
-          <p>What opens this week and the weeks after. Pick a film to see where its hero and director stand, whether they have worked together before, and tell us how you think it will do.</p>
+          <p>Here&rsquo;s what opens this week and the weeks after. Tap a film to see the form its hero and director walk in with and whether they&rsquo;ve teamed up before, then put down your prediction before the first show.</p>
         </div>
         <Link href="/releases" className="cmp" style={{ margin: 0 }}>
-          See every film →
+          Full release calendar →
         </Link>
       </div>
       {week ? (
@@ -539,7 +539,7 @@ export function Friday({ films, heroes, directors, announced, builtOn }: { films
           </p>
         </div>
       ) : (
-        <p className="fri-empty">No release dates announced yet. Check back on Friday.</p>
+        <p className="fri-empty">No release dates locked yet. Producers are still playing the date game; check back on Friday.</p>
       )}
       {announced.length ? (
         <div className="later">

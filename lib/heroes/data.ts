@@ -49,16 +49,27 @@ export const groupOf = (s: Pick<HeroSummary, "qualified" | "industry">): HeroGro
 /** Why a hero has no rank, in words a fan can follow. */
 export function plainReason(s: Pick<HeroSummary, "industry" | "reason" | "name">): string {
   if (s.industry !== "telugu") {
-    const ind = INDUSTRY[s.industry] ?? "Indian";
-    return `A ${ind} star. We track his films that release in Telugu, but the Tolly Index only ranks Telugu heroes.`;
+    const ind = INDUSTRY[s.industry];
+    return `${ind ? `${ind} cinema is his home ground.` : "He comes from another industry."} We count his films that release in Telugu, hits and flops alike, but the Tolly Index only ranks Telugu heroes, so he watches this one from the stands.`;
   }
   const r = s.reason ?? "";
   const m = /^(\d+) of (\d+) films complete \((\d+)%, needs (\d+)%\)$/.exec(r);
-  if (m) return `${m[1]} of his ${m[2]} films have a full film score so far. We rank a hero once ${m[4]}% of them do.`;
+  if (m) {
+    const [have, of, share, need] = [m[1], m[2], m[3], m[4]].map(Number);
+    const films = `${have} of his ${of} films ${have === 1 ? "has" : "have"} a full film score so far`;
+    if (need - share <= 10) return `So close. ${films}, that is ${share}%, and we rank a hero at ${need}%. One or two more scored films and he is in.`;
+    return `${films}, only ${share}%. We rank a hero once ${need}% of his films are fully scored, so for now he waits outside the gate.`;
+  }
   const n = /^only (\d+) complete films? \(needs (\d+)\)$/.exec(r);
-  if (n) return `Only ${n[1]} of his films ${n[1] === "1" ? "has" : "have"} a full film score so far. We rank a hero from ${n[2]}.`;
-  if (/no Telugu lead films/i.test(r)) return "No Telugu films as the lead since 2000 in our list, so there is nothing to score yet.";
-  if (/box-office record/i.test(r)) return "We are still checking his box-office record. He joins the ranking once it is complete.";
+  if (n) {
+    const [have, need] = [Number(n[1]), Number(n[2])];
+    if (have === 0) return `None of his films has a full film score yet, and we start ranking at ${need}. Give him a few releases.`;
+    return `Only ${have} of his films ${have === 1 ? "has" : "have"} a full film score so far, and we start ranking at ${need}. ${need - have === 1 ? "One more and he is in." : `${need - have} more to go.`}`;
+  }
+  const z = /^no complete films \(needs (\d+)\)$/.exec(r);
+  if (z) return `None of his films has a full film score yet, and we start ranking at ${z[1]}. Give him a few releases.`;
+  if (/no Telugu lead films/i.test(r)) return "No Telugu film with him as the lead since 2000 in our list, so there is nothing to score yet.";
+  if (/box-office record/i.test(r)) return "We are still going through his box-office record verdict by verdict. He joins the ranking once that check is done.";
   return r ? `Not ranked yet: ${r}.` : "Not enough of his films have a full score yet.";
 }
 

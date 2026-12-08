@@ -105,11 +105,11 @@ export interface HeroPart {
 
 /** The question each part answers. */
 export const PART_QUESTION: Record<GroupKey, string> = {
-  audience: "Do people love his films, and keep coming back to them?",
-  boxoffice: "How often do his films hit, and how big?",
-  recent: "How have his latest films done?",
-  fame: "How many fans follow him?",
-  career: "How long, steady and busy is his career?",
+  audience: "Do audiences love his films, and still come back to them?",
+  boxoffice: "How often does he deliver at the box office, and how big?",
+  recent: "Winning lately, or living on old hits?",
+  fame: "How big is the fan army on his official accounts?",
+  career: "One-film wonder, or a long and steady innings?",
 };
 
 /** Why a part ranks fewer heroes than the whole table: what those heroes are missing. */

@@ -23,7 +23,7 @@ export default async function HeroIndexPage() {
         lite
         kicker="Annexure"
         title={<>Film-by-film evidence</>}
-        sub={<>Pick a hero to see his Tolly Index part by part, and every film he led with its result and where we read it.</>}
+        sub={<>Pick a hero and audit us. His Tolly Index part by part, then every film he led, with its verdict and the page we read it on.</>}
       />
       <ul className="ev-list">
         {heroes.map((h) => (

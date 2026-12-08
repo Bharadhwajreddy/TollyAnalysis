@@ -28,7 +28,7 @@ export default async function ChangeLogPage() {
         title={<>What changed</>}
         sub={
           <>
-            New heroes, fresh data, changes to how we score, and corrections, newest first. Spotted something wrong? <Link href="/annexure/corrections">Tell us</Link>.
+            Every update to the site, newest on top: heroes who joined, fresh data, tweaks to the formula and corrections readers sent in. Spotted something off? <Link href="/annexure/corrections">Tell us</Link>.
           </>
         }
       />
