@@ -39,8 +39,10 @@ const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? o
  * so back and forward step through it and a link opens the same view) and changes in place: no navigation, so no
  * whole-page transition. Ranks are always places in the full table.
  */
-export function DirectorBoard({ rows, heroes, init, thisYear }: { rows: DBRow[]; heroes: { s: string; n: string; dirs: number }[]; init: DBState; thisYear: number }) {
-  const [s, setS] = useState(init);
+export function DirectorBoard({ rows, heroes, init, thisYear, min }: { rows: DBRow[]; heroes: { s: string; n: string; dirs: number }[]; init: DBState; thisYear: number; min: number }) {
+  // The URL wins: a page restored from the router's cache (back from a director's page) can carry an older view
+  // than its address. On the first (hydrating) render the two are the same, as the server read the same URL.
+  const [s, setS] = useState(() => (typeof window === "undefined" ? init : parseState(new URLSearchParams(location.search))));
   const [all, setAll] = useState(false);
   const [open, setOpen] = useState(false);
   const body = useRef<HTMLTableSectionElement>(null);
@@ -186,9 +188,11 @@ export function DirectorBoard({ rows, heroes, init, thisYear }: { rows: DBRow[];
           <path d="M4 5h12M4 10h12M4 15h7" />
         </svg>
         <p>
-          <b>Who makes the list:</b> every director with at least 4 Telugu films since 2000 that have a box-office verdict, each with a hero we track in the lead. Dubbed films don&rsquo;t count, and a film still running,
-          gone straight to OTT or never reported waits outside until the trade calls it. Hits, super hits and blockbusters all count as hits. Level on hit rate? More verdicts goes first, then more hits, then the
-          bigger box office.
+          <b>Who makes the list:</b> directors with at least {min} Telugu films since 2000 that have a box-office verdict, each starring a hero we track.
+          <span className="dfine">
+            {" "}
+            Dubbed films sit out, and so does any film still running, gone straight to OTT or never reported. Level on hit rate? More verdicts wins, then more hits, then the bigger box office.
+          </span>
         </p>
       </div>
 

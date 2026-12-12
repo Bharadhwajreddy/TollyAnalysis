@@ -103,7 +103,7 @@ export default async function DirectorsPage(props: PageProps<"/directors">) {
         }
       />
 
-      <DirectorBoard rows={ranked} heroes={board.heroes} init={parseState(sp)} thisYear={thisYear} />
+      <DirectorBoard rows={ranked} heroes={board.heroes} init={parseState(sp)} thisYear={thisYear} min={MIN_JUDGED} />
 
       <Sec
         id="pairs"
