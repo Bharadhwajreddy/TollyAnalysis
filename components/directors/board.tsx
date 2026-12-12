@@ -248,33 +248,32 @@ export function DirectorBoard({ rows, heroes, init, thisYear, min }: { rows: DBR
             </span>
             <Seg options={FILMS.map((o) => ({ ...o, n: counts.films[o.k] }))} value={s.films} onChange={(k) => commit({ films: k })} radio label="Films directed" className="dseg" id="db-films" />
           </div>
-          <div className="dfg">
-            <label className="dfl" htmlFor="db-hero">
-              Worked with
-            </label>
-            <span className="pick dpick">
-              <select id="db-hero" value={s.hero} onChange={(e) => commit({ hero: e.target.value })}>
-                <option value="">Any hero</option>
-                {heroes.map((h) => (
-                  <option key={h.s} value={h.s}>
-                    {h.n} ({h.dirs})
-                  </option>
-                ))}
-              </select>
-            </span>
-          </div>
-          <div className="dfg">
-            <span className="dfl" aria-hidden>
-              Big ones
-            </span>
-            <button type="button" className="dtog" aria-pressed={s.bb} onClick={() => commit({ bb: !s.bb })}>
-              <span className="box" aria-hidden />
-              Has a blockbuster
-              <em className="segn">
-                <span className="sr">, </span>
-                {counts.bb}
-              </em>
-            </button>
+          <div className="dfpair">
+            <div className="dfg">
+              <label className="dfl" htmlFor="db-hero">
+                Worked with
+              </label>
+              <span className="pick dpick">
+                <select id="db-hero" value={s.hero} onChange={(e) => commit({ hero: e.target.value })}>
+                  <option value="">Any hero</option>
+                  {heroes.map((h) => (
+                    <option key={h.s} value={h.s}>
+                      {h.n} ({h.dirs})
+                    </option>
+                  ))}
+                </select>
+              </span>
+            </div>
+            <div className="dfg">
+              <button type="button" className="dtog" aria-pressed={s.bb} onClick={() => commit({ bb: !s.bb })}>
+                <span className="box" aria-hidden />
+                Has a blockbuster
+                <em className="segn">
+                  <span className="sr">, </span>
+                  {counts.bb}
+                </em>
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -318,7 +317,7 @@ export function DirectorBoard({ rows, heroes, init, thisYear, min }: { rows: DBR
               <th className="hide-m" title="Hits, super hits and blockbusters">
                 Hits
               </th>
-              <th className="hide-m">Hit %</th>
+              <th className="hide-m hide-t">Hit %</th>
               <th className="hide-m">
                 Box office<small>reported, worldwide</small>
               </th>
@@ -377,7 +376,7 @@ export function DirectorBoard({ rows, heroes, init, thisYear, min }: { rows: DBR
                       <span className="big">{d.hits}</span>
                       <span className="sub">of {d.judged} with a verdict</span>
                     </td>
-                    <td className="hide-m">
+                    <td className="hide-m hide-t">
                       <span className="big">{pct(d.rate)}</span>
                     </td>
                     <td className="hide-m">

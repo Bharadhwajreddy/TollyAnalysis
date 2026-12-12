@@ -3871,6 +3871,12 @@ p.ev-foot:last-child {
   gap: 6px;
   min-width: 0;
 }
+.dfpair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 14px;
+  align-items: flex-end;
+}
 .dfl {
   font: 700 11.5px/1 var(--body);
   letter-spacing: 0.1em;
@@ -4086,6 +4092,7 @@ p.ev-foot:last-child {
   .dfil-p {
     display: none;
     flex-direction: column;
+    flex-wrap: nowrap;
     align-items: stretch;
     gap: 14px;
     margin-top: 10px;
@@ -4097,9 +4104,17 @@ p.ev-foot:last-child {
     width: 100%;
     height: 44px;
   }
+  .dseg.seg button {
+    padding-inline: 9px;
+  }
   .dtog {
     min-height: 44px;
     width: 100%;
+  }
+  .dfpair {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
   }
   .dtog .segn {
     margin-left: auto;
@@ -4116,5 +4131,25 @@ p.ev-foot:last-child {
   .dtog .box,
   .dfil-tg .chev {
     transition: none;
+  }
+}
+@media (max-width: 420px) {
+  .dcrit svg {
+    display: none;
+  }
+}
+/* By latest release the line under the year is a film title: let it wrap. */
+#dir-table[data-sort="latest"] .valcol .vsub {
+  white-space: normal;
+  max-width: 150px;
+  margin-left: auto;
+  text-wrap: balance;
+}
+.dwith {
+  white-space: normal;
+}
+@media (max-width: 560px) {
+  #dir-table[data-sort="latest"] .valcol .vsub {
+    max-width: 96px;
   }
 }
