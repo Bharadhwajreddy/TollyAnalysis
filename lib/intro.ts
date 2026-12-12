@@ -48,15 +48,48 @@ export const LATEST_TAKEOVER = 1250;
 /** Height of the letterbox bars on a portrait screen, as a share of its height (globals.css, .intro-bar). */
 export const PORTRAIT_BAR = 0.11;
 
+/** Height of the letterbox bars on screen (globals.css, .intro-bar: 11vh on a portrait screen, else clamp(26px, 7vh, 76px)). */
+export const barHeight = (vw: number, vh: number) => (vh > vw * 1.15 ? PORTRAIT_BAR * vh : Math.min(Math.max(0.07 * vh, 26), 76));
+
+/** Screen px kept between the banner's edge and the frame's edge, so the handheld jolts and roll never show past it. */
+export const EDGE_MARGIN = 30;
+/** The closest the camera goes when it has to zoom in to keep the frame inside the banner (a narrow phone banner). */
+export const MAX_ZOOM = 4.2;
+
 /**
- * Frames a podium place (face, name and score): about half the screen high, never closer than 3.2×.
+ * Frames a podium place (face, name and score): about half the screen high, never closer than 3.2× on its own.
  * On a portrait screen (a phone) the place's top sits just under the top letterbox bar instead of the centre, so
  * the close-up is faces and names, not the search field right above the podium.
+ * `bounds` (the banner, in page coordinates) keeps every stop inside it: the frame between the letterbox bars never
+ * shows the page past the banner's edges (the cream page and the next card's kicker below it on a phone, the cream
+ * gutter beside it on a desktop), with EDGE_MARGIN to spare for the shake. Where the banner is too small for the
+ * frame at that zoom, the camera goes closer (up to MAX_ZOOM) rather than show past it.
  */
-export function frame(b: Box, vw: number, vh: number): Pose {
-  const s = Math.min(Math.max(Math.min((0.44 * vw) / b.w, (0.5 * vh) / b.h), 1.6), 3.2);
-  const y = vh > vw * 1.15 ? b.y + (vh / 2 - (PORTRAIT_BAR * vh + 10)) / s : b.y + b.h / 2;
-  return { x: b.x + b.w / 2, y, s };
+export function frame(b: Box, vw: number, vh: number, bounds?: Box): Pose {
+  const portrait = vh > vw * 1.15;
+  let s = Math.min(Math.max(Math.min((0.44 * vw) / b.w, (0.5 * vh) / b.h), 1.6), 3.2);
+  // Half the visible height (between the bars), in screen px.
+  const halfH = vh / 2 - barHeight(vw, vh);
+  if (bounds) {
+    // Close enough that the frame fits inside the banner; on a phone, also with the place's top under the bar and
+    // the banner's bottom edge at or below the frame's bottom (faces, names, scores and steps, nothing under them).
+    const need = Math.max(
+      (vw + 2 * EDGE_MARGIN) / bounds.w,
+      (2 * halfH + 2 * EDGE_MARGIN) / bounds.h,
+      portrait ? (2 * halfH + 10 + EDGE_MARGIN) / Math.max(bounds.y + bounds.h - b.y, 1) : 0,
+    );
+    s = Math.min(Math.max(s, need), MAX_ZOOM);
+  }
+  let x = b.x + b.w / 2;
+  let y = portrait ? b.y + (halfH - 10) / s : b.y + b.h / 2;
+  if (bounds) {
+    const hw = (vw / 2 + EDGE_MARGIN) / s;
+    const hh = (halfH + EDGE_MARGIN) / s;
+    x = Math.min(Math.max(x, bounds.x + hw), bounds.x + bounds.w - hw);
+    // If both cannot hold, the bottom edge wins (above the banner is the header; below it, the cream page).
+    y = Math.min(Math.max(y, bounds.y + hh), bounds.y + bounds.h - hh);
+  }
+  return { x, y, s };
 }
 
 /** Step response of a damped spring (0 → 1 with overshoot when zeta < 1): a camera operator landing a move. */
@@ -121,10 +154,11 @@ const mix = (a: Pose, b: Pose, k: number, breathe: number): Pose => {
 
 /**
  * The whole move, sampled every `step` ms from BEAT.whip to BEAT.end.
- * `targets` are No. 1, 2, 3 (page boxes), `home` is the pose that shows the page as it is (zoom 1).
+ * `targets` are No. 1, 2, 3 (page boxes), `home` is the pose that shows the page as it is (zoom 1), and `bounds`
+ * the banner (a page box) that every stop stays inside.
  */
-export function cameraPath(targets: [Box, Box, Box], home: Pose, vw: number, vh: number, step = 1000 / 60): CameraFrame[] {
-  const [p1, p2, p3] = targets.map((b) => frame(b, vw, vh));
+export function cameraPath(targets: [Box, Box, Box], home: Pose, vw: number, vh: number, step = 1000 / 60, bounds?: Box): CameraFrame[] {
+  const [p1, p2, p3] = targets.map((b) => frame(b, vw, vh, bounds));
   // Lands on No. 1 coming in from the right and a little wide, as if the camera was swung off the clapperboard.
   const start: Pose = { x: p1.x + (0.32 * vw) / p1.s, y: p1.y - (0.06 * vh) / p1.s, s: p1.s * 0.82 };
   const moves: Move[] = [
@@ -135,11 +169,22 @@ export function cameraPath(targets: [Box, Box, Box], home: Pose, vw: number, vh:
     // The pull-out stays calm and never overshoots (zoom below 1 would show past the page's edges): a small bump.
     { at: BEAT.out, to: home, zeta: 1, omega: 10, breathe: 0, shake: 3, miss: { x: 0, y: 0 } },
   ];
+  // The whips between stops overshoot; near the banner's edge the overshoot stops at the edge instead of showing
+  // past it (the first move swings in from off the board under the overlay, and the pull-out is meant to show all).
+  const halfH = vh / 2 - barHeight(vw, vh);
+  const inside = (p: Pose, i: number): Pose => {
+    if (!bounds || i < 1 || i > 2) return p;
+    const hw = (vw / 2 + EDGE_MARGIN) / p.s;
+    const hh = (halfH + EDGE_MARGIN) / p.s;
+    const x = 2 * hw <= bounds.w ? Math.min(Math.max(p.x, bounds.x + hw), bounds.x + bounds.w - hw) : p.x;
+    const y = 2 * hh <= bounds.h ? Math.min(p.y, bounds.y + bounds.h - hh) : p.y;
+    return { x, y, s: p.s };
+  };
   // Where each move starts: wherever the previous one had got to when this one begins.
   const starts: Pose[] = [start];
   for (let i = 1; i < moves.length; i++) {
     const m = moves[i - 1];
-    starts.push(mix(starts[i - 1], m.to, spring((moves[i].at - m.at) / 1000, m.zeta, m.omega), 0));
+    starts.push(inside(mix(starts[i - 1], m.to, spring((moves[i].at - m.at) / 1000, m.zeta, m.omega), 0), i - 1));
   }
   const out: CameraFrame[] = [];
   let prev: { x: number; y: number } | null = null;
@@ -150,7 +195,7 @@ export function cameraPath(targets: [Box, Box, Box], home: Pose, vw: number, vh:
     while (i + 1 < moves.length && clock >= moves[i + 1].at) i++;
     const m = moves[i];
     const t = (clock - m.at) / 1000;
-    const pose = mix(starts[i], m.to, spring(t, m.zeta, m.omega), m.breathe);
+    const pose = inside(mix(starts[i], m.to, spring(t, m.zeta, m.omega), m.breathe), i);
     // The landing jolt starts when the move first reaches its mark (about the peak of the overshoot).
     const wd = m.omega * Math.sqrt(Math.max(1 - m.zeta * m.zeta, 1e-4));
     const landed = t - (m.zeta < 1 ? Math.PI / wd : 2.4 / m.omega);

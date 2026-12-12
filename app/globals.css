@@ -1,24 +1,327 @@
 @import "tailwindcss";
 
-/* Metric fallbacks for the three web fonts, for systems without Arial / Times New Roman (next/font's own fallback
-   faces only try those two, so on Linux the page drew in a wide default face and jumped when the fonts arrived).
-   Same overrides as next/font's, on the metric-compatible families most systems have. */
+/* Metric fallbacks for the web fonts: what a visitor sees until a font arrives (fonts swap in, so these are what
+   a cold, slow first visit paints first). next/font's own fallback faces only try Arial / Times New Roman, so these
+   are hand-made, on the families most systems have.
+
+   The display face ("Stadium", Barlow Condensed 600/700) gets a condensed, weight-matched fallback, best first:
+   Arial Narrow / Liberation Sans Narrow, Roboto Condensed, then bold Arial-metric faces, then Roboto Bold (Android).
+   Each is scaled (size-adjust) to Barlow's measured widths, so a heading wraps the same before and after the swap,
+   with its ascent/descent overridden to Barlow's (1.0 / 0.2 em), so line boxes match too. Three sets, as their width
+   ratios differ by up to 20%: "BC Disp" (--disp) tuned on the uppercase headings, "BC Num" (--num) on proportional
+   figures and "BC Tab" (--num-t, used where a rule sets tabular-nums) on Barlow's wider tabular figures.
+   Ratios measured in Chromium over every Barlow run on 14 routes (width-weighted); Arial Narrow = Arial x 0.82.
+   Inter (body) gets one face per weight band, regular or bold Arial-metric ("In Arial") or Roboto ("In Roboto"),
+   each scaled to Inter's measured widths at that weight, so paragraphs wrap the same when Inter swaps in.
+   Values come from a measuring script; change them together. */
+/* @generated stadium-fallbacks start */
 @font-face {
-  font-family: "Barlow Metric Fallback";
-  src: local("Arial"), local("Liberation Sans"), local("Arimo"), local("Helvetica"), local("FreeSans");
-  ascent-override: 130.73%;
-  descent-override: 26.15%;
+  font-family: "BC Disp Narrow";
+  src: local("Arial Narrow Bold"), local("ArialNarrow-Bold"), local("Liberation Sans Narrow Bold"), local("LiberationSansNarrow-Bold");
+  font-weight: 650 1000;
+  size-adjust: 82.30%;
+  ascent-override: 121.51%;
+  descent-override: 24.30%;
   line-gap-override: 0%;
-  size-adjust: 76.49%;
 }
 @font-face {
-  font-family: "Inter Metric Fallback";
-  src: local("Arial"), local("Liberation Sans"), local("Arimo"), local("Helvetica"), local("FreeSans");
-  ascent-override: 90.44%;
-  descent-override: 22.52%;
+  font-family: "BC Disp Narrow";
+  src: local("Arial Narrow Bold"), local("ArialNarrow-Bold"), local("Liberation Sans Narrow Bold"), local("LiberationSansNarrow-Bold");
+  font-weight: 1 649;
+  size-adjust: 82.30%;
+  ascent-override: 121.51%;
+  descent-override: 24.30%;
   line-gap-override: 0%;
-  size-adjust: 107.12%;
 }
+@font-face {
+  font-family: "BC Disp RobotoC";
+  src: local("Roboto Condensed Bold"), local("RobotoCondensed-Bold");
+  font-weight: 650 1000;
+  size-adjust: 83.83%;
+  ascent-override: 119.29%;
+  descent-override: 23.86%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "BC Disp RobotoC";
+  src: local("Roboto Condensed SemiBold"), local("RobotoCondensed-SemiBold"), local("Roboto Condensed Bold"), local("RobotoCondensed-Bold");
+  font-weight: 1 649;
+  size-adjust: 83.83%;
+  ascent-override: 119.29%;
+  descent-override: 23.86%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "BC Disp Arial";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold"), local("Arimo Bold"), local("Arimo-Bold"), local("Helvetica Bold"), local("Helvetica-Bold");
+  font-weight: 650 1000;
+  size-adjust: 67.48%;
+  ascent-override: 148.18%;
+  descent-override: 29.64%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "BC Disp Arial";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold"), local("Arimo Bold"), local("Arimo-Bold"), local("Helvetica Bold"), local("Helvetica-Bold");
+  font-weight: 1 649;
+  size-adjust: 67.48%;
+  ascent-override: 148.18%;
+  descent-override: 29.64%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "BC Disp Roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-weight: 650 1000;
+  size-adjust: 73.49%;
+  ascent-override: 136.07%;
+  descent-override: 27.21%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "BC Disp Roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-weight: 1 649;
+  size-adjust: 73.49%;
+  ascent-override: 136.07%;
+  descent-override: 27.21%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "BC Num Narrow";
+  src: local("Arial Narrow Bold"), local("ArialNarrow-Bold"), local("Liberation Sans Narrow Bold"), local("LiberationSansNarrow-Bold");
+  font-weight: 650 1000;
+  size-adjust: 91.07%;
+  ascent-override: 109.81%;
+  descent-override: 21.96%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "BC Num Narrow";
+  src: local("Arial Narrow Bold"), local("ArialNarrow-Bold"), local("Liberation Sans Narrow Bold"), local("LiberationSansNarrow-Bold");
+  font-weight: 1 649;
+  size-adjust: 91.07%;
+  ascent-override: 109.81%;
+  descent-override: 21.96%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "BC Num RobotoC";
+  src: local("Roboto Condensed Bold"), local("RobotoCondensed-Bold");
+  font-weight: 650 1000;
+  size-adjust: 84.90%;
+  ascent-override: 117.78%;
+  descent-override: 23.56%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "BC Num RobotoC";
+  src: local("Roboto Condensed SemiBold"), local("RobotoCondensed-SemiBold"), local("Roboto Condensed Bold"), local("RobotoCondensed-Bold");
+  font-weight: 1 649;
+  size-adjust: 84.90%;
+  ascent-override: 117.78%;
+  descent-override: 23.56%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "BC Num Arial";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold"), local("Arimo Bold"), local("Arimo-Bold"), local("Helvetica Bold"), local("Helvetica-Bold");
+  font-weight: 650 1000;
+  size-adjust: 74.67%;
+  ascent-override: 133.92%;
+  descent-override: 26.78%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "BC Num Arial";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold"), local("Arimo Bold"), local("Arimo-Bold"), local("Helvetica Bold"), local("Helvetica-Bold");
+  font-weight: 1 649;
+  size-adjust: 74.67%;
+  ascent-override: 133.92%;
+  descent-override: 26.78%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "BC Num Roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-weight: 650 1000;
+  size-adjust: 75.47%;
+  ascent-override: 132.51%;
+  descent-override: 26.50%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "BC Num Roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-weight: 1 649;
+  size-adjust: 75.47%;
+  ascent-override: 132.51%;
+  descent-override: 26.50%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "BC Tab Narrow";
+  src: local("Arial Narrow Bold"), local("ArialNarrow-Bold"), local("Liberation Sans Narrow Bold"), local("LiberationSansNarrow-Bold");
+  font-weight: 650 1000;
+  size-adjust: 107.05%;
+  ascent-override: 93.41%;
+  descent-override: 18.68%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "BC Tab Narrow";
+  src: local("Arial Narrow Bold"), local("ArialNarrow-Bold"), local("Liberation Sans Narrow Bold"), local("LiberationSansNarrow-Bold");
+  font-weight: 1 649;
+  size-adjust: 107.05%;
+  ascent-override: 93.41%;
+  descent-override: 18.68%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "BC Tab RobotoC";
+  src: local("Roboto Condensed Bold"), local("RobotoCondensed-Bold");
+  font-weight: 650 1000;
+  size-adjust: 97.76%;
+  ascent-override: 102.29%;
+  descent-override: 20.46%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "BC Tab RobotoC";
+  src: local("Roboto Condensed SemiBold"), local("RobotoCondensed-SemiBold"), local("Roboto Condensed Bold"), local("RobotoCondensed-Bold");
+  font-weight: 1 649;
+  size-adjust: 97.76%;
+  ascent-override: 102.29%;
+  descent-override: 20.46%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "BC Tab Arial";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold"), local("Arimo Bold"), local("Arimo-Bold"), local("Helvetica Bold"), local("Helvetica-Bold");
+  font-weight: 650 1000;
+  size-adjust: 87.78%;
+  ascent-override: 113.92%;
+  descent-override: 22.78%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "BC Tab Arial";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold"), local("Arimo Bold"), local("Arimo-Bold"), local("Helvetica Bold"), local("Helvetica-Bold");
+  font-weight: 1 649;
+  size-adjust: 87.78%;
+  ascent-override: 113.92%;
+  descent-override: 22.78%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "BC Tab Roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-weight: 650 1000;
+  size-adjust: 87.04%;
+  ascent-override: 114.89%;
+  descent-override: 22.98%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "BC Tab Roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-weight: 1 649;
+  size-adjust: 87.04%;
+  ascent-override: 114.89%;
+  descent-override: 22.98%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "In Arial";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans"), local("Arimo"), local("Arimo-Regular"), local("Helvetica");
+  font-weight: 1 449;
+  size-adjust: 105.54%;
+  ascent-override: 91.79%;
+  descent-override: 22.85%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "In Arial";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans"), local("Arimo"), local("Arimo-Regular"), local("Helvetica");
+  font-weight: 450 549;
+  size-adjust: 107.70%;
+  ascent-override: 89.95%;
+  descent-override: 22.40%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "In Arial";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold"), local("Arimo Bold"), local("Arimo-Bold"), local("Helvetica Bold"), local("Helvetica-Bold");
+  font-weight: 550 624;
+  size-adjust: 100.82%;
+  ascent-override: 96.09%;
+  descent-override: 23.92%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "In Arial";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold"), local("Arimo Bold"), local("Arimo-Bold"), local("Helvetica Bold"), local("Helvetica-Bold");
+  font-weight: 625 674;
+  size-adjust: 101.91%;
+  ascent-override: 95.06%;
+  descent-override: 23.67%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "In Arial";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold"), local("Arimo Bold"), local("Arimo-Bold"), local("Helvetica Bold"), local("Helvetica-Bold");
+  font-weight: 675 1000;
+  size-adjust: 99.92%;
+  ascent-override: 96.95%;
+  descent-override: 24.14%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "In Roboto";
+  src: local("Roboto"), local("Roboto-Regular");
+  font-weight: 1 449;
+  size-adjust: 106.06%;
+  ascent-override: 91.34%;
+  descent-override: 22.74%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "In Roboto";
+  src: local("Roboto Medium"), local("Roboto-Medium"), local("Roboto"), local("Roboto-Regular");
+  font-weight: 450 549;
+  size-adjust: 108.22%;
+  ascent-override: 89.52%;
+  descent-override: 22.29%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "In Roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-weight: 550 624;
+  size-adjust: 107.29%;
+  ascent-override: 90.29%;
+  descent-override: 22.48%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "In Roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-weight: 625 674;
+  size-adjust: 107.53%;
+  ascent-override: 90.09%;
+  descent-override: 22.43%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "In Roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-weight: 675 1000;
+  size-adjust: 106.27%;
+  ascent-override: 91.16%;
+  descent-override: 22.70%;
+  line-gap-override: 0%;
+}
+/* @generated stadium-fallbacks end */
 @font-face {
   font-family: "Playfair Metric Fallback";
   src: local("Times New Roman"), local("Liberation Serif"), local("Tinos"), local("FreeSerif");
@@ -68,7 +371,7 @@
   --link: #7a1f3d;
   --bar: #7a1f3d;
   /* Head to head: hero A is always --side-a, hero B always --side-b (bars, rings, numbers, dots). */
-  --side-a: #7a1f3d;
+  --side-a: #6d2468;
   --side-b: #2a6fb0;
   --focus: #7a1f3d;
   /* Box-office result marks */
@@ -92,12 +395,13 @@
   --form-new: #9a8f88;
   --shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px rgb(0 0 0 / 0.04);
   /* Type */
-  --disp: var(--font-barlow), "Barlow Metric Fallback", "Barlow Condensed", "Arial Narrow", sans-serif;
+  --disp: var(--font-barlow), "BC Disp Narrow", "BC Disp RobotoC", "BC Disp Arial", "BC Disp Roboto", "Arial Narrow", sans-serif;
   --disp-case: uppercase;
   --disp-track: 0.01em;
   --disp-w: 700;
-  --body: var(--font-body), "Inter Metric Fallback", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --num: var(--font-barlow), "Barlow Metric Fallback", "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: var(--font-body), "In Arial", "In Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --num: var(--font-barlow), "BC Num Narrow", "BC Num RobotoC", "BC Num Arial", "BC Num Roboto", "Arial Narrow", sans-serif;
+  --num-t: var(--font-barlow), "BC Tab Narrow", "BC Tab RobotoC", "BC Tab Arial", "BC Tab Roboto", "Arial Narrow", sans-serif;
   --logo: var(--font-playfair), "Playfair Metric Fallback", "Playfair Display", Georgia, serif;
   /* Motion: one easing, three speeds */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -128,11 +432,14 @@
   --k-theatrical: var(--ink-2);
   --k-dubbed: #b0832a;
   --k-ott: #2b7a8c;
-  /* Compare: hero slots a and b match the home head to head's hero A and B colours. */
-  --slot-a: #7a1f3d;
+  /* Compare: hero slots a and b match the home head to head's hero A and B colours. The four hero colours (plum,
+     blue, violet, ink by day; rose, blue, lavender, warm white by night) avoid the result hues (greens, gold, red):
+     each is >= 4.5:1 as text on --bg/--surface/--surface-2, and in OKLab every hero pair stays >= 0.10 apart and every
+     hero/result pair >= 0.078 apart, also under protan/deutan/tritan simulation (Machado 2009). */
+  --slot-a: #6d2468;
   --slot-b: #2a6fb0;
-  --slot-c: #c74a95;
-  --slot-d: #4a4f57;
+  --slot-c: #4a2fb5;
+  --slot-d: #2f2a26;
   --shadow-pop: 0 1px 2px rgb(27 22 19 / 0.06), 0 12px 32px rgb(27 22 19 / 0.12);
   --shadow-soft: 0 1px 2px rgb(27 22 19 / 0.04);
   --dur-1: var(--t-fast);
@@ -181,7 +488,7 @@
     --accent-ink: #f3cf73;
     --link: #e8b84a;
     --bar: #e8b84a;
-    --side-a: #e8b84a;
+    --side-a: #c66a8c;
     --side-b: #4f8fe0;
     --focus: #e8b84a;
     /* Night show results: lightness spread so Blockbuster/Hit and Flop/Disaster part clearly (ΔL ≥ 20 in OKLCH) */
@@ -204,10 +511,10 @@
     --shadow: none;
     --k-dubbed: #e0b85c;
     --k-ott: #6cc0d0;
-    --slot-a: #e8b84a;
+    --slot-a: #c66a8c;
     --slot-b: #4f8fe0;
-    --slot-c: #e874c8;
-    --slot-d: #b9bec6;
+    --slot-c: #ccb3ff;
+    --slot-d: #ece6dc;
     --shadow-pop: 0 1px 2px rgb(0 0 0 / 0.3), 0 16px 40px rgb(0 0 0 / 0.55);
     --shadow-soft: none;
     --teal-soft: #17282b;
@@ -234,7 +541,7 @@
   --accent-ink: #f3cf73;
   --link: #e8b84a;
   --bar: #e8b84a;
-  --side-a: #e8b84a;
+  --side-a: #c66a8c;
   --side-b: #4f8fe0;
   --focus: #e8b84a;
   /* Night show results: lightness spread so Blockbuster/Hit and Flop/Disaster part clearly (ΔL ≥ 20 in OKLCH) */
@@ -257,10 +564,10 @@
   --shadow: none;
   --k-dubbed: #e0b85c;
   --k-ott: #6cc0d0;
-  --slot-a: #e8b84a;
+  --slot-a: #c66a8c;
   --slot-b: #4f8fe0;
-  --slot-c: #e874c8;
-  --slot-d: #b9bec6;
+  --slot-c: #ccb3ff;
+  --slot-d: #ece6dc;
   --shadow-pop: 0 1px 2px rgb(0 0 0 / 0.3), 0 16px 40px rgb(0 0 0 / 0.55);
   --shadow-soft: none;
   --teal-soft: #17282b;
@@ -298,9 +605,9 @@
   --color-night-2: var(--night-2);
   --color-hit: var(--r-h);
   --color-flop: var(--r-f);
-  --font-sans: var(--font-body), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: var(--body);
   --font-serif: var(--font-playfair), Georgia, serif;
-  --font-display: var(--font-barlow), "Arial Narrow", sans-serif;
+  --font-display: var(--disp);
   --font-mono: ui-monospace, monospace;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -424,7 +731,7 @@ p {
   font-weight: var(--disp-w);
 }
 .n {
-  font-family: var(--num);
+  font-family: var(--num-t);
   font-weight: 700;
   font-variant-numeric: tabular-nums lining-nums;
 }
@@ -1313,7 +1620,7 @@ table.sc {
   border-radius: 50%;
 }
 .sc .big {
-  font-family: var(--num);
+  font-family: var(--num-t);
   font-weight: 700;
   font-size: 19px;
   font-variant-numeric: tabular-nums lining-nums;
@@ -1333,7 +1640,7 @@ table.sc {
   gap: 10px;
 }
 .scorev strong {
-  font-family: var(--num);
+  font-family: var(--num-t);
   font-weight: 700;
   font-size: 28px;
   line-height: 1;
@@ -1702,7 +2009,7 @@ table.sc {
 }
 .leaders .val {
   margin-left: auto;
-  font-family: var(--num);
+  font-family: var(--num-t);
   font-weight: 700;
   font-size: 30px;
   line-height: 1;
@@ -2299,7 +2606,7 @@ table.sc {
 }
 .fc-stats strong {
   display: block;
-  font-family: var(--num);
+  font-family: var(--num-t);
   font-weight: 700;
   font-size: 26px;
   line-height: 1;
@@ -2647,7 +2954,7 @@ table.sc {
   line-height: 1.15;
 }
 .poll-opt .pc {
-  font-family: var(--num);
+  font-family: var(--num-t);
   font-weight: 700;
   font-size: 20px;
   line-height: 1;
@@ -2937,7 +3244,7 @@ button.poll-opt[aria-pressed="true"] b::after {
 }
 .side strong {
   display: block;
-  font-family: var(--num);
+  font-family: var(--num-t);
   font-weight: 700;
   font-size: 40px;
   line-height: 1;
@@ -3359,7 +3666,7 @@ button.poll-opt[aria-pressed="true"] b::after {
   max-width: 100%;
 }
 .pod strong {
-  font-family: var(--num);
+  font-family: var(--num-t);
   font-weight: 700;
   font-size: var(--num-sz);
   line-height: 1.05;
@@ -3484,14 +3791,15 @@ button.poll-opt[aria-pressed="true"] b::after {
 html[data-intro="cam"] .intro {
   animation: intro-out 0.3s 7s linear forwards;
 }
-/* While the camera films, the zoomed page must not grow the scrollable area (the gutter keeps the width as it was).
-   The canvas goes black, so the kept scrollbar gutter and anything past the page's edge read as the film's frame. */
+/* While the camera films, the zoomed page must not grow the scrollable area. Where the scrollbar took up room, the
+   script keeps its gutter (inline scrollbar-gutter: stable) so the width stays as it was; with overlay scrollbars
+   there is nothing to keep. The canvas goes black, so a kept gutter and anything past the page's edge read as the
+   film's frame. */
 html[data-intro="cam"] .intro-bg {
   will-change: transform, opacity;
 }
 html[data-intro="cam"] {
   overflow: hidden;
-  scrollbar-gutter: stable;
   background: #000;
 }
 html[data-intro="skip"] .intro,
@@ -4692,7 +5000,7 @@ html[data-intro="done"] .intro {
 }
 .pb-stats dd {
   margin: 6px 0 0;
-  font: 700 46px/1 var(--num);
+  font: 700 46px/1 var(--num-t);
   color: var(--accent);
   font-variant-numeric: tabular-nums lining-nums;
 }
@@ -4935,7 +5243,7 @@ html[data-intro="done"] .intro {
 }
 .hb-score strong {
   display: block;
-  font: 700 84px/0.9 var(--num);
+  font: 700 84px/0.9 var(--num-t);
   color: var(--accent);
   font-variant-numeric: tabular-nums lining-nums;
 }
@@ -5016,7 +5324,7 @@ html[data-intro="done"] .intro {
 .stat strong {
   display: block;
   margin-top: 6px;
-  font: 700 34px/1 var(--num);
+  font: 700 34px/1 var(--num-t);
   font-variant-numeric: tabular-nums lining-nums;
   white-space: nowrap;
 }
@@ -5128,7 +5436,7 @@ html[data-intro="done"] .intro {
 }
 .pp-v strong {
   display: block;
-  font: 700 36px/1 var(--num);
+  font: 700 36px/1 var(--num-t);
   font-variant-numeric: tabular-nums lining-nums;
 }
 .pp-v small {
@@ -5543,7 +5851,7 @@ html[data-intro="done"] .intro {
 .cs-t strong {
   display: block;
   margin-top: 2px;
-  font: 700 42px/1 var(--num);
+  font: 700 42px/1 var(--num-t);
   color: var(--sc);
   font-variant-numeric: tabular-nums lining-nums;
 }

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Barlow_Condensed, Inter, Playfair_Display } from "next/font/google";
+import { Playfair_Display } from "next/font/google";
+import localFont from "next/font/local";
 import { ViewTransition } from "react";
 import { ChartDefs } from "@/components/charts/film-strip";
 import { heroThumb } from "@/components/hero/hero-avatar";
@@ -16,13 +17,30 @@ import { tollyIndexEnabled } from "@/lib/features";
 import { INTRO_GUARD } from "@/lib/intro";
 import { THEME_GUARD } from "@/lib/theme";
 import { getTollyRanking } from "@/lib/tolly/view";
+import "./fonts/inter.css";
 import "./globals.css";
 import "./pages2.css";
 
-// "optional": a font that is not ready by first paint (a cold, slow load) waits for the next page instead of swapping in
-// and moving the layout; the metric fallbacks in globals.css stand in. Preloaded, so it is normally there in time.
-const sans = Inter({ variable: "--font-body", subsets: ["latin"], display: "optional" });
-const barlow = Barlow_Condensed({ variable: "--font-barlow", subsets: ["latin"], weight: ["500", "600", "700"], display: "optional" });
+// Fonts, self-hosted (SIL OFL 1.1, from Google Fonts), so a cold, slow first visit ends in the right faces with
+// almost nothing moving. Body text: Inter, inlined in ./fonts/inter.css so it is there at the first paint (a late
+// body face re-wraps every paragraph; see that file). Google's split subsets are avoided on purpose: a second file
+// fetched later for one glyph (the "₹") made Chrome re-resolve fonts and re-wrap text seconds after load.
+//
+// The display face ("Stadium", Barlow Condensed, latin): only the weights on screen, 700 for headings and figures and
+// 600 for the podium names on phones. "swap", so even a cold visit on a slow phone network ends in the brand face,
+// client navigations included (with "optional" it never showed for that whole session). The swap barely moves
+// anything: its fallbacks in globals.css are condensed, weight-matched and scaled to its measured widths and line
+// metrics (next/font's own Arial fallback is switched off). The face has no "₹": that glyph comes from the fallback.
+const barlow = localFont({
+  src: [
+    { path: "./fonts/barlow-condensed-600-latin.woff2", weight: "600" },
+    { path: "./fonts/barlow-condensed-700-latin.woff2", weight: "700" },
+  ],
+  variable: "--font-barlow",
+  display: "swap",
+  adjustFontFallback: false,
+});
+// The logo: swaps in on next/font's metric-matched Times fallback.
 const playfair = Playfair_Display({ variable: "--font-playfair", subsets: ["latin"], weight: ["700"], display: "swap" });
 
 export const metadata: Metadata = {
@@ -55,7 +73,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       : [];
   return (
     // data-scroll-behavior: page navigations jump to the new page's top at once; smooth scrolling stays for in-page links.
-    <html lang="en" className={`${sans.variable} ${barlow.variable} ${playfair.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en" className={`${barlow.variable} ${playfair.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body className="flex min-h-dvh flex-col">
         <script dangerouslySetInnerHTML={{ __html: THEME_GUARD + INTRO_GUARD }} />
         <ChartDefs />

@@ -89,6 +89,7 @@ export function Intro({ faces }: { faces: string[] }) {
         stage.style.willChange = "";
       }
       document.querySelectorAll(".podium .cam-on").forEach((p) => p.classList.remove("cam-on"));
+      html.style.scrollbarGutter = "";
     };
     const finish = () => {
       if (done) return;
@@ -108,6 +109,9 @@ export function Intro({ faces }: { faces: string[] }) {
       timers.push(setTimeout(finish, Math.max(0, 2400 - elapsed)));
       return teardown;
     }
+    // The camera hides the page's scrollbar (globals.css); where it took up room, its gutter is kept so nothing
+    // reflows. Only then: with overlay or hidden scrollbars a "stable" gutter would add 15px and move the page.
+    if (window.innerWidth - html.clientWidth > 0) html.style.scrollbarGutter = "stable";
     html.dataset.intro = "cam";
 
     // The three faces the camera visits, in their full-size photos (sharper close up); swapped in only once loaded.
@@ -134,7 +138,10 @@ export function Intro({ faces }: { faces: string[] }) {
       const o = stage.getBoundingClientRect();
       const boxes = [1, 2, 3].map((n) => boxOf(n, o.left, o.top));
       if (boxes.some((b) => !b)) return finish();
-      const frames = cameraPath(boxes as [Box, Box, Box], { x: vw / 2 - o.left, y: vh / 2 - o.top, s: 1 }, vw, vh);
+      // The banner: every stop stays inside it (no cream page, gutter or next card in a close-up).
+      const ban = document.querySelector(".banner")?.getBoundingClientRect();
+      const bounds = ban && ban.width > 0 ? { x: ban.left - o.left, y: ban.top - o.top, w: ban.width, h: ban.height } : undefined;
+      const frames = cameraPath(boxes as [Box, Box, Box], { x: vw / 2 - o.left, y: vh / 2 - o.top, s: 1 }, vw, vh, undefined, bounds);
       const total = BEAT.end - BEAT.whip;
       stage.style.transformOrigin = "0 0";
       stage.style.willChange = "transform";

@@ -139,7 +139,7 @@
   max-width: 190px;
 }
 .ph-stat strong {
-  font-family: var(--num);
+  font-family: var(--num-t);
   font-weight: 700;
   font-size: 40px;
   line-height: 1;
@@ -816,7 +816,7 @@ button.pm-c.on {
   font-weight: 600;
 }
 .statrow strong {
-  font-family: var(--num);
+  font-family: var(--num-t);
   font-weight: 700;
   font-size: 32px;
   line-height: 1;
@@ -1051,7 +1051,7 @@ button.pm-c.on {
   flex-wrap: wrap;
 }
 .wk-n {
-  font-family: var(--num);
+  font-family: var(--num-t);
   font-weight: 700;
   font-size: 26px;
   font-variant-numeric: tabular-nums lining-nums;
@@ -1176,7 +1176,7 @@ p.fwhy {
 }
 .fnum strong {
   display: block;
-  font-family: var(--num);
+  font-family: var(--num-t);
   font-weight: 700;
   font-size: 30px;
   line-height: 1;
@@ -2407,7 +2407,7 @@ a.yarr:active {
       border-color var(--t-fast);
   }
   .pmm-c b {
-    font-family: var(--num);
+    font-family: var(--num-t);
     font-size: 17px;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
@@ -3370,7 +3370,7 @@ p.ev-foot:last-child {
   width: 110px;
 }
 .sc.reg td.num b {
-  font-family: var(--num);
+  font-family: var(--num-t);
   font-size: 19px;
   font-weight: 700;
   font-variant-numeric: tabular-nums lining-nums;
@@ -3566,7 +3566,7 @@ p.ev-foot:last-child {
   text-align: right;
 }
 .cov-n strong {
-  font-family: var(--num);
+  font-family: var(--num-t);
   font-size: 20px;
   font-weight: 700;
   font-variant-numeric: tabular-nums lining-nums;
@@ -3619,7 +3619,7 @@ p.ev-foot:last-child {
 }
 .cov-stats strong {
   display: block;
-  font-family: var(--num);
+  font-family: var(--num-t);
   font-size: 26px;
   font-weight: 700;
   line-height: 1;
@@ -3720,7 +3720,7 @@ p.ev-foot:last-child {
 }
 .clog time {
   padding-top: 2px;
-  font-family: var(--num);
+  font-family: var(--num-t);
   font-size: 15px;
   font-weight: 700;
   font-variant-numeric: tabular-nums lining-nums;

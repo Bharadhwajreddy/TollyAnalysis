@@ -5,6 +5,7 @@ import { PageHead, PhStat, Sec } from "@/components/scorecard/page-head";
 import { TypeLinks, YearPicker } from "@/components/scorecard/release-controls";
 import { ThisWeek } from "@/components/scorecard/this-week";
 import { YearChart } from "@/components/scorecard/year-chart";
+import { ByPointer } from "@/components/ui/by-pointer";
 import { mark } from "@/lib/director-rows";
 import { directorSlug, getDirectors } from "@/lib/directors";
 import { DATA_MODE } from "@/lib/env";
@@ -231,7 +232,17 @@ export default async function ReleasesPage(props: PageProps<"/releases">) {
 
       {home ? <ThisWeek films={home.friday.films} heroes={home.friday.heroes} directors={home.friday.directors} builtOn={todayIST()} /> : null}
 
-      <Sec id="per-year" kicker="Since 2000" title="Releases per year" intro={`${thisYear} has had ${counts[counts.length - 1].total} releases up to ${asOfShort}, and the year isn’t done yet. Tap any year to open its films below.`}>
+      <Sec
+        id="per-year"
+        kicker="Since 2000"
+        title="Releases per year"
+        intro={
+          <>
+            {thisYear} has had {counts[counts.length - 1].total} releases up to {asOfShort}, and the year isn’t done yet.{" "}
+            <ByPointer touch="Tap a year to name it, and again to open its films below." mouse="Click any year to open its films below." />
+          </>
+        }
+      >
         <div className="pad">
           <YearChart data={counts} selected={year} hrefFor={(y) => href(y, kindFor(counts.find((c) => c.year === y)!))} notes={notes} asOf={asOfShort} />
         </div>

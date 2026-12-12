@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { BEAT, INTRO_GUARD, cameraPath, frame, poseTransform, spring, type Box } from "@/lib/intro";
+import { BEAT, EDGE_MARGIN, INTRO_GUARD, MAX_ZOOM, barHeight, cameraPath, frame, poseTransform, spring, type Box } from "@/lib/intro";
 
 // A 1440 × 900 screen, the page wrapper at the top-left, and podium boxes roughly where the home page has them.
 const vw = 1440;
@@ -82,6 +82,47 @@ describe("the opening's camera (lib/intro)", () => {
     const top = 844 / 2 - (p.y - b.y) * p.s;
     expect(top).toBeGreaterThan(0.11 * 844);
     expect(top).toBeLessThan(0.11 * 844 + 20);
+  });
+
+  it("keeps every stop inside the banner: nothing below it on a phone, no gutter beside it on a desktop", () => {
+    // Boxes as measured on the home page: banner, then the places of No. 1, 2, 3.
+    const cases: [number, number, Box, Box[]][] = [
+      [390, 844, { x: 16, y: 77, w: 358, h: 580 }, [{ x: 163, y: 478, w: 63, h: 107 }, { x: 102, y: 510, w: 50, h: 90 }, { x: 238, y: 520, w: 50, h: 90 }]],
+      [320, 640, { x: 16, y: 77, w: 288, h: 622 }, [{ x: 135, y: 539, w: 50, h: 90 }, { x: 86, y: 565, w: 40, h: 78 }, { x: 194, y: 575, w: 40, h: 78 }]],
+      [1440, 900, { x: 59, y: 81, w: 1322, h: 417 }, [{ x: 970, y: 192, w: 117, h: 182 }, { x: 857, y: 255, w: 92, h: 151 }, { x: 1107, y: 275, w: 92, h: 151 }]],
+      [1920, 1080, { x: 190, y: 81, w: 1540, h: 417 }, [{ x: 1261, y: 189, w: 120, h: 185 }, { x: 1128, y: 255, w: 92, h: 151 }, { x: 1423, y: 275, w: 92, h: 151 }]],
+    ];
+    for (const [w, h, ban, places] of cases) {
+      const bar = barHeight(w, h);
+      for (const b of places) {
+        const p = frame(b, w, h, ban);
+        expect(p.s).toBeLessThanOrEqual(MAX_ZOOM);
+        // The frame between the bars, in page px, with the shake margin, stays inside the banner.
+        const hw = (w / 2 + EDGE_MARGIN) / p.s;
+        const hh = (h / 2 - bar + EDGE_MARGIN) / p.s;
+        expect(p.x - hw).toBeGreaterThanOrEqual(ban.x - 0.5);
+        expect(p.x + hw).toBeLessThanOrEqual(ban.x + ban.w + 0.5);
+        expect(p.y + hh).toBeLessThanOrEqual(ban.y + ban.h + 0.5);
+        // And the face, name and score are all in the frame.
+        expect(b.x).toBeGreaterThanOrEqual(p.x - (w / 2) / p.s);
+        expect(b.x + b.w).toBeLessThanOrEqual(p.x + (w / 2) / p.s);
+        expect(b.y).toBeGreaterThanOrEqual(p.y - (h / 2 - bar) / p.s - 20 / p.s);
+        expect(b.y + b.h).toBeLessThanOrEqual(p.y + (h / 2 - bar) / p.s);
+      }
+    }
+  });
+
+  it("whips between the stops without overshooting past the banner, shake included", () => {
+    const ban = { x: 59, y: 81, w: 1322, h: 417 };
+    const places: [Box, Box, Box] = [{ x: 970, y: 192, w: 117, h: 182 }, { x: 857, y: 255, w: 92, h: 151 }, { x: 1107, y: 275, w: 92, h: 151 }];
+    const cam = cameraPath(places, home, vw, vh, 1000 / 60, ban);
+    const hold = cam.filter((f) => f.t >= BEAT.two - BEAT.whip && f.t < BEAT.out - BEAT.whip);
+    expect(hold.length).toBeGreaterThan(80);
+    for (const f of hold) {
+      const half = (vw / 2 + Math.abs(f.dx) + 8) / f.pose.s; // + roll at the corners (~1° over half a screen height)
+      expect(f.pose.x - half).toBeGreaterThanOrEqual(ban.x);
+      expect(f.pose.x + half).toBeLessThanOrEqual(ban.x + ban.w);
+    }
   });
 
   it("ends exactly on the page as laid out (no transform), and never zooms out past it", () => {

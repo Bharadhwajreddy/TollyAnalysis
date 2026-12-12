@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent, type TouchEvent } from "react";
 import { Poll } from "@/components/home2/poll";
 import { Swap } from "@/components/home2/swap";
+import { ByPointer } from "@/components/ui/by-pointer";
 import { TicketKey, Tickets } from "@/components/home2/tickets";
 import { DUR, initials, motionOK, pct } from "@/components/home2/util";
 import type { Outcome } from "@/lib/ledger-types";
@@ -487,7 +488,7 @@ export function Friday({ films, heroes, directors, announced, builtOn }: { films
           <h2 id="com-h" className="disp">
             This Friday at the movies
           </h2>
-          <p>Here&rsquo;s what opens this week and the weeks after. Tap a film to see the form its hero and director walk in with and whether they&rsquo;ve teamed up before, then put down your prediction before the first show.</p>
+          <p>Here&rsquo;s what opens this week and the weeks after. <ByPointer touch="Tap a film" mouse="Point at a film" /> to see the form its hero and director walk in with and whether they&rsquo;ve teamed up before, then put down your prediction before the first show.</p>
         </div>
         <Link href="/releases" className="cmp" style={{ margin: 0 }}>
           Full release calendar →
