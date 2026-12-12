@@ -370,8 +370,8 @@
   --accent-ink: #7a1f3d;
   --link: #7a1f3d;
   --bar: #7a1f3d;
-  /* Head to head: hero A is always --side-a, hero B always --side-b (bars, rings, numbers, dots). */
-  --side-a: #6d2468;
+  /* Head to head: hero A is always --side-a (the wine the owner picked), hero B always --side-b (bars, rings, numbers, dots). */
+  --side-a: #7a1f3d;
   --side-b: #2a6fb0;
   --focus: #7a1f3d;
   /* Box-office result marks */
