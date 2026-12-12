@@ -58,6 +58,8 @@ export function DirectorBoard({ rows, heroes, init, thisYear, min }: { rows: DBR
       setVer((v) => v + 1);
     };
     addEventListener("popstate", on);
+    // Marks the controls as live (the e2e tests wait for it before clicking).
+    body.current?.closest("section")?.setAttribute("data-live", "");
     return () => removeEventListener("popstate", on);
   }, []);
 
