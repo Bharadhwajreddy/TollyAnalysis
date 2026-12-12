@@ -33,7 +33,8 @@ export function Seg<K extends string>({
   className = "",
   id,
 }: {
-  options: readonly { k: K; label: string }[];
+  /** `n`: an optional count shown after the label (e.g. how many rows the option would leave). */
+  options: readonly { k: K; label: string; n?: number }[];
   value: K;
   onChange: (k: K) => void;
   radio?: boolean;
@@ -63,6 +64,11 @@ export function Seg<K extends string>({
     place(placed.current);
     placed.current = true;
   }, [place]);
+  // Counts change the buttons' widths: the pill follows without gliding.
+  const counts = options.map((o) => o.n ?? "").join();
+  useLayoutEffect(() => {
+    if (placed.current) place(false);
+  }, [counts, place]);
 
   useEffect(() => {
     const el = box.current;
@@ -107,6 +113,12 @@ export function Seg<K extends string>({
             onClick={() => !on && onChange(o.k)}
           >
             {o.label}
+            {o.n !== undefined && (
+              <em className="segn">
+                <span className="sr">, </span>
+                {o.n}
+              </em>
+            )}
           </button>
         );
       })}

@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ByPointer } from "@/components/ui/by-pointer";
-import { DirectorsTable } from "@/components/home2/tables";
+import { DirectorBoard } from "@/components/directors/board";
 import { TicketKey, Tickets } from "@/components/home2/tickets";
 import { initials } from "@/components/home2/util";
 import { PageHead, PhStat, Sec } from "@/components/scorecard/page-head";
@@ -10,6 +10,7 @@ import { PairingsGrid } from "@/components/scorecard/pairings";
 import { pairLine } from "@/lib/pair-line";
 import { pairName } from "@/lib/voice";
 import { directorPhoto } from "@/lib/director-photos";
+import { parseState } from "@/lib/director-board";
 import { getDirectorBoard, heroImg, type UpDirector } from "@/lib/director-rows";
 import { MIN_JUDGED } from "@/lib/directors";
 import { date, int } from "@/lib/format";
@@ -61,8 +62,8 @@ function UpCard({ d }: { d: UpDirector }) {
   );
 }
 
-export default async function DirectorsPage() {
-  const [board, pairs] = await Promise.all([getDirectorBoard(), getPairings(14)]);
+export default async function DirectorsPage(props: PageProps<"/directors">) {
+  const [board, pairs, sp] = await Promise.all([getDirectorBoard(), getPairings(14), props.searchParams]);
   const { ranked, up } = board;
   const top = ranked[0];
   const thisYear = Number(releasesAsOf.slice(0, 4));
@@ -102,7 +103,7 @@ export default async function DirectorsPage() {
         }
       />
 
-      <DirectorsTable dirs={ranked} page />
+      <DirectorBoard rows={ranked} heroes={board.heroes} init={parseState(sp)} thisYear={thisYear} />
 
       <Sec
         id="pairs"
