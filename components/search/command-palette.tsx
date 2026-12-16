@@ -7,9 +7,10 @@ import { createPortal } from "react-dom";
 import { Ticket } from "@/components/home2/tickets";
 import { DUR } from "@/components/home2/util";
 import type { Outcome } from "@/lib/ledger-types";
+import { fold, rankMatches } from "@/lib/search";
 
-type HeroHit = { k: "h"; s: string; n: string; i: string | null; r: number | null; x: number | null; f: number; ind?: string };
-type FilmHit = { k: "f"; s: string; n: string; y: number; o: Outcome; h: string };
+type HeroHit = { k: "h"; s: string; n: string; i: string | null; r: number | null; x: number | null; f: number; ind?: string; a?: string[] };
+type FilmHit = { k: "f"; s: string; n: string; y: number; o: Outcome; h: string; a?: string[] };
 type DirHit = { k: "d"; s: string; n: string; i?: string | null; c: number; r: number | null; rk?: number | null; hi?: number; j?: number };
 type Hit = HeroHit | FilmHit | DirHit;
 interface Index {
@@ -46,28 +47,8 @@ function pushRecent(h: Hit) {
   } catch {}
 }
 
-const fold = (s: string) =>
-  s
-    .normalize("NFKD")
-    .replace(/[̀-ͯ]/g, "")
-    .toLowerCase();
-function score(name: string, n: string) {
-  const t = fold(name);
-  if (t.startsWith(n)) return 3;
-  if (t.split(/[\s:.-]+/).some((w) => w.startsWith(n))) return 2;
-  if (t.replace(/[^a-z0-9]/g, "").includes(n.replace(/[^a-z0-9]/g, ""))) return 1;
-  return 0;
-}
-function pick<T extends Hit>(list: T[], q: string, max = Infinity): T[] {
-  const n = fold(q.trim());
-  if (!n) return [];
-  return list
-    .map((x, i) => ({ x, m: score(x.n, n), i }))
-    .filter((r) => r.m)
-    .sort((a, b) => b.m - a.m || a.i - b.i)
-    .slice(0, max)
-    .map((r) => r.x);
-}
+type Scored = { item: Hit; score: number; alias?: string };
+const pick = <T extends Hit>(list: T[], q: string, max = Infinity) => rankMatches(list, q, max) as (Scored & { item: T })[];
 
 /** The name with the typed text in bold ("pra" → <b>Pra</b>bhas), at a word start when there is one. */
 function Marked({ name, q }: { name: string; q: string }) {
@@ -177,18 +158,27 @@ function Palette({ initial, onClose }: { initial: string; onClose: () => void })
     setTimeout(onClose, DUR.fast);
   }, [out, onClose]);
 
-  const groups = useMemo((): { title: string; items: Hit[]; more?: number; total?: number }[] => {
+  const { groups, aliasOf } = useMemo((): { groups: { title: string; items: Hit[]; more?: number; total?: number }[]; aliasOf: Map<Hit, string> } => {
+    const aliasOf = new Map<Hit, string>();
     if (!q.trim()) {
       const top = index?.heroes.filter((h) => h.r).slice(0, 6) ?? [];
-      return [...(recent.length ? [{ title: "Recent", items: recent }] : []), { title: "Top heroes", items: top.filter((t) => !recent.some((r) => r.k === "h" && r.s === t.s)) }].filter((g) => g.items.length);
+      return { aliasOf, groups: [...(recent.length ? [{ title: "Recent", items: recent }] : []), { title: "Top heroes", items: top.filter((t) => !recent.some((r) => r.k === "h" && r.s === t.s)) }].filter((g) => g.items.length) };
     }
-    if (!index) return [];
+    if (!index) return { aliasOf, groups: [] };
+    const heroes = pick(index.heroes, q, 4);
+    const dirs = pick(index.directors, q, 3);
     const films = pick(index.films, q);
-    return [
-      { title: "Heroes", items: pick(index.heroes, q, 4) },
-      { title: "Directors", items: pick(index.directors, q, 3) },
-      { title: "Films", items: allFilms ? films.slice(0, 40) : films.slice(0, FILMS_SHOWN), more: allFilms ? 0 : Math.max(0, films.length - FILMS_SHOWN), total: films.length },
-    ].filter((g) => g.items.length);
+    for (const r of [...heroes, ...dirs, ...films]) if (r.alias) aliasOf.set(r.item, r.alias);
+    const items = (rs: Scored[]) => rs.map((r) => r.item);
+    // The group holding the best match comes first ("og" opens on the film, not a director called Yogi); ties keep heroes, directors, films.
+    const groups = [
+      { title: "Heroes", items: items(heroes), best: heroes[0]?.score ?? 0 },
+      { title: "Directors", items: items(dirs), best: dirs[0]?.score ?? 0 },
+      { title: "Films", items: items(allFilms ? films.slice(0, 40) : films.slice(0, FILMS_SHOWN)), more: allFilms ? 0 : Math.max(0, films.length - FILMS_SHOWN), total: films.length, best: films[0]?.score ?? 0 },
+    ]
+      .filter((g) => g.items.length)
+      .sort((a, b) => b.best - a.best);
+    return { aliasOf, groups };
   }, [q, index, recent, allFilms]);
   const flat = groups.flatMap((g) => g.items as Hit[]);
   const safe = Math.min(active, Math.max(0, flat.length - 1));
@@ -301,7 +291,10 @@ function Palette({ initial, onClose }: { initial: string; onClose: () => void })
                     )}
                     <span>
                       <b>{q.trim() ? <Marked name={h.n} q={q} /> : h.n}</b>
-                      <small>{sub(h)}</small>
+                      <small>
+                        {aliasOf.has(h) ? `“${aliasOf.get(h)}” · ` : ""}
+                        {sub(h)}
+                      </small>
                     </span>
                   </button>
                 );
