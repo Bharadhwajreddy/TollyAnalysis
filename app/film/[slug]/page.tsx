@@ -236,7 +236,7 @@ export default async function FilmPage(props: PageProps<"/film/[slug]">) {
               </span>
             </div>
           ) : null}
-          {moneyLine(facts.multiple) ? <p className="fsub">{moneyLine(facts.multiple)}</p> : null}
+          {moneyLine(facts.multiple, f.outcome, verdictOf(m)) ? <p className="fsub">{moneyLine(facts.multiple, f.outcome, verdictOf(m))}</p> : null}
           <p className="fsrc">All languages added up, as reported, not audited. When two reports disagree we go with the lower figure. No inflated posters here.</p>
         </section>
 

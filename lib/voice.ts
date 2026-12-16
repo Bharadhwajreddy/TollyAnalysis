@@ -208,12 +208,26 @@ export function pairingLine(p: { hero: string; director: string; self: boolean; 
 /** A director × hero pair named in running copy ("Trivikram and Allu Arjun", or "Vishwak Sen directing himself"). */
 export const pairName = (director: string, hero: string, self: boolean) => (self ? `${hero} directing himself` : `${director} and ${hero}`);
 
-/** A line under the film's money box, read from gross ÷ budget. Gross is not profit, and it says so where it matters. */
-export function moneyLine(mult: number | null): string | null {
+/**
+ * A line under the film's money box, read from gross ÷ budget. Gross is not profit, and it says so where it matters.
+ * Pass the film's outcome and its shown verdict label: when the reported verdict and our 2× budget rule disagree
+ * (a "Hit" at 1.2×, a "Flop" at 3×), the line says so plainly instead of contradicting the verdict on the same page.
+ * The verdict itself is never changed here.
+ */
+export function moneyLine(mult: number | null, outcome?: string, verdict?: string): string | null {
   if (mult === null) return null;
+  const won = outcome === "blockbuster" || outcome === "hit";
+  const lost = outcome === "average" || outcome === "flop" || outcome === "disaster";
+  const v = (verdict ?? outcome ?? "").toLowerCase();
+  const an = /^[aeiou]/.test(v) ? "an" : "a";
+  if (mult >= 2 && lost)
+    return `On paper that clears our 2× hit line, but it was reported as ${an} ${v}. Gross isn’t what the distributors take home, and their share is what settles a verdict.`;
   if (mult >= 5) return "Reported gross of five times its budget or more. That is the kind of number fans print on banners.";
   if (mult >= 2) return "Grossed at least twice its budget on paper, past the 2× line we count as a hit.";
+  if (mult >= 1 && won)
+    return `The gross covered the budget but stayed under our 2× line. The ${v} verdict is the reported one: rights sales and distributor shares don’t show up in a gross figure.`;
   if (mult >= 1) return "The gross covered the budget but stayed under 2×, so on these numbers alone it is not a hit.";
+  if (won) return `The reported gross fell short of the budget, yet it was reported as ${an} ${v}. Satellite, digital and dubbing money isn’t counted here, so the gross alone doesn’t tell the whole story.`;
   return "The reported gross fell short of the budget. Satellite, digital and dubbing money isn’t counted here, so this may not be the whole story.";
 }
 
