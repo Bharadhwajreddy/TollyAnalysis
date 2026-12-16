@@ -25,6 +25,8 @@ const LABEL = new Set(["Nani", "Venkatesh", "Nagarjuna", "Ravi Teja", "Allari Na
 
 export function Scatter({ points }: { points: HPoint[] }) {
   const [mode, setMode] = useState<Mode>("sf");
+  /** Phones: the hero picked in "Spot your hero" stays a labelled face among the small dots. */
+  const [pin, setPin] = useState("");
   const [leaving, setLeaving] = useState<{ p: HPoint; x: number; y: number }[]>([]);
   const box = useRef<HTMLDivElement>(null);
   const prev = useRef<Set<string> | null>(null);
@@ -76,7 +78,8 @@ export function Scatter({ points }: { points: HPoint[] }) {
   const placeLabels = useCallback(() => {
     const pb = box.current;
     if (!pb) return;
-    const labs = [...pb.querySelectorAll<HTMLElement>(".pdot:not(.gone) .lab")].filter((l) => l.offsetWidth > 0);
+    // The picked hero (phones) is placed first, so the fixed names work around him and not the other way round.
+    const labs = [...pb.querySelectorAll<HTMLElement>(".pdot:not(.gone) .lab")].filter((l) => l.offsetWidth > 0).sort((x, y) => Number(y.parentElement!.classList.contains("pin")) - Number(x.parentElement!.classList.contains("pin")));
     if (!labs.length) return;
     const bx = pb.getBoundingClientRect();
     const placed: DOMRect[] = [];
@@ -97,6 +100,19 @@ export function Scatter({ points }: { points: HPoint[] }) {
       l.className = `lab${best![0] ? ` ${best![0]}` : ""}`;
       placed.push(best![2]);
     });
+    // Phones: the hero picked in "Spot your hero" wins; a fixed name his face or name would cover steps aside.
+    if (!pb.querySelector(".pdot.tipon")) pb.querySelectorAll(".pdot.lab-off").forEach((d) => d.classList.remove("lab-off"));
+    const pin = pb.querySelector<HTMLElement>(".pdot.pin");
+    const pinLab = pin?.querySelector<HTMLElement>(".lab");
+    if (pin && pinLab) {
+      const mine = [pin.getBoundingClientRect(), pinLab.getBoundingClientRect()];
+      labs.forEach((l) => {
+        const own = l.parentElement as HTMLElement;
+        if (own === pin) return;
+        const r = l.getBoundingClientRect();
+        own.classList.toggle("lab-off", mine.some((m) => ov(r, m) > 0));
+      });
+    }
   }, []);
   /* A tapped (or focused) face shows its name: give that name the clearest side, and hide any fixed name that would
      touch it or sits within 40px of the face, until the face is let go. */
@@ -154,7 +170,7 @@ export function Scatter({ points }: { points: HPoint[] }) {
       clearTimeout(t);
       window.removeEventListener("resize", on);
     };
-  }, [mode, placeLabels]);
+  }, [mode, pin, placeLabels]);
 
   const dot = (p: HPoint, gone: boolean, at?: [number, number]) => {
     const [x, y] = at ?? pos(p);
@@ -164,14 +180,14 @@ export function Scatter({ points }: { points: HPoint[] }) {
       <button
         key={p.s}
         type="button"
-        className={`pdot${f === "new" ? " new" : ""}${gone ? " gone" : ""}`}
+        className={`pdot${f === "new" ? " new" : ""}${gone ? " gone" : ""}${!gone && p.s === pin ? " pin" : ""}`}
         data-s={gone ? undefined : p.s}
         style={{ left: `${x}%`, bottom: `${y}%`, ...(gone ? { opacity: 0, pointerEvents: "none" } : {}), "--ec": FORMS.find((q) => q.k === f)!.color } as React.CSSProperties}
         data-tip={gone ? undefined : tip}
         data-tip-l5={gone ? undefined : p.last5.map((q) => q.o).join(",")}
         data-tip-href={gone ? undefined : `/hero/${p.s}`}
         data-tip-go-label={gone ? undefined : `Open ${p.n}’s page →`}
-        data-l={LABEL.has(p.n) || undefined}
+        data-l={LABEL.has(p.n) || p.s === pin || undefined}
         data-top={(p.rank !== null && p.rank <= 5) || undefined}
         aria-label={tip}
         tabIndex={gone ? -1 : undefined}
@@ -200,7 +216,10 @@ export function Scatter({ points }: { points: HPoint[] }) {
       </div>
       <div className="pareto">
         <div className="legend" id="par-legend">
-          <p className="lgd-note">The ring around each face is his current form: hits among his last five films with a result.</p>
+          <p className="lgd-note">
+            <span className="lgd-wide">The ring around each face is his current form: hits among his last five films with a result.</span>
+            <span className="lgd-narrow">Each dot&rsquo;s colour is his current form: hits among his last five films with a result. Tap a dot to see who it is.</span>
+          </p>
           {FORMS.map((f) => (
             <span key={f.k}>
               <i className={`lgd-i${f.k === "new" ? " new" : ""}`} style={{ "--ec": f.color } as React.CSSProperties} />
@@ -208,6 +227,20 @@ export function Scatter({ points }: { points: HPoint[] }) {
             </span>
           ))}
         </div>
+        {/* Phones only (hidden by CSS above 640px): fifty faces in 350px is a blob, so they shrink to dots and a fan picks his own hero here. */}
+        <label className="pfind">
+          <span>Spot your hero</span>
+          <select value={pts.some((p) => p.s === pin) ? pin : ""} onChange={(e) => setPin(e.target.value)}>
+            <option value="">Pick a hero…</option>
+            {[...pts]
+              .sort((a, b) => a.n.localeCompare(b.n))
+              .map((p) => (
+                <option key={p.s} value={p.s}>
+                  {p.n}
+                </option>
+              ))}
+          </select>
+        </label>
         {/* data-tip-snap: a tap picks the nearest face (within 22 px), not whichever overlapping one is on top. */}
         <div className="pbox" ref={box} data-tip-snap role="group" aria-label={sf ? "Heroes by films as lead and share of hits" : "Heroes by fame and film score"}>
           {yt.map((t) => (

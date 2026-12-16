@@ -2254,20 +2254,96 @@ table.sc {
     height: 380px;
     margin-right: 6px;
   }
+  /* Phones: fifty faces in 350px overlap into a blob, so every hero is a small dot in his form colour.
+     The top five, the hero picked in "Spot your hero" and whoever is tapped stay faces with a name. */
   .pdot {
-    width: 24px;
-    height: 24px;
+    width: 12px;
+    height: 12px;
+    background: var(--ec);
+    box-shadow: 0 0 0 1.5px var(--surface);
+  }
+  .pdot.new {
+    background: var(--surface);
+    box-shadow:
+      0 0 0 1px var(--surface),
+      inset 0 0 0 2px var(--ec);
+  }
+  .pdot img,
+  .pdot .ini {
+    display: none;
   }
   .pdot .lab {
     display: none;
   }
-  /* Phones: names for the top five, and for whoever is tapped. */
+  .pdot[data-top],
+  .pdot.pin {
+    width: 26px;
+    height: 26px;
+    z-index: 3;
+    background: var(--surface-2);
+    box-shadow:
+      0 0 0 2.5px var(--ec),
+      0 2px 6px rgb(0 0 0 / 0.15);
+  }
+  .pdot.pin {
+    z-index: 4;
+    box-shadow:
+      0 0 0 2.5px var(--ec),
+      0 0 0 4.5px var(--surface),
+      0 0 0 6px var(--ink),
+      0 2px 6px rgb(0 0 0 / 0.2);
+  }
+  .pdot[data-top] img,
+  .pdot.pin img,
+  .pdot.tipon img {
+    display: block;
+  }
+  .pdot[data-top] .ini,
+  .pdot.pin .ini,
+  .pdot.tipon .ini {
+    display: grid;
+  }
+  .pareto .lgd-wide {
+    display: none;
+  }
   .pdot[data-top] .lab,
+  .pdot.pin .lab,
   .pdot.tipon .lab {
     display: block;
   }
+  .pdot .ini {
+    font-size: 10px;
+  }
+  .pfind {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 6px 0 4px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  .pfind select {
+    flex: 1;
+    min-width: 0;
+    max-width: 220px;
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-weight: 500;
+  }
   .better {
     right: 6px;
+  }
+}
+@media (min-width: 641px) {
+  .pfind,
+  .pareto .lgd-narrow {
+    display: none;
   }
 }
 
