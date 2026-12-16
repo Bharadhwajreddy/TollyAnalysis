@@ -91,7 +91,9 @@ export function Duel({ heroes }: { heroes: HHero[] }) {
     const nums = [...el.querySelectorAll<HTMLElement>("[data-tw]")];
     const p = prev.current;
     if (p) {
-      nums.forEach((n, i) => tweenText(n, n.textContent ?? "", p.vals[i], DUR.slow));
+      // Count to React's value (data-tw), not the element's text: a quick second pick can land while the first
+      // count is still running, and its half-way number must never become the new target.
+      nums.forEach((n, i) => tweenText(n, n.dataset.tw ?? n.textContent ?? "", p.vals[i], DUR.slow));
       el.querySelectorAll<HTMLElement>(".side").forEach((s, i) => {
         if ((i === 0 ? p.a : p.b) === (i === 0 ? a : b)) return;
         s.classList.remove("swap");

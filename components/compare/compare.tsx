@@ -156,7 +156,9 @@ export function Compare({ pick, heroes: initial, slugs }: { pick: PickHero[]; he
     });
     el.querySelectorAll<HTMLElement>("[data-tw]").forEach((n) => {
       const old = b.texts.get(n.dataset.tw!);
-      if (old && old !== n.textContent) tweenText(n, n.textContent ?? "", old, 420);
+      // Count to React's value (data-v), not the text on screen, which may be a count still running from a quick earlier pick.
+      const to = n.dataset.v ?? n.textContent ?? "";
+      if (old && old !== to) tweenText(n, to, old, 420);
     });
   }, [sel, cache]);
 
@@ -252,7 +254,9 @@ export function Compare({ pick, heroes: initial, slugs }: { pick: PickHero[]; he
                 </b>
                 {h.idx != null ? (
                   <>
-                    <strong data-tw={`idx-${h.s}`}>{h.idx.toFixed(1)}</strong>
+                    <strong data-tw={`idx-${h.s}`} data-v={h.idx.toFixed(1)}>
+                      {h.idx.toFixed(1)}
+                    </strong>
                     <span className="w">
                       No. {h.rank} · wins {wins.get(h.s)} of 5 parts
                     </span>
@@ -339,7 +343,7 @@ export function Compare({ pick, heroes: initial, slugs }: { pick: PickHero[]; he
                       </td>
                       {heroes.map((h) => (
                         <td key={h.s} className={`s-${col(h.s)}${lead.has(h.s) ? " lead" : ""}`} data-k={`${m.k}-${h.s}`}>
-                          <span className="big" data-tw={`${m.k}-${h.s}`}>
+                          <span className="big" data-tw={`${m.k}-${h.s}`} data-v={m.show(h)}>
                             {m.show(h)}
                           </span>
                           {lead.has(h.s) && <span className="sr"> (leads)</span>}
@@ -425,12 +429,16 @@ function Butterfly({ a, b, ca, cb }: { a: CHero; b: CHero; ca: string; cb: strin
               {/* Each hero keeps his slot colour on every row (full strength); the winner is marked by weight and a crown. */}
               <div className="row1">
                 <span className={`va s-${ca}${lead > 0 ? " lead" : ""}`}>
-                  <span data-tw={`pa-${k}`}>{va == null ? "—" : va.toFixed(1)}</span>
+                  <span data-tw={`pa-${k}`} data-v={va == null ? "—" : va.toFixed(1)}>
+                    {va == null ? "—" : va.toFixed(1)}
+                  </span>
                   {lead > 0 && <span className="sr"> ({a.n} wins)</span>}
                 </span>
                 <span className="lb">{l}</span>
                 <span className={`vb s-${cb}${lead < 0 ? " lead" : ""}`}>
-                  <span data-tw={`pb-${k}`}>{vb == null ? "—" : vb.toFixed(1)}</span>
+                  <span data-tw={`pb-${k}`} data-v={vb == null ? "—" : vb.toFixed(1)}>
+                    {vb == null ? "—" : vb.toFixed(1)}
+                  </span>
                   {lead < 0 && <span className="sr"> ({b.n} wins)</span>}
                 </span>
               </div>
@@ -470,7 +478,9 @@ function Grouped({ hs, slotOf }: { hs: CHero[]; slotOf: (h: CHero) => string }) 
                   <span className="gt">
                     <i style={{ "--w": `${v ?? 0}%` } as React.CSSProperties} />
                   </span>
-                  <em data-tw={`g-${k}-${h.s}`}>{v == null ? "—" : v.toFixed(1)}</em>
+                  <em data-tw={`g-${k}-${h.s}`} data-v={v == null ? "—" : v.toFixed(1)}>
+                    {v == null ? "—" : v.toFixed(1)}
+                  </em>
                 </div>
               );
             })}

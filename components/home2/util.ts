@@ -86,9 +86,19 @@ export function anim(el: Element | null | undefined, kf: Keyframe[], o: Keyframe
 
 const NUMRE = /^([^\d−-]*)(-?[\d,]*\.?\d+)(.*)$/;
 const tw = new WeakMap<Element, number>();
-/** Counts a number in an element from `from` to `to` (keeps prefix/suffix such as ₹, %, /5). */
+/**
+ * Counts a number in an element from `from` to `to` (keeps prefix/suffix such as ₹, %, /5).
+ *
+ * Safe under rapid changes: every call first cancels the count already running on the element (even when this
+ * call has nothing to animate), and a count stops for good as soon as anything else writes the element (React
+ * committing a newer value), so a stale count can never finish on top of a newer number. Pass the value the
+ * element should end on as `to` (React's value, e.g. from a data attribute), never its current text, which may
+ * be a count still in flight.
+ */
 export function tweenText(el: HTMLElement, to: string, from: string | null | undefined, dur: number = DUR.slow) {
   dur = Math.min(dur, COUNT_MAX);
+  const id = (tw.get(el) ?? 0) + 1;
+  tw.set(el, id);
   const m = NUMRE.exec(to);
   const f = from == null ? null : NUMRE.exec(String(from));
   if (!m || !f || !motionOK()) {
@@ -104,17 +114,18 @@ export function tweenText(el: HTMLElement, to: string, from: string | null | und
     return;
   }
   const t0 = performance.now();
-  const id = (tw.get(el) ?? 0) + 1;
-  tw.set(el, id);
+  let wrote = from ?? to;
   const step = (t: number) => {
-    if (tw.get(el) !== id) return;
+    // A newer count took over, or React (or anyone) wrote the element since our last frame: stop here.
+    if (tw.get(el) !== id || el.textContent !== wrote) return;
     const p = Math.min(1, (t - t0) / dur);
     const e = 1 - Math.pow(1 - p, 3);
     const v = a + (b - a) * e;
-    el.textContent = p >= 1 ? to : m[1] + (comma ? Math.round(v).toLocaleString("en-IN") : v.toFixed(dec)) + m[3];
+    wrote = p >= 1 ? to : m[1] + (comma ? Math.round(v).toLocaleString("en-IN") : v.toFixed(dec)) + m[3];
+    el.textContent = wrote;
     if (p < 1) requestAnimationFrame(step);
   };
-  el.textContent = from ?? to;
+  el.textContent = wrote;
   requestAnimationFrame(step);
 }
 
