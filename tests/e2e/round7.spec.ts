@@ -186,7 +186,7 @@ test.describe("Copy truth", () => {
     await expect(page.locator(".ph-sub")).toContainText("Not one miss on the record");
     await expect(page.locator(".ph-sub")).not.toContainText("hit than miss");
     await page.goto("/methodology");
-    await expect(page.locator(".rules")).toContainText("Rajinikanth");
+    await expect(page.locator(".rules")).toContainText("Karthi");
     await expect(page.locator("main")).not.toContainText(/outside the Telugu ranking|only ranks Telugu/);
   });
 });

@@ -50,8 +50,8 @@ export const groupOf = (s: Pick<HeroSummary, "qualified" | "industry">): HeroGro
  * Why a hero has no rank, in words a fan can follow. The rule is the same for everyone: a hero is counted on the films
  * he led that released in Telugu since 2000, and ranked once at least 5 of them are fully scored and they make up 90%
  * of his films with a known result. A star from another industry clears one more gate first: an editor checks the
- * box-office verdicts of 90% of his counted films by hand (`heldBack` until then). Rajinikanth, Dulquer Salmaan and
- * Karthi cleared it and are ranked like anyone else.
+ * box-office verdicts of 90% of his counted films by hand (`heldBack` until then). Karthi
+ * cleared it and is ranked like anyone else.
  */
 export function plainReason(s: Pick<HeroSummary, "industry" | "reason" | "name"> & { heldBack?: boolean }): string {
   const r = s.reason ?? "";

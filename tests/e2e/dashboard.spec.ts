@@ -80,7 +80,7 @@ test.describe("Other views", () => {
     // No duplicate CTAs in the banner (Compare and How it works live in the header).
     await expect(page.locator(".pband a, .pb-links")).toHaveCount(0);
     // A ranked star from another industry is said to be ranked, not "outside".
-    await expect(page.locator("#outside")).toContainText("Rajinikanth");
+    await expect(page.locator("#outside")).toContainText("Karthi");
     await page.locator("#index").getByRole("radio", { name: "Hits" }).click();
     await expect(page.locator("#ix-valh")).toHaveText("Hits");
     await page.getByPlaceholder("Find a hero").fill("suri");
@@ -89,7 +89,7 @@ test.describe("Other views", () => {
     // No duplicate CTAs in the banner (Compare and How it works live in the header).
     await expect(page.locator(".pband a, .pb-links")).toHaveCount(0);
     // A ranked star from another industry is said to be ranked, not "outside".
-    await expect(page.locator("#outside")).toContainText("Rajinikanth");
+    await expect(page.locator("#outside")).toContainText("Karthi");
     await expect(page.locator("#index")).toContainText("No ranked hero matches");
     await expect(page).toHaveURL(/q=suri/);
     await page.getByRole("button", { name: "Clear the search" }).click();
