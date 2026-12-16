@@ -4,6 +4,7 @@ import { heroPhoto } from "@/lib/constants/photos";
 import { directorPhoto } from "@/lib/director-photos";
 import { getDirectors, type Director } from "@/lib/directors";
 import { getLedger, isHit, isJudged, type FilmAtom } from "@/lib/ledger";
+import type { DBRow } from "@/lib/director-board";
 import type { HDirector, HFilm } from "@/lib/home/types";
 
 /** One film as a result mark (the shape every ticket and tooltip uses). */
@@ -53,9 +54,33 @@ export interface UpDirector {
   heroes: { s: string; n: string; img: string | null }[];
 }
 
+/** A ranked director with what the /directors filters and sorts need. */
+export function boardRow(d: Director, ledger: Ledger): DBRow {
+  const films = directorFilms(d, ledger);
+  const scores = films.map((f) => f.score).filter((x): x is number => x !== null);
+  const last = d.films[d.films.length - 1];
+  return {
+    ...directorRow(d, ledger),
+    bb: d.blockbusters,
+    score: scores.length ? scores.reduce((a, b) => a + b, 0) / scores.length : null,
+    scoreN: scores.length,
+    latest: { d: last.date ?? `${last.year}-07-01`, t: last.title, s: ledger.byId.get(last.id)?.slug ?? null },
+    with: d.heroes.map((h) => [h.slug, h.films, h.hits]),
+  };
+}
+
 export async function getDirectorBoard() {
   const [ledger, all] = await Promise.all([getLedger(), getDirectors()]);
-  const ranked = all.filter((d) => d.ranked).map((d) => directorRow(d, ledger));
+  const ranked = all.filter((d) => d.ranked).map((d) => boardRow(d, ledger));
+  // The heroes the "worked with" filter offers: everyone who has made a film with a ranked director.
+  const heroNames = new Map<string, { s: string; n: string; dirs: number }>();
+  for (const d of all.filter((x) => x.ranked))
+    for (const h of d.heroes) {
+      const e = heroNames.get(h.slug) ?? { s: h.slug, n: h.name, dirs: 0 };
+      e.dirs++;
+      heroNames.set(h.slug, e);
+    }
+  const heroes = [...heroNames.values()].sort((a, b) => a.n.localeCompare(b.n));
   const up: UpDirector[] = all
     .filter((d) => !d.ranked)
     .map((d) => {
@@ -74,5 +99,5 @@ export async function getDirectorBoard() {
         heroes: d.heroes.slice(0, 2).map((h) => ({ s: h.slug, n: h.name, img: heroImg(h.slug) })),
       };
     });
-  return { ranked, up, total: all.length, films: all.reduce((s, d) => s + d.films.length, 0) };
+  return { ranked, heroes, up, total: all.length, films: all.reduce((s, d) => s + d.films.length, 0) };
 }

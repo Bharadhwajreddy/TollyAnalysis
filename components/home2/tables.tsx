@@ -14,40 +14,25 @@ export function DirFace({ d }: { d: { n: string; img: string | null } }) {
   return d.img ? <img className="dimg" src={d.img} alt="" width={40} height={40} loading="lazy" decoding="async" /> : <span className="mono">{initials(d.n)}</span>;
 }
 
-/** The directors scorecard. On the home page: the top of the table and a link to the rest; on /directors (`page`): every ranked director. */
-export function DirectorsTable({ dirs, page = false }: { dirs: HDirector[]; page?: boolean }) {
-  const { n: shown, wrap, btn, toggle: toggleMore, label: moreLabel, expanded, show } = useShowMore(dirs.length, page ? 10 : 5, page ? 25 : 10, "dirs");
+/** The home page's directors scorecard: the top of the table and a link to the rest (/directors has the full board). */
+export function DirectorsTable({ dirs }: { dirs: HDirector[] }) {
+  const { n: shown, wrap, btn, toggle: toggleMore, label: moreLabel, expanded, show } = useShowMore(dirs.length, 5, 10, "dirs");
   return (
-    <section className="card sec" id={page ? "ranked" : "directors"} aria-labelledby="dir-h">
+    <section className="card sec" id="directors" aria-labelledby="dir-h">
       <div className="sec-head">
-        {page ? (
-          <div>
-            <span className="kicker">The scorecard · {dirs.length} ranked</span>
-            <h2 id="dir-h" className="disp">
-              Ranked by hit rate
-            </h2>
-            <p>
-              Sorted by hit rate. If two are level, the one with more judged films goes first, then more hits, then the bigger box office. Four films with a known result gets you on the table, so nobody rides one lucky
-              hit. The tickets on the right are his films, newest at the end.
-            </p>
-          </div>
-        ) : (
-          <>
-            <div>
-              <span className="kicker">Directors</span>
-              <h2 id="dir-h" className="disp">
-                Who makes the hits?
-              </h2>
-              <p>
-                Fans fight over heroes, but half the time the real mass is behind the camera. These directors deliver most often, counting their Telugu films since 2000. It takes 4 films with a known result to get
-                on the table, so one lucky Sankranti hit won&rsquo;t do it.
-              </p>
-            </div>
-            <Link href="/directors" className="cmp" style={{ margin: 0 }}>
-              All directors →
-            </Link>
-          </>
-        )}
+        <div>
+          <span className="kicker">Directors</span>
+          <h2 id="dir-h" className="disp">
+            Who makes the hits?
+          </h2>
+          <p>
+            Fans fight over heroes, but half the time the real mass is behind the camera. These directors deliver most often, counting their Telugu films since 2000. It takes 4 films with a known result to get
+            on the table, so one lucky Sankranti hit won&rsquo;t do it.
+          </p>
+        </div>
+        <Link href="/directors" className="cmp" style={{ margin: 0 }}>
+          All directors →
+        </Link>
       </div>
       <div className="tblwrap" ref={wrap}>
         <table className="sc" id="dir-table">
