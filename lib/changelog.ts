@@ -21,6 +21,12 @@ export interface ChangeEntry {
 
 const EDITORIAL: ChangeEntry[] = [
   {
+    date: "2026-12-16",
+    kind: "data",
+    title: "Rajinikanth and Dulquer Salmaan step out",
+    body: "Rajinikanth and Dulquer Salmaan are no longer on the site, by an editorial decision. Their films are gone from the rankings and film lists; films they shared with another hero stay on his page.",
+  },
+  {
     date: "2026-12-08",
     kind: "method",
     title: "How stars from next door get a rank, said right",

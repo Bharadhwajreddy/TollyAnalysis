@@ -499,7 +499,6 @@ const KIN: Record<string, Record<string, string>> = {
   "naga-chaitanya": { "Venkatesh Daggubati": "nephew of", "Daggubati Suresh Babu": "nephew of", "Rana Daggubati": "cousin of" },
   venkatesh: { "Naga Chaitanya": "uncle of", "Rana Daggubati": "uncle of" },
   chiranjeevi: { "Allu Rama Lingaiah": "son-in-law of" },
-  "dulquer-salmaan": { "Ibrahim Kutty": "nephew of", "Ashkar Saudan": "cousin of", "Maqbool Salmaan": "cousin of" },
   mammootty: { "Ashkar Saudan": "uncle of", "Maqbool Salmaan": "uncle of" },
   "kamal-haasan": { "Anu Hasan": "uncle of" },
   "prithviraj-sukumaran": { "Poornima Indrajith": "brother-in-law of", "Prarthana Indrajith": "uncle of" },

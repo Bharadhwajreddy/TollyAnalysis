@@ -221,28 +221,6 @@
    },
    "notes": "Facebook not checked (needs a Facebook sign-in)"
   },
-  "dulquer-salmaan": {
-   "counts": [
-    {
-     "platform": "instagram",
-     "followers": 15949892,
-     "date": "2026-11-18",
-     "url": "https://www.instagram.com/dqsalmaan/"
-    },
-    {
-     "platform": "x",
-     "followers": 2421138,
-     "date": "2026-11-18",
-     "url": "https://x.com/dulQuer"
-    }
-   ],
-   "noAccount": false,
-   "usernames": {
-    "instagram": "dqsalmaan",
-    "x": "dulQuer"
-   },
-   "notes": "Both profiles show the verified badge; instagram_followers / x_followers are the exact counts from the profile pages; YouTube and Facebook not checked"
-  },
   "gopichand": {
    "counts": [
     {
@@ -797,28 +775,6 @@
     "x": null
    },
    "notes": "Instagram: no verified account found in search; X: no verified account found in search; Facebook not checked (needs a Facebook sign-in)"
-  },
-  "rajinikanth": {
-   "counts": [
-    {
-     "platform": "instagram",
-     "followers": 1415461,
-     "date": "2026-11-18",
-     "url": "https://www.instagram.com/rajinikanth/"
-    },
-    {
-     "platform": "x",
-     "followers": 6187052,
-     "date": "2026-11-18",
-     "url": "https://x.com/rajinikanth"
-    }
-   ],
-   "noAccount": false,
-   "usernames": {
-    "instagram": "rajinikanth",
-    "x": "rajinikanth"
-   },
-   "notes": "Instagram bio: \"The Official Account of Superstar Rajinikanth\"; Both profiles show the verified badge; instagram_followers / x_followers are the exact counts from the profile pages; YouTube and Facebook not checked"
   },
   "ram-charan": {
    "counts": [

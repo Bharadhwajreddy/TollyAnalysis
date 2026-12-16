@@ -163,10 +163,8 @@ export const INITIAL_ROSTER: RosterCandidate[] = [
   h("aadi-pinisetty", "Aadi Pinisetty", "telugu", 2006, "Aadi Pinisetty"),
   h("mouli-tanuj-prasanth", "Mouli Tanuj Prasanth", "telugu", 2025, "Mouli Tanuj Prasanth", { status: "review", demoFilmCount: 1 }),
   // Heroes from other industries whose films are released in Telugu (dubbed, bilingual or Telugu originals).
-  h("rajinikanth", "Rajinikanth", "tamil", 2000, "Rajinikanth", { homeLanguage: "Tamil", status: "living_legacy" }),
   h("suriya", "Suriya", "tamil", 2000, ["Suriya", "Suriya (actor)"], { homeLanguage: "Tamil" }),
   h("karthi", "Karthi", "tamil", 2007, ["Karthi", "Karthi (actor)"], { homeLanguage: "Tamil" }),
-  h("dulquer-salmaan", "Dulquer Salmaan", "malayalam", 2012, "Dulquer Salmaan", { homeLanguage: "Malayalam" }),
   h("dhanush", "Dhanush", "tamil", 2002, "Dhanush", { homeLanguage: "Tamil" }),
   h("vijay", "Vijay", "tamil", 2000, ["Vijay (actor)"], { homeLanguage: "Tamil" }),
   h("kamal-haasan", "Kamal Haasan", "tamil", 2000, "Kamal Haasan", { homeLanguage: "Tamil", status: "living_legacy" }),
