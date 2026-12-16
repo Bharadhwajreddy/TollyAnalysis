@@ -1,6 +1,7 @@
 import "server-only";
 import { load } from "@/lib/repositories";
 import { inr } from "@/lib/format";
+import { tidyQuote } from "@/lib/quote-check";
 import type { FilmAtom } from "@/lib/ledger-types";
 import { getTollyFilm } from "@/lib/tolly/view";
 
@@ -88,14 +89,17 @@ export async function getFilmFacts(f: FilmAtom): Promise<FilmFacts> {
   const src = d?.verdictSource ?? null;
   const open = f.outcome === "recent" || f.outcome === "ott";
   const sentence = trade && !open && src !== "editor-check" ? (d?.verdictSentence ?? null) : null;
+  // A source line with a dropped number ("grossing a total of crore") is not quoted; the page names the source instead.
+  const clean = sentence ? tidyQuote(sentence) : null;
+  const quotable = !!sentence && why === sentence && !!clean && aboutResult(clean);
   const wiki = d?.wikiArticle ? `https://en.wikipedia.org/wiki/${encodeURIComponent(d.wikiArticle.replace(/ /g, "_"))}` : null;
   return {
     music: d?.music ?? null,
     runtime: d?.runtimeMin ?? null,
     genres: cleanGenres(d?.genres ?? []),
-    why: f.outcome === "recent" ? "Fresh release: the box office hasn’t settled, so no verdict yet." : f.outcome === "ott" ? "Went straight to streaming, so there’s no box-office verdict to give." : why,
-    quoted: !!sentence && why === sentence && aboutResult(sentence),
-    reportedOnly: !!sentence && why === sentence && !aboutResult(sentence),
+    why: f.outcome === "recent" ? "Fresh release: the box office hasn’t settled, so no verdict yet." : f.outcome === "ott" ? "Went straight to streaming, so there’s no box-office verdict to give." : quotable ? clean : why,
+    quoted: quotable,
+    reportedOnly: !!sentence && why === sentence && !quotable,
     source: f.outcome === "recent" || f.outcome === "ott" ? null : trade && src ? { label: SOURCE_TEXT[src] ?? "Reported", url: d?.verdictUrl ?? wiki } : c?.basis === "gross_to_budget" ? { label: "Reported gross ÷ budget (Wikipedia)", url: wiki } : null,
     wiki,
     grossText: moneyText(d?.grossText, f.gross),

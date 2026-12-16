@@ -136,6 +136,15 @@ export function plainText(s: string): string {
     .replace(/<ref[^>]*>[\s\S]*?<\/ref>/g, "")
     .replace(/<!--[\s\S]*?-->/g, "")
     .replace(/<br\s*\/?>/gi, " ");
+  // Money templates first (they sit inside {{nowrap|…}}). Dropping them left quotes like "grossing a total of crore", so keep the amount.
+  const UNIT: Record<string, string> = { k: " thousand", l: " lakh", c: " crore", lc: " lakh crore", m: " million", b: " billion", cr: " crore" };
+  t = t.replace(/\{\{\s*INR\s*convert\s*\|\s*([\d.,]+)\s*(?:\|\s*([a-z]+)\s*)?(?:\|[^{}]*)?\}\}/gi, (_m, n: string, u?: string) => `₹${n}${u ? (UNIT[u.toLowerCase()] ?? "") : ""}`);
+  t = t.replace(/\{\{\s*(?:INR|Indian Rupee|₹)\s*\|\s*([^|{}]*)(?:\|[^{}]*)?\}\}/gi, "₹$1");
+  t = t.replace(/\{\{\s*(?:INR|Indian Rupee|₹)\s*\}\}\s*/gi, "₹");
+  t = t.replace(/\{\{\s*(?:US\$|USD)\s*\|\s*([^|{}]*)(?:\|[^{}]*)?\}\}/gi, "US$$$1");
+  t = t.replace(/\{\{\s*(?:US\$|USD)\s*\}\}\s*/gi, "US$$");
+  // A computed currency conversion ("(US$ {{To USD|2200|India}} million)") has no number we can print: drop the brackets with it.
+  t = t.replace(/\s*\((?:[^(){}]*)\{\{\s*To USD[^{}]*\}\}[^()]*\)/gi, "");
   // Common templates with a meaningful argument.
   t = t.replace(/\{\{\s*(?:sort|sortname)\s*\|[^|}]*\|([^}]*)\}\}/gi, "$1");
   t = t.replace(/\{\{\s*(?:nowrap|small|nobr|abbr)\s*\|([^|}]*)(?:\|[^}]*)?\}\}/gi, "$1");
