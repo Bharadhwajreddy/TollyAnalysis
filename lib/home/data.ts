@@ -112,10 +112,8 @@ export async function getHomeData(): Promise<HomeData> {
   });
 
   const dirFilms = (d: Director) => directorFilms(d, ledger);
-  const dirs: HDirector[] = directors
-    .filter((d) => d.ranked)
-    .slice(0, 25)
-    .map((d) => directorRow(d, ledger));
+  // Every ranked director: the home table sorts them like the heroes (box office, hit %, hits, form).
+  const dirs: HDirector[] = directors.filter((d) => d.ranked).map((d) => directorRow(d, ledger));
 
   const top = (f: FilmAtom): HTopFilm => ({
     ...mark(f),

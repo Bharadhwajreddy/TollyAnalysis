@@ -2,21 +2,27 @@
 
 /* eslint-disable @next/next/no-img-element -- small local portraits */
 import Link from "next/link";
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { mainValues } from "@/components/directors/values";
 import { MoreButton, useShowMore } from "@/components/home2/show-more";
 import { Seg } from "@/components/home2/seg";
-import { Face } from "@/components/home2/leaderboard";
+import { Face, NameBar } from "@/components/home2/leaderboard";
 import { TicketKey, Tickets } from "@/components/home2/tickets";
 import { DUR, EASE, initials, inr, motionOK, num, pct, verdictOf } from "@/components/home2/util";
+import { MAIN_SORTS, sortRows, type DMainSort } from "@/lib/director-board";
 import type { HDirector, HTopFilm } from "@/lib/home/types";
 
 export function DirFace({ d }: { d: { n: string; img: string | null } }) {
   return d.img ? <img className="dimg" src={d.img} alt="" width={40} height={40} loading="lazy" decoding="async" /> : <span className="mono">{initials(d.n)}</span>;
 }
 
-/** The home page's directors scorecard: the top of the table and a link to the rest (/directors has the full board). */
+/** The home page's directors scorecard: the same five sorts as the heroes' leaderboard (/directors has the full board). */
 export function DirectorsTable({ dirs }: { dirs: HDirector[] }) {
-  const { n: shown, wrap, btn, toggle: toggleMore, label: moreLabel, expanded, show } = useShowMore(dirs.length, 5, 10, "dirs");
+  const [sort, setSort] = useState<DMainSort>("idx");
+  const { n: shown, wrap, btn, toggle: toggleMore, label: moreLabel, expanded, show, collapse, initial, full } = useShowMore(dirs.length, 5, 10, "dirs");
+  const VAL = useMemo(() => mainValues(dirs), [dirs]);
+  const m = VAL[sort];
+  const list = useMemo(() => sortRows(dirs, sort), [dirs, sort]).slice(0, shown);
   return (
     <section className="card sec" id="directors" aria-labelledby="dir-h">
       <div className="sec-head">
@@ -34,27 +40,33 @@ export function DirectorsTable({ dirs }: { dirs: HDirector[] }) {
           All directors →
         </Link>
       </div>
+      <div className="ix-bar">
+        <Seg options={MAIN_SORTS} value={sort} onChange={setSort} radio label="Rank directors by" className="rankby" id="dir-sort" />
+      </div>
       <div className="tblwrap" ref={wrap}>
-        <table className="sc" id="dir-table">
+        <table className="sc" id="dir-table" data-sort={sort}>
           <thead>
             <tr>
               <th>#</th>
               <th className="l">Director</th>
-              <th className="hide-m">Films</th>
-              <th className="hide-m">Hits</th>
-              <th>Hit %</th>
-              <th className="hide-m">
+              <th className="hide-m c-films">Films</th>
+              <th className="hide-m c-hits">Hits</th>
+              <th className="hide-m c-rate">Hit %</th>
+              <th className="hide-m c-gross">
                 Box office<small>reported, worldwide</small>
               </th>
               <th className="hide-m hide-t">Biggest film</th>
               <th className="l5col">Last 5</th>
-              <th className="l hide-m hide-t">His regular heroes</th>
+              <th className="l hide-m hide-t hide-n">His regular heroes</th>
+              <th id="dir-valh">{m.h}</th>
             </tr>
           </thead>
           <tbody>
-            {dirs.slice(0, shown).map((d, i) => (
-              <tr key={d.s} className={`r${i === 0 ? " top1" : ""}`}>
-                <td className="pos">{d.rank}</td>
+            {list.map(({ d, rank, tied }) => (
+              <tr key={d.s} className={`r${rank === 1 ? " top1" : ""}`}>
+                <td className="pos" title={tied ? `Tied ${rank}` : undefined}>
+                  {rank ?? "–"}
+                </td>
                 <td className="l">
                   <div className="who">
                     <DirFace d={d} />
@@ -67,23 +79,24 @@ export function DirectorsTable({ dirs }: { dirs: HDirector[] }) {
                       <small>
                         {d.first}–{d.last}
                       </small>
+                      <NameBar w={m.w(d)} />
                       <span className="l5m">
                         <Tickets list={d.last5} label="Last 5" />
                       </span>
                     </span>
                   </div>
                 </td>
-                <td className="hide-m">
+                <td className="hide-m c-films">
                   <span className="big">{d.films}</span>
                 </td>
-                <td className="hide-m">
+                <td className="hide-m c-hits">
                   <span className="big">{d.hits}</span>
                   <span className="sub">of {d.judged} with a result</span>
                 </td>
-                <td>
+                <td className="hide-m c-rate">
                   <span className="big">{pct(d.rate)}</span>
                 </td>
-                <td className="hide-m">
+                <td className="hide-m c-gross">
                   <span className="big">{d.grossN >= 3 ? inr(d.gross) : "—"}</span>
                   <span className="sub">{d.grossN >= 3 ? `from ${d.grossN} films` : "too few figures"}</span>
                 </td>
@@ -109,7 +122,7 @@ export function DirectorsTable({ dirs }: { dirs: HDirector[] }) {
                 <td className="l5col">
                   <Tickets list={d.last5} label="Last 5" />
                 </td>
-                <td className="l hide-m hide-t hw">
+                <td className="l hide-m hide-t hide-n hw">
                   <span className="hw-f">{d.heroes.map((h) => (h.img ? <img key={h.s} src={h.img} alt="" data-tip={h.n} loading="lazy" /> : <span key={h.s} className="mono rd" data-tip={h.n}>{initials(h.n)}</span>))}</span>
                   <span className="sub">
                     {d.heroes.map((h, j) => (
@@ -122,13 +135,22 @@ export function DirectorsTable({ dirs }: { dirs: HDirector[] }) {
                     ))}
                   </span>
                 </td>
+                <td className="score valcol">
+                  <div className="scorev">
+                    <strong>
+                      {m.n(d)}
+                      {m.u(d) ? <small className="u">{m.u(d)}</small> : null}
+                    </strong>
+                  </div>
+                  <span className="vsub">{m.sub(d)}</span>
+                </td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <TicketKey present={dirs.slice(0, shown).flatMap((d) => d.last5.map((f) => f.o))} />
-      <MoreButton btn={btn} show={show} expanded={expanded} label={moreLabel} toggle={toggleMore} controls="dir-table" />
+      <TicketKey present={list.flatMap((x) => x.d.last5.map((f) => f.o))} />
+      <MoreButton btn={btn} show={show} expanded={expanded} label={moreLabel} toggle={toggleMore} controls="dir-table" collapse={collapse} initial={initial} full={full} />
     </section>
   );
 }

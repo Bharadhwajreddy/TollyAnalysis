@@ -2,7 +2,10 @@
 
 /* eslint-disable @next/next/no-img-element -- small local portraits */
 import Link from "next/link";
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { boardValues } from "@/components/directors/values";
+import { BackToTop } from "@/components/home2/show-more";
+import { NameBar } from "@/components/home2/leaderboard";
 import { Seg } from "@/components/home2/seg";
 import { DirFace } from "@/components/home2/tables";
 import { TicketKey, Tickets } from "@/components/home2/tickets";
@@ -11,6 +14,8 @@ import {
   DEFAULT_STATE,
   ERAS,
   FILMS,
+  MAIN_SORTS,
+  MORE_SORTS,
   RATES,
   SORTS,
   activeCount,
@@ -22,6 +27,7 @@ import {
   stateQuery,
   type DBRow,
   type DBState,
+  type DMainSort,
   type DSort,
 } from "@/lib/director-board";
 import type { Outcome } from "@/lib/ledger-types";
@@ -101,37 +107,7 @@ export function DirectorBoard({ rows, heroes, init, thisYear, min }: { rows: DBR
   const present = useMemo(() => [...new Set(list.flatMap((x) => x.d.last5.map((f) => f.o)))] as Outcome[], [list]);
 
   /* The right-hand figure follows the sort. */
-  const VAL = useMemo(() => {
-    const max = (f: (d: DBRow) => number) => Math.max(1, ...rows.map(f));
-    const mH = max((d) => d.hits);
-    const mF = max((d) => d.films);
-    const mB = max((d) => d.bb);
-    const mG = max((d) => (d.grossN >= 3 ? d.gross : 0));
-    const rate = { h: "Hit %", n: (d: DBRow) => pct(d.rate), u: () => "", w: (d: DBRow) => d.rate * 100, sub: (d: DBRow) => `${d.hits} of ${d.judged} ${d.judged === 1 ? "hit" : "hits"}` };
-    const v: Record<DSort, { h: string; n: (d: DBRow) => string; u: (d: DBRow) => string; w: (d: DBRow) => number; sub: (d: DBRow) => string }> = {
-      rate,
-      name: rate,
-      hits: { h: "Hits", n: (d) => String(d.hits), u: (d) => (d.hits === 1 ? " hit" : " hits"), w: (d) => (d.hits / mH) * 100, sub: (d) => `of ${d.judged} with a verdict` },
-      films: { h: "Films", n: (d) => String(d.films), u: (d) => (d.films === 1 ? " film" : " films"), w: (d) => (d.films / mF) * 100, sub: (d) => `${d.first}–${d.last}` },
-      bb: { h: "Blockbusters", n: (d) => String(d.bb), u: () => "", w: (d) => (d.bb / mB) * 100, sub: (d) => (d.bb ? `${plural(d.hits, "hit")} in all` : "none yet") },
-      gross: {
-        h: "Box office",
-        n: (d) => (d.grossN >= 3 ? `₹${Math.round(d.gross).toLocaleString("en-IN")}` : "—"),
-        u: (d) => (d.grossN >= 3 ? " cr" : ""),
-        w: (d) => (d.grossN >= 3 ? (d.gross / mG) * 100 : 0),
-        sub: (d) => (d.grossN >= 3 ? `${d.grossN} films with a figure` : "too few figures"),
-      },
-      score: {
-        h: "Film score",
-        n: (d) => (d.score !== null && d.scoreN >= 3 ? String(Math.round(d.score)) : "—"),
-        u: () => "",
-        w: (d) => (d.score !== null && d.scoreN >= 3 ? d.score : 0),
-        sub: (d) => (d.score !== null && d.scoreN >= 3 ? `average of ${d.scoreN} films` : "too few scores"),
-      },
-      latest: { h: "Latest", n: (d) => d.latest.d.slice(0, 4), u: () => "", w: (d) => ((Number(d.latest.d.slice(0, 4)) - 1999) / (thisYear - 1999)) * 100, sub: (d) => d.latest.t },
-    };
-    return v;
-  }, [rows, thisYear]);
+  const VAL = useMemo(() => boardValues(rows, thisYear), [rows, thisYear]);
   const m = VAL[s.sort];
 
   /* FLIP: rows glide to their new places, the # column stays with the slot, the value cross-fades. */
@@ -161,7 +137,9 @@ export function DirectorBoard({ rows, heroes, init, thisYear, min }: { rows: DBR
   }, [ver]);
 
   const sortLabel = SORTS.find((o) => o.k === s.sort)!.label;
-  const nOn = activeCount(s) - (s.q.trim() ? 1 : 0);
+  // The films chips sit outside the folded panel, so they don't count towards the button's badge.
+  const nOn = activeCount(s) - (s.q.trim() ? 1 : 0) - (s.films ? 1 : 0);
+  const mainSort = MAIN_SORTS.some((o) => o.k === s.sort);
   const chips: { k: string; label: string; off: Partial<DBState> }[] = [
     ...(s.q.trim() ? [{ k: "q", label: `“${s.q.trim()}”`, off: { q: "" } }] : []),
     ...(s.era ? [{ k: "era", label: s.era === "now" ? `Working now (a film since ${nowFrom(thisYear)})` : ERAS.find((o) => o.k === s.era)!.label, off: { era: "" as const } }] : []),
@@ -177,7 +155,7 @@ export function DirectorBoard({ rows, heroes, init, thisYear, min }: { rows: DBR
         <div>
           <span className="kicker">The scorecard · {rows.length} ranked</span>
           <h2 id="dir-h" className="disp">
-            {s.sort === "name" ? "A to Z" : `Ranked by ${sortLabel.toLowerCase()}`}
+            {s.sort === "name" ? "A to Z" : s.sort === "idx" ? "Ranked by Director Index" : `Ranked by ${sortLabel.toLowerCase()}`}
           </h2>
           <p>
             Pick how to rank them and the last column follows. Only want the men making films right now, or the ones behind your hero&rsquo;s hits? The filters are right under the buttons.
@@ -193,13 +171,31 @@ export function DirectorBoard({ rows, heroes, init, thisYear, min }: { rows: DBR
           <b>Who makes the list:</b> directors with at least {min} Telugu films since 2000 that have a box-office verdict, each starring a hero we track.
           <span className="dfine">
             {" "}
-            Dubbed films sit out, and so does any film still running, gone straight to OTT or never reported. Level on hit rate? More verdicts wins, then more hits, then the bigger box office.
+            Dubbed films sit out, and so does any film still running, gone straight to OTT or never reported. The order comes from the Director Index.{" "}
+            <Link href="/methodology#director-index">Full recipe</Link>
           </span>
         </p>
       </div>
 
       <div className="ix-bar">
-        <Seg options={SORTS} value={s.sort} onChange={(k) => commit({ sort: k })} radio label="Rank by" className="rankby" id="db-sort" />
+        <div className="dsorts">
+          <Seg options={MAIN_SORTS} value={s.sort as DMainSort} onChange={(k) => commit({ sort: k })} radio label="Rank by" className="rankby" id="db-sort" />
+          <span className="pick dmore" data-on={mainSort ? undefined : ""}>
+            <label className="sr" htmlFor="db-more">
+              More sorts
+            </label>
+            <select id="db-more" value={mainSort ? "" : s.sort} onChange={(e) => e.target.value && commit({ sort: e.target.value as DSort })}>
+              <option value="" disabled>
+                More
+              </option>
+              {MORE_SORTS.map((o) => (
+                <option key={o.k} value={o.k}>
+                  {o.label}
+                </option>
+              ))}
+            </select>
+          </span>
+        </div>
         <label className="hfind">
           <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
             <circle cx="9" cy="9" r="6" />
@@ -213,6 +209,13 @@ export function DirectorBoard({ rows, heroes, init, thisYear, min }: { rows: DBR
             </button>
           )}
         </label>
+      </div>
+
+      <div className="dquick">
+        <span className="dfl" aria-hidden>
+          Films
+        </span>
+        <Seg options={FILMS.map((o) => ({ ...o, n: counts.films[o.k] }))} value={s.films} onChange={(k) => commit({ films: k })} radio label="Films directed" className="dseg" id="db-films" />
       </div>
 
       <div className="dfil">
@@ -241,12 +244,6 @@ export function DirectorBoard({ rows, heroes, init, thisYear, min }: { rows: DBR
               Hit rate
             </span>
             <Seg options={RATES.map((o) => ({ ...o, n: counts.rate[o.k] }))} value={s.rate} onChange={(k) => commit({ rate: k })} radio label="Hit rate" className="dseg" id="db-rate" />
-          </div>
-          <div className="dfg">
-            <span className="dfl" aria-hidden>
-              Films
-            </span>
-            <Seg options={FILMS.map((o) => ({ ...o, n: counts.films[o.k] }))} value={s.films} onChange={(k) => commit({ films: k })} radio label="Films directed" className="dseg" id="db-films" />
           </div>
           <div className="dfpair">
             <div className="dfg">
@@ -282,7 +279,7 @@ export function DirectorBoard({ rows, heroes, init, thisYear, min }: { rows: DBR
         <p role="status" aria-live="polite" aria-atomic="true">
           Showing <b>{shownAll.length}</b> of {rows.length} directors
           {narrowed && shownAll.length ? <span className="dnote"> · numbers are places in the full table</span> : null}
-          {s.sort === "name" ? <span className="dnote"> · # is his place by hit rate</span> : null}
+          {s.sort === "name" ? <span className="dnote"> · # is his place on the Director Index</span> : null}
         </p>
         {chips.length > 0 && (
           <ul className="dchips" aria-label="Filters on">
@@ -309,16 +306,16 @@ export function DirectorBoard({ rows, heroes, init, thisYear, min }: { rows: DBR
         <table className="sc" id="dir-table" data-sort={s.sort} aria-describedby="dir-rule">
           <thead>
             <tr>
-              <th title={s.sort === "name" ? "Place by hit rate" : undefined}>#</th>
+              <th title={s.sort === "name" ? "Place on the Director Index" : undefined}>#</th>
               <th className="l" aria-sort={s.sort === "name" ? "ascending" : undefined}>
                 Director
               </th>
-              <th className="hide-m">Films</th>
-              <th className="hide-m" title="Hits, super hits and blockbusters">
+              <th className="hide-m c-films">Films</th>
+              <th className="hide-m c-hits" title="Hits, super hits and blockbusters">
                 Hits
               </th>
-              <th className="hide-m hide-t">Hit %</th>
-              <th className="hide-m">
+              <th className="hide-m hide-t c-rate">Hit %</th>
+              <th className="hide-m c-gross">
                 Box office<small>reported, worldwide</small>
               </th>
               <th className="hide-m hide-t">Biggest film</th>
@@ -358,6 +355,7 @@ export function DirectorBoard({ rows, heroes, init, thisYear, min }: { rows: DBR
                           <small>
                             {d.first}–{d.last} · {plural(d.films, "film")}
                           </small>
+                          <NameBar w={m.w(d)} />
                           {w ? (
                             <small className="dwith">
                               With {heroName(w[0])}: {plural(w[1], "film")}, {plural(w[2], "hit")}
@@ -369,17 +367,17 @@ export function DirectorBoard({ rows, heroes, init, thisYear, min }: { rows: DBR
                         </span>
                       </div>
                     </td>
-                    <td className="hide-m">
+                    <td className="hide-m c-films">
                       <span className="big">{d.films}</span>
                     </td>
-                    <td className="hide-m">
+                    <td className="hide-m c-hits">
                       <span className="big">{d.hits}</span>
                       <span className="sub">of {d.judged} with a verdict</span>
                     </td>
-                    <td className="hide-m hide-t">
+                    <td className="hide-m hide-t c-rate">
                       <span className="big">{pct(d.rate)}</span>
                     </td>
-                    <td className="hide-m">
+                    <td className="hide-m c-gross">
                       <span className="big">{d.grossN >= 3 ? inr(d.gross) : "—"}</span>
                       <span className="sub">{d.grossN >= 3 ? `from ${d.grossN} films` : "too few figures"}</span>
                     </td>
@@ -430,9 +428,6 @@ export function DirectorBoard({ rows, heroes, init, thisYear, min }: { rows: DBR
                     </td>
                     <td className="score valcol">
                       <div className="scorev">
-                        <span className="track t-row">
-                          <i style={{ "--w": `${m.w(d)}%` } as CSSProperties} />
-                        </span>
                         <strong>
                           {m.n(d)}
                           {m.u(d) ? <small className="u">{m.u(d)}</small> : null}
@@ -447,25 +442,43 @@ export function DirectorBoard({ rows, heroes, init, thisYear, min }: { rows: DBR
         </table>
       </div>
       <TicketKey present={present} />
-      {!narrowed && shownAll.length > FIRST && (
+      {!narrowed && shownAll.length > FIRST && !all && (
         <div className="more">
           <button
             type="button"
             className="morebtn"
-            aria-expanded={all}
+            aria-expanded={false}
             aria-controls="dir-table"
             onClick={() => {
-              if (!all) snapshot();
-              setAll(!all);
+              snapshot();
+              setAll(true);
               setVer((v) => v + 1);
             }}
           >
             <span className="arr" aria-hidden>
               ▾
             </span>
-            <span className="t">{all ? "Show fewer" : `Show all ${shownAll.length}`}</span>
+            <span className="t">{`Show all ${shownAll.length}`}</span>
           </button>
         </div>
+      )}
+      {!narrowed && shownAll.length > FIRST && all && (
+        <BackToTop
+          label={`Back to top ${FIRST}`}
+          controls="dir-table"
+          onClick={() => {
+            setAll(false);
+            const sec = body.current?.closest("section");
+            requestAnimationFrame(() => {
+              sec?.scrollIntoView({ block: "start", behavior: motionOK() ? "smooth" : "instant" });
+              const h = sec?.querySelector<HTMLElement>("h2");
+              if (h) {
+                h.tabIndex = -1;
+                h.focus({ preventScroll: true });
+              }
+            });
+          }}
+        />
       )}
     </section>
   );

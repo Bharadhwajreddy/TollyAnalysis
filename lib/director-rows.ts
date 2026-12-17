@@ -21,11 +21,15 @@ export const directorFilms = (d: Director, ledger: Ledger) => d.films.map((f) =>
 export function directorRow(d: Director, ledger: Ledger): HDirector {
   const films = directorFilms(d, ledger);
   const big = d.biggest ? ledger.byId.get(d.biggest.id) : null;
+  const recent = d.films.filter((f) => f.outcome !== "unknown").slice(-5);
   return {
     s: d.slug,
     n: d.name,
     img: directorPhoto(d.slug),
     rank: d.rank ?? 0,
+    idx: d.index ?? 0,
+    form: recent.filter((f) => f.outcome === "hit").length,
+    formN: recent.length,
     films: d.films.length,
     judged: d.judged,
     hits: d.hits,

@@ -61,7 +61,12 @@ export interface HDirector {
   s: string;
   n: string;
   img: string | null;
+  /** Place on the Director Index, and the index itself (one decimal). */
   rank: number;
+  idx: number;
+  /** Hits among his latest (up to) 5 films with a verdict, and how many that is. */
+  form: number;
+  formN: number;
   films: number;
   judged: number;
   hits: number;
