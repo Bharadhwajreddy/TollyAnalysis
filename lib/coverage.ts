@@ -1,7 +1,7 @@
 import "server-only";
 import { teluguFilms } from "@/lib/film-rank";
 import { getHeroesPage } from "@/lib/heroes/data";
-import { getLedger, isJudged } from "@/lib/ledger";
+import { getLedger, hasResult } from "@/lib/ledger";
 import type { Outcome } from "@/lib/ledger-types";
 import { getTollyHero, tollyMeta } from "@/lib/tolly/view";
 
@@ -77,7 +77,7 @@ export async function getSiteCoverage(): Promise<SiteCoverage> {
       films: list.length,
       scored: t?.complete ?? list.filter((f) => f.score !== null).length,
       // Result and gross as the hero's evidence page states them ("20 of 20 films with a reported result").
-      judged: t?.career?.judged ?? list.filter(isJudged).length,
+      judged: t?.career?.judged ?? list.filter(hasResult).length,
       gross: t?.career?.grossFilms ?? list.filter((f) => f.gross !== null).length,
     };
   };
@@ -88,7 +88,7 @@ export async function getSiteCoverage(): Promise<SiteCoverage> {
     index: tollyMeta.films,
     waiting: [...waitingMap].map(([label, n]) => ({ label, n })).sort((a, b) => b.n - a.n),
     outcomes,
-    judged: films.filter(isJudged).length,
+    judged: films.filter(hasResult).length,
     withGross: films.filter((f) => f.gross !== null).length,
     withBudgetAndGross: films.filter((f) => f.gross !== null && f.budget !== null).length,
     telugu: { films: telugu.length, scored: telugu.filter((f) => f.score !== null).length },

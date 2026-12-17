@@ -180,7 +180,7 @@ test.describe("Copy truth", () => {
 
   test("a perfect record reads as one, and How it works states the true ranking rule", async ({ page }) => {
     await page.goto("/director/s-s-rajamouli");
-    await expect(page.locator(".ph-sub")).toContainText("Twelve films with a result, twelve hits. Not one miss.");
+    await expect(page.locator(".ph-sub")).toContainText("Twelve films, twelve hits. Not one miss.");
     await expect(page.locator(".ph-sub")).not.toContainText("hit than miss");
     await page.goto("/methodology");
     await expect(page.locator(".rules")).toContainText("Karthi");

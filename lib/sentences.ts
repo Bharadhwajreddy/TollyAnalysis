@@ -4,7 +4,7 @@ import { compactCount } from "@/lib/data/real/hero-facts";
 import { getDirectors } from "@/lib/directors";
 import { groupOf, plainReason, statsOf } from "@/lib/heroes/data";
 import { getHomeData } from "@/lib/home/data";
-import { getLedger, isHit, isJudged, longestStreak, type FilmAtom, type Ledger } from "@/lib/ledger";
+import { getLedger, isHit, countsInRate, longestStreak, type FilmAtom, type Ledger } from "@/lib/ledger";
 import { getHeroSummaries } from "@/lib/ledger-rows";
 import { getTollyHero, getTollyRanking } from "@/lib/tolly/view";
 import { directorBlurb, directorHeroesLine, heroCareerLine, heroCostarsLine, heroDirectorsLine, heroStandingLine, pairingLine } from "@/lib/voice";
@@ -54,7 +54,7 @@ export function directorHeroes(films: FilmAtom[]) {
   const byHero = new Map<string, { s: string; n: string; films: FilmAtom[] }>();
   for (const f of films) for (const h of f.heroes) byHero.set(h.slug, { s: h.slug, n: h.name, films: [...(byHero.get(h.slug)?.films ?? []), f] });
   return [...byHero.values()]
-    .map((h) => ({ ...h, judged: h.films.filter(isJudged).length, hits: h.films.filter(isHit).length }))
+    .map((h) => ({ ...h, judged: h.films.filter(countsInRate).length, hits: h.films.filter(isHit).length }))
     .sort((a, b) => b.films.length - a.films.length || b.hits - a.hits || a.n.localeCompare(b.n));
 }
 
@@ -63,7 +63,7 @@ export function filmPairs(f: FilmAtom, dirSlug: string | null, ledger: Ledger) {
   if (!dirSlug) return [];
   return f.heroes.map((h) => {
     const together = (ledger.byHero.get(h.slug) ?? []).filter((x) => x.director?.slug === dirSlug);
-    const j = together.filter(isJudged);
+    const j = together.filter(countsInRate);
     return { h, films: together, hits: j.filter(isHit).length, judged: j.length, nth: together.findIndex((x) => x.slug === f.slug) + 1 || together.length };
   });
 }
@@ -93,7 +93,7 @@ export async function directorSentences(slug: string): Promise<string[]> {
   if (!d) return [];
   const rankedCount = all.filter((x) => x.ranked).length;
   const films = directorTeluguFilms(ledger, slug);
-  const judged = films.filter(isJudged);
+  const judged = films.filter(countsInRate);
   const hits = judged.filter(isHit).length;
   const heroes = directorHeroes(films);
   const blockbusters = judged.filter((f) => f.outcome === "blockbuster").length;

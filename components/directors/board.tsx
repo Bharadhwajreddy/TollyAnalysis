@@ -168,10 +168,10 @@ export function DirectorBoard({ rows, heroes, init, thisYear, min }: { rows: DBR
           <path d="M4 5h12M4 10h12M4 15h7" />
         </svg>
         <p>
-          <b>To get in</b> a director needs {min} Telugu films with a verdict since 2000, each with a hero we track.
+          <b>To get in</b> a director needs {min} released Telugu films since 2000.
           <span className="dfine">
             {" "}
-            Dubbed, OTT and still-running films don&rsquo;t count.{" "}
+            Hit rate is hits ÷ released films. A film never reported, or gone straight to OTT, counts as a miss. Dubbed and still-running films don&rsquo;t count.{" "}
             <Link href="/methodology#director-index">How the Director Index works</Link>
           </span>
         </p>
@@ -372,7 +372,7 @@ export function DirectorBoard({ rows, heroes, init, thisYear, min }: { rows: DBR
                     </td>
                     <td className="hide-m c-hits">
                       <span className="big">{d.hits}</span>
-                      <span className="sub">of {d.judged} with a verdict</span>
+                      <span className="sub">of {d.judged} films</span>
                     </td>
                     <td className="hide-m hide-t c-rate">
                       <span className="big">{pct(d.rate)}</span>

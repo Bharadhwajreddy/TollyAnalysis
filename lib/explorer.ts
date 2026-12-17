@@ -2,7 +2,7 @@ import "server-only";
 import { GROUPS, groupValue } from "@/components/tolly/tolly-parts";
 import type { HeroMetricKey } from "@/lib/calculations/engine";
 import type { FilterWindow } from "@/lib/domain/types";
-import { getLedger, isHit, isJudged, toDot } from "@/lib/ledger";
+import { getLedger, isHit, countsInRate, toDot } from "@/lib/ledger";
 import { getHeroSummaries } from "@/lib/ledger-rows";
 import type { Outcome } from "@/lib/ledger-types";
 import { getDashboardData } from "@/lib/repositories";
@@ -40,7 +40,7 @@ export async function getExplorerHeroes(opts: { films?: boolean } = {}): Promise
       const t = getTollyHero(s.slug);
       const dv = byWindow.all_time.get(s.slug);
       const films = ledger.byHero.get(s.slug) ?? [];
-      const judged = films.filter(isJudged);
+      const judged = films.filter(countsInRate);
       const pillars = Object.fromEntries(GROUPS.map((g) => [g.key, t?.factors ? groupValue(t, g.key).value : null])) as Record<PillarKey, number | null>;
       const w = Object.fromEntries(
         (Object.keys(byWindow) as FilterWindow[]).map((win) => {

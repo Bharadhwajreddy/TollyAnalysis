@@ -106,7 +106,7 @@ export function DirectorBlock({ d, l5Label = "His last films" }: { d: FriDirecto
         <div style={{ minWidth: 0 }}>
           <span className="role">The director</span>
           <b>{d.s ? <Link href={`/director/${d.s}`}>{d.n}</Link> : d.n}</b>
-          <span className="rk">{d.rank ? `No. ${d.rank} of the directors we rank` : d.films ? "Not ranked yet, needs 4 verdicts" : "First film with our heroes"}</span>
+          <span className="rk">{d.rank ? `No. ${d.rank} of the directors we rank` : d.films ? "Not ranked yet, needs 4 released films" : "First film with our heroes"}</span>
         </div>
       </div>
       {d.films ? (

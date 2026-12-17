@@ -32,6 +32,7 @@ const norm = (t: string) =>
     .trim();
 
 export interface Ledger {
+  /** Every film with a tracked hero in the lead. Directors' other films live only in byDirector. */
   films: FilmAtom[];
   bySlug: Map<string, FilmAtom>;
   byId: Map<string, FilmAtom>;
@@ -90,7 +91,10 @@ export async function getLedger(): Promise<Ledger> {
     };
     // The same film can sit under two keys (one per hero's filmography): keep one atom.
     const tk = `${norm(atom.title)}|${year}`;
-    const twin = twins.get(tk);
+    // Only when it really is the same film: same language, and no two different directors
+    // (Srikanth's Telugu "Lucky" and Yash's Kannada "Lucky" are both 2012 films).
+    const same = (x: FilmAtom) => x.language === atom.language && (!x.director || !atom.director || x.director.name === atom.director.name);
+    const twin = [twins.get(tk)].find((x) => x && same(x));
     if (twin) {
       for (const h of atom.heroes) if (!twin.heroes.some((x) => x.slug === h.slug)) twin.heroes.push(h);
       twin.heroes.sort((a, b) => a.name.localeCompare(b.name));
@@ -101,7 +105,7 @@ export async function getLedger(): Promise<Ledger> {
       byId.set(filmId, twin);
       continue;
     }
-    twins.set(tk, atom);
+    if (!twins.has(tk)) twins.set(tk, atom);
     byId.set(filmId, atom);
     films.push(atom);
   }
@@ -120,12 +124,53 @@ export async function getLedger(): Promise<Ledger> {
     for (const h of f.heroes) byHero.set(h.slug, [...(byHero.get(h.slug) ?? []), f]);
     if (f.director?.slug) byDirector.set(f.director.slug, [...(byDirector.get(f.director.slug) ?? []), f]);
   }
+  // A director's other Telugu films (no tracked hero in the lead): on his page and in his numbers only.
+  for (const d of await getDirectors()) {
+    const extras = d.films.filter((x) => x.extra);
+    if (!extras.length) continue;
+    for (const x of extras) {
+      const outcome: Outcome = x.recent ? "recent" : x.ott ? "ott" : x.result ? (OUTCOME[x.result] ?? "unknown") : "unknown";
+      const atom: FilmAtom = {
+        id: x.id,
+        slug: "",
+        title: x.title,
+        date: x.date,
+        year: x.year,
+        outcome,
+        verdict: x.result,
+        gross: x.gross,
+        budget: null,
+        score: null,
+        heroes: [],
+        director: { slug: d.slug, name: d.name },
+        language: "te",
+        dubbed: false,
+        route: x.ott ? "ott" : "theatrical",
+        wiki: x.wiki ?? undefined,
+        cast: x.cast,
+      };
+      byId.set(x.id, atom);
+      byDirector.set(d.slug, [...(byDirector.get(d.slug) ?? []), atom]);
+    }
+    byDirector.get(d.slug)!.sort((a, b) => (a.date ?? `${a.year}-07-01`).localeCompare(b.date ?? `${b.year}-07-01`) || a.title.localeCompare(b.title));
+  }
   cached = { films, bySlug, byId, byHero, byDirector };
   return cached;
 }
 
 export const isHit = (f: FilmAtom) => f.outcome === "hit" || f.outcome === "blockbuster";
-export const isJudged = (f: FilmAtom) => f.outcome !== "unknown" && f.outcome !== "recent" && f.outcome !== "ott";
+/**
+ * Counts toward a hit rate: every released film whose theatrical run is over. A film with no reported
+ * result, or one that went straight to streaming, counts as a film that was not a hit. Hit rate = hits ÷ these.
+ */
+export const countsInRate = (f: FilmAtom) => f.outcome !== "recent";
+/** Has a reported box-office result (for data-coverage figures only, never for a hit rate). */
+export const hasResult = (f: FilmAtom) => f.outcome !== "unknown" && f.outcome !== "recent" && f.outcome !== "ott";
+/** Hits ÷ films counted in the rate, or null when none is counted yet. */
+export const hitRateOf = (films: FilmAtom[]) => {
+  const n = films.filter(countsInRate);
+  return n.length ? n.filter(isHit).length / n.length : null;
+};
 
 /** Compact film shape for client charts. */
 export const toDot = (f: FilmAtom): FilmDot => ({
@@ -142,13 +187,13 @@ export const toDot = (f: FilmAtom): FilmDot => ({
   h: f.heroes.map((h) => h.slug),
 });
 
-/** Longest run of consecutive hits among judged films (unjudged films are skipped, not breaking a run). */
+/** Longest run of consecutive hits among released films (a film that was not a hit, or has no result, ends a run). */
 export function longestStreak(films: FilmAtom[]): { length: number; from: FilmAtom | null; to: FilmAtom | null } {
   let best = { length: 0, from: null as FilmAtom | null, to: null as FilmAtom | null };
   let run = 0;
   let start: FilmAtom | null = null;
   for (const f of films) {
-    if (!isJudged(f)) continue;
+    if (!countsInRate(f)) continue;
     if (isHit(f)) {
       if (run === 0) start = f;
       run++;

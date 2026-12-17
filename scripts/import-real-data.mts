@@ -581,7 +581,7 @@ async function main() {
   // film counts only when the hero is billed first in the infobox, or is a genuine co-lead
   // billed right after other roster heroes (multi-hero films).
   const billingCheck = makeBilling(
-    heroes.filter((h) => heroInfo[h.slug]).map((h) => ({ slug: h.slug, names: [h.name, ...h.wiki, heroInfo[h.slug].article], strict: h.strictBilling })),
+    heroes.filter((h) => heroInfo[h.slug]).map((h) => ({ slug: h.slug, names: [h.name, ...h.wiki, ...(h.aliases ?? []), heroInfo[h.slug].article], strict: h.strictBilling })),
     Object.values(heroInfo).map((v) => norm(v.article)),
   );
   for (const c of credits) {

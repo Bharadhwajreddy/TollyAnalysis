@@ -34,7 +34,7 @@ function basisOf(t: TollyHeroView): Partial<Record<GroupKey, string>> {
   return {
     audience: `${t.complete} of his ${plural(c.leadFilms, "film")} with a full film score`,
     boxoffice: `${c.judged} of ${plural(c.leadFilms, "film")} with a reported result, ${c.grossFilms} with a reported gross`,
-    recent: c.recentJudged ? `his latest ${plural(c.recentJudged, "film")} with a result` : "no recent results yet",
+    recent: c.recentJudged ? `his latest ${plural(c.recentJudged, "film")}` : "no recent results yet",
     fame: t.followers ? `his official accounts, counted ${formatDay(t.followers.asOf)}` : t.followersPending ? "a follower count we are still checking" : "no official account",
     career: `${plural(c.leadFilms, "film")} as lead${c.yearsActive !== null ? ` over ${c.yearsActive} years` : ""}`,
   };

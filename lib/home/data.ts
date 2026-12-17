@@ -5,7 +5,7 @@ import { INITIAL_ROSTER } from "@/lib/constants/roster";
 import { compactCount } from "@/lib/data/real/hero-facts";
 import { directorPhoto } from "@/lib/director-photos";
 import { directorSlug, getDirectors, slugify, type Director } from "@/lib/directors";
-import { getLedger, isHit, isJudged, longestStreak, type FilmAtom } from "@/lib/ledger";
+import { getLedger, isHit, countsInRate, longestStreak, type FilmAtom } from "@/lib/ledger";
 import { getHeroSummaries } from "@/lib/ledger-rows";
 import { upcomingReleases, releasesAsOf } from "@/lib/releases";
 import { getHeroExcluded, load } from "@/lib/repositories";
@@ -18,9 +18,9 @@ const PARTS: PartKey[] = ["audience", "boxoffice", "recent", "fame", "career"];
 
 const img = heroImg;
 
-/** Hits among his last five films with a result. */
+/** Hits among his last five released films. */
 function formOf(films: FilmAtom[]) {
-  const last = films.filter(isJudged).slice(-5);
+  const last = films.filter(countsInRate).slice(-5);
   return { form: last.filter(isHit).length, formN: last.length };
 }
 
@@ -64,7 +64,7 @@ export async function getHomeData(): Promise<HomeData> {
   const heroes: HHero[] = ranked.map((t) => {
     const s = bySlug.get(t.slug);
     const films = ledger.byHero.get(t.slug) ?? [];
-    const judged = films.filter(isJudged);
+    const judged = films.filter(countsInRate);
     const withGross = films.filter((f) => f.gross !== null);
     const biggest = [...withGross].sort((a, b) => (b.gross ?? 0) - (a.gross ?? 0))[0];
     return {
@@ -151,8 +151,8 @@ export async function getHomeData(): Promise<HomeData> {
         rank: s?.qualified ? (t?.rank ?? null) : null,
         idx: s?.qualified ? (t?.index ?? null) : null,
         last5: list.slice(-5).map(mark),
-        hits: list.filter(isJudged).filter(isHit).length,
-        judged: list.filter(isJudged).length,
+        hits: list.filter(countsInRate).filter(isHit).length,
+        judged: list.filter(countsInRate).length,
         run: longestStreak(list).length,
       };
     }
@@ -165,8 +165,8 @@ export async function getHomeData(): Promise<HomeData> {
         n: d?.name ?? r.director,
         img: d ? directorPhoto(d.slug) : null,
         rank: d?.rank ?? null,
-        hits: dl.filter(isJudged).filter(isHit).length,
-        judged: dl.filter(isJudged).length,
+        hits: dl.filter(countsInRate).filter(isHit).length,
+        judged: dl.filter(countsInRate).length,
         films: dl.length,
         last5: dl.slice(-5).map(mark),
       };
@@ -177,7 +177,7 @@ export async function getHomeData(): Promise<HomeData> {
       ? heroSlugs
           .map((hs) => {
             const together = (ledger.byHero.get(hs) ?? []).filter((f) => f.director?.slug === d.slug && f.date !== r.date);
-            const j = together.filter(isJudged);
+            const j = together.filter(countsInRate);
             return { hero: hs, films: together.length, hits: j.filter(isHit).length, judged: j.length, list: together.slice(-4).map(mark) };
           })
           .filter((p) => p.films > 0)

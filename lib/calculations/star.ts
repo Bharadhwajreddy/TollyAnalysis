@@ -37,11 +37,11 @@ export interface StarPartDef {
 }
 
 export const STAR_PARTS: StarPartDef[] = [
-  { key: "successRatio", label: "Success ratio", weight: 20, how: "Hits ÷ films with a known result, blended toward the typical hero for small samples" },
+  { key: "successRatio", label: "Success ratio", weight: 20, how: "Hits ÷ released films, blended toward the typical hero for small samples" },
   { key: "hits", label: "Hit films", weight: 15, how: "Number of hits and blockbusters, as a percentile" },
   { key: "totalGross", label: "Total box office", weight: 15, how: "Reported worldwide gross of all his films, as a percentile" },
   { key: "blockbusters", label: "Blockbusters", weight: 10, how: "Number of blockbusters, as a percentile" },
-  { key: "recentSuccess", label: "Recent success", weight: 10, how: "Hits among his latest 5 judged films, blended toward the typical hero" },
+  { key: "recentSuccess", label: "Recent success", weight: 10, how: "Hits among his latest 5 films, blended toward the typical hero" },
   { key: "socialReach", label: "Social media reach", weight: 10, how: "Official X + Instagram followers added up, log scale (10k = 0, 100M = 100)" },
   { key: "topGross", label: "Biggest film", weight: 5, how: "His highest-grossing film, as a percentile" },
   { key: "avgGross", label: "Box office per film", weight: 5, how: "Average gross of his films with a reported gross, as a percentile" },

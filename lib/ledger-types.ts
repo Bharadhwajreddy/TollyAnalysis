@@ -22,6 +22,10 @@ export interface FilmAtom {
   language: string;
   dubbed: boolean;
   route: string;
+  /** Director-only film (no tracked hero in the lead): no film page, so it links here instead. */
+  wiki?: string;
+  /** Its lead cast as credited, shown where a tracked film shows its heroes. */
+  cast?: string[];
 }
 
 /** A film as sent to client charts (short keys keep the payload small). */

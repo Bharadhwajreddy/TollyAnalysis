@@ -2,4 +2,4 @@
 const plural = (n: number, w: string) => `${n} ${n === 1 ? w : `${w}s`}`;
 
 export const pairLine = (c: { n: number; hits: number; judged: number }) =>
-  `${plural(c.n, "film")}, ${c.judged ? plural(c.hits, "hit") : "no result yet"}${c.judged && c.judged < c.n ? ` from ${c.judged} with a result` : ""}`;
+  `${plural(c.n, "film")}, ${c.judged ? plural(c.hits, "hit") : "no result yet"}${c.judged && c.judged < c.n ? ` from ${c.judged} released` : ""}`;

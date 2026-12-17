@@ -2,7 +2,7 @@ import "server-only";
 import { heroThumb } from "@/components/hero/hero-avatar";
 import { heroPhoto } from "@/lib/constants/photos";
 import { getDirectors } from "@/lib/directors";
-import { getLedger, isHit, isJudged, toDot } from "@/lib/ledger";
+import { getLedger, isHit, countsInRate, toDot } from "@/lib/ledger";
 import { getDashboardData, getHeroExcluded } from "@/lib/repositories";
 import { getTollyHero } from "@/lib/tolly/view";
 import { releasesAsOf } from "@/lib/releases";
@@ -46,7 +46,7 @@ export async function getHeroSummaries(): Promise<HeroSummary[]> {
   summaries = dash.windows.all_time.map((h) => {
     const t = getTollyHero(h.slug);
     const films = ledger.byHero.get(h.slug) ?? [];
-    const judged = films.filter(isJudged);
+    const judged = films.filter(countsInRate);
     const hits = judged.filter(isHit).length;
     return {
       slug: h.slug,

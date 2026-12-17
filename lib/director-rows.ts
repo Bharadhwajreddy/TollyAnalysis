@@ -3,7 +3,7 @@ import { heroThumb } from "@/components/hero/hero-avatar";
 import { heroPhoto } from "@/lib/constants/photos";
 import { directorPhoto } from "@/lib/director-photos";
 import { getDirectors, type Director } from "@/lib/directors";
-import { getLedger, isHit, isJudged, type FilmAtom } from "@/lib/ledger";
+import { getLedger, isHit, countsInRate, type FilmAtom } from "@/lib/ledger";
 import type { DBRow } from "@/lib/director-board";
 import type { HDirector, HFilm } from "@/lib/home/types";
 
@@ -21,7 +21,7 @@ export const directorFilms = (d: Director, ledger: Ledger) => d.films.map((f) =>
 export function directorRow(d: Director, ledger: Ledger): HDirector {
   const films = directorFilms(d, ledger);
   const big = d.biggest ? ledger.byId.get(d.biggest.id) : null;
-  const recent = d.films.filter((f) => f.outcome !== "unknown").slice(-5);
+  const recent = d.films.filter((f) => !f.recent).slice(-5);
   return {
     s: d.slug,
     n: d.name,
@@ -36,7 +36,7 @@ export function directorRow(d: Director, ledger: Ledger): HDirector {
     rate: d.hitRate ?? 0,
     gross: d.totalGross,
     grossN: d.grossFilms,
-    biggest: d.biggest ? { t: d.biggest.title, y: d.biggest.year, g: d.biggest.gross, s: big?.slug ?? null } : null,
+    biggest: d.biggest ? { t: d.biggest.title, y: d.biggest.year, g: d.biggest.gross, s: big?.slug || null } : null,
     last5: films.slice(-5).map(mark),
     heroes: d.heroes.slice(0, 3).map((h) => ({ s: h.slug, n: h.name, img: heroImg(h.slug) })),
     first: d.firstYear,
@@ -68,7 +68,7 @@ export function boardRow(d: Director, ledger: Ledger): DBRow {
     bb: d.blockbusters,
     score: scores.length ? scores.reduce((a, b) => a + b, 0) / scores.length : null,
     scoreN: scores.length,
-    latest: { d: last.date ?? `${last.year}-07-01`, t: last.title, s: ledger.byId.get(last.id)?.slug ?? null },
+    latest: { d: last.date ?? `${last.year}-07-01`, t: last.title, s: ledger.byId.get(last.id)?.slug || null },
     with: d.heroes.map((h) => [h.slug, h.films, h.hits]),
   };
 }
@@ -89,7 +89,7 @@ export async function getDirectorBoard() {
     .filter((d) => !d.ranked)
     .map((d) => {
       const films = directorFilms(d, ledger);
-      const j = films.filter(isJudged);
+      const j = films.filter(countsInRate);
       return {
         s: d.slug,
         n: d.name,

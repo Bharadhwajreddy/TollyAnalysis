@@ -22,6 +22,36 @@ export interface ChangeEntry {
 const EDITORIAL: ChangeEntry[] = [
   {
     date: "2026-12-17",
+    kind: "method",
+    title: "Hit rate is now hits ÷ films",
+    body: "Hit rate used to skip films with no reported result, so a page said 19 films and then divided by 17. Not anymore. It is hits out of every released film now. A film nobody reported counts as not a hit, same for straight to OTT. Only a film still running waits till its run is over. Nikhil Siddhartha is 10 hits from 19 films, 52.6%. Same rule everywhere, from hero and director pages to the leaderboards, Compare, last five, best runs and the Tolly Index.",
+  },
+  {
+    date: "2026-12-17",
+    kind: "data",
+    title: "Hit rates checked hero by hero",
+    body: "The Tolly Index now uses the same hit counts as the hero pages (it still showed 6 hits from 10 films for Sai Durgha Tej). Two films with the same title and year are no longer mixed up. Srikanth’s Telugu Lucky had taken the result of Yash’s Kannada Lucky. Four supporting roles stop counting as leads (Priyadarshi in Ghazi, Sunil in Gopi – Goda Meeda Pilli and Navvule Navvulu, Jagapathi Babu in Gopi – Goda Meeda Pilli). Seven results from a trade blog are cleared because the blog’s own numbers said otherwise. Those are Itlu Maredumilli Prajaneekam, Gurthunda Seethakalam, Cheppalani Undhi, Anni Manchi Sakunamule, Thunivu, Raja Raja Chora and Hello.",
+  },
+  {
+    date: "2026-12-17",
+    kind: "data",
+    title: "26 lead roles that were missing",
+    body: "Some heroes are credited under another spelling on Wikipedia (Tottempudi Gopichand, Manoj Manchu, Manchu Vishnu, Sai Tej, Akkineni Naga Chaitanya), so their lead roles were read as not listed. 26 films now count, among them Republic and Solo Brathuke So Better for Sai Durgha Tej, Wanted, Souryam and Lakshyam for Gopichand, Josh for Naga Chaitanya and Suryam for Manchu Vishnu. Nijam stays out for Gopichand (he played the villain), and the short film Soul of Satya is off Sai Durgha Tej’s list. Republic, Winner, Jawaan and Tej I Love You were flops and Solo Brathuke So Better a hit, each with its source.",
+  },
+  {
+    date: "2026-12-17",
+    kind: "data",
+    title: "Results for 19 more director-only films",
+    body: "19 of the films directors made without one of our heroes now have a checked result, from trade reports (Pinkvilla, Sacnilk, Cinejosh’s yearly lists and others) or from Wikipedia. Mahanati was a blockbuster, Lucky Baskhar a super hit, Ghaati and Sri Sri Sri Raja Vaaru disasters. Boo went straight to streaming, and the short film I Am That Change is off the list. The rest stay unrated until a report turns up.",
+  },
+  {
+    date: "2026-12-17",
+    kind: "data",
+    title: "Directors get their whole Telugu career",
+    body: "A director’s page used to count only his films with one of our heroes in the lead, so Sekhar Kammula’s Anand, Anaamika and Life Is Beautiful were missing. 204 such films are now on 101 directors’ pages and in their hit rates and rankings. They come from Wikidata’s director records and link to their Wikipedia page. A result shows only where that page gives one.",
+  },
+  {
+    date: "2026-12-17",
     kind: "data",
     title: "Six more results put right",
     body: "Indian 2 is now a disaster, and Telusu Kada and Happy Wedding are flops. Dasavathaaram was a hit (the average result was its Hindi version’s). Colour Photo and Atrangi Re went straight to streaming, so they have no box-office verdict. Each now links to the report it comes from.",

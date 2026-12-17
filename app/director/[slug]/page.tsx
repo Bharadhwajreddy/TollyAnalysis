@@ -11,9 +11,33 @@ import { heroImg, mark } from "@/lib/director-rows";
 import { getDirector, getDirectors, MIN_JUDGED } from "@/lib/directors";
 import { date, plural } from "@/lib/format";
 import { directorBlurb, directorHeroesLine } from "@/lib/voice";
-import { getLedger, isHit, isJudged, longestStreak } from "@/lib/ledger";
+import { getLedger, isHit, countsInRate, longestStreak, type FilmAtom } from "@/lib/ledger";
 import { releasesAsOf } from "@/lib/releases";
 import { directorHeroes, directorTeluguFilms } from "@/lib/sentences";
+
+/** A film's title, linked to its page, or to Wikipedia for a film without one of our heroes in the lead. */
+function FilmLink({ f, className }: { f: FilmAtom; className?: string }) {
+  if (f.slug) return <Link className={className} href={`/film/${f.slug}`}>{f.title}</Link>;
+  if (f.wiki) return <a className={className} href={f.wiki} target="_blank" rel="noopener noreferrer">{f.title}</a>;
+  return <>{f.title}</>;
+}
+
+/** Who leads a film: our heroes, linked, or the credited leads of a film without one. */
+function Leads({ f }: { f: FilmAtom }) {
+  if (!f.heroes.length) return f.cast?.length ? <span className="sub">{f.cast.join(", ")}</span> : null;
+  return (
+    <>
+      {f.heroes.map((h, j) => (
+        <span key={h.slug}>
+          {j > 0 && ", "}
+          <Link className="nmlink" href={`/hero/${h.slug}`}>
+            {h.name}
+          </Link>
+        </span>
+      ))}
+    </>
+  );
+}
 
 /** "3 of 4 hits", or "a hit" / "not a hit" for a single film. */
 const hitsOf = (hits: number, judged: number) => (judged === 1 ? (hits ? "a hit" : "not a hit") : `${hits} of ${judged} hits`);
@@ -24,7 +48,7 @@ export async function generateMetadata(props: PageProps<"/director/[slug]">): Pr
   if (!d) return { title: "Director not found" };
   return {
     title: d.judged ? `${d.name} · ${d.hits} of ${d.judged} hits` : `${d.name}, director`,
-    description: `${d.name}, ${plural(d.films.length, "Telugu film")} with our heroes, ${d.firstYear === d.lastYear ? d.firstYear : `${d.firstYear}–${d.lastYear}`}. Every hit, every miss, and his favourite heroes.`,
+    description: `${d.name}, ${plural(d.films.length, "Telugu film")} as director, ${d.firstYear === d.lastYear ? d.firstYear : `${d.firstYear}–${d.lastYear}`}. Every hit, every miss, the grosses and his favourite heroes.`,
   };
 }
 
@@ -36,7 +60,7 @@ export default async function DirectorPage(props: PageProps<"/director/[slug]">)
 
   // His Telugu films since 2000, from the same ledger every page uses.
   const films = directorTeluguFilms(ledger, d.slug);
-  const judged = films.filter(isJudged);
+  const judged = films.filter(countsInRate);
   const hits = judged.filter(isHit).length;
   const streak = longestStreak(films);
   const withGross = films.filter((f) => f.gross !== null);
@@ -63,7 +87,7 @@ export default async function DirectorPage(props: PageProps<"/director/[slug]">)
         }
         aside={
           <>
-            <PhStat accent v={judged.length ? `${hits} of ${judged.length}` : "–"} l="hits, of films with a result" />
+            <PhStat accent v={judged.length ? `${hits} of ${judged.length}` : "–"} l="hits, of his films" />
             <PhStat v={d.ranked ? `No. ${d.rank}` : "–"} l={d.ranked ? `of ${rankedCount} directors` : "not ranked yet"} />
           </>
         }
@@ -86,7 +110,7 @@ export default async function DirectorPage(props: PageProps<"/director/[slug]">)
         <div className="st">
           <span className="lbl">Hit %</span>
           <strong>{judged.length ? pct(hits / judged.length) : "–"}</strong>
-          <span className="meta">{judged.length ? `${hits} of ${judged.length} with a result` : "no results yet"}</span>
+          <span className="meta">{judged.length ? `${hits} of ${judged.length} films` : "no release yet"}</span>
         </div>
         <div className="st">
           <span className="lbl">Box office</span>
@@ -98,7 +122,7 @@ export default async function DirectorPage(props: PageProps<"/director/[slug]">)
           {biggest ? (
             <>
               <b>
-                <Link href={`/film/${biggest.slug}`}>{biggest.title}</Link>
+                <FilmLink f={biggest} />
               </b>
               <span className="meta">
                 {biggest.year} · {inr(biggest.gross)}
@@ -156,13 +180,13 @@ export default async function DirectorPage(props: PageProps<"/director/[slug]">)
         </Sec>
       ) : null}
 
-      <Sec id="films" kicker="Every film" title="Films" intro={`Newest first.${judged.length < films.length ? " Fresh releases, OTT films and films with no verdict stay out of the hit rate." : ""}`}>
+      <Sec id="films" kicker="Every film" title="Films" intro={`Newest first.${judged.length < films.length ? " A film still running stays out of the hit rate till its run is over." : ""}`}>
         <div className="tblwrap">
           <table className="sc fl">
             <thead>
               <tr>
                 <th className="l">Film</th>
-                <th className="l hide-m">Heroes</th>
+                <th className="l hide-m">Leads</th>
                 <th className="l hide-m">Result</th>
                 <th>
                   Gross<small>reported, worldwide</small>
@@ -177,9 +201,7 @@ export default async function DirectorPage(props: PageProps<"/director/[slug]">)
                       <span className="yr">{f.year}</span>
                       <span>
                         <b>
-                          <Link className="nmlink" href={`/film/${f.slug}`}>
-                            {f.title}
-                          </Link>
+                          <FilmLink className="nmlink" f={f} />
                         </b>
                         <small className="fl-date">{f.date ? date(f.date) : f.year}</small>
                         <span className="l5m fl-m">
@@ -197,30 +219,16 @@ export default async function DirectorPage(props: PageProps<"/director/[slug]">)
                             )}
                           </span>
                         </span>
-                        {f.heroes.length ? (
+                        {f.heroes.length || f.cast?.length ? (
                           <span className="fl-cast">
-                            {f.heroes.map((h, j) => (
-                              <span key={h.slug}>
-                                {j > 0 && ", "}
-                                <Link className="nmlink" href={`/hero/${h.slug}`}>
-                                  {h.name}
-                                </Link>
-                              </span>
-                            ))}
+                            <Leads f={f} />
                           </span>
                         ) : null}
                       </span>
                     </div>
                   </td>
                   <td className="l hide-m">
-                    {f.heroes.map((h, j) => (
-                      <span key={h.slug}>
-                        {j > 0 && ", "}
-                        <Link className="nmlink" href={`/hero/${h.slug}`}>
-                          {h.name}
-                        </Link>
-                      </span>
-                    ))}
+                    <Leads f={f} />
                   </td>
                   <td className="l hide-m">
                     <span className="res">
@@ -239,8 +247,9 @@ export default async function DirectorPage(props: PageProps<"/director/[slug]">)
       </Sec>
 
       <p className="fine2">
-        Telugu films since 2000 with our heroes, bilinguals in, dubbed films out. Grosses are worldwide as reported, lower one when reports fight. Data as of {date(releasesAsOf)}.{" "}
-        <Link href="/annexure/corrections">Spotted a mistake? →</Link>
+        Every Telugu film he directed since 2000, bilinguals in, whoever the hero. Films without one of our heroes come from Wikidata’s director records and link to their Wikipedia page. Their results are
+        what that page says, blank when it says nothing. Dubbed films sit out. Hits, super hits and blockbusters all count as hits. Grosses are worldwide as reported, lower one when reports fight. Data
+        as of {date(releasesAsOf)}. <Link href="/annexure/corrections">Spotted a mistake? →</Link>
       </p>
     </div>
   );

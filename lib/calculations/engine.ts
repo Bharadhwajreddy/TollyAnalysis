@@ -215,6 +215,7 @@ export function computeHeroSnapshot(args: {
       audienceRawRating: fm.audience?.rawRating ?? null,
       // A run is not over until it is reconciled: recent releases get no verdict yet.
       boxOffice: fm.success.status === "not_yet_final" ? null : fm.commercial.label,
+      notFinal: fm.success.status === "not_yet_final",
       grossCrore: fm.commercial.grossCrore,
       coveragePercent: fm.success.coveragePercent,
     };

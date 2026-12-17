@@ -11,7 +11,7 @@ import { DATA_MODE } from "@/lib/env";
 import { tollyIndexEnabled } from "@/lib/features";
 import { date, int, plural } from "@/lib/format";
 import { getHomeData } from "@/lib/home/data";
-import { getLedger, isHit, isJudged, type FilmAtom } from "@/lib/ledger";
+import { getLedger, isHit, countsInRate, type FilmAtom } from "@/lib/ledger";
 import { getHeroSummaries } from "@/lib/ledger-rows";
 import { KIND_LABEL, releaseCounts, releasesAsOf, releasesOf, type Release, type ReleaseKind } from "@/lib/releases";
 
@@ -197,7 +197,7 @@ export default async function ReleasesPage(props: PageProps<"/releases">) {
   const moreMonths = months.slice(open);
 
   const tracked = filmsOfYear.filter((f) => (f.date ? f.date <= releasesAsOf : year < thisYear));
-  const trackedJudged = tracked.filter(isJudged);
+  const trackedJudged = tracked.filter(countsInRate);
   const trackedHits = trackedJudged.filter(isHit).length;
 
   // From the chart, a year jumps down to its list; inside the list (year picker, type tabs) the page stays put.
@@ -257,9 +257,9 @@ export default async function ReleasesPage(props: PageProps<"/releases">) {
               {tracked.length
                 ? ` ${plural(tracked.length, "film")} with a hero we track${
                     trackedJudged.length === 1
-                      ? `. The one with a verdict ${trackedHits ? "was a hit" : "wasn’t a hit"}`
+                      ? `. The one whose run is over ${trackedHits ? "was a hit" : "wasn’t a hit"}`
                       : trackedJudged.length
-                        ? `. ${trackedHits} of the ${trackedJudged.length} with a verdict ${trackedHits === 1 ? "was a hit" : "were hits"}`
+                        ? `. ${trackedHits} of the ${trackedJudged.length} whose run is over ${trackedHits === 1 ? "was a hit" : "were hits"}`
                         : ""
                   }.`
                 : ""}

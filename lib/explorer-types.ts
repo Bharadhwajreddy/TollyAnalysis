@@ -105,13 +105,13 @@ export interface WindowedCol {
 /** The box-office numbers (what the Star Score page used to show), per window. */
 export const BOXOFFICE_COLS: WindowedCol[] = [
   { key: "starScore", label: "Box office score", unit: "0–100", fmt: "score", hint: "One number out of 100 from his hits, grosses, recent results, reach and film count in this period" },
-  { key: "overallSuccessRatio", label: "Success", unit: "%", fmt: "pct", hint: "Hits out of every 100 films with a known result" },
+  { key: "overallSuccessRatio", label: "Success", unit: "%", fmt: "pct", hint: "Hits out of every 100 released films" },
   { key: "blockbusters", label: "Block­busters", fmt: "int", hint: "Films that earned at least 3× their budget, or were reported as blockbusters" },
   { key: "bigFilms", label: "₹100-cr films", fmt: "int", hint: "Films that grossed ₹100 crore or more worldwide" },
   { key: "totalGross", label: "Total gross", unit: "₹ cr", fmt: "inr", hint: "Reported worldwide gross of all his films added together" },
   { key: "topGross", label: "Biggest film", unit: "₹ cr", fmt: "inr", hint: "Reported worldwide gross of his biggest film" },
   { key: "avgGross", label: "Per film", unit: "₹ cr", fmt: "inr", hint: "Average reported gross of his films that have one" },
-  { key: "recentSuccessRatio", label: "Recent success", unit: "%", fmt: "pct", hint: "Hits among his latest five films with a known result" },
+  { key: "recentSuccessRatio", label: "Recent success", unit: "%", fmt: "pct", hint: "Hits among his latest five films" },
 ];
 
 /** Career, audience and reach measures, per window. */

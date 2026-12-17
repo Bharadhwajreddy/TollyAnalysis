@@ -90,7 +90,7 @@ export function DirectorsTable({ dirs }: { dirs: HDirector[] }) {
                 </td>
                 <td className="hide-m c-hits">
                   <span className="big">{d.hits}</span>
-                  <span className="sub">of {d.judged} with a result</span>
+                  <span className="sub">of {d.judged} films</span>
                 </td>
                 <td className="hide-m c-rate">
                   <span className="big">{pct(d.rate)}</span>

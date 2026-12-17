@@ -16,7 +16,7 @@ import { date, int, multiple } from "@/lib/format";
 import { filmPairs } from "@/lib/sentences";
 import { moneyLine, pairingLine, yearLine } from "@/lib/voice";
 import type { FriDirector, FriHero } from "@/lib/home/types";
-import { getLedger, isHit, isJudged, longestStreak, type FilmAtom } from "@/lib/ledger";
+import { getLedger, isHit, countsInRate, longestStreak, type FilmAtom } from "@/lib/ledger";
 import { getHeroSummaries } from "@/lib/ledger-rows";
 import { isReleased } from "@/lib/polls";
 import { getTollyHero } from "@/lib/tolly/view";
@@ -62,7 +62,7 @@ export default async function FilmPage(props: PageProps<"/film/[slug]">) {
   // Each hero and the director as they came in: their record from the films before this one.
   const heroes: FriHero[] = f.heroes.slice(0, 3).map((h) => {
     const prior = before(ledger.byHero.get(h.slug) ?? [], f);
-    const j = prior.filter(isJudged);
+    const j = prior.filter(countsInRate);
     const t = getTollyHero(h.slug);
     return {
       s: h.slug,
@@ -84,8 +84,8 @@ export default async function FilmPage(props: PageProps<"/film/[slug]">) {
         n: dir?.name ?? f.director.name,
         img: dir ? directorPhoto(dir.slug) : null,
         rank: dir?.rank ?? null,
-        hits: dirPrior.filter(isJudged).filter(isHit).length,
-        judged: dirPrior.filter(isJudged).length,
+        hits: dirPrior.filter(countsInRate).filter(isHit).length,
+        judged: dirPrior.filter(countsInRate).length,
         films: dirPrior.length,
         last5: dirPrior.slice(-5).map(mark),
       }
@@ -194,7 +194,7 @@ export default async function FilmPage(props: PageProps<"/film/[slug]">) {
           ) : facts.why ? (
             <p className="fwhy">{facts.why}</p>
           ) : (
-            <p className="fwhy muted">No verdict yet from anyone we trust. Stays out of every hit rate till then.</p>
+            <p className="fwhy muted">{f.outcome === "recent" ? "Still running. It joins the hit rates once the run is over." : "No verdict yet from anyone we trust. Every hit rate counts it as not a hit."}</p>
           )}
           {facts.source && !facts.reportedOnly ? (
             <p className="fsrc">

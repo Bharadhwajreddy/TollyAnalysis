@@ -6,7 +6,7 @@ import { verdictOf, recordOf } from "@/lib/calls";
 import { HERO_PHOTOS } from "@/lib/constants/photos";
 import { getHomeData } from "@/lib/home/data";
 import type { HHero, PartKey } from "@/lib/home/types";
-import { getLedger, isHit, isJudged } from "@/lib/ledger";
+import { getLedger, isHit, countsInRate } from "@/lib/ledger";
 import type { Outcome } from "@/lib/ledger-types";
 import { getHeroSummaries } from "@/lib/ledger-rows";
 import { pollFilms } from "@/lib/polls";
@@ -92,7 +92,7 @@ export async function cardHero(slug: string, origin?: string): Promise<CardHero 
   const s = (await getHeroSummaries()).find((x) => x.slug === slug);
   if (!s) return null;
   const films = (await getLedger()).byHero.get(slug) ?? [];
-  const judged = films.filter(isJudged);
+  const judged = films.filter(countsInRate);
   const t = getTollyHero(slug);
   return {
     s: slug,

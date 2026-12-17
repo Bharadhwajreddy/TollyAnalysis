@@ -34,15 +34,15 @@ interface Run {
 export function heroCareerLine({ hits, judged, streak }: { hits: number; judged: number; streak: Run }): string {
   let head: string;
   const rate = judged ? hits / judged : 0;
-  if (!judged) head = "No verdicts yet. The bars below are still waiting for colour.";
-  else if (judged < 3) head = `Only ${plural(judged, "film")} with a verdict so far (${!hits ? "no hits yet" : hits === judged && judged === 2 ? "both hits" : plural(hits, "hit")}). Too early to judge him ra.`;
-  else if (!hits) head = `None of his ${n(judged)} films with a result became a hit yet. Fans are still waiting for that one Friday.`;
-  else if (hits === judged) head = `All ${n(judged)} of his films with a result were hits. Not one miss, and his fans will never let you forget it.`;
-  else if (judged - hits === 1 && judged >= 8) head = `${n(hits)} of his ${n(judged)} films with a result were hits. One miss in ${n(judged)}. Super clean record mama.`;
-  else if (rate >= 0.6) head = `${n(hits)} of his ${n(judged)} films with a result were hits. Mostly hits, solid record.`;
-  else if (rate >= 0.4) head = `${n(hits)} of his ${n(judged)} films with a result were hits. Every Friday is a coin toss with him.`;
-  else if (rate >= 0.2) head = `${plural(hits, "hit")} from ${n(judged)} films with a result. Roughly one in ${Math.round(judged / hits)} works out.`;
-  else head = `Only ${n(hits)} of his ${n(judged)} films with a result turned into ${hits === 1 ? "a hit" : "hits"}. Tough record, but the fans stay loyal.`;
+  if (!judged) head = "No film has finished its run yet. The bars below are still waiting for colour.";
+  else if (judged < 3) head = `Only ${plural(judged, "film")} released so far (${!hits ? "no hits yet" : hits === judged && judged === 2 ? "both hits" : plural(hits, "hit")}). Too early to judge him ra.`;
+  else if (!hits) head = `None of his ${n(judged)} films became a hit yet. Fans are still waiting for that one Friday.`;
+  else if (hits === judged) head = `All ${n(judged)} of his films were hits. Not one miss, and his fans will never let you forget it.`;
+  else if (judged - hits === 1 && judged >= 8) head = `${n(hits)} of his ${n(judged)} films were hits. One miss in ${n(judged)}. Super clean record mama.`;
+  else if (rate >= 0.6) head = `${n(hits)} of his ${n(judged)} films were hits. Mostly hits, solid record.`;
+  else if (rate >= 0.4) head = `${n(hits)} of his ${n(judged)} films were hits. Every Friday is a coin toss with him.`;
+  else if (rate >= 0.2) head = `${plural(hits, "hit")} from ${n(judged)} films. Roughly one in ${Math.round(judged / hits)} works out.`;
+  else head = `Only ${n(hits)} of his ${n(judged)} films turned into ${hits === 1 ? "a hit" : "hits"}. Tough record, but the fans stay loyal.`;
   const s = streak;
   if (s.length < 2 || !s.from || !s.to) return head;
   const run =
@@ -118,12 +118,12 @@ export function heroCostarsLine(costars: { name: string; films: unknown[] }[]): 
 
 /** The director page's opening line, under his name. */
 export function directorBlurb(d: { ranked: boolean; rank: number | null; rankedCount: number; hits: number; judged: number; minJudged: number; films: number; heroes: number; blockbusters: number }): string {
-  const body = `${plural(d.films, "Telugu film")} with ${plural(d.heroes, "hero", "heroes")} we track${d.blockbusters ? `, ${plural(d.blockbusters, "blockbuster")} among them` : ""}.`;
+  const body = `${plural(d.films, "Telugu film")}${d.heroes ? `, ${plural(d.heroes, "hero", "heroes")} we track among the leads` : ""}${d.blockbusters ? `, ${plural(d.blockbusters, "blockbuster")} among them` : ""}.`;
   if (!d.ranked || d.rank === null) {
     const need = d.minJudged - d.judged;
-    if (!d.judged) return `Not on the table yet. None of his films has a verdict and a director needs ${n(d.minJudged)}. ${body}`;
-    if (need === 1) return `One more verdict and he is on the table. ${n(d.judged)} of ${n(d.minJudged)} done. ${body}`;
-    return `Not on the table yet. ${n(d.judged)} of the ${n(d.minJudged)} verdicts done. ${body}`;
+    if (!d.judged) return `Not on the table yet. None of his films has finished its run and a director needs ${n(d.minJudged)}. ${body}`;
+    if (need === 1) return `One more release and he is on the table. ${n(d.judged)} of ${n(d.minJudged)} done. ${body}`;
+    return `Not on the table yet. ${n(d.judged)} of the ${n(d.minJudged)} films done. ${body}`;
   }
   const rate = d.judged ? d.hits / d.judged : 0;
   const where =
@@ -137,11 +137,11 @@ export function directorBlurb(d: { ranked: boolean; rank: number | null; rankedC
   const misses = d.judged - d.hits;
   const feel =
     d.judged && misses === 0
-      ? ` ${cap(word(d.judged))} films with a result, ${word(d.hits)} hits. Not one miss.`
+      ? ` ${cap(word(d.judged))} films, ${word(d.hits)} hits. Not one miss.`
       : misses === 1 && d.judged >= 8
-        ? ` One miss in ${word(d.judged)} films with a result. Everything else hit.`
+        ? ` One miss in ${word(d.judged)} films. Everything else hit.`
         : rate >= 0.9
-          ? ` ${n(d.hits)} hits from ${n(d.judged)} films with a result. Misses are rare.`
+          ? ` ${n(d.hits)} hits from ${n(d.judged)} films. Misses are rare.`
           : rate >= 0.6
             ? " Hits way more than he misses."
             : rate >= 0.4
@@ -149,7 +149,7 @@ export function directorBlurb(d: { ranked: boolean; rank: number | null; rankedC
               : rate > 0
                 ? " Some hits, plenty of misses."
                 : d.judged
-                  ? " Not one hit yet among his films with a result."
+                  ? " Not one hit yet among his films."
                   : "";
   return `${where}${feel} ${body}`;
 }
@@ -171,12 +171,12 @@ export function directorHeroesLine(heroes: { s?: string; n: string; films: unkno
   return `Most often with ${h.n}, ${plural(top, "film")} and ${plural(h.hits, "hit")}.`;
 }
 
-/** "1 hit from 2 with a result", read right at zero, one and a clean sweep. */
+/** "1 hit from 2 films", read right at zero, one and a clean sweep. */
 function resultPart(hits: number, judged: number): string {
   if (!judged) return "";
-  if (hits === judged) return judged === 1 ? "the one with a result was a hit" : `all ${n(judged)} with a result were hits`;
-  if (!hits) return judged === 1 ? "the one with a result wasn’t a hit" : `no hit yet from the ${n(judged)} with a result`;
-  return `${plural(hits, "hit")} from ${n(judged)} with a result`;
+  if (hits === judged) return judged === 1 ? "it was a hit" : `all ${n(judged)} were hits`;
+  if (!hits) return judged === 1 ? "it wasn’t a hit" : `no hit yet from the ${n(judged)}`;
+  return `${plural(hits, "hit")} from ${n(judged)} films`;
 }
 
 /**

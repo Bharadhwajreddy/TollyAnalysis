@@ -13,6 +13,11 @@ export interface RosterCandidate {
   /** English Wikipedia article titles tried, in order, for the free-licensed Commons portrait. */
   wiki: string[];
   /**
+   * Other spellings of his name in films' "Starring" credits ("Tottempudi Gopichand", "Sai Tej"), so the
+   * billing check finds him there. Not article titles: nothing is fetched for them.
+   */
+  aliases?: string[];
+  /**
    * Demo-only shape parameters: years in which the synthetic generator places films.
    * They are not factual claims about the actor's career.
    */
@@ -91,7 +96,7 @@ export const INITIAL_ROSTER: RosterCandidate[] = [
   h("chiranjeevi", "Chiranjeevi", "telugu", 2000, "Chiranjeevi", { status: "living_legacy" }),
   h("mohan-babu", "Mohan Babu", "telugu", 2000, "Mohan Babu", { status: "living_legacy" }),
   h("balakrishna", "Balakrishna", "telugu", 2000, "Nandamuri Balakrishna"),
-  h("nagarjuna", "Nagarjuna", "telugu", 2000, "Nagarjuna (actor)"),
+  h("nagarjuna", "Nagarjuna", "telugu", 2000, "Nagarjuna (actor)", { aliases: ["Nagarjuna Akkineni"] }),
   h("venkatesh", "Venkatesh", "telugu", 2000, "Venkatesh (actor)"),
   h("rajasekhar", "Rajasekhar", "telugu", 2000, "Rajasekhar (actor)"),
   h("jagapathi-babu", "Jagapathi Babu", "telugu", 2000, "Jagapathi Babu"),
@@ -104,12 +109,12 @@ export const INITIAL_ROSTER: RosterCandidate[] = [
   h("allu-arjun", "Allu Arjun", "telugu", 2003, "Allu Arjun"),
   h("ram-charan", "Ram Charan", "telugu", 2007, "Ram Charan"),
   h("ravi-teja", "Ravi Teja", "telugu", 2000, "Ravi Teja"),
-  h("gopichand", "Gopichand", "telugu", 2001, "Gopichand (actor)"),
+  h("gopichand", "Gopichand", "telugu", 2001, "Gopichand (actor)", { aliases: ["Tottempudi Gopichand"] }),
   h("sumanth", "Sumanth", "telugu", 2000, "Sumanth (actor)"),
   h("allari-naresh", "Allari Naresh", "telugu", 2002, "Allari Naresh"),
   h("kalyan-ram", "Kalyan Ram", "telugu", 2003, "Nandamuri Kalyan Ram"),
-  h("vishnu-manchu", "Vishnu Manchu", "telugu", 2003, "Vishnu Manchu"),
-  h("manchu-manoj", "Manchu Manoj", "telugu", 2004, "Manchu Manoj"),
+  h("vishnu-manchu", "Vishnu Manchu", "telugu", 2003, "Vishnu Manchu", { aliases: ["Manchu Vishnu"] }),
+  h("manchu-manoj", "Manchu Manoj", "telugu", 2004, "Manchu Manoj", { aliases: ["Manoj Manchu"] }),
   h("tarun", "Tarun", "telugu", 2000, ["Tarun (actor)", "Tarun Kumar"], { demoEndYear: 2018 }),
   h("uday-kiran", "Uday Kiran", "telugu", 2000, "Uday Kiran", { status: "review", demoEndYear: 2014 }),
   h("venu-thottempudi", "Venu Thottempudi", "telugu", 2000, "Venu Thottempudi", { demoEndYear: 2013 }),
@@ -123,7 +128,7 @@ export const INITIAL_ROSTER: RosterCandidate[] = [
   h("nikhil-siddhartha", "Nikhil Siddhartha", "telugu", 2007, "Nikhil Siddhartha"),
   h("sushanth", "Sushanth", "telugu", 2008, ["Sushanth", "Sushanth (actor)"]),
   h("nani", "Nani", "telugu", 2008, "Nani (actor)"),
-  h("naga-chaitanya", "Naga Chaitanya", "telugu", 2009, "Naga Chaitanya"),
+  h("naga-chaitanya", "Naga Chaitanya", "telugu", 2009, "Naga Chaitanya", { aliases: ["Akkineni Naga Chaitanya"] }),
   h("nara-rohit", "Nara Rohit", "telugu", 2009, "Nara Rohit"),
   h("rana-daggubati", "Rana Daggubati", "telugu", 2010, "Rana Daggubati"),
   h("adivi-sesh", "Adivi Sesh", "telugu", 2010, "Adivi Sesh"),
@@ -138,9 +143,9 @@ export const INITIAL_ROSTER: RosterCandidate[] = [
   h("sree-vishnu", "Sree Vishnu", "telugu", 2013, "Sree Vishnu"),
   h("raj-tarun", "Raj Tarun", "telugu", 2013, "Raj Tarun"),
   h("varun-tej", "Varun Tej", "telugu", 2014, "Varun Tej"),
-  h("sai-durgha-tej", "Sai Durgha Tej", "telugu", 2014, ["Sai Durgha Tej", "Sai Dharam Tej"]),
+  h("sai-durgha-tej", "Sai Durgha Tej", "telugu", 2014, ["Sai Durgha Tej", "Sai Dharam Tej"], { aliases: ["Sai Tej"] }),
   h("bellamkonda-sreenivas", "Bellamkonda Sreenivas", "telugu", 2014, ["Bellamkonda Sreenivas", "Bellamkonda Sai Sreenivas"]),
-  h("srinivas-avasarala", "Srinivas Avasarala", "telugu", 2014, "Srinivas Avasarala"),
+  h("srinivas-avasarala", "Srinivas Avasarala", "telugu", 2014, "Srinivas Avasarala", { aliases: ["Avasarala Srinivas"] }),
   h("sampoornesh-babu", "Sampoornesh Babu", "telugu", 2014, "Sampoornesh Babu"),
   h("vijay-deverakonda", "Vijay Deverakonda", "telugu", 2015, "Vijay Deverakonda"),
   h("akhil-akkineni", "Akhil Akkineni", "telugu", 2015, "Akhil Akkineni"),
@@ -154,7 +159,7 @@ export const INITIAL_ROSTER: RosterCandidate[] = [
   h("anand-deverakonda", "Anand Deverakonda", "telugu", 2019, "Anand Deverakonda"),
   h("priyadarshi", "Priyadarshi", "telugu", 2019, ["Priyadarshi Pulikonda", "Priyadarshi (actor)"]),
   h("sri-simha", "Sri Simha Koduri", "telugu", 2019, "Sri Simha Koduri"),
-  h("suhas", "Suhas", "telugu", 2020, ["Suhas (actor)", "Suhas (Telugu actor)"]),
+  h("suhas", "Suhas", "telugu", 2020, ["Suhas (actor)", "Suhas (Telugu actor)"], { aliases: ["Suhas Pagolu"] }),
   h("thiruveer", "Thiruveer", "telugu", 2021, "Thiruveer"),
   h("bellamkonda-ganesh", "Bellamkonda Ganesh", "telugu", 2022, ["Bellamkonda Ganesh", "Ganesh Bellamkonda"]),
   h("allu-sirish", "Allu Sirish", "telugu", 2013, "Allu Sirish"),
@@ -172,8 +177,8 @@ export const INITIAL_ROSTER: RosterCandidate[] = [
   h("ajith-kumar", "Ajith Kumar", "tamil", 2000, "Ajith Kumar", { homeLanguage: "Tamil" }),
   h("vijay-sethupathi", "Vijay Sethupathi", "tamil", 2010, "Vijay Sethupathi", { homeLanguage: "Tamil" }),
   h("sivakarthikeyan", "Sivakarthikeyan", "tamil", 2012, "Sivakarthikeyan", { homeLanguage: "Tamil" }),
-  h("vishal", "Vishal", "tamil", 2004, ["Vishal (actor)"], { homeLanguage: "Tamil" }),
-  h("siddharth", "Siddharth", "tamil", 2003, ["Siddharth (actor)"], { homeLanguage: "Tamil" }),
+  h("vishal", "Vishal", "tamil", 2004, ["Vishal (actor)"], { homeLanguage: "Tamil", aliases: ["Vishal Krishna"] }),
+  h("siddharth", "Siddharth", "tamil", 2003, ["Siddharth (actor)"], { homeLanguage: "Tamil", aliases: ["Siddharth Narayan"] }),
   h("mohanlal", "Mohanlal", "malayalam", 2000, "Mohanlal", { homeLanguage: "Malayalam", status: "living_legacy" }),
   h("mammootty", "Mammootty", "malayalam", 2000, "Mammootty", { homeLanguage: "Malayalam", status: "living_legacy" }),
   h("fahadh-faasil", "Fahadh Faasil", "malayalam", 2009, "Fahadh Faasil", { homeLanguage: "Malayalam" }),

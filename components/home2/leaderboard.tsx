@@ -329,7 +329,7 @@ export function Leaderboard({
               <th className="hide-m hide-t" title="Flops and disasters, the ones fans skip in arguments">
                 Flops
               </th>
-              <th className="hide-m c-rate" title="Hit share, only films with a verdict">
+              <th className="hide-m c-rate" title="Hits out of released films">
                 Hit %
               </th>
               <th className="hide-m c-gross">

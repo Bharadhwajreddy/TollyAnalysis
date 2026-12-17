@@ -1,17 +1,20 @@
 import "server-only";
 import { load } from "@/lib/repositories";
+import extraData from "@/lib/data/tolly/director-extra-films.json";
 import { DIRECTOR_RECENT_FILMS, directorIndex, type DirectorFactorKey } from "@/lib/director-index";
 
 /**
  * Directors: the same career analysis as heroes, built from the films the site already tracks.
  *
- * - Films: Telugu films (made in Telugu, including bilinguals) released from 2000 on, that star at least one
- *   hero we track as lead. Dubbed films of heroes from other industries are left out: they are not the
- *   director's Telugu work.
- * - A hit is a hit, super hit or blockbuster, the same rule as for heroes. Films too recent to judge, direct to
- *   OTT, or with no reported result do not count towards the hit rate.
+ * - Films: Telugu films (made in Telugu, including bilinguals) released from 2000 on: those that star a hero
+ *   we track as lead, plus his other Telugu films (lib/data/tolly/director-extra-films.json, from Wikidata's
+ *   director records and each film's Wikipedia article), so the page shows his whole Telugu career. Dubbed
+ *   films of heroes from other industries are left out: they are not the director's Telugu work.
+ * - A hit is a hit, super hit or blockbuster, the same rule as for heroes. Hit rate = hits ÷ released films:
+ *   a film with no reported result, or one that went straight to OTT, counts as not a hit. Only a film still
+ *   in theatres is left out until its run is over.
  * - Ranking: the Director Index (lib/director-index.ts: hit rate, hits, box office, consistency and recent
- *   form, scaled like the heroes' Tolly Index). A director needs MIN_JUDGED films with a known result to be
+ *   form, scaled like the heroes' Tolly Index). A director needs MIN_JUDGED released films to be
  *   ranked, so one lucky film cannot top the table.
  */
 export const MIN_JUDGED = 4;
@@ -79,7 +82,35 @@ export interface DirectorFilm {
   grossText: string | null;
   heroes: { slug: string; name: string }[];
   wiki: string | null;
+  /** A film without one of our heroes in the lead: it has no film page, so it links to Wikipedia. */
+  extra?: boolean;
+  /** Straight to streaming (director-only films; tracked films carry it on the ledger atom). */
+  ott?: boolean;
+  /** Lead cast as credited (director-only films, where no tracked hero is in the lead). */
+  cast?: string[];
 }
+
+/** One of a director's other Telugu films, as stored in director-extra-films.json. */
+export interface ExtraFilm {
+  director: string;
+  title: string;
+  date: string | null;
+  year: number;
+  verdict: string | null;
+  sentence: string | null;
+  /** The trade report or article a hand-checked result comes from. */
+  verdictUrl?: string | null;
+  route: string;
+  recent: boolean;
+  gross: number | null;
+  grossText: string | null;
+  starring: string[];
+  wiki: string;
+  wikidata: string;
+}
+export const EXTRA_FILMS = (extraData as { films: ExtraFilm[] }).films;
+const HIT_VERDICTS = new Set(["blockbuster", "super_hit", "hit"]);
+const titleKey = (t: string) => t.toLowerCase().replace(/\(.*?\)/g, "").replace(/[^a-z0-9]+/g, "");
 
 export interface Director {
   slug: string;
@@ -95,7 +126,7 @@ export interface Director {
   firstYear: number;
   lastYear: number;
   heroes: { slug: string; name: string; films: number; hits: number }[];
-  /** Hit rate of the latest (up to) 5 judged films. */
+  /** Hit rate of the latest (up to) 5 released films. */
   recentHitRate: number | null;
   /** Median months between releases. */
   gapMonths: number | null;
@@ -108,7 +139,7 @@ export interface Director {
 
 const HIT = new Set(["hit", "blockbuster"]);
 
-/** Hit-rate order (the "Hit %" sort and the tie-break behind it): hit rate, then films with a result, then hits, then total gross, then name. */
+/** Hit-rate order (the "Hit %" sort and the tie-break behind it): hit rate, then films, then hits, then total gross, then name. */
 export function compareDirectors(a: Director, b: Director) {
   return (
     (b.hitRate ?? -1) - (a.hitRate ?? -1) ||
@@ -172,9 +203,36 @@ export async function getDirectors(): Promise<Director[]> {
     byDirector.set(name, [...list, film]);
   }
 
+  // His other Telugu films, without one of our heroes in the lead. Only for directors who already have a page.
+  for (const x of EXTRA_FILMS) {
+    const name = ALIASES[x.director] ?? x.director;
+    const list = byDirector.get(name);
+    if (!list) continue;
+    if (list.some((f) => f.year === x.year && titleKey(f.title) === titleKey(x.title))) continue;
+    const ott = x.route === "ott";
+    const result = x.recent || ott ? null : x.verdict;
+    list.push({
+      id: `x-${x.wikidata}`,
+      title: x.title,
+      date: x.date,
+      year: x.year,
+      result,
+      outcome: result ? (HIT_VERDICTS.has(result) ? "hit" : "miss") : "unknown",
+      recent: x.recent,
+      gross: x.gross,
+      grossText: x.grossText,
+      heroes: [],
+      wiki: x.wiki,
+      extra: true,
+      ott,
+      cast: x.starring,
+    });
+  }
+
   const out: Director[] = [...byDirector].map(([name, list]) => {
     const films = list.sort((a, b) => (a.date ?? `${a.year}-07-01`).localeCompare(b.date ?? `${b.year}-07-01`));
-    const judgedFilms = films.filter((f) => f.outcome !== "unknown");
+    // Every released film whose run is over counts; no reported result means not a hit.
+    const judgedFilms = films.filter((f) => !f.recent);
     const hits = judgedFilms.filter((f) => f.outcome === "hit").length;
     const withGross = films.filter((f) => f.gross !== null);
     const heroMap = new Map<string, { slug: string; name: string; films: number; hits: number }>();
@@ -215,7 +273,7 @@ export async function getDirectors(): Promise<Director[]> {
   const pool = out.filter((d) => d.ranked);
   const scores = directorIndex(
     pool.map((d) => {
-      const judged = d.films.filter((f) => f.outcome !== "unknown");
+      const judged = d.films.filter((f) => !f.recent);
       const recent = judged.slice(-DIRECTOR_RECENT_FILMS);
       return {
         slug: d.slug,

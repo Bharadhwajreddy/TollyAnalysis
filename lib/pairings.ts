@@ -1,6 +1,6 @@
 import "server-only";
 import { getDirectors } from "@/lib/directors";
-import { getLedger, isHit, isJudged } from "@/lib/ledger";
+import { getLedger, isHit, countsInRate } from "@/lib/ledger";
 import { getHeroSummaries } from "@/lib/ledger-rows";
 import type { Outcome } from "@/lib/ledger-types";
 
@@ -42,7 +42,7 @@ export async function getPairings(size = 14): Promise<Pairings> {
       const k = `${f.director.slug}|${h.slug}`;
       const p = pairs.get(k) ?? { d: f.director.slug, dn: f.director.name, h: h.slug, hn: h.name, films: [], hits: 0, judged: 0 };
       p.films.push({ s: f.slug, t: f.title, y: f.year, o: f.outcome });
-      if (isJudged(f)) {
+      if (countsInRate(f)) {
         p.judged++;
         if (isHit(f)) p.hits++;
       }

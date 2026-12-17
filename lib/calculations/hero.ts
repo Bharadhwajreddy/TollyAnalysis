@@ -23,6 +23,8 @@ export interface HeroFilmInput {
   audienceRawRating?: number | null;
   /** Box-office verdict (blockbuster / hit / average / flop), when known. */
   boxOffice?: "blockbuster" | "hit" | "average" | "flop" | null;
+  /** Still in theatres: left out of hit rates until the run is over. */
+  notFinal?: boolean;
   /** Reported worldwide gross in ₹ crore, when known. */
   grossCrore?: number | null;
   coveragePercent: number;
@@ -352,30 +354,31 @@ export function calculateYearsActive(films: HeroFilmInput[], m: MethodologyVersi
 /* ───────────── box-office metrics (verdict = gross vs budget, or reported verdict) ───────────── */
 
 const isHit = (f: HeroFilmInput) => f.boxOffice === "hit" || f.boxOffice === "blockbuster";
-const judged = (films: HeroFilmInput[]) => films.filter((f) => f.boxOffice);
+/** Films counted in a hit rate: every release whose run is over (no reported result = not a hit). */
+const judged = (films: HeroFilmInput[]) => films.filter((f) => !f.notFinal);
 
-/** Hits ÷ films with a known box-office result. */
+/** Hits ÷ released films. */
 export function calculateBoxOfficeSuccessRatio(films: HeroFilmInput[], m: MethodologyVersion): MetricResult {
   const j = judged(films);
-  if (!j.length) return result(null, 0, films.length, "insufficient", m, "No film has a known box-office result.");
+  if (!j.length) return result(null, 0, films.length, "insufficient", m, "No released film yet.");
   const hits = j.filter(isHit).length;
-  return result(round((hits / j.length) * 100, 1), j.length, films.length, j.length < 3 ? "low_sample" : "ok", m, `${hits} hit${hits === 1 ? "" : "s"} out of ${j.length} films with a known result.`);
+  return result(round((hits / j.length) * 100, 1), j.length, films.length, j.length < 3 ? "low_sample" : "ok", m, `${hits} hit${hits === 1 ? "" : "s"} out of ${j.length} films.`);
 }
 
 export function calculateBoxOfficeHits(films: HeroFilmInput[], m: MethodologyVersion, onlyBlockbusters = false): MetricResult {
   const j = judged(films);
-  if (!j.length) return result(null, 0, films.length, "insufficient", m, "No film has a known box-office result.");
+  if (!j.length) return result(null, 0, films.length, "insufficient", m, "No released film yet.");
   const n = j.filter((f) => (onlyBlockbusters ? f.boxOffice === "blockbuster" : isHit(f))).length;
-  return result(n, j.length, films.length, j.length < 3 ? "low_sample" : "ok", m, `${n} ${onlyBlockbusters ? "blockbuster" : "hit"}${n === 1 ? "" : "s"} among ${j.length} films with a known result.`);
+  return result(n, j.length, films.length, j.length < 3 ? "low_sample" : "ok", m, `${n} ${onlyBlockbusters ? "blockbuster" : "hit"}${n === 1 ? "" : "s"} among ${j.length} films.`);
 }
 
 export function calculateRecentBoxOfficeRatio(films: HeroFilmInput[], m: MethodologyVersion): MetricResult {
   const recent = judged(films)
     .sort((a, b) => (b.releaseDate ?? "").localeCompare(a.releaseDate ?? ""))
     .slice(0, m.momentumWindow);
-  if (!recent.length) return result(null, 0, m.momentumWindow, "insufficient", m, "No recent film with a known result.");
+  if (!recent.length) return result(null, 0, m.momentumWindow, "insufficient", m, "No released film yet.");
   const hits = recent.filter(isHit).length;
-  return result(round((hits / recent.length) * 100, 1), recent.length, m.momentumWindow, recent.length < m.momentumWindow ? "low_sample" : "ok", m, `${hits} hit${hits === 1 ? "" : "s"} in the latest ${recent.length} films with a known result.`);
+  return result(round((hits / recent.length) * 100, 1), recent.length, m.momentumWindow, recent.length < m.momentumWindow ? "low_sample" : "ok", m, `${hits} hit${hits === 1 ? "" : "s"} in the latest ${recent.length} films.`);
 }
 
 /** Money metrics from reported worldwide gross (₹ crore, all languages). */

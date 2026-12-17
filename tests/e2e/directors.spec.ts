@@ -23,7 +23,7 @@ test.describe("Directors board", () => {
   test("states who is on the list, counts them, and filters by career with the URL following", async ({ page }) => {
     await open(page, "/directors");
     const board = page.locator("#ranked");
-    await expect(board.locator(".dcrit")).toContainText(/To get in a director needs 4 Telugu films with a verdict since 2000/);
+    await expect(board.locator(".dcrit")).toContainText(/To get in a director needs 4 released Telugu films since 2000/);
     await expect(count(page)).toHaveText(/^Showing (\d+) of \1 directors/);
     const total = Number((await count(page).innerText()).match(/of (\d+)/)![1]);
     expect(total).toBeGreaterThan(30);

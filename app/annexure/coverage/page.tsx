@@ -144,7 +144,7 @@ export default async function CoveragePage() {
             <span>with both a budget and a gross</span>
           </div>
         </div>
-        <p className="cov-foot">Hit rates on hero and director pages count only films with a verdict. A gross we can’t confirm stays blank. Never counted as zero.</p>
+        <p className="cov-foot">Hit rates on hero and director pages are hits out of released films. A film with no reported result counts as not a hit. A gross we can’t confirm stays blank. Never counted as zero.</p>
       </Sec>
 
       <Sec id="ranks" kicker="Films and Telugu films" title="Which films get a rank">

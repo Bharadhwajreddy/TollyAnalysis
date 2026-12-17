@@ -7,8 +7,8 @@ const f = (n: number) => Array.from({ length: n }, () => ({}));
 describe("generated sentences", () => {
   it("hero career line changes with the hit rate and stays grammatical at zero and one", () => {
     const none = { length: 0 };
-    expect(heroCareerLine({ hits: 0, judged: 0, streak: none })).toBe("No verdicts yet. The bars below are still waiting for colour.");
-    expect(heroCareerLine({ hits: 1, judged: 1, streak: none })).toBe("Only 1 film with a verdict so far (1 hit). Too early to judge him ra.");
+    expect(heroCareerLine({ hits: 0, judged: 0, streak: none })).toBe("No film has finished its run yet. The bars below are still waiting for colour.");
+    expect(heroCareerLine({ hits: 1, judged: 1, streak: none })).toBe("Only 1 film released so far (1 hit). Too early to judge him ra.");
     expect(heroCareerLine({ hits: 0, judged: 6, streak: none })).toMatch(/^None of his 6 films/);
     const lines = new Set([[9, 12], [5, 10], [3, 10], [1, 10]].map(([hits, judged]) => heroCareerLine({ hits, judged, streak: none })));
     expect(lines.size).toBe(4);
@@ -42,9 +42,9 @@ describe("generated sentences", () => {
 
   it("director blurb by rank and by distance from the table", () => {
     const base = { rankedCount: 60, minJudged: 4, films: 12, heroes: 1, blockbusters: 1 };
-    expect(directorBlurb({ ...base, ranked: true, rank: 1, hits: 9, judged: 12 })).toBe("No. 1 of the 60 directors we rank. Boss level. Hits way more than he misses. 12 Telugu films with 1 hero we track, 1 blockbuster among them.");
-    expect(directorBlurb({ ...base, ranked: false, rank: null, hits: 1, judged: 3 })).toMatch(/^One more verdict and he is on the table\. 3 of 4 done\./);
-    expect(directorBlurb({ ...base, ranked: false, rank: null, hits: 0, judged: 0 })).toMatch(/^Not on the table yet\. None of his films has a verdict/);
+    expect(directorBlurb({ ...base, ranked: true, rank: 1, hits: 9, judged: 12 })).toBe("No. 1 of the 60 directors we rank. Boss level. Hits way more than he misses. 12 Telugu films, 1 hero we track among the leads, 1 blockbuster among them.");
+    expect(directorBlurb({ ...base, ranked: false, rank: null, hits: 1, judged: 3 })).toMatch(/^One more release and he is on the table\. 3 of 4 done\./);
+    expect(directorBlurb({ ...base, ranked: false, rank: null, hits: 0, judged: 0 })).toMatch(/^Not on the table yet\. None of his films has finished its run/);
   });
 
   it("money and year lines", () => {
@@ -67,30 +67,30 @@ describe("generated sentences", () => {
 
   it("perfect records, one miss, zero and one never read as a mixed record", () => {
     const none = { length: 0 };
-    expect(heroCareerLine({ hits: 6, judged: 6, streak: none })).toMatch(/^All 6 of his films with a result were hits\. Not one miss/);
+    expect(heroCareerLine({ hits: 6, judged: 6, streak: none })).toMatch(/^All 6 of his films were hits\. Not one miss/);
     expect(heroCareerLine({ hits: 9, judged: 10, streak: none })).toMatch(/One miss in 10/);
     expect(heroCareerLine({ hits: 3, judged: 4, streak: none })).not.toMatch(/One miss/);
     expect(heroCareerLine({ hits: 0, judged: 2, streak: none })).toContain("(no hits yet)");
     expect(heroCareerLine({ hits: 2, judged: 2, streak: none })).toContain("(both hits)");
     const base = { rankedCount: 74, minJudged: 4, films: 12, heroes: 8, blockbusters: 4, ranked: true };
     const raja = directorBlurb({ ...base, rank: 1, hits: 12, judged: 12 });
-    expect(raja).toContain("Twelve films with a result, twelve hits. Not one miss.");
+    expect(raja).toContain("Twelve films, twelve hits. Not one miss.");
     expect(raja).not.toMatch(/hit than miss/);
-    expect(directorBlurb({ ...base, rank: 3, hits: 9, judged: 10 })).toContain("One miss in ten films with a result");
+    expect(directorBlurb({ ...base, rank: 3, hits: 9, judged: 10 })).toContain("One miss in ten films");
     expect(directorBlurb({ ...base, rank: 60, hits: 0, judged: 5 })).toContain("Not one hit yet");
-    expect(directorBlurb({ ...base, rank: 2, hits: 4, judged: 4, films: 1, heroes: 1, blockbusters: 1 })).toContain("1 Telugu film with 1 hero we track, 1 blockbuster among them.");
+    expect(directorBlurb({ ...base, rank: 2, hits: 4, judged: 4, films: 1, heroes: 1, blockbusters: 1 })).toContain("1 Telugu film, 1 hero we track among the leads, 1 blockbuster among them.");
   });
 
   it("a hero who directs himself is never 'X and X'", () => {
     const cult = pairingLine({ hero: "Vishwak Sen", director: "Vishwak Sen", self: true, films: 3, hits: 1, judged: 2, withThis: true, nth: 3 });
-    expect(`${cult.lead} ${cult.rest}`).toBe("Vishwak Sen directed himself here, his 3rd time calling action on his own film. 1 hit from 2 with a result.");
+    expect(`${cult.lead} ${cult.rest}`).toBe("Vishwak Sen directed himself here, his 3rd time calling action on his own film. 1 hit from 2 films.");
     const karma = pairingLine({ hero: "Adivi Sesh", director: "Adivi Sesh", self: true, films: 2, hits: 0, judged: 0, withThis: true, nth: 1 });
     expect(`${karma.lead} ${karma.rest}`).toBe("Adivi Sesh directed himself here, the 1st of the 2 films he has directed himself.");
     expect(pairingLine({ hero: "Pawan Kalyan", director: "Pawan Kalyan", self: true, films: 1, hits: 0, judged: 0, withThis: true }).lead).toBe("His own director.");
     expect(pairingLine({ hero: "A", director: "A", self: true, films: 0, hits: 0, judged: 0, withThis: false }).rest).toContain("directs himself here");
     const pair = pairingLine({ hero: "A", director: "B", self: false, films: 2, hits: 2, judged: 2, withThis: true });
-    expect(`${pair.lead} ${pair.rest}`).toBe("A and B have made 2 films together. All 2 with a result were hits.");
-    expect(pairingLine({ hero: "A", director: "B", self: false, films: 1, hits: 1, judged: 1, withThis: false }).rest).toBe("have made one film together. The one with a result was a hit.");
+    expect(`${pair.lead} ${pair.rest}`).toBe("A and B have made 2 films together. All 2 were hits.");
+    expect(pairingLine({ hero: "A", director: "B", self: false, films: 1, hits: 1, judged: 1, withThis: false }).rest).toBe("have made one film together. It was a hit.");
     expect(heroDirectorsLine([{ name: "Me", slug: "me", films: f(3) }, { name: "Y", slug: "y", films: f(1) }], { slug: "me", name: "Me" })).toBe("His favourite director is the man in the mirror. He directed himself 3 times. 2 directors in all, himself included.");
     expect(heroDirectorsLine([{ name: "Y", slug: "y", films: f(2) }, { name: "Me", slug: null, films: f(2) }], { slug: "me", name: "Me" })).toBe("Y has directed him twice, and he has directed himself as many times. Tie ra. 2 directors in all, himself included.");
     expect(directorHeroesLine([{ s: "me", n: "Me", films: f(3), hits: 1 }], "me")).toBe("Only one hero so far and it’s him, 3 films with himself in the lead.");
