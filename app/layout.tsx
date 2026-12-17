@@ -41,6 +41,8 @@ const barlow = localFont({
   variable: "--font-barlow",
   display: "swap",
   adjustFontFallback: false,
+  // Teko + Hind are on (./fonts/pairing.ts), so Barlow stays on the bench without a preload. Back to true with it.
+  preload: false,
 });
 // The logo: swaps in on next/font's metric-matched Times fallback.
 const playfair = Playfair_Display({ variable: "--font-playfair", subsets: ["latin"], weight: ["700"], display: "swap" });
