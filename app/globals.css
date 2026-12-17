@@ -2166,6 +2166,33 @@ table.sc {
   right: 0;
   border-top: 1px dashed var(--rule);
 }
+/* The green sweet spot, top right of the chart. Soft enough to sit under faces in both themes. */
+.pbox .sweet {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--good) 11%, transparent);
+  border-left: 1px dashed color-mix(in srgb, var(--good) 55%, transparent);
+  border-bottom: 1px dashed color-mix(in srgb, var(--good) 55%, transparent);
+  border-top-right-radius: 10px;
+  transition: left var(--t-slow, 0.4s) ease, bottom var(--t-slow, 0.4s) ease;
+}
+.pbox .sweet span {
+  position: absolute;
+  left: 8px;
+  bottom: 6px;
+  font: 700 11px/1 var(--num-t);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--good) 80%, var(--ink));
+}
+@media (prefers-reduced-motion: reduce) {
+  .pbox .sweet {
+    transition: none;
+  }
+}
 .pbox .gx {
   position: absolute;
   top: 0;

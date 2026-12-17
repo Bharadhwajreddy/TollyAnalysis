@@ -259,6 +259,10 @@ export function Scatter({ points }: { points: HPoint[] }) {
               </span>
             </span>
           ))}
+          {/* The sweet spot: plenty of films and plenty of hits (or big fame and loved films). Under the dots, never in their way. */}
+          <div className="sweet" data-testid="sweet-spot" aria-hidden style={{ left: `${X(sf ? 30 : 60)}%`, bottom: `${Y(sf ? 50 : 70)}%` }}>
+            <span>Sweet spot</span>
+          </div>
           <span className="better">Better ↗</span>
           <span className="ytitle">{sf ? "Hit % →" : "Film score →"}</span>
           {pts.map((p) => dot(p, false))}
