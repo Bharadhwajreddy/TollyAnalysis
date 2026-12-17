@@ -72,7 +72,7 @@ Data: `lib/data/friday/weeks.json` (versioned, `version: 1`). Editor entries: `l
      order, editor rules).
    - For bigger changes, the full checks: `npm run check` and `npm run test:e2e`.
 
-4. **Publish:** commit `lib/data/friday/` and `lib/data/releases/` and push to the deploy branch (`main`).
+4. **Publish:** commit `lib/data/friday/` and `lib/data/releases/` and push to the deploy branch (the branch Vercel deploys from; check the Vercel project settings — tollyanalysis.com still serves `main`). A push goes live within a few minutes.
    Vercel builds and the hub goes live. The page also rebuilds itself every six hours, so "this Friday" moves on
    by itself even without a push, but the numbers only change when you push new data.
 
