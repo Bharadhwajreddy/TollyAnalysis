@@ -46,7 +46,6 @@ const playfair = Playfair_Display({ variable: "--font-playfair", subsets: ["lati
 export const metadata: Metadata = {
   title: { default: "Tollywood Analysis — Who is Tollywood’s biggest hero?", template: "%s · Tollywood Analysis" },
   description: "Which Telugu hero is really No. 1? Every film since 2000, hit or flop, adds up to one score per hero. Made by fans, checked like a trade analyst would.",
-  robots: { index: false, follow: false },
 };
 
 export const viewport: Viewport = {
