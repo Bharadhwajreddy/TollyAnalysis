@@ -249,8 +249,17 @@
       }
      ],
      "ott": null,
-     "verdict": null,
-     "editor": [],
+     "verdict": {
+      "value": "hit",
+      "source": {
+       "name": "Tollywood Analysis editor's call",
+       "url": "https://en.wikipedia.org/wiki/ENE_Repeat",
+       "via": null
+      }
+     },
+     "editor": [
+      "verdict"
+     ],
      "updatedAt": "2026-12-17"
     },
     {
@@ -295,8 +304,17 @@
       }
      ],
      "ott": null,
-     "verdict": null,
-     "editor": [],
+     "verdict": {
+      "value": "hit",
+      "source": {
+       "name": "Tollywood Analysis editor's call",
+       "url": "https://en.wikipedia.org/wiki/Aakasamlo_Oka_Tara",
+       "via": null
+      }
+     },
+     "editor": [
+      "verdict"
+     ],
      "updatedAt": "2026-12-17"
     },
     {
@@ -388,8 +406,17 @@
      "breakEven": null,
      "dayWise": [],
      "ott": null,
-     "verdict": null,
-     "editor": [],
+     "verdict": {
+      "value": "disaster",
+      "source": {
+       "name": "Telugu360",
+       "url": "https://www.telugu360.com/bhogi-a-costly-mistake-of-2026/",
+       "via": null
+      }
+     },
+     "editor": [
+      "verdict"
+     ],
      "updatedAt": "2026-12-17"
     },
     {
@@ -539,8 +566,17 @@
       }
      ],
      "ott": null,
-     "verdict": null,
-     "editor": [],
+     "verdict": {
+      "value": "below_average",
+      "source": {
+       "name": "Tollywood Analysis editor's call",
+       "url": "https://en.wikipedia.org/wiki/Alias_Rukmini",
+       "via": null
+      }
+     },
+     "editor": [
+      "verdict"
+     ],
      "updatedAt": "2026-12-17"
     },
     {
@@ -642,8 +678,17 @@
        "via": "https://en.wikipedia.org/wiki/Vrushakarma"
       }
      },
-     "verdict": null,
-     "editor": [],
+     "verdict": {
+      "value": "hit",
+      "source": {
+       "name": "Tollywood Analysis editor's call",
+       "url": "https://en.wikipedia.org/wiki/Vrushakarma",
+       "via": null
+      }
+     },
+     "editor": [
+      "verdict"
+     ],
      "updatedAt": "2026-12-17"
     }
    ]
