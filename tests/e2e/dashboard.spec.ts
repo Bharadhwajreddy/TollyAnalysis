@@ -132,12 +132,21 @@ test.describe("Tolly Index", () => {
     await expect(standing.locator(".pparts > li")).toHaveCount(5);
     await expect(page.locator("main")).not.toContainText(/\b37%|weight|IMDb/i);
   });
-  test("how it works explains the idea without naming data providers", async ({ page }) => {
+  test("how it works publishes the formula without naming data providers", async ({ page }) => {
     await page.goto("/methodology");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("How it works");
     await expect(page.locator("main")).toContainText("our own formula");
     await expect(page.locator("main")).toContainText("secret masala");
     await expect(page.locator("main")).not.toContainText(/IMDb|TMDB|Letterboxd/);
+    // The formula is public now: the weights come straight from lib/tolly and lib/director-index.
+    const tolly = page.getByTestId("tolly-formula");
+    await expect(tolly).toContainText("50% Rating + 30% Reach + 20% Stay");
+    await expect(tolly.locator("tr[data-factor]")).toHaveCount(15);
+    await expect(tolly.locator('tr[data-factor="audience"] td').first()).toHaveText("37");
+    await expect(tolly.locator("tfoot")).toContainText("100");
+    const dir = page.getByTestId("director-formula");
+    await expect(dir.locator("tr[data-factor]")).toHaveCount(5);
+    await expect(dir.locator('tr[data-factor="success"] td').first()).toHaveText("35");
     await expect(page.getByRole("link", { name: /Data credits/ }).first()).toBeVisible();
   });
   test("films explorer: budget against gross, ranked lists, shareable tabs", async ({ page }) => {

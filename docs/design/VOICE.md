@@ -56,7 +56,7 @@ AI ticks (these are the giveaways the owner hates):
 ## Still true from before
 
 1. Keep every fact and number exact. Copy changes words, never data or scores.
-2. Tolly Index recipe is secret: name ingredients, never quantities or weights.
+2. The Tolly Index and Director Index formulas are public on /methodology, printed from the code. Quote them from there, never from memory, and keep hero pages free of weights.
 3. IMDb and Letterboxd are named only on /annexure/sources. Never show raw IMDb ratings or votes.
 4. Keep the owner’s Telugu lines on /methodology, /careers and /contact.
 5. No claims we can’t back. Gross is not profit. No box office claims beyond what was reported.

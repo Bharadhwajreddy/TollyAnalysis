@@ -12,7 +12,7 @@ description: The owner's mandatory copy rule for Tollywood Analysis. Load BEFORE
 4. Never use the AI ticks listed in VOICE.md ("X, not Y", "no favourites", "under one roof", "Theatre it is",
    "We won't guess one", click instructions, method explanations, "honest", "closest yardstick").
 5. Keep every number and fact exact. Gross is not profit. No IMDb/Letterboxd outside /annexure/sources.
-   Tolly Index weights stay secret.
+   Index weights live only on /methodology (#formula), printed from lib/tolly and lib/director-index.
 6. Before you finish, run `npx playwright test tests/e2e/voice-lint.spec.ts` against a running build, and
    read your own lines out loud as that kid would. If it sounds like a report or a chatbot, rewrite it.
 7. When the owner flags a new phrase, add it to VOICE.md and to the banned list in the voice-lint test.
