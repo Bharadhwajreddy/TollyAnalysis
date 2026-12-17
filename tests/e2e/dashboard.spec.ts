@@ -9,8 +9,13 @@ test.describe("One ranking", () => {
     await expect(page.getByRole("heading", { level: 1 })).toContainText("leaderboard");
   });
 
-  test("fan ranking stays hidden unless switched on", async ({ request }) => {
-    expect((await request.get("/api/user-ranking")).status()).toBe(404);
+  test("your top 3: results stay hidden until you vote", async ({ request }) => {
+    const r = await request.get("/api/user-ranking");
+    expect(r.status()).toBe(200);
+    const j = await r.json();
+    expect(j.results).toEqual([]);
+    expect((await request.post("/api/user-ranking", { data: { picks: ["prabhas", "prabhas", "nani"] } })).status()).toBe(400);
+    expect((await request.post("/api/user-ranking", { data: { picks: ["prabhas", "nani", "not-a-hero"] } })).status()).toBe(400);
   });
 });
 

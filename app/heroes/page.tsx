@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { Dashboard } from "@/components/dashboard/dashboard";
+import { TopThree } from "@/components/fans/top-three";
 import { HeroesBoard } from "@/components/heroes/board";
 import { Podium } from "@/components/home2/podium";
 import { PageBand } from "@/components/scorecard/page-band";
 import { DATA_MODE } from "@/lib/env";
-import { tollyIndexEnabled } from "@/lib/features";
+import { tollyIndexEnabled, userRankingEnabled } from "@/lib/features";
 import { getHeroesPage } from "@/lib/heroes/data";
 import { getDashboardData } from "@/lib/repositories";
 
@@ -67,6 +68,7 @@ export default async function HeroesPage(props: PageProps<"/heroes">) {
         </p>
       </PageBand>
       <HeroesBoard ranked={d.ranked} unranked={d.unranked} outside={d.outside} asOf={d.asOf} initialQuery={typeof sp.q === "string" ? sp.q : ""} />
+      {userRankingEnabled() ? <TopThree heroes={d.ranked.map((h) => ({ s: h.s, n: h.n, img: h.img }))} /> : null}
     </div>
   );
 }
