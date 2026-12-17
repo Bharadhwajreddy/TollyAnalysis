@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { Poll } from "@/components/home2/poll";
 import { PageHead, PhStat, Sec } from "@/components/scorecard/page-head";
+import { slugify } from "@/lib/directors";
 import { getHub, type HubFilm, type HubWeek } from "@/lib/friday/data";
 import { daysBetween } from "@/lib/friday/merge";
+import { weekWinner } from "@/lib/friday/winner";
 import type { Source } from "@/lib/friday/types";
 import { date, multiple, plural } from "@/lib/format";
 import { VERDICT_LABEL } from "@/lib/ledger-types";
+import { pollFilms } from "@/lib/polls";
 import "./friday.css";
 
 export const metadata: Metadata = {
@@ -222,6 +226,43 @@ function Money({ f }: { f: HubFilm }) {
   );
 }
 
+/** Running totals as bars, one per report, so the climb shows at a glance. The table below has every figure. */
+function DayChart({ f }: { f: HubFilm }) {
+  const pts = f.dayWise;
+  if (pts.length < 2) return null;
+  const max = Math.max(...pts.map((p) => p.grossCr));
+  const W = 320;
+  const H = 96;
+  const gap = 4;
+  const bw = Math.min(36, (W - gap * (pts.length - 1)) / pts.length);
+  const last = pts[pts.length - 1];
+  return (
+    <figure className="fh-chart" data-testid="day-chart">
+      <svg viewBox={`0 0 ${W} ${H + 18}`} role="img" aria-label={`${f.title}: running total from ${cr(pts[0].grossCr)} to ${cr(last.grossCr)} over ${plural(pts.length, "report")}`}>
+        <line x1={0} x2={W} y1={H} y2={H} className="fh-ch-base" />
+        {pts.map((p, i) => {
+          const h = Math.max(3, (p.grossCr / max) * (H - 18));
+          const x = i * (bw + gap);
+          return (
+            <g key={p.date}>
+              <title>{`${p.day ? `Day ${p.day}` : "Report"}, ${dm(p.date)}: ${cr(p.grossCr)}`}</title>
+              <rect className="fh-ch-hit" x={x - gap / 2} y={0} width={bw + gap} height={H} />
+              <path className={i === pts.length - 1 ? "fh-ch-bar is-last" : "fh-ch-bar"} d={`M${x},${H}V${H - h + 4}q0,-4 4,-4h${bw - 8}q4,0 4,4V${H}Z`} />
+              <text className="fh-ch-x" x={x + bw / 2} y={H + 13} textAnchor="middle">
+                {p.day ? `D${p.day}` : dm(p.date).split(" ")[0]}
+              </text>
+            </g>
+          );
+        })}
+        <text className="fh-ch-v" x={Math.min(W - 2, (pts.length - 1) * (bw + gap) + bw / 2)} y={Math.max(11, H - ((last.grossCr / max) * (H - 18)) - 5)} textAnchor={pts.length * (bw + gap) > W - 40 ? "end" : "middle"}>
+          {cr(last.grossCr)}
+        </text>
+      </svg>
+      <figcaption className="sr">Running total after each report. The day by day table has every figure and source.</figcaption>
+    </figure>
+  );
+}
+
 function DayWise({ f }: { f: HubFilm }) {
   if (!f.dayWise.length) return null;
   return (
@@ -306,7 +347,7 @@ function Verdict({ f }: { f: HubFilm }) {
   return <span className="fh-verdict v-none">No verdict yet</span>;
 }
 
-function FilmCard({ f, today }: { f: HubFilm; today: string }) {
+function FilmCard({ f, today, poll }: { f: HubFilm; today: string; poll?: string | null }) {
   const until = daysBetween(today, f.date);
   return (
     <article className="fh-film" id={f.id} aria-labelledby={`${f.id}-t`} data-testid="friday-film">
@@ -335,6 +376,7 @@ function FilmCard({ f, today }: { f: HubFilm; today: string }) {
         <>
           <Money f={f} />
           <Recovery f={f} />
+          <DayChart f={f} />
           <DayWise f={f} />
         </>
       ) : (
@@ -349,17 +391,47 @@ function FilmCard({ f, today }: { f: HubFilm; today: string }) {
         </p>
       )}
       <OttLine f={f} today={today} />
+      {poll ? <Poll slug={poll} released={f.released} title={f.title} /> : null}
     </article>
   );
 }
 
-function Films({ week, today, empty }: { week: HubWeek; today: string; empty: ReactNode }) {
+function Films({ week, today, empty, polls }: { week: HubWeek; today: string; empty: ReactNode; polls?: Map<string, string> }) {
   if (!week.films.length) return <p className="pad fh-empty">{empty}</p>;
   return (
     <div className="fh-grid">
       {week.films.map((f) => (
-        <FilmCard key={f.id} f={f} today={today} />
+        <FilmCard key={f.id} f={f} today={today} poll={polls?.get(f.id)} />
       ))}
+    </div>
+  );
+}
+
+function Winner({ week }: { week: HubWeek }) {
+  const w = weekWinner(week);
+  if (!w) return null;
+  const l = w.f.latest!;
+  const hero = w.f.heroes[0];
+  return (
+    <div className="card fh-win" data-testid="week-winner">
+      <span className="fh-win-k">Week&rsquo;s winner</span>
+      {hero?.img ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={hero.img} alt="" width={56} height={56} loading="lazy" />
+      ) : (
+        <span className="fh-win-c" aria-hidden>
+          ★
+        </span>
+      )}
+      <div className="fh-win-t">
+        <b>
+          <Title f={w.f} />
+        </b>
+        <p>
+          {cr(l.grossCr)} {l.day ? `by day ${l.day}` : `as of ${dm(l.date)}`}. {w.next && w.lead !== null ? (w.lead > 0 ? `Ahead of ${w.next.title} by ${cr(w.lead)}.` : `Level with ${w.next.title}.`) : "Only film with a total on record so far."}
+        </p>
+        <Src s={l.source} />
+      </div>
     </div>
   );
 }
@@ -371,6 +443,9 @@ export default async function FridayPage() {
   const stale = daysBetween(hub.checkedAt, today) > 7;
   const upcomingCount = upcoming.reduce((n, w) => n + w.films.length, 0);
   const tracked = (w: HubWeek) => w.films.filter((f) => f.latest).length;
+  // Hit or flop calls for this week's films, under the same key the film pages and home use.
+  const known = await pollFilms();
+  const polls = new Map(thisWeek.films.map((f) => [f.id, slugify(`${f.title}-${f.date.slice(0, 4)}`)] as const).filter(([, s]) => known.has(s)));
 
   return (
     <div className="wrap pg fh">
@@ -420,7 +495,7 @@ export default async function FridayPage() {
           </Link>
         }
       >
-        <Films week={thisWeek} today={today} empty="No Telugu release this Friday. Last week’s films get one more weekend." />
+        <Films week={thisWeek} today={today} polls={polls} empty="No Telugu release this Friday. Last week’s films get one more weekend." />
       </Sec>
 
       <Sec
@@ -429,6 +504,7 @@ export default async function FridayPage() {
         title="How last week’s films are doing"
         intro={<>Collections so far</>}
       >
+        <Winner week={lastWeek} />
         <Films week={lastWeek} today={today} empty="Nothing released last Friday." />
       </Sec>
 

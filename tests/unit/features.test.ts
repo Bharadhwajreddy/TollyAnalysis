@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { paretoFrontier } from "@/components/charts/pareto-chart";
-import { tally } from "@/lib/repositories/user-rankings";
+import { userRankingEnabled } from "@/lib/features";
+import { getUserRankingStore, tally } from "@/lib/repositories/user-rankings";
 
 describe("fan ranking tally", () => {
   it("gives 3/2/1 points and breaks ties by first-place votes", () => {
@@ -17,6 +18,25 @@ describe("fan ranking tally", () => {
       ["d", 1],
     ]);
     expect(r.results[0].first).toBe(2);
+  });
+  it("is on by default and off only when switched off", () => {
+    const was = process.env.NEXT_PUBLIC_FEATURE_USER_RANKING;
+    delete process.env.NEXT_PUBLIC_FEATURE_USER_RANKING;
+    expect(userRankingEnabled()).toBe(true);
+    process.env.NEXT_PUBLIC_FEATURE_USER_RANKING = "false";
+    expect(userRankingEnabled()).toBe(false);
+    if (was === undefined) delete process.env.NEXT_PUBLIC_FEATURE_USER_RANKING;
+    else process.env.NEXT_PUBLIC_FEATURE_USER_RANKING = was;
+  });
+  it("keeps one ballot per browser in memory, replacing it on a re-vote", async () => {
+    const store = getUserRankingStore();
+    if (store.persistent) return;
+    await store.submit("dev-1", ["a", "b", "c"]);
+    await store.submit("dev-1", ["c", "b", "a"]);
+    expect(await store.mine("dev-1")).toEqual(["c", "b", "a"]);
+    const r = await store.results();
+    expect(r.voters).toBe(1);
+    expect(r.results[0]).toMatchObject({ slug: "c", points: 3 });
   });
 });
 

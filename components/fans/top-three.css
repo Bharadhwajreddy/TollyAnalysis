@@ -1,0 +1,153 @@
+/* "Your top 3": the fans' pick on /heroes and home. */
+.ft-body {
+  display: grid;
+  gap: 18px;
+  padding: 0 20px 20px;
+}
+@media (min-width: 900px) {
+  .ft:not(.ft-compact) .ft-body {
+    grid-template-columns: 340px 1fr;
+    align-items: start;
+  }
+  .ft-compact .ft-body {
+    grid-template-columns: 300px 1fr;
+    align-items: start;
+  }
+}
+.ft-form,
+.ft-mine {
+  display: grid;
+  gap: 10px;
+}
+.ft-slot,
+.ft-mine li {
+  display: grid;
+  grid-template-columns: 36px 36px 1fr;
+  align-items: center;
+  gap: 10px;
+}
+.ft-mine ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.ft-place {
+  font: 700 15px/1 var(--num-t);
+  color: var(--accent);
+}
+.ft-face {
+  border-radius: 50%;
+  object-fit: cover;
+  flex: none;
+  background: var(--surface-2);
+}
+.ft-empty {
+  border: 1.5px dashed var(--rule);
+  background: none;
+}
+.ft-mono {
+  display: grid;
+  place-items: center;
+  font: 700 12px/1 var(--num-t);
+  color: var(--ink-2);
+}
+.ft-slot select {
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+.ft-go,
+.ft-edit {
+  min-height: 44px;
+  justify-self: start;
+}
+.ft-go:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.ft-err {
+  color: var(--bad, #c0392b);
+  margin: 0;
+}
+.ft-count,
+.ft-temp {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.ft-temp {
+  margin: 10px 0 0;
+  font-style: italic;
+}
+.ft-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.ft-bars li {
+  display: grid;
+  grid-template-columns: 22px 28px 1fr auto;
+  align-items: center;
+  gap: 10px;
+}
+.ft-bars li[data-mine] .ft-name a {
+  color: var(--accent);
+}
+.ft-rank {
+  font: 700 15px/1 var(--num-t);
+  color: var(--muted);
+  text-align: right;
+}
+.ft-name {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.ft-name a {
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ft-name a:hover {
+  text-decoration: underline;
+}
+.ft-bar {
+  height: 5px;
+  border-radius: 3px;
+  background: var(--rule);
+  overflow: hidden;
+}
+.ft-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--bar);
+}
+.ft-bars li:first-child .ft-bar i {
+  background: var(--accent);
+}
+.ft-pts {
+  font: 700 17px/1 var(--num-t);
+}
+.ft-pts small {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+}
+@media (max-width: 560px) {
+  .ft-body {
+    padding: 0 14px 16px;
+  }
+}

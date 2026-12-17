@@ -9,8 +9,13 @@ test.describe("One ranking", () => {
     await expect(page.getByRole("heading", { level: 1 })).toContainText("leaderboard");
   });
 
-  test("fan ranking stays hidden unless switched on", async ({ request }) => {
-    expect((await request.get("/api/user-ranking")).status()).toBe(404);
+  test("your top 3: results stay hidden until you vote", async ({ request }) => {
+    const r = await request.get("/api/user-ranking");
+    expect(r.status()).toBe(200);
+    const j = await r.json();
+    expect(j.results).toEqual([]);
+    expect((await request.post("/api/user-ranking", { data: { picks: ["prabhas", "prabhas", "nani"] } })).status()).toBe(400);
+    expect((await request.post("/api/user-ranking", { data: { picks: ["prabhas", "nani", "not-a-hero"] } })).status()).toBe(400);
   });
 });
 
@@ -77,8 +82,9 @@ test.describe("Other views", () => {
     expect(await page.locator("main a[href^='/hero/']").count()).toBeGreaterThan(80);
     await expect(page.locator("#not-ranked")).toContainText("Sivaji");
     await expect(page.locator("#outside")).toContainText("Suriya");
-    // No duplicate CTAs in the banner (Compare and How it works live in the header).
-    await expect(page.locator(".pband a, .pb-links")).toHaveCount(0);
+    // No duplicate CTAs in the banner (Compare and How it works live in the header). The podium's faces are links to the top three.
+    await expect(page.locator(".pband a:not(.podium a), .pb-links")).toHaveCount(0);
+    await expect(page.locator(".pband .podium a")).toHaveCount(3);
     // A ranked star from another industry is said to be ranked, not "outside".
     await expect(page.locator("#outside")).toContainText("Karthi");
     await page.locator("#index").getByRole("radio", { name: "Hits" }).click();
@@ -86,8 +92,9 @@ test.describe("Other views", () => {
     await page.getByPlaceholder("Find a hero").fill("suri");
     await expect(page.locator("main tr.r")).toHaveCount(1);
     await expect(page.locator("#outside")).toContainText("Suriya");
-    // No duplicate CTAs in the banner (Compare and How it works live in the header).
-    await expect(page.locator(".pband a, .pb-links")).toHaveCount(0);
+    // No duplicate CTAs in the banner (Compare and How it works live in the header). The podium's faces are links to the top three.
+    await expect(page.locator(".pband a:not(.podium a), .pb-links")).toHaveCount(0);
+    await expect(page.locator(".pband .podium a")).toHaveCount(3);
     // A ranked star from another industry is said to be ranked, not "outside".
     await expect(page.locator("#outside")).toContainText("Karthi");
     await expect(page.locator("#index")).toContainText("No ranked hero matches");
@@ -132,12 +139,21 @@ test.describe("Tolly Index", () => {
     await expect(standing.locator(".pparts > li")).toHaveCount(5);
     await expect(page.locator("main")).not.toContainText(/\b37%|weight|IMDb/i);
   });
-  test("how it works explains the idea without naming data providers", async ({ page }) => {
+  test("how it works publishes the formula without naming data providers", async ({ page }) => {
     await page.goto("/methodology");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("How it works");
     await expect(page.locator("main")).toContainText("our own formula");
     await expect(page.locator("main")).toContainText("secret masala");
     await expect(page.locator("main")).not.toContainText(/IMDb|TMDB|Letterboxd/);
+    // The formula is public now: the weights come straight from lib/tolly and lib/director-index.
+    const tolly = page.getByTestId("tolly-formula");
+    await expect(tolly).toContainText("50% Rating + 30% Reach + 20% Stay");
+    await expect(tolly.locator("tr[data-factor]")).toHaveCount(15);
+    await expect(tolly.locator('tr[data-factor="audience"] td').first()).toHaveText("37");
+    await expect(tolly.locator("tfoot")).toContainText("100");
+    const dir = page.getByTestId("director-formula");
+    await expect(dir.locator("tr[data-factor]")).toHaveCount(5);
+    await expect(dir.locator('tr[data-factor="success"] td').first()).toHaveText("35");
     await expect(page.getByRole("link", { name: /Data credits/ }).first()).toBeVisible();
   });
   test("films explorer: budget against gross, ranked lists, shareable tabs", async ({ page }) => {

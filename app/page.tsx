@@ -9,8 +9,9 @@ import { Scatter } from "@/components/home2/scatter";
 import { DirectorsTable, FilmsTable } from "@/components/home2/tables";
 import { initials } from "@/components/home2/util";
 import { Dashboard } from "@/components/dashboard/dashboard";
+import { TopThree } from "@/components/fans/top-three";
 import { DATA_MODE } from "@/lib/env";
-import { tollyIndexEnabled } from "@/lib/features";
+import { tollyIndexEnabled, userRankingEnabled } from "@/lib/features";
 import { date } from "@/lib/format";
 import { getHomeData } from "@/lib/home/data";
 import { getDashboardData } from "@/lib/repositories";
@@ -57,6 +58,7 @@ export default async function HomePage() {
       <Scatter points={d.points} />
       <Friday films={d.friday.films} heroes={d.friday.heroes} directors={d.friday.directors} announced={d.announced} builtOn={todayIST()} />
       <Duel heroes={d.heroes} />
+      {userRankingEnabled() ? <TopThree compact heroes={d.heroes.map((h) => ({ s: h.s, n: h.n, img: h.img }))} /> : null}
 
       <section className="card sec" id="wall" aria-labelledby="wall-h">
         <div className="sec-head">

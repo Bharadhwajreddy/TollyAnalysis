@@ -42,6 +42,23 @@ export function useShowMore(total: number, initial = 5, step = 10, id?: string) 
   const next = n >= total ? initial : n === initial ? Math.min(step, total) : total;
   const label = n >= total ? "Show fewer" : n === initial ? `Show the top ${Math.min(step, total)}` : `Show all ${total}`;
 
+  /** Folds the list back to the first few and brings its top into view (the docked "Back to top" pill). */
+  const collapse = () => {
+    const w = wrap.current;
+    setN(initial);
+    const sec = w?.closest("section");
+    if (!sec) return;
+    requestAnimationFrame(() => {
+      sec.scrollIntoView({ block: "start", behavior: motionOK() ? "smooth" : "instant" });
+      // Keyboard users land on the list's heading, not at the bottom of the page.
+      const h = sec.querySelector<HTMLElement>("h2");
+      if (h) {
+        h.tabIndex = -1;
+        h.focus({ preventScroll: true });
+      }
+    });
+  };
+
   const toggle = () => {
     const w = wrap.current;
     const b = btn.current;
@@ -61,18 +78,63 @@ export function useShowMore(total: number, initial = 5, step = 10, id?: string) 
     w.querySelector("tbody")?.animate([{ transform: "translateY(-10px)", opacity: 0.6 }, { transform: "none", opacity: 1 }], { duration: DUR.base, easing: EASE });
   };
 
-  return { n, wrap, btn, toggle, label, expanded: n > initial, show: total > initial };
+  return { n, wrap, btn, toggle, label, expanded: n > initial, show: total > initial, collapse, initial, full: n >= total };
 }
 
-export function MoreButton({ btn, show, expanded, label, toggle, controls }: { btn: React.RefObject<HTMLButtonElement | null>; show: boolean; expanded: boolean; label: string; toggle: () => void; controls?: string }) {
+/**
+ * The list's "show more" button. Once the list is open past its first few rows, a "Back to top N" pill docks at
+ * the bottom of the screen for as long as the list is in view (CSS position: sticky), so folding it back never
+ * means scrolling all the way down first.
+ */
+export function MoreButton({
+  btn,
+  show,
+  expanded,
+  label,
+  toggle,
+  controls,
+  collapse,
+  initial,
+  full,
+}: {
+  btn: React.RefObject<HTMLButtonElement | null>;
+  show: boolean;
+  expanded: boolean;
+  label: string;
+  toggle: () => void;
+  controls?: string;
+  collapse?: () => void;
+  initial?: number;
+  full?: boolean;
+}) {
   if (!show) return null;
+  const docked = !!collapse && expanded;
   return (
-    <div className="more">
-      <button ref={btn} type="button" className="morebtn" aria-expanded={expanded} aria-controls={controls} onClick={toggle}>
+    <>
+      {!(docked && full) && (
+        <div className="more">
+          <button ref={btn} type="button" className="morebtn" aria-expanded={expanded} aria-controls={controls} onClick={toggle}>
+            <span className="arr" aria-hidden>
+              ▾
+            </span>
+            <span className="t">{label}</span>
+          </button>
+        </div>
+      )}
+      {docked && <BackToTop label={`Back to top ${initial}`} onClick={collapse} controls={controls} />}
+    </>
+  );
+}
+
+/** The docked pill that folds an open list back (see MoreButton). */
+export function BackToTop({ label, onClick, controls }: { label: string; onClick: () => void; controls?: string }) {
+  return (
+    <div className="dock">
+      <button type="button" className="dockbtn" aria-controls={controls} onClick={onClick}>
         <span className="arr" aria-hidden>
-          ▾
+          ▴
         </span>
-        <span className="t">{label}</span>
+        {label}
       </button>
     </div>
   );

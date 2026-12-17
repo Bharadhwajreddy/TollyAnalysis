@@ -12,6 +12,8 @@ export interface FanResult {
 }
 
 export interface UserRankingStore {
+  /** False for the in-memory store: ballots vanish when the server restarts. */
+  readonly persistent: boolean;
   submit(deviceId: string, picks: Picks): Promise<void>;
   mine(deviceId: string): Promise<Picks | null>;
   results(): Promise<{ voters: number; results: FanResult[] }>;
@@ -43,6 +45,7 @@ export function tally(ballots: Picks[]): { voters: number; results: FanResult[] 
 }
 
 class MemoryStore implements UserRankingStore {
+  readonly persistent = false;
   private ballots = new Map<string, Picks>();
   async submit(deviceId: string, picks: Picks) {
     this.ballots.set(deviceId, picks);
@@ -56,6 +59,7 @@ class MemoryStore implements UserRankingStore {
 }
 
 class PgStore implements UserRankingStore {
+  readonly persistent = true;
   private async db() {
     const { getDb } = await import("@/db/client");
     return getDb();

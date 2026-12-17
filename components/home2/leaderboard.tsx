@@ -33,6 +33,15 @@ export function Face({ h, className = "" }: { h: { n: string; img: string | null
   return h.img ? <img src={h.img} alt="" width={40} height={40} loading="lazy" decoding="async" className={className} /> : <span className={`mono rd ${className}`}>{initials(h.n)}</span>;
 }
 
+/** The row's score bar: a thin line under the name, as long as the figure in the last column (0–100). */
+export function NameBar({ w }: { w: number }) {
+  return (
+    <span className="nbar" aria-hidden>
+      <i style={{ "--w": `${Math.max(0, Math.min(100, w))}%` } as React.CSSProperties} />
+    </span>
+  );
+}
+
 /** Folds a name for search ("N.T.R." finds "NTR"). */
 export const foldName = (s: string) =>
   s
@@ -73,7 +82,7 @@ export function Leaderboard({
   const [open, setOpen] = useState<string | null>(null);
   const [closing, setClosing] = useState<string | null>(null);
   const [focusRow, setFocusRow] = useState(0);
-  const { n: shown, wrap, btn, toggle: toggleMore, label: moreLabel, expanded, show } = useShowMore(heroes.length, all ? heroes.length : 5, 10, all ? undefined : "ix");
+  const { n: shown, wrap, btn, toggle: toggleMore, label: moreLabel, expanded, show, collapse, initial, full } = useShowMore(heroes.length, all ? heroes.length : 5, 10, all ? undefined : "ix");
   const body = useRef<HTMLTableSectionElement>(null);
   const flip = useRef<Map<string, Snap> | null>(null);
   const slots = useRef<string[]>([]);
@@ -166,7 +175,7 @@ export function Leaderboard({
       if (st && b.val !== null && b.val !== st.innerHTML) fadeSwap(st, b.val);
       const sub = tr.querySelector<HTMLElement>(".vsub");
       if (sub && b.sub !== null && b.sub !== sub.innerHTML) fadeSwap(sub, b.sub);
-      tr.querySelectorAll<HTMLElement>(".track i").forEach((t) => t.animate([{ width: "0%" }, { width: getComputedStyle(t).width }], { duration: DUR.slow, easing: EASE }));
+      tr.querySelectorAll<HTMLElement>(".nbar i").forEach((t) => t.animate([{ width: "0%" }, { width: getComputedStyle(t).width }], { duration: DUR.slow, easing: EASE }));
       const dy = b.top - tr.getBoundingClientRect().top;
       if (Math.abs(dy) < 1) return;
       const cells = [...tr.querySelectorAll<HTMLElement>("td:not(.pos)")];
@@ -314,16 +323,16 @@ export function Leaderboard({
               <th className="hide-m" title="Films where he is the hero, since 2000">
                 Films
               </th>
-              <th className="hide-m" title="Hits, super hits and blockbusters">
+              <th className="hide-m c-hits" title="Hits, super hits and blockbusters">
                 Hits
               </th>
               <th className="hide-m hide-t" title="Flops and disasters, the ones fans skip in arguments">
                 Flops
               </th>
-              <th className="hide-m" title="Hit share, only films with a verdict">
+              <th className="hide-m c-rate" title="Hit share, only films with a verdict">
                 Hit %
               </th>
-              <th className="hide-m">
+              <th className="hide-m c-gross">
                 Box office<small>reported, worldwide</small>
               </th>
               <th className="hide-m hide-t">Biggest film</th>
@@ -379,6 +388,7 @@ export function Leaderboard({
                           <small>
                             {h.ind !== "telugu" ? `${h.ind[0].toUpperCase()}${h.ind.slice(1)} · ` : ""}lead since {h.debut}
                           </small>
+                          <NameBar w={m.w(h)} />
                           <span className="l5m">
                             <Tickets list={h.last5} label="Last 5" />
                           </span>
@@ -388,16 +398,16 @@ export function Leaderboard({
                     <td className="hide-m">
                       <span className="big">{h.films}</span>
                     </td>
-                    <td className="hide-m">
+                    <td className="hide-m c-hits">
                       <span className="big">{h.hits}</span>
                     </td>
                     <td className="hide-m hide-t">
                       <span className="big">{h.flops}</span>
                     </td>
-                    <td className="hide-m">
+                    <td className="hide-m c-rate">
                       <span className="big">{pct(rate(h))}</span>
                     </td>
-                    <td className="hide-m">
+                    <td className="hide-m c-gross">
                       <span className="big">{h.grossN >= 3 ? inr(h.gross) : "–"}</span>
                       <span className="sub">{h.grossN >= 3 ? `${h.big100} ${h.big100 === 1 ? "film" : "films"} over ₹100 cr` : "too few figures"}</span>
                     </td>
@@ -418,9 +428,6 @@ export function Leaderboard({
                     </td>
                     <td className="score valcol">
                       <div className="scorev">
-                        <span className="track t-row">
-                          <i style={{ "--w": `${m.w(h)}%` } as React.CSSProperties} />
-                        </span>
                         <strong>
                           {m.n(h)}
                           {m.u(h) ? <small className="u">{m.u(h)}</small> : null}
@@ -438,7 +445,7 @@ export function Leaderboard({
         </table>
       </div>
       <TicketKey present={present} />
-      <MoreButton btn={btn} show={show} expanded={expanded} label={moreLabel} toggle={toggleMore} controls="ix-table" />
+      <MoreButton btn={btn} show={show} expanded={expanded} label={moreLabel} toggle={toggleMore} controls="ix-table" collapse={collapse} initial={initial} full={full} />
       <div className="leaders">
         {[
           ["Most hits", most, `${most.films} films`, String(most.hits)],

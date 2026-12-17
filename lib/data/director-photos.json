@@ -1,4 +1,12 @@
 {
+  "a-karunakaran": {
+    "name": "A. Karunakaran",
+    "file": "/directors/a-karunakaran.jpg",
+    "source": "A._Karunakaran_in_2023.jpg",
+    "author": "Kilimanjo",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:A._Karunakaran_in_2023.jpg"
+  },
   "anil-ravipudi": {
     "name": "Anil Ravipudi",
     "file": "/directors/anil-ravipudi.jpg",
@@ -6,6 +14,14 @@
     "author": "President's Secretariat",
     "license": "GODL-India",
     "page": "https://commons.wikimedia.org/wiki/File:Anil_Ravipudi_at_71st_National_Film_Awards_(cropped)_(cropped).jpg"
+  },
+  "b-gopal": {
+    "name": "B. Gopal",
+    "file": "/directors/b-gopal.jpg",
+    "source": "B_Gopal.jpg",
+    "author": "Batthini Vinay Kumar Goud",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:B_Gopal.jpg"
   },
   "b-v-nandini-reddy": {
     "name": "B. V. Nandini Reddy",
@@ -39,6 +55,22 @@
     "license": "GODL-India",
     "page": "https://commons.wikimedia.org/wiki/File:Chandoo_Mondeti_at_the_70th_NFA.jpg"
   },
+  "dasaradh": {
+    "name": "Dasaradh",
+    "file": "/directors/dasaradh.jpg",
+    "source": "Director_Dasaradh,_Telugu_film_industry.jpg",
+    "author": "Madhavrayapudi",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Director_Dasaradh,_Telugu_film_industry.jpg"
+  },
+  "gunasekhar": {
+    "name": "Gunasekhar",
+    "file": "/directors/gunasekhar.jpg",
+    "source": "Gunasekhar.jpg",
+    "author": "Epraphul",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Gunasekhar.jpg"
+  },
   "harish-shankar": {
     "name": "Harish Shankar",
     "file": "/directors/harish-shankar.jpg",
@@ -46,6 +78,14 @@
     "author": "Kasturiabap",
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Harish-shankar-01.jpg"
+  },
+  "k-raghavendra-rao": {
+    "name": "K. Raghavendra Rao",
+    "file": "/directors/k-raghavendra-rao.jpg",
+    "source": "Khaja_Afridi_with_Director_K_Raghavender_Rao_(cropped).jpg",
+    "author": "Palle Sunny",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Khaja_Afridi_with_Director_K_Raghavender_Rao_(cropped).jpg"
   },
   "k-vijaya-bhaskar": {
     "name": "K. Vijaya Bhaskar",
@@ -63,6 +103,22 @@
     "license": "CC BY-SA 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Kalyan_Krishna_Kurasala.jpg"
   },
+  "karthik-gattamneni": {
+    "name": "Karthik Gattamneni",
+    "file": "/directors/karthik-gattamneni.jpg",
+    "source": "Karthik_Gattamneni.jpg",
+    "author": "Susruthanvesh",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Karthik_Gattamneni.jpg"
+  },
+  "kishore-tirumala": {
+    "name": "Kishore Tirumala",
+    "file": "/directors/kishore-tirumala.jpg",
+    "source": "Kishore_Tirumala_at_Red_opening.png",
+    "author": "A1tv Telugu Film",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kishore_Tirumala_at_Red_opening.png"
+  },
   "koratala-siva": {
     "name": "Koratala Siva",
     "file": "/directors/koratala-siva.jpg",
@@ -79,6 +135,14 @@
     "license": "CC BY-SA 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Krish_.jpg"
   },
+  "mahi-v-raghav": {
+    "name": "Mahi V. Raghav",
+    "file": "/directors/mahi-v-raghav.jpg",
+    "source": "Mahi_Raghav.jpg",
+    "author": "Jeevana16",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Mahi_Raghav.jpg"
+  },
   "mohan-krishna-indraganti": {
     "name": "Mohan Krishna Indraganti",
     "file": "/directors/mohan-krishna-indraganti.jpg",
@@ -87,6 +151,62 @@
     "license": "CC BY-SA 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Mohan_Krishna_Indraganti.jpg"
   },
+  "muppalaneni-shiva": {
+    "name": "Muppalaneni Shiva",
+    "file": "/directors/muppalaneni-shiva.jpg",
+    "source": "Muppalaneni_shiva.jpg",
+    "author": "Kakavenkatesh",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Muppalaneni_shiva.jpg"
+  },
+  "n-shankar": {
+    "name": "N. Shankar",
+    "file": "/directors/n-shankar.jpg",
+    "source": "Nimmala_Shankar.jpg",
+    "author": "Nagarani Bethi",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Nimmala_Shankar.jpg"
+  },
+  "nag-ashwin": {
+    "name": "Nag Ashwin",
+    "file": "/directors/nag-ashwin.jpg",
+    "source": "Nag_Ashwin_by_Gage_Skidmore.jpg",
+    "author": "Gage Skidmore",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Nag_Ashwin_by_Gage_Skidmore.jpg"
+  },
+  "palnati-surya-pratap": {
+    "name": "Palnati Surya Pratap",
+    "file": "/directors/palnati-surya-pratap.jpg",
+    "source": "Surya_Pratap_Palnati_Kumari21F.jpg",
+    "author": "Bandreddit",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Surya_Pratap_Palnati_Kumari21F.jpg"
+  },
+  "praveen-sattaru": {
+    "name": "Praveen Sattaru",
+    "file": "/directors/praveen-sattaru.jpg",
+    "source": "Praveen_Sattaru.jpg",
+    "author": "Pranayraj1985",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Praveen_Sattaru.jpg"
+  },
+  "puri-jagannadh": {
+    "name": "Puri Jagannadh",
+    "file": "/directors/puri-jagannadh.jpg",
+    "source": "Puri_Jagannadh_at_Ek_Niranjan_audio_release_event_(cropped).jpg",
+    "author": "Dammiadejonwo",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Puri_Jagannadh_at_Ek_Niranjan_audio_release_event_(cropped).jpg"
+  },
+  "ram-gopal-varma": {
+    "name": "Ram Gopal Varma",
+    "file": "/directors/ram-gopal-varma.jpg",
+    "source": "RamGopalVarma.jpg",
+    "author": "Bollywood Hungama",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:RamGopalVarma.jpg"
+  },
   "s-s-rajamouli": {
     "name": "S. S. Rajamouli",
     "file": "/directors/s-s-rajamouli.jpg",
@@ -94,6 +214,30 @@
     "author": "Bollywood Hungama",
     "license": "CC BY 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Rajamouli_at_the_special_screening_of_%27Makkhi%27_(cropped).jpg"
+  },
+  "saagar-k-chandra": {
+    "name": "Saagar K. Chandra",
+    "file": "/directors/saagar-k-chandra.jpg",
+    "source": "Saagar_K_Chandraa.jpg",
+    "author": "Batthini Vinay Kumar Goud",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Saagar_K_Chandraa.jpg"
+  },
+  "sampath-nandi": {
+    "name": "Sampath Nandi",
+    "file": "/directors/sampath-nandi.jpg",
+    "source": "Sampath_Nandi.jpg",
+    "author": "sampath nandi",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sampath_Nandi.jpg"
+  },
+  "samuthirakani": {
+    "name": "Samuthirakani",
+    "file": "/directors/samuthirakani.jpg",
+    "source": "Samuthirakani_at_Sandamarudham_Audio_Launch.jpg",
+    "author": "https://silverscreen.in",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Samuthirakani_at_Sandamarudham_Audio_Launch.jpg"
   },
   "sekhar-kammula": {
     "name": "Sekhar Kammula",
@@ -111,6 +255,22 @@
     "license": "CC BY 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Srikanth_Addala.jpg"
   },
+  "srinivas-avasarala": {
+    "name": "Srinivas Avasarala",
+    "file": "/directors/srinivas-avasarala.jpg",
+    "source": "Srnivas_Avasarala_(director,writer,_actor).jpg",
+    "author": "విశ్వనాధ్.బి.కె.",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Srnivas_Avasarala_(director,writer,_actor).jpg"
+  },
+  "sudheer-varma": {
+    "name": "Sudheer Varma",
+    "file": "/directors/sudheer-varma.jpg",
+    "source": "Sudheer_Varma.jpg",
+    "author": "Coinobo",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sudheer_Varma.jpg"
+  },
   "sukumar": {
     "name": "Sukumar",
     "file": "/directors/sukumar.jpg",
@@ -119,6 +279,22 @@
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Sukku-one.jpg"
   },
+  "suresh-krissna": {
+    "name": "Suresh Krissna",
+    "file": "/directors/suresh-krissna.jpg",
+    "source": "Suresh_Krissna_at_the_Masala_Padam_Audio_&_Trailer_Launch.jpg",
+    "author": "Sriram Narasimhan Silverscreen Media Inc. (https://silverscreen.in)",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Suresh_Krissna_at_the_Masala_Padam_Audio_%26_Trailer_Launch.jpg"
+  },
+  "teja": {
+    "name": "Teja",
+    "file": "/directors/teja.jpg",
+    "source": "Teja.blue.green.JPG",
+    "author": "Autodot",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Teja.blue.green.JPG"
+  },
   "trivikram-srinivas": {
     "name": "Trivikram Srinivas",
     "file": "/directors/trivikram-srinivas.jpg",
@@ -126,6 +302,14 @@
     "author": "Ironcclaw",
     "license": "CC BY 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:TSrinivas.jpg"
+  },
+  "v-n-aditya": {
+    "name": "V. N. Aditya",
+    "file": "/directors/v-n-aditya.jpg",
+    "source": "VN_Adithya_(cropped).jpg",
+    "author": "Nagarani Bethi",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:VN_Adithya_(cropped).jpg"
   },
   "v-v-vinayak": {
     "name": "V. V. Vinayak",
@@ -142,5 +326,29 @@
     "author": "Desiplaza TV USA",
     "license": "CC BY 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Vamsi_Paidipally.jpg"
+  },
+  "venkatesh-maha": {
+    "name": "Venkatesh Maha",
+    "file": "/directors/venkatesh-maha.jpg",
+    "source": "Venkatesh_Maha.png",
+    "author": "Madhuram Videos",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Venkatesh_Maha.png"
+  },
+  "vishwak-sen": {
+    "name": "Vishwak Sen",
+    "file": "/directors/vishwak-sen.jpg",
+    "source": "Vishwak_Sen_(cropped)_(cropped).jpg",
+    "author": "Arif Minhaz",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Vishwak_Sen_(cropped)_(cropped).jpg"
+  },
+  "y-v-s-chowdary": {
+    "name": "Y. V. S. Chowdary",
+    "file": "/directors/y-v-s-chowdary.jpg",
+    "source": "YVS@Work.jpg",
+    "author": "Yalamanchili Venkata Satyanarayana Chowdary",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:YVS@Work.jpg"
   }
 }

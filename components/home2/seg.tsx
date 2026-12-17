@@ -50,6 +50,8 @@ export function Seg<K extends string>({
     (go: boolean) => {
       const b = box.current?.querySelector<HTMLButtonElement>(`button[data-k="${value}"]`);
       const p = pill.current;
+      // Nothing picked here (the value lives in another control): no pill.
+      if (p) p.style.opacity = b ? "" : "0";
       if (!b || !p || !b.offsetWidth) return;
       p.classList.toggle("go", go && motionOK());
       p.style.transform = `translate(${b.offsetLeft}px, ${b.offsetTop}px)`;
@@ -90,7 +92,7 @@ export function Seg<K extends string>({
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
     if (!/^Arrow(Left|Right|Up|Down)$/.test(e.key)) return;
     e.preventDefault();
-    const i = options.findIndex((o) => o.k === value);
+    const i = Math.max(0, options.findIndex((o) => o.k === value));
     const n = options[(i + (/Right|Down/.test(e.key) ? 1 : options.length - 1)) % options.length];
     onChange(n.k);
     box.current?.querySelector<HTMLButtonElement>(`button[data-k="${n.k}"]`)?.focus();
@@ -99,8 +101,9 @@ export function Seg<K extends string>({
   return (
     <div ref={box} id={id} className={`seg scroll-row ${className}`} role={radio ? "radiogroup" : "group"} aria-label={label} onKeyDown={onKey}>
       <span ref={pill} className="pill" aria-hidden />
-      {options.map((o) => {
+      {options.map((o, i) => {
         const on = o.k === value;
+        const none = !options.some((x) => x.k === value);
         return (
           <button
             key={o.k}
@@ -109,7 +112,7 @@ export function Seg<K extends string>({
             role={radio ? "radio" : undefined}
             aria-checked={radio ? on : undefined}
             aria-pressed={radio ? undefined : on}
-            tabIndex={radio ? (on ? 0 : -1) : undefined}
+            tabIndex={radio ? (on || (none && i === 0) ? 0 : -1) : undefined}
             onClick={() => !on && onChange(o.k)}
           >
             {o.label}

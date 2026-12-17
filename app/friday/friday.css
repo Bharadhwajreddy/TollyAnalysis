@@ -503,3 +503,85 @@
     transition: none;
   }
 }
+
+/* Day by day: running totals as bars, last report in the accent. */
+.fh .fh-chart {
+  margin: 0;
+  padding: 12px 16px 4px;
+  border-top: 1px solid var(--rule);
+}
+.fh .fh-chart svg {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  overflow: visible;
+}
+.fh .fh-ch-base {
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+.fh .fh-ch-bar {
+  fill: var(--bar);
+  opacity: 0.55;
+}
+.fh .fh-ch-bar.is-last {
+  fill: var(--accent);
+  opacity: 1;
+}
+.fh .fh-ch-hit {
+  fill: transparent;
+}
+.fh g:hover > .fh-ch-bar {
+  opacity: 1;
+}
+.fh .fh-ch-x {
+  font: 600 9px/1 var(--num-t);
+  fill: var(--muted);
+}
+.fh .fh-ch-v {
+  font: 700 11px/1 var(--num-t);
+  fill: var(--ink);
+}
+
+/* The week's winner, above last week's cards. */
+.fh .fh-win {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 14px;
+  align-items: center;
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  border-left: 4px solid var(--accent);
+}
+.fh .fh-win-k {
+  grid-column: 1 / -1;
+  font: 700 12px/1 var(--num-t);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.fh .fh-win img,
+.fh .fh-win-c {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--accent);
+}
+.fh .fh-win-c {
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  color: var(--accent);
+}
+.fh .fh-win-t b {
+  font: 700 22px/1.1 var(--disp);
+}
+.fh .fh-win-t p {
+  margin: 4px 0 2px;
+}
+.fh .fh-film .poll {
+  margin: 0;
+  border-top: 1px solid var(--rule);
+}

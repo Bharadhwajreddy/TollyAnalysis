@@ -19,17 +19,25 @@ export interface DBRow extends HDirector {
   with: [string, number, number][];
 }
 
-export const SORTS = [
-  { k: "rate", label: "Hit rate" },
+/** The main sorts: the same five tabs the heroes' leaderboard has. */
+export const MAIN_SORTS = [
+  { k: "idx", label: "Director Index" },
+  { k: "gross", label: "Box office" },
+  { k: "rate", label: "Hit %" },
   { k: "hits", label: "Hits" },
+  { k: "form", label: "Form" },
+] as const;
+/** The rest, in a small "more" menu on /directors. */
+export const MORE_SORTS = [
   { k: "films", label: "Films" },
   { k: "bb", label: "Blockbusters" },
-  { k: "gross", label: "Box office" },
   { k: "score", label: "Film score" },
   { k: "latest", label: "Latest" },
   { k: "name", label: "Name" },
 ] as const;
+export const SORTS = [...MAIN_SORTS, ...MORE_SORTS] as const;
 export type DSort = (typeof SORTS)[number]["k"];
+export type DMainSort = (typeof MAIN_SORTS)[number]["k"];
 
 export const ERAS = [
   { k: "", label: "All" },
@@ -50,8 +58,8 @@ export type DRate = (typeof RATES)[number]["k"];
 export const FILMS = [
   { k: "", label: "Any" },
   { k: "5", label: "5+" },
-  { k: "8", label: "8+" },
-  { k: "12", label: "12+" },
+  { k: "7", label: "7+" },
+  { k: "10", label: "10+" },
 ] as const;
 export type DFilms = (typeof FILMS)[number]["k"];
 
@@ -65,7 +73,7 @@ export interface DBState {
   hero: string;
 }
 
-export const DEFAULT_STATE: DBState = { sort: "rate", q: "", era: "", rate: "", films: "", bb: false, hero: "" };
+export const DEFAULT_STATE: DBState = { sort: "idx", q: "", era: "", rate: "", films: "", bb: false, hero: "" };
 
 /** A director is "working now" when his latest release is from this year or the two before it. */
 export const nowFrom = (thisYear: number) => thisYear - 2;
@@ -90,7 +98,7 @@ export function parseState(sp: Record<string, string | string[] | undefined> | U
 /** State → query string (defaults left out, fixed order), "" for the default view. */
 export function stateQuery(s: DBState): string {
   const p = new URLSearchParams();
-  if (s.sort !== "rate") p.set("sort", s.sort);
+  if (s.sort !== DEFAULT_STATE.sort) p.set("sort", s.sort);
   if (s.era) p.set("era", s.era);
   if (s.rate) p.set("rate", s.rate);
   if (s.films) p.set("films", s.films);
@@ -144,8 +152,9 @@ export function optionCounts<K extends "era" | "rate" | "films">(rows: readonly 
 const dayNum = (d: string) => Number(d.replaceAll("-", ""));
 
 /** The number each sort ranks by (null: not enough to rank on it; such rows go last, without a rank). */
-export const SORT_VALUE: Record<Exclude<DSort, "rate" | "name">, (d: DBRow) => number | null> = {
+export const SORT_VALUE: Record<Exclude<DSort, "idx" | "rate" | "name">, (d: DBRow) => number | null> = {
   hits: (d) => d.hits,
+  form: (d) => (d.formN ? Math.round((d.form / d.formN) * 100) : null),
   films: (d) => d.films,
   bb: (d) => d.bb,
   gross: (d) => (d.grossN >= 3 ? Math.round(d.gross) : null),
@@ -153,14 +162,22 @@ export const SORT_VALUE: Record<Exclude<DSort, "rate" | "name">, (d: DBRow) => n
   latest: (d) => dayNum(d.latest.d),
 };
 
+/** Hit-rate order: hit rate, then more films with a verdict, more hits, bigger box office, then the Director Index. */
+const byRate = (a: HDirector, b: HDirector) => b.rate - a.rate || b.judged - a.judged || b.hits - a.hits || b.gross - a.gross || a.rank - b.rank;
+
 /**
  * Every ranked director in the order of one sort, each with his rank on it (lib/rank: ties share a number).
- * Hit rate is the site's own ranking (its tie-breaks leave no ties). By name, the rank shown is still his place by
- * hit rate. Ranks are always out of the whole table, so a filtered view keeps each director's real place.
+ * The Director Index is the site's own ranking (its tie-breaks leave no ties), and hit rate keeps its old
+ * tie-breaks, so it has none either. By name, the rank shown is still his place on the Director Index.
+ * Ranks are always out of the whole table, so a filtered view keeps each director's real place.
+ * The home page's table uses the main sorts with the same rules (HDirector rows are enough for those).
  */
+export function sortRows<T extends DBRow>(rows: readonly T[], sort: DSort): { d: T; rank: number | null; tied: boolean }[];
+export function sortRows<T extends HDirector>(rows: readonly T[], sort: Exclude<DSort, "bb" | "score" | "latest">): { d: T; rank: number | null; tied: boolean }[];
 export function sortRows(rows: readonly DBRow[], sort: DSort): { d: DBRow; rank: number | null; tied: boolean }[] {
   const site = [...rows].sort((a, b) => a.rank - b.rank);
-  if (sort === "rate") return site.map((d) => ({ d, rank: d.rank, tied: false }));
+  if (sort === "idx") return site.map((d) => ({ d, rank: d.rank, tied: false }));
+  if (sort === "rate") return [...rows].sort(byRate).map((d, i) => ({ d, rank: i + 1, tied: false }));
   if (sort === "name") return [...rows].sort((a, b) => a.n.localeCompare(b.n)).map((d) => ({ d, rank: d.rank, tied: false }));
   const ranked = competitionRank(site, SORT_VALUE[sort], { tie: (a, b) => a.rank - b.rank });
   const seen = new Set(ranked.map((r) => r.item.s));

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Ticket } from "@/components/home2/tickets";
+import { DirectorFormula, TollyFormula } from "@/components/methodology/formula";
 import { PageHead, PhStat, Sec } from "@/components/scorecard/page-head";
 import { DATA_MODE } from "@/lib/env";
 import { tollyIndexEnabled } from "@/lib/features";
@@ -10,7 +11,7 @@ import { getHeroSummaries } from "@/lib/ledger-rows";
 import { tollyMeta } from "@/lib/tolly/view";
 import { andList } from "@/lib/voice";
 
-export const metadata: Metadata = { title: "How it works", description: "How the Tolly Index gets cooked. Every ingredient named, the quantities stay in the kitchen." };
+export const metadata: Metadata = { title: "How it works", description: "How the Tolly Index gets cooked. Every ingredient and every quantity, all on the table." };
 
 /** The ingredients of the Tolly Index, without the quantities. */
 const INGREDIENTS = [
@@ -51,7 +52,7 @@ export default async function MethodologyPage() {
       <PageHead
         kicker={showTolly ? `How it works · data as of ${date(tollyMeta.asOf)}` : "How it works"}
         title="How it works"
-        sub="Our own research, our own formula. One number out of 100 for every hero with enough scored films. What goes in, we’ll tell you. How much, we won’t."
+        sub="Our own research, our own formula. One number out of 100 for every hero with enough scored films. What goes in and how much, all here."
         aside={
           showTolly ? (
             <>
@@ -72,11 +73,11 @@ export default async function MethodologyPage() {
             </p>
           </div>
         </Sec>
-        <Sec id="recipe" kicker="The secret masala" title="The recipe stays in the kitchen">
+        <Sec id="recipe" kicker="The secret masala" title="Recipe out of the kitchen">
           <blockquote className="quote">Idhe mana app ki secret masala kada bro, idhi cheppesthe inkem undhi! Biryani hotel vaadu recipe bayataki chepthada? Memu kuda anthe.</blockquote>
           <div className="prose">
             <p>
-              Every ingredient is on the menu. Only the quantities stay in the kitchen. <span className="muted">Mee interest ki Johaar.</span>
+              We kept the quantities secret before. You kept asking, so the full recipe is <Link href="#formula">right below</Link>. <span className="muted">Mee interest ki Johaar.</span>
             </p>
             <p>
               Photo finish? We show one decimal but rank on the full number. So if two heroes both show 71.2, the one a hair ahead takes the higher spot. No sharing the podium. Biryani evaru isthunnaru?
@@ -96,6 +97,14 @@ export default async function MethodologyPage() {
             </li>
           ))}
         </ol>
+      </Sec>
+
+      <Sec id="formula" kicker="Full recipe" title="The Tolly Index formula" intro={<>Every number here comes straight from the code that ranks the heroes. <span className="muted">Lekkalu anni table meeda.</span></>}>
+        <TollyFormula />
+      </Sec>
+
+      <Sec id="director-index" kicker="Behind the camera" title="The Director Index" intro={<>The directors table runs on this one. <span className="muted">Captain of the ship ki kuda oka score.</span></>}>
+        <DirectorFormula />
       </Sec>
 
       <div className="twocol">

@@ -40,6 +40,7 @@
     "tolly:workbook": "bash scripts/tolly/workbook/build.sh",
     "tolly:import": "tsx scripts/tolly/import-manual.mts",
     "photos:thumbs": "tsx scripts/hero-thumbs.mts",
+    "photos:directors": "tsx --conditions=react-server scripts/fetch-director-photos.mts",
     "tolly:update": "bash scripts/tolly/update.sh",
     "releases:update": "tsx scripts/releases.mts",
     "friday:update": "tsx scripts/releases.mts && tsx scripts/friday.mts"
