@@ -10,6 +10,8 @@ import { Face } from "@/components/home2/leaderboard";
 import { Tickets, TicketKey } from "@/components/home2/tickets";
 import { initials, inr, pct } from "@/components/home2/util";
 import { Grow } from "@/components/scorecard/grow";
+import { ShareButton } from "@/components/share/share-button";
+import { cardMetadata } from "@/lib/og/meta";
 import { Innings } from "@/components/scorecard/innings";
 import { CountUp } from "@/components/ui/count-up";
 import { PartsList } from "@/components/tolly/parts-list";
@@ -47,9 +49,12 @@ export async function generateMetadata(props: PageProps<"/hero/[slug]">): Promis
   const films = (await getLedger()).byHero.get(slug) ?? [];
   const title = t?.index != null && t.rank ? `${p.displayName} — Tolly Index ${t.index.toFixed(1)} (#${t.rank})` : p.displayName;
   const first = films[0]?.year;
+  const description = `${p.displayName}: ${films.length === 1 ? "his one film" : `all ${films.length} films`} as lead${first ? ` since ${first}` : ""}, hit or flop, with reported grosses and where he really stands on the Tolly Index.`;
   return {
     title: { absolute: `${title} · Tollywood Analysis` },
-    description: `${p.displayName}: ${films.length === 1 ? "his one film" : `all ${films.length} films`} as lead${first ? ` since ${first}` : ""}, hit or flop, with reported grosses and where he really stands on the Tolly Index.`,
+    description,
+    // Shared links unfurl with his last five Fridays as tickets.
+    ...cardMetadata("hero", { h: slug }, { title: `${p.displayName}: the last five Fridays`, description, alt: `${p.displayName}'s last five films as tickets, with their verdicts`, url: `/hero/${slug}` }),
   };
 }
 
@@ -184,6 +189,7 @@ export default async function HeroPage(props: PageProps<"/hero/[slug]">) {
             <span className="k">Last 5</span>
             <Tickets list={st.last5} label="Last 5 films" />
             <span className="sub">newest on the right</span>
+            <ShareButton kind="hero" params={{ h: slug }} label="Share his last 5" title={`${name}: the last five Fridays`} text={`${name}’s last five Fridays, ticket by ticket.`} />
           </div>
         </section>
 

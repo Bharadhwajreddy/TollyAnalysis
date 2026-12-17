@@ -1,5 +1,6 @@
 "use client";
 
+import { ShareButton } from "@/components/share/share-button";
 import Link from "next/link";
 import { Fragment, useLayoutEffect, useRef, useState } from "react";
 import { Face } from "@/components/home2/leaderboard";
@@ -180,6 +181,16 @@ export function Compare({ pick, heroes: initial, slugs }: { pick: PickHero[]; he
             </h2>
             <p>Up to four heroes. Swap anyone with the menus, and the link changes with you, so you can drop it straight in the group chat.</p>
           </div>
+          {ranked.length >= 2 ? (
+            <ShareButton
+              kind="duel"
+              params={{ a: ranked[0].s, b: ranked[1].s }}
+              align="end"
+              label={ranked.length > 2 ? `Share ${ranked[0].n.split(" ")[0]} vs ${ranked[1].n.split(" ")[0]}` : "Share this"}
+              title={`${ranked[0].n} vs ${ranked[1].n}`}
+              text={`${ranked[0].n} or ${ranked[1].n}? ${ranked[0].n} ${ranked[0].idx?.toFixed(1)}, ${ranked[1].n} ${ranked[1].idx?.toFixed(1)} on the Tolly Index.`}
+            />
+          ) : null}
         </div>
         <div className="cslots" role="group" aria-label="Heroes being compared">
           {sel.map((s, i) => {

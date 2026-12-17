@@ -1,0 +1,399 @@
+/* The poll game (/calls) and the game bits on the Friday poll. Scoped to .cg and .cg-* so it never touches the
+   shared page styles; colours are the site tokens, so Wine and Night show both work. */
+.cg {
+  display: grid;
+  gap: 18px;
+}
+.cg .pad {
+  padding: 0 var(--pad) 22px;
+}
+
+/* Your calls */
+.cg-me {
+  display: grid;
+  gap: 18px;
+  padding: 22px var(--pad);
+}
+@media (min-width: 900px) {
+  .cg-me {
+    grid-template-columns: 1.1fr 1fr;
+    align-items: start;
+  }
+  .cg-me .cg-temp {
+    grid-column: 1 / -1;
+  }
+}
+.cg-score h2 {
+  margin: 6px 0 4px;
+  font-size: clamp(30px, 7vw, 44px);
+  line-height: 1;
+}
+.cg-score h2 strong {
+  color: var(--accent-ink);
+  font-family: var(--num);
+}
+.cg-sub {
+  margin: 0 0 12px;
+  color: var(--ink-2);
+  font-size: 14px;
+}
+.cg-temp {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px dashed var(--rule);
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Nickname */
+.cg-nick {
+  display: grid;
+  gap: 6px;
+}
+.cg-nick label {
+  font-weight: 700;
+  font-size: 13.5px;
+}
+.cg-nick > div {
+  display: flex;
+  gap: 8px;
+}
+.cg-nick input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--field);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+}
+.cg-nick button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent-ink);
+  color: var(--surface);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cg-nick input:focus-visible,
+.cg-nick button:focus-visible,
+.cg-opt:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.cg-nick small {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.cg-nick small.ok {
+  color: var(--ink-2);
+  font-weight: 600;
+}
+.cg-nick small.bad {
+  color: var(--r-f);
+  font-weight: 600;
+}
+
+/* Weeks and cards */
+.cg-week {
+  padding: 0 var(--pad) 18px;
+}
+.cg-wk {
+  margin: 4px 0 10px;
+  font: 700 13px/1 var(--body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.cg-wk span {
+  color: var(--muted);
+  font-weight: 600;
+}
+.cg-grid {
+  display: grid;
+  gap: 12px;
+}
+section > .cg-grid {
+  padding: 0 var(--pad) 20px;
+}
+@media (min-width: 760px) {
+  .cg-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1200px) {
+  .cg-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.cg-card {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: var(--surface-2);
+  scroll-margin-top: calc(var(--hdr) + 12px);
+}
+.cg-card.big {
+  border-color: color-mix(in oklab, var(--accent) 55%, var(--rule));
+}
+.cg-card:target {
+  box-shadow: 0 0 0 2px var(--focus);
+}
+.cg-head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  align-items: center;
+}
+.cg-faces {
+  display: flex;
+}
+.cg-faces img,
+.cg-faces .mono {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--surface);
+  object-fit: cover;
+  background: var(--surface-3);
+}
+.cg-faces .mono {
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.cg-faces > * + * {
+  margin-left: -10px;
+}
+.cg-faces:empty {
+  display: none;
+}
+.cg-faces:empty + .cg-title {
+  grid-column: 1 / -1;
+}
+.cg-title {
+  min-width: 0;
+}
+.cg-title h3 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.05;
+}
+.cg-title h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+.cg-title h3 a:hover {
+  text-decoration: underline;
+}
+.cg-title span {
+  display: block;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.cg-stat {
+  grid-column: 1 / -1;
+  justify-self: start;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--gold-soft);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+.cg-stat.wait {
+  background: var(--surface-3);
+  color: var(--ink-2);
+}
+.cg-stat.done {
+  background: color-mix(in oklab, var(--r-h) 22%, var(--surface));
+}
+.cg-q {
+  margin: 0;
+  font: 700 12px/1 var(--body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.cg-opts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.cg-opt {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  min-height: 56px;
+  padding: 8px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+}
+button.cg-opt {
+  cursor: pointer;
+}
+.cg-opt .fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: -1;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(var(--p, 0));
+  background: color-mix(in oklab, var(--c, var(--accent)) 24%, transparent);
+}
+.cg-opt b {
+  font-weight: 650;
+  font-size: 14px;
+}
+.cg-opt .pc {
+  font-family: var(--num-t);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.cg-opt[aria-pressed="true"],
+.cg-opt[data-mine] {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+@media (hover: hover) {
+  button.cg-opt:hover {
+    border-color: var(--ink-2);
+  }
+}
+.cg-you,
+.cg-v {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+.cg-v {
+  top: auto;
+  bottom: 6px;
+  background: var(--accent-ink);
+}
+.cg-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+/* Callers' table */
+.cg-tablewrap {
+  padding: 0 var(--pad) 22px;
+  overflow-x: auto;
+}
+.cg-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.cg-table th,
+.cg-table td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--rule);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.cg-table th {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.cg-table .l {
+  text-align: left;
+}
+.cg-table tr.me td {
+  background: var(--gold-soft);
+  font-weight: 700;
+}
+.cg-table td .cg-you {
+  position: static;
+  margin-left: 8px;
+}
+
+/* On the Friday poll: your call, your record, share the split */
+.poll .cg-you {
+  font-size: 10px;
+}
+.poll .poll-opt {
+  padding-right: 10px;
+}
+.cg-after {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+}
+.cg-line {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+.cg-line b {
+  color: var(--ink);
+}
+.cg-line a {
+  color: var(--link);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.cg-line .cg-temp {
+  display: block;
+  margin-top: 6px;
+  padding: 0;
+  border: 0;
+  font-size: 12px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cg-opt .fill {
+    transition: transform var(--t-slow) var(--ease);
+  }
+  @starting-style {
+    .cg-opt .fill {
+      transform: scaleX(0);
+    }
+  }
+}
+/* The Friday poll marks your pick with the "Your call" tag, so the old tick is not needed twice. */
+.poll button.poll-opt[aria-pressed="true"] b::after {
+  content: none;
+}

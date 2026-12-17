@@ -1,0 +1,119 @@
+/* Share button and its menu (components/share/share-button.tsx). Everything is under .shr, so it stays out of the
+   way of the page styles. Colours come from the site tokens, so Wine and Night show both work. */
+.shr {
+  position: relative;
+  display: inline-flex;
+}
+.shr-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+.shr-btn:hover {
+  border-color: var(--field-2);
+}
+.shr-btn:focus-visible,
+.shr-menu a:focus-visible,
+.shr-menu button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.shr-btn[aria-busy="true"] {
+  cursor: progress;
+  opacity: 0.75;
+}
+.shr-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  min-width: 200px;
+  padding: 6px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow-pop);
+}
+.shr-menu a,
+.shr-menu button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.shr-menu a:hover,
+.shr-menu button:hover {
+  background: var(--surface-2);
+}
+.shr-toast {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 31;
+  width: max-content;
+  max-width: min(320px, 80vw);
+  padding: 9px 14px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 13.5px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  opacity: 0;
+  pointer-events: none;
+}
+.shr-toast.on {
+  opacity: 1;
+}
+.shr-toast:empty {
+  padding: 0;
+}
+/* Right-aligned spots (end of a toolbar): the menu opens leftwards so it never runs off a phone screen. */
+.shr.end .shr-menu,
+.shr.end .shr-toast {
+  left: auto;
+  right: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shr-toast {
+    transform: translateY(-4px);
+    transition:
+      opacity var(--t-fast) var(--ease),
+      transform var(--t-fast) var(--ease);
+  }
+  .shr-toast.on {
+    transform: none;
+  }
+  .shr-menu {
+    animation: shr-in var(--t-fast) var(--ease);
+  }
+}
+@keyframes shr-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}

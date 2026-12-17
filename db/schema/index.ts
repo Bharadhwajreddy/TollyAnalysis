@@ -485,3 +485,20 @@ export const filmPolls = pgTable(
   },
   (t) => [primaryKey({ columns: [t.filmSlug, t.deviceId, t.kind] }), index("film_polls_film_idx").on(t.filmSlug, t.kind)],
 );
+
+/**
+ * Players of the poll game ("You called it"): one row per anonymous device that has voted. No personal data: the
+ * device id is a random cookie value, the public id is a one-way hash of it (safe in share links), and the
+ * nickname is optional, chosen by the player and filtered (lib/nickname.ts).
+ */
+export const pollPlayers = pgTable(
+  "poll_players",
+  {
+    deviceId: text("device_id").primaryKey(),
+    publicId: text("public_id").notNull(),
+    nickname: text("nickname"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("poll_players_public_idx").on(t.publicId)],
+);

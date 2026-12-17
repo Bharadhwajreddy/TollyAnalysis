@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Face } from "@/components/home2/leaderboard";
+import { ShareButton } from "@/components/share/share-button";
 import { DUR, tweenText } from "@/components/home2/util";
 import type { HHero, PartKey } from "@/lib/home/types";
 
@@ -20,7 +21,6 @@ export function Duel({ heroes }: { heroes: HHero[] }) {
   const [a, setA] = useState(heroes[0].s);
   const [b, setB] = useState(heroes[1].s);
   const [spin, setSpin] = useState(false);
-  const [toast, setToast] = useState<string | null>(null);
   const root = useRef<HTMLDivElement>(null);
   const picked = useRef(false);
   const prev = useRef<{ a: string; b: string; vals: string[] } | null>(null);
@@ -51,31 +51,6 @@ export function Duel({ heroes }: { heroes: HHero[] }) {
     // Slugs are [a-z0-9-], so the pair needs no escaping: keep the comma readable (?duel=nani,prabhas).
     history.replaceState(history.state, "", `${u.pathname}?${rest ? `${rest}&` : ""}duel=${a},${b}${u.hash}`);
   }, [a, b]);
-  useEffect(() => {
-    if (!toast) return;
-    const t = setTimeout(() => setToast(null), 2400);
-    return () => clearTimeout(t);
-  }, [toast]);
-
-  const shareUrl = () => `${location.origin}/?duel=${a},${b}#duel`;
-  const share = async () => {
-    const url = shareUrl();
-    const text = `${A.n} or ${B.n}? ${A.n} ${A.idx.toFixed(1)}, ${B.n} ${B.idx.toFixed(1)} on the Tolly Index.`;
-    if (typeof navigator.share === "function" && window.matchMedia("(hover: none), (pointer: coarse)").matches) {
-      try {
-        await navigator.share({ title: `${A.n} vs ${B.n}`, text, url });
-        return;
-      } catch (e) {
-        if (e instanceof DOMException && e.name === "AbortError") return;
-      }
-    }
-    try {
-      await navigator.clipboard.writeText(url);
-      setToast("Link copied. Paste it in the group chat.");
-    } catch {
-      setToast(url);
-    }
-  };
   const pickA = (s: string) => {
     picked.current = true;
     setA(s);
@@ -169,15 +144,14 @@ export function Duel({ heroes }: { heroes: HHero[] }) {
             </svg>
             Surprise me
           </button>
-          <button type="button" className="shuffle sharebtn" onClick={share}>
-            <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <path d="M10 12.5V3M6.5 6.5 10 3l3.5 3.5M4 10.5v5a1.5 1.5 0 0 0 1.5 1.5h9a1.5 1.5 0 0 0 1.5-1.5v-5" />
-            </svg>
-            Share this
-          </button>
-          <span className={`toast${toast ? " on" : ""}`} role="status" aria-live="polite">
-            {toast}
-          </span>
+          <ShareButton
+            kind="duel"
+            params={{ a, b }}
+            className="shuffle sharebtn"
+            label="Share this"
+            title={`${A.n} vs ${B.n}`}
+            text={`${A.n} or ${B.n}? ${A.n} ${A.idx.toFixed(1)}, ${B.n} ${B.idx.toFixed(1)} on the Tolly Index.`}
+          />
         </div>
         <div className="sides">
           {side(A, wa, false)}

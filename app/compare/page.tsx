@@ -2,12 +2,28 @@ import type { Metadata } from "next";
 import { Compare } from "@/components/compare/compare";
 import { PageBand } from "@/components/scorecard/page-band";
 import { getCompare } from "@/lib/heroes/data";
+import { getHomeData } from "@/lib/home/data";
+import { cardMetadata, requestOrigin } from "@/lib/og/meta";
 import { getHeroSummaries } from "@/lib/ledger-rows";
 
-export const metadata: Metadata = {
-  title: "Compare heroes",
-  description: "Put your hero next to his rival, or line up four. The Tolly Index part by part, every number, the last five Fridays, careers bar by bar, and the films and directors they share.",
-};
+const DESCRIPTION = "Put your hero next to his rival, or line up four. The Tolly Index part by part, every number, the last five Fridays, careers bar by bar, and the films and directors they share.";
+
+/** A shared compare link unfurls with the head-to-head card of its first two ranked heroes. */
+export async function generateMetadata(props: PageProps<"/compare">): Promise<Metadata> {
+  const sp = await props.searchParams;
+  const raw = typeof sp.heroes === "string" ? sp.heroes : typeof sp.h === "string" ? sp.h : "";
+  const home = await getHomeData().catch(() => null);
+  if (!home) return { title: "Compare heroes", description: DESCRIPTION };
+  const ranked = new Map(home.heroes.map((h) => [h.s, h]));
+  const pair = [...new Set(raw.split(",").map((s) => s.trim()))].filter((s) => ranked.has(s)).slice(0, 2);
+  const [a, b] = pair.length === 2 ? pair.map((s) => ranked.get(s)!) : home.heroes.slice(0, 2);
+  const base: Metadata = { title: "Compare heroes", description: DESCRIPTION };
+  if (!a || !b) return base;
+  return {
+    ...base,
+    ...cardMetadata("duel", { a: a.s, b: b.s }, { title: `${a.n} vs ${b.n}: who takes it?`, description: DESCRIPTION, alt: `${a.n} against ${b.n}, head to head on the Tolly Index`, origin: await requestOrigin() }),
+  };
+}
 
 export default async function ComparePage(props: PageProps<"/compare">) {
   const sp = await props.searchParams;

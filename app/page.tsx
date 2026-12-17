@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- small local portraits */
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Banner } from "@/components/home2/banner";
 import { Duel } from "@/components/home2/duel";
@@ -13,6 +14,8 @@ import { tollyIndexEnabled } from "@/lib/features";
 import { date } from "@/lib/format";
 import { getHomeData } from "@/lib/home/data";
 import { getDashboardData } from "@/lib/repositories";
+import { cardMetadata } from "@/lib/og/meta";
+import { ShareButton } from "@/components/share/share-button";
 
 /** The end of the page: where to go next, one verb each (the heroes list is "Pick your hero", just above). */
 const DIG = [
@@ -21,6 +24,14 @@ const DIG = [
   { href: "/films", verb: "The films", note: "Classics and collection kings", icon: "M4 3h12v14H4ZM4 7h12M4 13h12M7 3v4M7 13v4M13 3v4M13 13v4" },
   { href: "/releases", verb: "Every Friday since 2000", note: "Theatre, OTT, dubbed: all of it", icon: "M4 5h12v11H4ZM4 8.5h12M7.5 3v3.5M12.5 3v3.5" },
 ];
+
+/** The home page unfurls with the top-five podium card. */
+export const metadata: Metadata = cardMetadata("top5", {}, {
+  title: "Who is Tollywood’s biggest hero?",
+  description: "Which Telugu hero is really No. 1? Every film since 2000, hit or flop, adds up to one score per hero. Made by fans, checked like a trade analyst would.",
+  alt: "The Tolly Index top five on a podium",
+  url: "/",
+});
 
 /** Today in India, at render time (the Friday section re-checks the date in the browser). */
 const todayIST = () => new Date(Date.now() + 5.5 * 3600_000).toISOString().slice(0, 10);
@@ -35,7 +46,12 @@ export default async function HomePage() {
   return (
     <div className="wrap home" id="top">
       <Banner top={d.heroes.slice(0, 5)} heroes={d.totals.heroes} films={d.totals.films} />
-      <Leaderboard heroes={d.heroes} asOf={d.asOf} morph />
+      <Leaderboard
+        heroes={d.heroes}
+        asOf={d.asOf}
+        morph
+        tools={<ShareButton kind="top5" align="end" label="Share the top 5" title="Who is Tollywood’s biggest hero?" text={`Tolly Index top five: ${d.heroes.slice(0, 5).map((h) => `${h.rank}. ${h.n}`).join(", ")}.`} />}
+      />
       <DirectorsTable dirs={d.dirs} />
       <FilmsTable loved={d.loved} biggest={d.biggest} />
       <Scatter points={d.points} />
