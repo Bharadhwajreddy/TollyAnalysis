@@ -28,12 +28,6 @@ export function Banner({ top, heroes, films }: { top: HHero[]; heroes: number; f
   useEffect(() => {
     const el = pod.current;
     if (!el || played || !motionOK() || !("IntersectionObserver" in window)) return;
-    // The opening's camera is filming the podium: its numbers stay put (the close-ups show them as they are).
-    const intro = document.documentElement.dataset.intro;
-    if (intro === "play" || intro === "cam") {
-      played = true;
-      return;
-    }
     const io = new IntersectionObserver(
       (ents) => {
         if (!ents.some((x) => x.isIntersecting)) return;
@@ -51,8 +45,14 @@ export function Banner({ top, heroes, films }: { top: HHero[]; heroes: number; f
       },
       { threshold: 0.4 },
     );
-    io.observe(el);
-    return () => io.disconnect();
+    // While the clapperboard plays, the podium waits under it and rises once the overlay is gone.
+    const start = () => io.observe(el);
+    if (document.documentElement.dataset.intro === "play") window.addEventListener("ta:intro-end", start, { once: true });
+    else start();
+    return () => {
+      window.removeEventListener("ta:intro-end", start);
+      io.disconnect();
+    };
   }, []);
   const five = top.slice(0, 5);
   const tied = (h: HHero) => top.filter((x) => x.rank === h.rank).length > 1;
@@ -77,7 +77,7 @@ export function Banner({ top, heroes, films }: { top: HHero[]; heroes: number; f
       {/* In rank order for screen readers and the keyboard (an ordered list); laid out 4 2 1 3 5 on screen (CSS order). */}
       <ol className="podium" ref={pod} aria-label="Top five heroes">
         {five.map((h, i) => (
-          <li key={h.s} className={`pod p${i + 1}`} data-cam={i < 3 ? i + 1 : undefined}>
+          <li key={h.s} className={`pod p${i + 1}`}>
             <Link href={`/hero/${h.s}`} aria-label={`${tied(h) ? "Joint " : ""}No. ${h.rank}: ${h.n}, Tolly Index ${h.idx.toFixed(1)}`}>
               <img src={h.img ?? ""} alt="" width={112} height={112} />
               <b>{h.n}</b>

@@ -87,14 +87,16 @@ test.describe("Head to head colours", () => {
 test.describe("Opening", () => {
   test.use({ reducedMotion: "no-preference" });
 
-  const cameraOn = (page: Page) => page.waitForFunction(() => document.documentElement.dataset.intro === "cam" && getComputedStyle(document.getElementById("stage")!).transform !== "none", null, { timeout: 4000 });
+  const playing = (page: Page) => page.waitForFunction(() => document.documentElement.dataset.intro === "play" && !!document.querySelector(".intro-board"), null, { timeout: 4000 });
 
-  test("plays once per session: clap, camera on the podium, then the page as it was", async ({ page }) => {
+  test("plays once per session: the clap alone, then the page as it was", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByTestId("intro")).toBeVisible();
-    await cameraOn(page);
-    await expect(page.locator(".podium .cam-on")).toHaveCount(1);
-    await expect(page.getByTestId("intro")).toHaveCount(0, { timeout: 7000 });
+    await playing(page);
+    // No camera: the page under the overlay is never moved or zoomed.
+    expect(await page.locator("#stage").evaluate((e) => getComputedStyle(e).transform)).toBe("none");
+    await expect(page.locator(".intro-bar, .intro-smear")).toHaveCount(0);
+    await expect(page.getByTestId("intro")).toHaveCount(0, { timeout: 5000 });
     await expect(page.locator("html")).toHaveAttribute("data-intro", "done");
     expect(await page.locator("#stage").evaluate((e) => getComputedStyle(e).transform)).toBe("none");
     // Same session: no opening.
@@ -105,22 +107,19 @@ test.describe("Opening", () => {
 
   test("a key skips it at once and search still opens", async ({ page }) => {
     await page.goto("/");
-    await cameraOn(page);
+    await playing(page);
     await page.keyboard.press("Control+k");
     await expect(page.getByTestId("intro")).toHaveCount(0);
-    expect(await page.locator("#stage").evaluate((e) => getComputedStyle(e).transform)).toBe("none");
     await expect(page.getByRole("combobox", { name: /Search/ })).toBeVisible();
   });
 
   test("a click or tap skips it, and the page scrolls and takes focus afterwards", async ({ page }) => {
     await page.goto("/");
-    // While the camera rolls (a tap on the skip button; one anywhere on the overlay does the same).
-    await cameraOn(page);
+    await playing(page);
     const skip = await page.getByRole("button", { name: "Skip intro" }).boundingBox();
     await page.mouse.click(skip!.x + skip!.width / 2, skip!.y + skip!.height / 2);
     await expect(page.getByTestId("intro")).toHaveCount(0);
     await expect(page.locator("html")).toHaveAttribute("data-intro", "done");
-    expect(await page.locator("#stage").evaluate((e) => getComputedStyle(e).transform)).toBe("none");
     const top = await page.evaluate(() => {
       window.scrollTo({ top: 600, behavior: "instant" });
       return window.scrollY;
@@ -132,11 +131,7 @@ test.describe("Opening", () => {
 
   test("Space skips it without scrolling the page; afterwards Space scrolls as usual", async ({ page }) => {
     await page.goto("/");
-    await cameraOn(page);
-    // The letterbox bars are still in while the camera is on its stops.
-    await expect.poll(() => page.locator(".intro-bar.t").evaluate((e) => e.getBoundingClientRect().height), { timeout: 3000 }).toBeGreaterThan(10);
-    // The live page is never filtered (the whip is a cheap streak layer).
-    expect(await page.locator("#stage").evaluate((e) => getComputedStyle(e).filter)).toBe("none");
+    await playing(page);
     await page.keyboard.press("Space");
     await expect(page.locator("html")).toHaveAttribute("data-intro", "done");
     expect(await page.evaluate(() => window.scrollY)).toBe(0);
