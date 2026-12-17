@@ -56,3 +56,72 @@ test.describe("voice lint", () => {
     });
   }
 });
+
+/** Words a screen reader or a hover reads out: aria-labels, tooltips, placeholders and menu options. */
+const ATTR_PAGES = ["/", "/heroes", "/directors", "/friday", "/calls", "/methodology"];
+
+test.describe("voice lint, labels and tooltips", () => {
+  for (const path of ATTR_PAGES) {
+    test(`labels on ${path} follow the voice rule`, async ({ page }) => {
+      await page.goto(path);
+      const words = await page.evaluate(() => {
+        const out: string[] = [];
+        for (const el of document.querySelectorAll<HTMLElement>("header, main, footer")) {
+          for (const n of el.querySelectorAll<HTMLElement>("[aria-label], [title], [placeholder]")) {
+            if (n.closest("[data-quote], blockquote")) continue;
+            for (const a of ["aria-label", "title", "placeholder"]) {
+              const v = n.getAttribute(a);
+              if (v) out.push(v);
+            }
+          }
+          for (const o of el.querySelectorAll("option, svg title")) if (o.textContent) out.push(o.textContent);
+        }
+        return out;
+      });
+      expect(words.length, path).toBeGreaterThan(0);
+      const bad = words.map((l) => l.trim()).filter(Boolean).flatMap((l) => voiceProblems(stripNames(l)).map((p) => `${p} :: ${l.slice(0, 200)}`));
+      expect([...new Set(bad)], path).toEqual([]);
+    });
+  }
+});
+
+test.describe("voice lint, sections that need a state or an anchor", () => {
+  test("the recipe sections on /methodology (#formula, #director-index)", async ({ page }) => {
+    await page.goto("/methodology#formula");
+    for (const id of ["#formula", "#director-index"]) {
+      const text = await page.locator(id).innerText();
+      expect(text.length, id).toBeGreaterThan(200);
+      const bad = text.split("\n").map((l) => l.trim()).filter(Boolean).flatMap((l) => voiceProblems(stripNames(l)));
+      expect(bad, id).toEqual([]);
+    }
+  });
+
+  // Your top 3 after a vote, for one voter and for many. The ballot is served by a stub, so no real vote is cast.
+  for (const voters of [1, 12]) {
+    test(`Your top 3 on /heroes after a vote (${voters} ${voters === 1 ? "voter" : "voters"})`, async ({ page }) => {
+      await page.route("**/api/user-ranking", (r) =>
+        r.request().method() === "GET"
+          ? r.fulfill({
+              json: {
+                voted: true,
+                voters,
+                mine: ["prabhas", "nani", "jr-ntr"],
+                persistent: false,
+                results: [
+                  { slug: "prabhas", points: 3, first: 1, second: 0, third: 0 },
+                  { slug: "nani", points: 2, first: 0, second: 1, third: 0 },
+                  { slug: "jr-ntr", points: 1, first: 0, second: 0, third: 1 },
+                ],
+              },
+            })
+          : r.continue(),
+      );
+      await page.goto("/heroes#fans-pick");
+      const box = page.locator("#fans-pick");
+      await expect(box.getByRole("list", { name: "Fans’ pick" })).toBeVisible();
+      const text = await box.innerText();
+      const bad = text.split("\n").map((l) => l.trim()).filter(Boolean).flatMap((l) => voiceProblems(stripNames(l)).map((p) => `${p} :: ${l}`));
+      expect(bad).toEqual([]);
+    });
+  }
+});
