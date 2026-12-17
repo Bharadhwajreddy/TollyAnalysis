@@ -100,7 +100,7 @@ for (const f of films.values()) {
 const heroInfo = new Map<string, string>(snap.heroes.map((h: { slug: string; article: string }) => [h.slug, h.article]));
 const roster = new Map(INITIAL_ROSTER.map((h) => [h.slug, h]));
 const check = makeBilling(
-  snap.heroes.map((h: { slug: string; name: string; article: string }) => ({ slug: h.slug, names: [h.name, ...(roster.get(h.slug)?.wiki ?? []), h.article], strict: roster.get(h.slug)?.strictBilling })),
+  snap.heroes.map((h: { slug: string; name: string; article: string }) => ({ slug: h.slug, names: [h.name, ...(roster.get(h.slug)?.wiki ?? []), ...(roster.get(h.slug)?.aliases ?? []), h.article], strict: roster.get(h.slug)?.strictBilling })),
   [...heroInfo.values()].map(norm),
 );
 void heroInfo;

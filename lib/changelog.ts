@@ -23,6 +23,12 @@ const EDITORIAL: ChangeEntry[] = [
   {
     date: "2026-12-17",
     kind: "data",
+    title: "26 lead roles that were missing",
+    body: "Some heroes are credited under another spelling on Wikipedia (Tottempudi Gopichand, Manoj Manchu, Manchu Vishnu, Sai Tej, Akkineni Naga Chaitanya), so their lead roles were read as not listed. 26 films now count, among them Republic and Solo Brathuke So Better for Sai Durgha Tej, Wanted, Souryam and Lakshyam for Gopichand, Josh for Naga Chaitanya and Suryam for Manchu Vishnu. Nijam stays out for Gopichand (he played the villain), and the short film Soul of Satya is off Sai Durgha Tej’s list. Republic, Winner, Jawaan and Tej I Love You were flops and Solo Brathuke So Better a hit, each with its source.",
+  },
+  {
+    date: "2026-12-17",
+    kind: "data",
     title: "Results for 19 more director-only films",
     body: "19 of the films directors made without one of our heroes now have a checked result, from trade reports (Pinkvilla, Sacnilk, Cinejosh’s yearly lists and others) or from Wikipedia: Mahanati was a blockbuster, Lucky Baskhar a super hit, Ghaati and Sri Sri Sri Raja Vaaru disasters. Boo went straight to streaming, and the short film I Am That Change is off the list. The rest stay unrated until a report turns up.",
   },

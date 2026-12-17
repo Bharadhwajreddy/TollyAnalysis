@@ -10837,7 +10837,12 @@
    "qid": "Q26720698",
    "budget": null,
    "gross": null,
-   "verdict": null,
+   "verdict": {
+    "verdict": "flop",
+    "sentence": "Checked against trade reports on 2026-12-17: Mirchi9 (m9): six flops in a row for Sai Dharam Tej: Thikka, Winner, Nakshatram, Jawaan, Inttelligent and Tej I Love You.",
+    "source": "editor-check",
+    "url": "https://www.m9.news/movienews/sai-dharam-tej-scores-double-hat-trick-tej-i-love-you/"
+   },
    "starring": [
     "Sai Dharam Tej",
     "Rakul Preet Singh",
@@ -11497,9 +11502,22 @@
    "genres": [],
    "imdbId": "tt13914000",
    "qid": "Q105561844",
-   "budget": null,
-   "gross": null,
-   "verdict": null,
+   "budget": {
+    "low": 20,
+    "high": 20,
+    "text": "₹20 crore"
+   },
+   "gross": {
+    "low": 11.5,
+    "high": 11.5,
+    "text": "₹11.5 crore"
+   },
+   "verdict": {
+    "verdict": "flop",
+    "sentence": "Checked against trade reports on 2026-12-17: Gulte: all praises but no collections; Sacnilk: about ₹11.5 crore worldwide gross on an approximate ₹20 crore budget.",
+    "source": "editor-check",
+    "url": "https://www.gulte.com/movienews/124481/republic-all-praises-but-no-collections"
+   },
    "starring": [
     "Sai Tej",
     "Aishwarya Rajesh",
@@ -49753,7 +49771,12 @@
     "high": 17.4,
     "text": "₹17.4 crore"
    },
-   "verdict": null,
+   "verdict": {
+    "verdict": "flop",
+    "sentence": "Checked against trade reports on 2026-12-17: Mirchi9 (m9): six flops in a row for Sai Dharam Tej: Thikka, Winner, Nakshatram, Jawaan, Inttelligent and Tej I Love You.",
+    "source": "editor-check",
+    "url": "https://www.m9.news/movienews/sai-dharam-tej-scores-double-hat-trick-tej-i-love-you/"
+   },
    "starring": [
     "Sai Dharam Tej",
     "Mehreen Pirzada",
@@ -49816,7 +49839,12 @@
     "high": 8,
     "text": "₹8 crore"
    },
-   "verdict": null,
+   "verdict": {
+    "verdict": "flop",
+    "sentence": "Checked against trade reports on 2026-12-17: Mirchi9 (m9): six flops in a row for Sai Dharam Tej: Thikka, Winner, Nakshatram, Jawaan, Inttelligent and Tej I Love You.",
+    "source": "editor-check",
+    "url": "https://www.m9.news/movienews/sai-dharam-tej-scores-double-hat-trick-tej-i-love-you/"
+   },
    "starring": [
     "Sai Dharam Tej",
     "Anupama Parameswaran"
@@ -49879,12 +49907,21 @@
    "imdbId": "tt11433696",
    "qid": "Q96405976",
    "budget": {
-    "low": 10,
-    "high": 10,
-    "text": "₹10 crore"
+    "low": 20,
+    "high": 20,
+    "text": "₹20 crore"
    },
-   "gross": null,
-   "verdict": null,
+   "gross": {
+    "low": 22.3,
+    "high": 22.3,
+    "text": "₹22.3 crore"
+   },
+   "verdict": {
+    "verdict": "hit",
+    "sentence": "Checked against trade reports on 2026-12-17: Sacnilk: verdict Hit, ₹22.3 crore worldwide gross on an approximate ₹20 crore budget; Deccan Herald: lived up to expectations at 50% theatre capacity.",
+    "source": "editor-check",
+    "url": "https://www.sacnilk.com/movie/Solo_Brathuke_So_Better_2020"
+   },
    "starring": [
     "Sai Tej",
     "Nabha Natesh"
@@ -90737,8 +90774,8 @@
    "language": "Hindi",
    "scope": "supporting",
    "include": false,
-   "excludeReason": "not listed in the film's starring credits",
-   "billing": "not in starring list"
+   "excludeReason": "billed #13 (supporting role)",
+   "billing": "billed #13"
   },
   {
    "hero": "nagarjuna",
@@ -91184,8 +91221,8 @@
    "language": "Hindi",
    "scope": "supporting",
    "include": false,
-   "excludeReason": "not listed in the film's starring credits",
-   "billing": "not in starring list"
+   "excludeReason": "billed #5 (supporting role)",
+   "billing": "billed #5"
   },
   {
    "hero": "nagarjuna",
@@ -97894,10 +97931,10 @@
    "role": "Prem",
    "notes": "",
    "language": "",
-   "scope": "supporting",
-   "include": false,
-   "excludeReason": "not listed in the film's starring credits",
-   "billing": "not in starring list"
+   "scope": "lead",
+   "include": true,
+   "excludeReason": null,
+   "billing": "billed #1"
   },
   {
    "hero": "gopichand",
@@ -97922,8 +97959,8 @@
    "language": "",
    "scope": "supporting",
    "include": false,
-   "excludeReason": "not listed in the film's starring credits",
-   "billing": "not in starring list"
+   "excludeReason": "Editorial: antagonist role in a Mahesh Babu film",
+   "billing": "billed #2"
   },
   {
    "hero": "gopichand",
@@ -98023,10 +98060,10 @@
    "role": "Chandu",
    "notes": "",
    "language": "",
-   "scope": "supporting",
-   "include": false,
-   "excludeReason": "not listed in the film's starring credits",
-   "billing": "not in starring list"
+   "scope": "lead",
+   "include": true,
+   "excludeReason": null,
+   "billing": "billed #1"
   },
   {
    "hero": "gopichand",
@@ -98036,10 +98073,10 @@
    "role": "Vamsi",
    "notes": "",
    "language": "",
-   "scope": "supporting",
-   "include": false,
-   "excludeReason": "not listed in the film's starring credits",
-   "billing": "not in starring list"
+   "scope": "lead",
+   "include": true,
+   "excludeReason": null,
+   "billing": "billed #1"
   },
   {
    "hero": "gopichand",
@@ -98049,10 +98086,10 @@
    "role": "Vijay IPS",
    "notes": "",
    "language": "",
-   "scope": "supporting",
-   "include": false,
-   "excludeReason": "not listed in the film's starring credits",
-   "billing": "not in starring list"
+   "scope": "lead",
+   "include": true,
+   "excludeReason": null,
+   "billing": "billed #1"
   },
   {
    "hero": "gopichand",
@@ -98088,10 +98125,10 @@
    "role": "Ram Babu",
    "notes": "",
    "language": "",
-   "scope": "supporting",
-   "include": false,
-   "excludeReason": "not listed in the film's starring credits",
-   "billing": "not in starring list"
+   "scope": "lead",
+   "include": true,
+   "excludeReason": null,
+   "billing": "billed #1"
   },
   {
    "hero": "gopichand",
@@ -98101,10 +98138,10 @@
    "role": "Ram Prasad \"Bujji\"",
    "notes": "",
    "language": "",
-   "scope": "supporting",
-   "include": false,
-   "excludeReason": "not listed in the film's starring credits",
-   "billing": "not in starring list"
+   "scope": "lead",
+   "include": true,
+   "excludeReason": null,
+   "billing": "billed #1"
   },
   {
    "hero": "gopichand",
@@ -99923,10 +99960,10 @@
    "role": "Vishnu",
    "notes": "Filmfare Best Male Debut South",
    "language": "",
-   "scope": "supporting",
-   "include": false,
-   "excludeReason": "not listed in the film's starring credits",
-   "billing": "not in starring list"
+   "scope": "lead",
+   "include": true,
+   "excludeReason": null,
+   "billing": "billed #1"
   },
   {
    "hero": "vishnu-manchu",
@@ -99936,10 +99973,10 @@
    "role": "Suryam",
    "notes": "",
    "language": "",
-   "scope": "supporting",
-   "include": false,
-   "excludeReason": "not listed in the film's starring credits",
-   "billing": "not in starring list"
+   "scope": "lead",
+   "include": true,
+   "excludeReason": null,
+   "billing": "billed #1"
   },
   {
    "hero": "vishnu-manchu",
@@ -100000,10 +100037,10 @@
    "role": "Arjun",
    "notes": "",
    "language": "",
-   "scope": "supporting",
-   "include": false,
-   "excludeReason": "not listed in the film's starring credits",
-   "billing": "not in starring list"
+   "scope": "lead",
+   "include": true,
+   "excludeReason": null,
+   "billing": "billed #2"
   },
   {
    "hero": "vishnu-manchu",
@@ -100324,10 +100361,10 @@
    "role": "Vasu",
    "notes": "CineMAA Awards Best Male Debut",
    "language": "",
-   "scope": "supporting",
-   "include": false,
-   "excludeReason": "not listed in the film's starring credits",
-   "billing": "not in starring list"
+   "scope": "lead",
+   "include": true,
+   "excludeReason": null,
+   "billing": "billed #1"
   },
   {
    "hero": "manchu-manoj",
@@ -100349,10 +100386,10 @@
    "role": "Sri",
    "notes": "",
    "language": "",
-   "scope": "supporting",
-   "include": false,
-   "excludeReason": "not listed in the film's starring credits",
-   "billing": "not in starring list"
+   "scope": "lead",
+   "include": true,
+   "excludeReason": null,
+   "billing": "billed #1"
   },
   {
    "hero": "manchu-manoj",
@@ -100362,10 +100399,10 @@
    "role": "Raju Bhai",
    "notes": "",
    "language": "",
-   "scope": "supporting",
-   "include": false,
-   "excludeReason": "not listed in the film's starring credits",
-   "billing": "not in starring list"
+   "scope": "lead",
+   "include": true,
+   "excludeReason": null,
+   "billing": "billed #1"
   },
   {
    "hero": "manchu-manoj",
@@ -100375,10 +100412,10 @@
    "role": "Adithya",
    "notes": "Also stunt coordinator",
    "language": "",
-   "scope": "supporting",
-   "include": false,
-   "excludeReason": "not listed in the film's starring credits",
-   "billing": "not in starring list"
+   "scope": "lead",
+   "include": true,
+   "excludeReason": null,
+   "billing": "billed #1"
   },
   {
    "hero": "manchu-manoj",
@@ -100388,10 +100425,10 @@
    "role": "Dhruv",
    "notes": "",
    "language": "",
-   "scope": "supporting",
-   "include": false,
-   "excludeReason": "not listed in the film's starring credits",
-   "billing": "not in starring list"
+   "scope": "lead",
+   "include": true,
+   "excludeReason": null,
+   "billing": "billed #1"
   },
   {
    "hero": "manchu-manoj",
@@ -100401,10 +100438,10 @@
    "role": "Ajay",
    "notes": "Nandi Special Jury Award",
    "language": "",
-   "scope": "supporting",
-   "include": false,
-   "excludeReason": "not listed in the film's starring credits",
-   "billing": "not in starring list"
+   "scope": "lead",
+   "include": true,
+   "excludeReason": null,
+   "billing": "billed #1"
   },
   {
    "hero": "manchu-manoj",
@@ -100427,10 +100464,10 @@
    "role": "Balu",
    "notes": "",
    "language": "",
-   "scope": "supporting",
-   "include": false,
-   "excludeReason": "not listed in the film's starring credits",
-   "billing": "not in starring list"
+   "scope": "lead",
+   "include": true,
+   "excludeReason": null,
+   "billing": "billed #1"
   },
   {
    "hero": "manchu-manoj",
@@ -100440,10 +100477,10 @@
    "role": "Nookayya",
    "notes": "Also lyricist",
    "language": "",
-   "scope": "supporting",
-   "include": false,
-   "excludeReason": "not listed in the film's starring credits",
-   "billing": "not in starring list"
+   "scope": "lead",
+   "include": true,
+   "excludeReason": null,
+   "billing": "billed #1"
   },
   {
    "hero": "manchu-manoj",
@@ -100453,10 +100490,10 @@
    "role": "Manoj",
    "notes": "",
    "language": "",
-   "scope": "supporting",
-   "include": false,
-   "excludeReason": "not listed in the film's starring credits",
-   "billing": "not in starring list"
+   "scope": "lead",
+   "include": true,
+   "excludeReason": null,
+   "billing": "billed #2"
   },
   {
    "hero": "manchu-manoj",
@@ -100466,10 +100503,10 @@
    "role": "Govindu",
    "notes": "Also lyricist",
    "language": "",
-   "scope": "supporting",
-   "include": false,
-   "excludeReason": "not listed in the film's starring credits",
-   "billing": "not in starring list"
+   "scope": "lead",
+   "include": true,
+   "excludeReason": null,
+   "billing": "billed #1"
   },
   {
    "hero": "manchu-manoj",
@@ -100479,10 +100516,10 @@
    "role": "Ajay",
    "notes": "Also producer",
    "language": "",
-   "scope": "supporting",
-   "include": false,
-   "excludeReason": "not listed in the film's starring credits",
-   "billing": "not in starring list"
+   "scope": "lead",
+   "include": true,
+   "excludeReason": null,
+   "billing": "billed #2"
   },
   {
    "hero": "manchu-manoj",
@@ -107524,9 +107561,9 @@
    "role": "Varun",
    "notes": "",
    "language": "",
-   "scope": "supporting",
-   "include": false,
-   "excludeReason": "billed #3 (supporting role)",
+   "scope": "lead",
+   "include": true,
+   "excludeReason": null,
    "billing": "billed #3"
   },
   {
@@ -108908,10 +108945,10 @@
    "role": "Sathya",
    "notes": "",
    "language": "",
-   "scope": "supporting",
-   "include": false,
-   "excludeReason": "not listed in the film's starring credits",
-   "billing": "not in starring list"
+   "scope": "lead",
+   "include": true,
+   "excludeReason": null,
+   "billing": "billed #1"
   },
   {
    "hero": "naga-chaitanya",
@@ -114392,10 +114429,10 @@
    "role": "Virat",
    "notes": "",
    "language": "",
-   "scope": "supporting",
-   "include": false,
-   "excludeReason": "not listed in the film's starring credits",
-   "billing": "not in starring list"
+   "scope": "lead",
+   "include": true,
+   "excludeReason": null,
+   "billing": "billed #1"
   },
   {
    "hero": "sai-durgha-tej",
@@ -114405,10 +114442,10 @@
    "role": "Panja Abhiram IAS",
    "notes": "",
    "language": "",
-   "scope": "supporting",
-   "include": false,
-   "excludeReason": "not listed in the film's starring credits",
-   "billing": "not in starring list"
+   "scope": "lead",
+   "include": true,
+   "excludeReason": null,
+   "billing": "billed #1"
   },
   {
    "hero": "sai-durgha-tej",
@@ -114444,9 +114481,9 @@
    "role": "Satya",
    "notes": "Short film",
    "language": "",
-   "scope": "lead",
-   "include": true,
-   "excludeReason": null,
+   "scope": "supporting",
+   "include": false,
+   "excludeReason": "Editorial: a short film released on YouTube, not a feature film",
    "billing": "no starring list (kept, unverified)"
   },
   {
@@ -114667,8 +114704,8 @@
    "language": "",
    "scope": "supporting",
    "include": false,
-   "excludeReason": "not listed in the film's starring credits",
-   "billing": "not in starring list"
+   "excludeReason": "billed #5 (supporting role)",
+   "billing": "billed #5"
   },
   {
    "hero": "srinivas-avasarala",
@@ -115104,10 +115141,10 @@
    "role": "Gotti Surya Narayana",
    "notes": "Also writer",
    "language": "",
-   "scope": "supporting",
-   "include": false,
-   "excludeReason": "not listed in the film's starring credits",
-   "billing": "not in starring list"
+   "scope": "lead",
+   "include": true,
+   "excludeReason": null,
+   "billing": "billed #1"
   },
   {
    "hero": "srinivas-avasarala",
@@ -118339,8 +118376,8 @@
    "language": "",
    "scope": "supporting",
    "include": false,
-   "excludeReason": "not listed in the film's starring credits",
-   "billing": "not in starring list"
+   "excludeReason": "billed #3 (supporting role)",
+   "billing": "billed #3"
   },
   {
    "hero": "suhas",
@@ -118378,8 +118415,8 @@
    "language": "",
    "scope": "supporting",
    "include": false,
-   "excludeReason": "not listed in the film's starring credits",
-   "billing": "not in starring list"
+   "excludeReason": "billed #4 (supporting role)",
+   "billing": "billed #4"
   },
   {
    "hero": "suhas",
@@ -118417,8 +118454,8 @@
    "language": "",
    "scope": "supporting",
    "include": false,
-   "excludeReason": "not listed in the film's starring credits",
-   "billing": "not in starring list"
+   "excludeReason": "billed #5 (supporting role)",
+   "billing": "billed #5"
   },
   {
    "hero": "suhas",
@@ -126527,10 +126564,10 @@
    "role": "Uday",
    "notes": "",
    "language": "Telugu",
-   "scope": "supporting",
-   "include": false,
-   "excludeReason": "not listed in the film's starring credits",
-   "billing": "not in starring list"
+   "scope": "lead",
+   "include": true,
+   "excludeReason": null,
+   "billing": "billed #1"
   },
   {
    "hero": "siddharth",

@@ -8,6 +8,7 @@
  * but wrong for supporting, antagonist and extended-cameo parts, listed here.
  */
 export const EXCLUDED_CREDITS: Record<string, { film: string; reason: string }[]> = {
+  "sai-durgha-tej": [{ film: "unlinked:Soul of Satya|2023", reason: "a short film released on YouTube, not a feature film" }],
   sharwanand: [{ film: "unlinked:Kanam|2022", reason: "Tamil version of Oke Oka Jeevitham, which already counts" }],
   "rana-daggubati": [
     { film: "The Ghazi Attack", reason: "Hindi version of Ghazi, which already counts" },
@@ -28,7 +29,10 @@ export const EXCLUDED_CREDITS: Record<string, { film: string; reason: string }[]
   nagarjuna: [{ film: "Adhipathi", reason: "extended special appearance in a Mohan Babu film" }],
   rajasekhar: [{ film: "Biker (film)", reason: "supporting role in a Sharwanand film" }],
   "ravi-teja": [{ film: "Waltair Veerayya", reason: "extended supporting role in a Chiranjeevi film" }],
-  gopichand: [{ film: "Varsham (2004 film)", reason: "antagonist role in a Prabhas film" }],
+  gopichand: [
+    { film: "Varsham (2004 film)", reason: "antagonist role in a Prabhas film" },
+    { film: "Nijam", reason: "antagonist role in a Mahesh Babu film" },
+  ],
   "vishnu-manchu": [{ film: "Gayatri (2018 film)", reason: "extended cameo in a Mohan Babu film" }],
   "manchu-manoj": [{ film: "Mirai (2025 film)", reason: "antagonist role in a Teja Sajja film" }],
   satyadev: [

@@ -3149,6 +3149,82 @@
    "route": "ott",
    "checkedOn": "2026-12-17",
    "notes": "Premiered on Disney+ Hotstar on 24 December 2021, bypassing theatres, so there is no box-office verdict. The earlier 'disaster' was a reviewer's phrase."
+  },
+  "Republic (film)": {
+   "result": "flop",
+   "gross": {
+    "low": 11.5,
+    "high": 11.5,
+    "text": "₹11.5 crore"
+   },
+   "budget": {
+    "low": 20,
+    "high": 20,
+    "text": "₹20 crore"
+   },
+   "urls": [
+    "https://www.gulte.com/movienews/124481/republic-all-praises-but-no-collections",
+    "https://sacnilk.com/movie/Republic_2021"
+   ],
+   "teluguRelease": null,
+   "checkedOn": "2026-12-17",
+   "notes": "Gulte: all praises but no collections; Sacnilk: about ₹11.5 crore worldwide gross on an approximate ₹20 crore budget."
+  },
+  "Solo Brathuke So Better": {
+   "result": "hit",
+   "gross": {
+    "low": 22.3,
+    "high": 22.3,
+    "text": "₹22.3 crore"
+   },
+   "budget": {
+    "low": 20,
+    "high": 20,
+    "text": "₹20 crore"
+   },
+   "urls": [
+    "https://www.sacnilk.com/movie/Solo_Brathuke_So_Better_2020",
+    "https://www.deccanherald.com/entertainment/solo-brathuke-so-better-week-1-box-office-collection-report-sai-dharam-tej-starrer-lives-up-to-expectations-933667.html"
+   ],
+   "teluguRelease": null,
+   "checkedOn": "2026-12-17",
+   "notes": "Sacnilk: verdict Hit, ₹22.3 crore worldwide gross on an approximate ₹20 crore budget; Deccan Herald: lived up to expectations at 50% theatre capacity."
+  },
+  "Winner (2017 film)": {
+   "result": "flop",
+   "gross": null,
+   "budget": null,
+   "urls": [
+    "https://www.m9.news/movienews/sai-dharam-tej-scores-double-hat-trick-tej-i-love-you/",
+    "https://www.deccanchronicle.com/entertainment/tollywood/270618/testing-times-for-sai-dharam-tej.html"
+   ],
+   "teluguRelease": null,
+   "checkedOn": "2026-12-17",
+   "notes": "Mirchi9 (m9): six flops in a row for Sai Dharam Tej: Thikka, Winner, Nakshatram, Jawaan, Inttelligent and Tej I Love You."
+  },
+  "Jawaan (film)": {
+   "result": "flop",
+   "gross": null,
+   "budget": null,
+   "urls": [
+    "https://www.m9.news/movienews/sai-dharam-tej-scores-double-hat-trick-tej-i-love-you/",
+    "https://www.deccanchronicle.com/entertainment/tollywood/270618/testing-times-for-sai-dharam-tej.html"
+   ],
+   "teluguRelease": null,
+   "checkedOn": "2026-12-17",
+   "notes": "Mirchi9 (m9): six flops in a row for Sai Dharam Tej: Thikka, Winner, Nakshatram, Jawaan, Inttelligent and Tej I Love You."
+  },
+  "Tej I Love You": {
+   "result": "flop",
+   "gross": null,
+   "budget": null,
+   "urls": [
+    "https://www.m9.news/movienews/sai-dharam-tej-scores-double-hat-trick-tej-i-love-you/",
+    "https://www.deccanchronicle.com/entertainment/tollywood/270618/testing-times-for-sai-dharam-tej.html"
+   ],
+   "teluguRelease": null,
+   "checkedOn": "2026-12-17",
+   "notes": "Mirchi9 (m9): six flops in a row for Sai Dharam Tej: Thikka, Winner, Nakshatram, Jawaan, Inttelligent and Tej I Love You."
   }
  }
 }
