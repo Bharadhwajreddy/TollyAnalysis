@@ -14566,7 +14566,7 @@
     "Aarthi Puri",
     "Rajendra Prasad"
    ],
-   "wiki": "Gudu Gudu Gunjam",
+   "wiki": null,
    "source": "wikipedia-list"
   },
   {
@@ -35764,11 +35764,11 @@
     "Dinesh Tej",
     "Shweta Avasthi",
     "Sanjay Swarup",
-    "Guru Raj",
+    "Gururaj Manepalli",
     "Sandya Janak",
     "Bindu"
    ],
-   "wiki": null,
+   "wiki": "Merise Merise",
    "source": "wikipedia-list"
   },
   {
@@ -39216,7 +39216,6 @@
    "cast": [
     "Brigida Saga",
     "Dharma Kakani",
-    "Dharma",
     "Siva Balaji"
    ],
    "wiki": "Sindhooram (2023 film)",
@@ -39426,11 +39425,11 @@
    "director": "S. V. Krishna Reddy",
    "cast": [
     "Syed Sohel Ryan",
-    "Syed Sohel",
     "Mirnalini Ravi",
     "Rajendra Prasad (actor)",
     "Rajendra Prasad",
-    "Meena (actress)"
+    "Meena (actress)",
+    "Meena"
    ],
    "wiki": "Organic Mama Hybrid Alludu",
    "source": "wikipedia-list"
@@ -40250,6 +40249,22 @@
    "source": "wikipedia-list"
   },
   {
+   "title": "Narayana & Co",
+   "date": "2023-06-30",
+   "year": 2023,
+   "kind": "theatrical",
+   "language": null,
+   "director": "Chinna Papisetty",
+   "cast": [
+    "Sudhakar Komakula",
+    "Arati Podi",
+    "Devi Prasad",
+    "Aamani"
+   ],
+   "wiki": "Narayana & Co",
+   "source": "wikipedia-list"
+  },
+  {
    "title": "7:11 PM",
    "date": "2023-07-07",
    "year": 2023,
@@ -40608,7 +40623,7 @@
     "Lovely Singh",
     "Vismaya Sri"
    ],
-   "wiki": "Dilse (2023 film)",
+   "wiki": null,
    "source": "wikipedia-list"
   },
   {
@@ -40735,7 +40750,6 @@
    "director": "Srinivas Vinjanampati",
    "cast": [
     "Syed Sohel Ryan",
-    "Syed Sohel",
     "Roopa Koduvayur",
     "Suhasini Maniratnam",
     "Raja Ravindra",
@@ -41396,7 +41410,7 @@
    "source": "wikipedia-list"
   },
   {
-   "title": "Martin Luther King (film)",
+   "title": "Martin Luther King",
    "date": "2023-10-27",
    "year": 2023,
    "kind": "theatrical",
@@ -41875,7 +41889,7 @@
     "Nandamuri Chaitanya Krishna",
     "Vaidika Senjaliya"
    ],
-   "wiki": "Breathe (2023 film)",
+   "wiki": null,
    "source": "wikipedia-list"
   },
   {
@@ -48098,7 +48112,7 @@
     "Sangeeth Sobhan",
     "Prashanthi Charuolinga"
    ],
-   "wiki": "Gamblers (2025 film)",
+   "wiki": null,
    "source": "wikipedia-list"
   },
   {
@@ -49553,7 +49567,7 @@
     "Riya Kapoor",
     "Bala Rajwadi"
    ],
-   "wiki": "Missterious (film)",
+   "wiki": null,
    "source": "wikipedia-list"
   },
   {
@@ -52332,11 +52346,7 @@
    "director": "Sasi Kumar Muthuluri",
    "cast": [
     "Yashwanth Master",
-    "Dhanashree Verma",
-    "Karthika Muralidharan",
-    "Venkatesh Kakumanu",
-    "Brahmaji",
-    "Vennela Kishore"
+    "Dhanashree Verma"
    ],
    "wiki": null,
    "source": "wikipedia-list"
@@ -52432,16 +52442,79 @@
    "source": "wikipedia-list"
   },
   {
-   "title": "Alcohol",
+   "title": "Miss Kaalika Missing",
    "date": "2026-12-18",
    "year": 2026,
    "kind": "theatrical",
    "language": null,
-   "director": "Meher Tej",
+   "director": "Satya Danekula",
    "cast": [
-    "Allari Naresh",
-    "Ruhani Sharma",
-    "Niharika NM"
+    "Ajay Ghosh",
+    "Brahmaji",
+    "Dollysha",
+    "Vineet Chandra",
+    "Ester"
+   ],
+   "wiki": null,
+   "source": "wikipedia-list"
+  },
+  {
+   "title": "Mohabbat",
+   "date": "2026-12-18",
+   "year": 2026,
+   "kind": "theatrical",
+   "language": null,
+   "director": "Saleem Malik",
+   "cast": [
+    "Santosh Kalwacherla",
+    "Shreyasi Sen",
+    "Ajay Ghosh"
+   ],
+   "wiki": null,
+   "source": "wikipedia-list"
+  },
+  {
+   "title": "The Maze",
+   "date": "2026-12-18",
+   "year": 2026,
+   "kind": "theatrical",
+   "language": null,
+   "director": "Ravikiran Gadalay",
+   "cast": [
+    "Srikanth",
+    "Hrithika Srinivas",
+    "Priyanka Sharma",
+    "Kamal Kamaraju"
+   ],
+   "wiki": null,
+   "source": "wikipedia-list"
+  },
+  {
+   "title": "Tholi Prema Katha",
+   "date": "2026-12-18",
+   "year": 2026,
+   "kind": "theatrical",
+   "language": null,
+   "director": "Sai Laxman Allu",
+   "cast": [
+    "Satvik Varma",
+    "Annie"
+   ],
+   "wiki": null,
+   "source": "wikipedia-list"
+  },
+  {
+   "title": "Yad Bhavam Tad Bhavathi",
+   "date": "2026-12-18",
+   "year": 2026,
+   "kind": "theatrical",
+   "language": null,
+   "director": "Ramesh Jakkala",
+   "cast": [
+    "Varun Sandesh",
+    "Inaya Sultana",
+    "Suman",
+    "Dhanraj"
    ],
    "wiki": null,
    "source": "wikipedia-list"
@@ -52455,26 +52528,10 @@
    "director": "Gopichand Malineni",
    "cast": [
     "Nandamuri Balakrishna",
-    "Kajal Aggarwal",
-    "Manchu Manoj"
+    "Manchu Manoj",
+    "Kajal Aggarwal"
    ],
-   "wiki": null,
-   "source": "wikipedia-list"
-  },
-  {
-   "title": "King 100",
-   "date": "2026-12-24",
-   "year": 2026,
-   "kind": "theatrical",
-   "language": null,
-   "director": "Ra. Karthik",
-   "cast": [
-    "Nagarjuna",
-    "Ashok Selvan",
-    "Aishwarya Rajesh",
-    "Tabu"
-   ],
-   "wiki": null,
+   "wiki": "Dada (2026 film)",
    "source": "wikipedia-list"
   },
   {

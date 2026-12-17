@@ -235,6 +235,17 @@
         "url": "https://t2blive.com/13days-enerepeat-ww-collections/",
         "via": "https://en.wikipedia.org/wiki/ENE_Repeat"
        }
+      },
+      {
+       "date": "2026-12-16",
+       "day": null,
+       "grossCr": 58.33,
+       "scope": "worldwide",
+       "source": {
+        "name": "News18 Telugu",
+        "url": "https://telugu.news18.com/news/movies/ee-nagaraniki-emaindhi-2-movie-review-bh-2-3283128.html",
+        "via": "https://en.wikipedia.org/wiki/ENE_Repeat"
+       }
       }
      ],
      "ott": null,
@@ -416,11 +427,7 @@
      "director": "Sasi Kumar Muthuluri",
      "cast": [
       "Yashwanth Master",
-      "Dhanashree Verma",
-      "Karthika Muralidharan",
-      "Venkatesh Kakumanu",
-      "Brahmaji",
-      "Vennela Kishore"
+      "Dhanashree Verma"
      ],
      "wiki": null,
      "listedBy": {
@@ -522,11 +529,11 @@
       {
        "date": "2026-12-13",
        "day": null,
-       "grossCr": 19.81,
+       "grossCr": 24,
        "scope": "worldwide",
        "source": {
-        "name": "Zoom TV",
-        "url": "https://www.zoomtventertainment.com/bollywood/nithiin-alias-rukmini-box-office-performance-report-article-156665772",
+        "name": "News18 Telugu",
+        "url": "https://telugu.news18.com/photogallery/movies/alias-rukhmini-movie-9-days-collections-bh-3281738.html",
         "via": "https://en.wikipedia.org/wiki/Alias_Rukmini"
        }
       }
@@ -611,6 +618,17 @@
        "source": {
         "name": "Zoom TV",
         "url": "https://www.zoomtventertainment.com/south/naga-chaitanya-vrushakarma-box-office-collection-update-article-156675842",
+        "via": "https://en.wikipedia.org/wiki/Vrushakarma"
+       }
+      },
+      {
+       "date": "2026-12-16",
+       "day": null,
+       "grossCr": 81.15,
+       "scope": "worldwide",
+       "source": {
+        "name": "News18 Telugu",
+        "url": "https://telugu.news18.com/news/movies/vrushakarma-movie-12-days-collections-bh-3283136.html",
         "via": "https://en.wikipedia.org/wiki/Vrushakarma"
        }
       }
@@ -701,16 +719,123 @@
    "friday": "2026-12-18",
    "films": [
     {
-     "id": "alcohol-2026",
-     "title": "Alcohol",
+     "id": "miss-kaalika-missing-2026",
+     "title": "Miss Kaalika Missing",
      "date": "2026-12-18",
      "kind": "theatrical",
      "language": null,
-     "director": "Meher Tej",
+     "director": "Satya Danekula",
      "cast": [
-      "Allari Naresh",
-      "Ruhani Sharma",
-      "Niharika NM"
+      "Ajay Ghosh",
+      "Brahmaji",
+      "Dollysha",
+      "Vineet Chandra",
+      "Ester"
+     ],
+     "wiki": null,
+     "listedBy": {
+      "name": "Wikipedia: List of Telugu films of 2026",
+      "url": "https://en.wikipedia.org/wiki/List_of_Telugu_films_of_2026",
+      "via": null
+     },
+     "budget": null,
+     "breakEven": null,
+     "dayWise": [],
+     "ott": null,
+     "verdict": null,
+     "editor": [],
+     "updatedAt": "2026-12-17"
+    },
+    {
+     "id": "mohabbat-2026",
+     "title": "Mohabbat",
+     "date": "2026-12-18",
+     "kind": "theatrical",
+     "language": null,
+     "director": "Saleem Malik",
+     "cast": [
+      "Santosh Kalwacherla",
+      "Shreyasi Sen",
+      "Ajay Ghosh"
+     ],
+     "wiki": null,
+     "listedBy": {
+      "name": "Wikipedia: List of Telugu films of 2026",
+      "url": "https://en.wikipedia.org/wiki/List_of_Telugu_films_of_2026",
+      "via": null
+     },
+     "budget": null,
+     "breakEven": null,
+     "dayWise": [],
+     "ott": null,
+     "verdict": null,
+     "editor": [],
+     "updatedAt": "2026-12-17"
+    },
+    {
+     "id": "the-maze-2026",
+     "title": "The Maze",
+     "date": "2026-12-18",
+     "kind": "theatrical",
+     "language": null,
+     "director": "Ravikiran Gadalay",
+     "cast": [
+      "Srikanth",
+      "Hrithika Srinivas",
+      "Priyanka Sharma",
+      "Kamal Kamaraju"
+     ],
+     "wiki": null,
+     "listedBy": {
+      "name": "Wikipedia: List of Telugu films of 2026",
+      "url": "https://en.wikipedia.org/wiki/List_of_Telugu_films_of_2026",
+      "via": null
+     },
+     "budget": null,
+     "breakEven": null,
+     "dayWise": [],
+     "ott": null,
+     "verdict": null,
+     "editor": [],
+     "updatedAt": "2026-12-17"
+    },
+    {
+     "id": "tholi-prema-katha-2026",
+     "title": "Tholi Prema Katha",
+     "date": "2026-12-18",
+     "kind": "theatrical",
+     "language": null,
+     "director": "Sai Laxman Allu",
+     "cast": [
+      "Satvik Varma",
+      "Annie"
+     ],
+     "wiki": null,
+     "listedBy": {
+      "name": "Wikipedia: List of Telugu films of 2026",
+      "url": "https://en.wikipedia.org/wiki/List_of_Telugu_films_of_2026",
+      "via": null
+     },
+     "budget": null,
+     "breakEven": null,
+     "dayWise": [],
+     "ott": null,
+     "verdict": null,
+     "editor": [],
+     "updatedAt": "2026-12-17"
+    },
+    {
+     "id": "yad-bhavam-tad-bhavathi-2026",
+     "title": "Yad Bhavam Tad Bhavathi",
+     "date": "2026-12-18",
+     "kind": "theatrical",
+     "language": null,
+     "director": "Ramesh Jakkala",
+     "cast": [
+      "Varun Sandesh",
+      "Inaya Sultana",
+      "Suman",
+      "Dhanraj"
      ],
      "wiki": null,
      "listedBy": {
@@ -740,37 +865,10 @@
      "director": "Gopichand Malineni",
      "cast": [
       "Nandamuri Balakrishna",
-      "Kajal Aggarwal",
-      "Manchu Manoj"
+      "Manchu Manoj",
+      "Kajal Aggarwal"
      ],
-     "wiki": null,
-     "listedBy": {
-      "name": "Wikipedia: List of Telugu films of 2026",
-      "url": "https://en.wikipedia.org/wiki/List_of_Telugu_films_of_2026",
-      "via": null
-     },
-     "budget": null,
-     "breakEven": null,
-     "dayWise": [],
-     "ott": null,
-     "verdict": null,
-     "editor": [],
-     "updatedAt": "2026-12-17"
-    },
-    {
-     "id": "king-100-2026",
-     "title": "King 100",
-     "date": "2026-12-24",
-     "kind": "theatrical",
-     "language": null,
-     "director": "Ra. Karthik",
-     "cast": [
-      "Nagarjuna",
-      "Ashok Selvan",
-      "Aishwarya Rajesh",
-      "Tabu"
-     ],
-     "wiki": null,
+     "wiki": "Dada (2026 film)",
      "listedBy": {
       "name": "Wikipedia: List of Telugu films of 2026",
       "url": "https://en.wikipedia.org/wiki/List_of_Telugu_films_of_2026",

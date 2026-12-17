@@ -292,11 +292,13 @@ test.describe("Home page", () => {
     const sec = page.locator("#coming");
     const tabs = sec.getByRole("tab");
     expect(await tabs.count()).toBeGreaterThan(0);
-    const firstTitle = ((await sec.locator(".layer:not(.leaving) .fri-card h3").last().textContent()) ?? "").trim();
+    // The visible card is the first one; the layer also holds a hidden card per film for the hover swap.
+    const card = () => sec.locator(".layer:not(.leaving) .fri-card h3").first();
+    const firstTitle = ((await card().textContent()) ?? "").trim();
     if ((await tabs.count()) > 1) {
       await tabs.nth(1).click();
       await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
-      await expect(sec.locator(".layer:not(.leaving) .fri-card h3").last()).not.toHaveText(firstTitle);
+      await expect(card()).not.toHaveText(firstTitle);
     }
     const head = sec.locator(".layer:not(.leaving) .fri-head h3");
     const before = ((await head.last().textContent()) ?? "").trim();
