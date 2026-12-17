@@ -2210,7 +2210,7 @@ table.sc {
 .pbox .sweet span {
   position: absolute;
   left: 8px;
-  bottom: 6px;
+  top: 8px;
   font: 700 11px/1 var(--num-t);
   letter-spacing: 0.08em;
   text-transform: uppercase;
