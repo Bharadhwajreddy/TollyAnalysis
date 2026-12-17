@@ -1,0 +1,173 @@
+{
+ "source": "Box-office results for directors' other films, checked by hand against trade reports and Wikipedia (link per film)",
+ "films": {
+  "Q39048745": {
+   "title": "Mahanati",
+   "result": "blockbuster",
+   "gross": 83.0,
+   "url": "https://www.123telugu.com/mnews/classic-biopic-mahanati-completes-50-days.html",
+   "checkedOn": "2026-12-17",
+   "notes": "123telugu: went on to become a huge blockbuster; Telugu360 also calls it a blockbuster. Wikipedia: est. ₹83 crore on a ₹25 crore budget."
+  },
+  "Q125453590": {
+   "title": "Lucky Baskhar",
+   "result": "super_hit",
+   "gross": 107.0,
+   "url": "https://www.pinkvilla.com/entertainment/box-office/lucky-baskhar-final-box-office-collection-worldwide-dulquer-salmaan-and-meenakshi-chaudhary-starrer-ends-theatrical-run-at-rs-107-crore-1360214",
+   "checkedOn": "2026-12-17",
+   "notes": "Pinkvilla final report: a super-hit, ₹107 crore worldwide (Sacnilk: blockbuster; lower result used)."
+  },
+  "Q19899083": {
+   "title": "Oopiri",
+   "result": "hit",
+   "gross": 85.0,
+   "url": "https://indiaglitz.com/oopiri-storm-to-continue-at-box-office-telugu-_amp-news-155675",
+   "checkedOn": "2026-12-17",
+   "notes": "IndiaGlitz: declared a \"mega blockbuster\"; Wikipedia: est. ₹85 crore on a ₹50–60 crore budget, so the lower result is used."
+  },
+  "Q131455085": {
+   "title": "Ghaati",
+   "result": "disaster",
+   "gross": null,
+   "url": "https://www.pinkvilla.com/entertainment/box-office/ghaati-box-office-anushka-shetty-starrer-is-a-disaster-headed-to-end-its-run-under-rs-10-crore-in-india-1396680",
+   "checkedOn": "2026-12-17",
+   "notes": "Pinkvilla: a disaster, headed to end its run under ₹10 crore in India; Koimoi: recovers less than 15% of its budget."
+  },
+  "Q105561844": {
+   "title": "Republic",
+   "result": "flop",
+   "gross": 11.5,
+   "url": "https://www.gulte.com/movienews/124481/republic-all-praises-but-no-collections",
+   "checkedOn": "2026-12-17",
+   "notes": "Gulte: all praises but no collections; Sacnilk: about ₹11.5 crore worldwide gross on an approximate ₹20 crore budget."
+  },
+  "Q60461858": {
+   "title": "Lakshmi's NTR",
+   "result": "hit",
+   "gross": null,
+   "url": "https://filmibeat.com/telugu/news/2019/lakshmi-s-ntr-box-office-collections-5-days-ram-gopal-varma-gets-his-biggest-hit-ever-284575.html",
+   "checkedOn": "2026-12-17",
+   "notes": "FilmiBeat: Ram Gopal Varma gets his biggest hit ever."
+  },
+  "Q4829568": {
+   "title": "Avunu",
+   "result": "above_average",
+   "gross": null,
+   "url": "https://www.cinejosh.com/news/1/25252/list-of-tollywood-hits-2012.html",
+   "checkedOn": "2026-12-17",
+   "notes": "Cinejosh, List of Tollywood Hits 2012: Avunu, above average."
+  },
+  "Q38805289": {
+   "title": "Anando Brahma",
+   "result": "hit",
+   "gross": null,
+   "url": "https://cinejosh.com/news/3/57957/review-2017-tollywood-hits.html",
+   "checkedOn": "2026-12-17",
+   "notes": "Cinejosh, Review 2017: Taapsee's Anando Brahma scored a hit."
+  },
+  "Q129750759": {
+   "title": "Dhoom Dhaam",
+   "result": "flop",
+   "gross": null,
+   "url": "https://www.cinejosh.com/news/1/115026/here-are-the-hits-and-misses-in-tollywood-in-2024.html",
+   "checkedOn": "2026-12-17",
+   "notes": "Cinejosh, hits and misses of 2024: Dhoom Dhaam, flop."
+  },
+  "Q123267372": {
+   "title": "Mangalavaaram",
+   "result": "average",
+   "gross": null,
+   "url": "https://www.cinejosh.com/news/1/104148/tollywood-review-2023.html",
+   "checkedOn": "2026-12-17",
+   "notes": "Cinejosh, Tollywood Review 2023: Ajay Bhupathi's 'Mangalavaram' landed in the average category."
+  },
+  "Q134704473": {
+   "title": "Sri Sri Sri Raja Vaaru",
+   "result": "disaster",
+   "gross": 1.45,
+   "url": "https://www.sacnilk.com/movie/Sri_Sri_Sri_Raajavaru_2025",
+   "checkedOn": "2026-12-17",
+   "notes": "Sacnilk: verdict Disaster; ₹1.25 crore India net, ₹1.45 crore gross."
+  },
+  "Q77892744": {
+   "title": "Godava",
+   "result": "flop",
+   "gross": null,
+   "url": "https://en.wikipedia.org/wiki/Vaibhav_Reddy",
+   "checkedOn": "2026-12-17",
+   "notes": "Wikipedia, Vaibhav Reddy: He made his acting debut in 2007, starring in the Telugu film Godava under his father's direction which didn't do well at the box office."
+  },
+  "Q4777773": {
+   "title": "Anukokunda Oka Roju",
+   "result": "hit",
+   "gross": null,
+   "url": "https://te.wikipedia.org/wiki/%E0%B0%85%E0%B0%A8%E0%B1%81%E0%B0%95%E0%B1%8B%E0%B0%95%E0%B1%81%E0%B0%82%E0%B0%A1%E0%B0%BE_%E0%B0%92%E0%B0%95_%E0%B0%B0%E0%B1%8B%E0%B0%9C%E0%B1%81",
+   "checkedOn": "2026-12-17",
+   "notes": "Telugu Wikipedia: తక్కువ బడ్జెట్‌తో తీసిన ఈ సినిమా వినూతన కథనంతో మంచి విజయం సాధించింది."
+  },
+  "Q6899172": {
+   "title": "Money Money, More Money",
+   "result": "flop",
+   "gross": null,
+   "url": "https://te.wikipedia.org/wiki/%E0%B0%AE%E0%B0%A8%E0%B1%80_%E0%B0%AE%E0%B0%A8%E0%B1%80_%E0%B0%AE%E0%B1%8B%E0%B0%B0%E0%B1%8D_%E0%B0%AE%E0%B0%A8%E0%B1%80",
+   "checkedOn": "2026-12-17",
+   "notes": "Telugu Wikipedia: కానీ గత చిత్రాలవలె ఈ చిత్రం విజయవంతం కాలేకపోయి చతికిలపడింది."
+  },
+  "Q19627376": {
+   "title": "Bham Bolenath",
+   "result": "flop",
+   "gross": null,
+   "url": "https://en.wikipedia.org/wiki/Navdeep",
+   "checkedOn": "2026-12-17",
+   "notes": "Wikipedia, Navdeep: In 2015, he starred in another crime drama Bham Bolenath , which flopped miserably, and played a cameo in Tamil movie Idhu Enna Maayam ."
+  },
+  "Q13522849": {
+   "title": "Prema Ishq Kaadhal",
+   "result": "hit",
+   "gross": null,
+   "url": "https://te.wikipedia.org/wiki/%E0%B0%AA%E0%B1%8D%E0%B0%B0%E0%B1%87%E0%B0%AE_%E0%B0%87%E0%B0%B7%E0%B1%8D%E0%B0%95%E0%B1%8D_%E0%B0%95%E0%B0%BE%E0%B0%A6%E0%B0%B2%E0%B1%8D_(2013_%E0%B0%B8%E0%B0%BF%E0%B0%A8%E0%B0%BF%E0%B0%AE%E0%B0%BE)",
+   "checkedOn": "2026-12-17",
+   "notes": "Telugu Wikipedia: ఈ చిత్రం విమర్శకుల ప్రశంసలు అందుకుంది, బాక్స్ ఆఫీస్ వద్ద విజయవంతమైంది."
+  },
+  "Q65051886": {
+   "title": "Rakta Charitra 2",
+   "result": "flop",
+   "gross": null,
+   "url": "https://te.wikipedia.org/wiki/%E0%B0%B0%E0%B0%95%E0%B1%8D%E0%B0%A4_%E0%B0%9A%E0%B0%B0%E0%B0%BF%E0%B0%A4%E0%B1%8D%E0%B0%B0_2",
+   "checkedOn": "2026-12-17",
+   "notes": "Telugu Wikipedia: ఈ సినిమా బాక్సాఫీస్ వద్ద విఫలమైంది , కానీ సంవత్సరాలుగా విమర్శకులు, ప్రేక్షకులు దీనిని రామ్ గోపాల్ వర్మ తన ఫిల్మోగ్రఫీలో ఉత్తమ సినిమాలలో ఒకటిగా భావించారు."
+  },
+  "Q4777787": {
+   "title": "Anumanaspadam",
+   "result": "flop",
+   "gross": null,
+   "url": "https://te.wikipedia.org/wiki/%E0%B0%85%E0%B0%A8%E0%B1%81%E0%B0%AE%E0%B0%BE%E0%B0%A8%E0%B0%BE%E0%B0%B8%E0%B1%8D%E0%B0%AA%E0%B0%A6%E0%B0%82",
+   "checkedOn": "2026-12-17",
+   "notes": "Telugu Wikipedia: ఈ సినిమా ఆర్థికంగా పెద్ద విజయం సాధించలేక పోయింది."
+  },
+  "Q16948192": {
+   "title": "Seetayya",
+   "result": "hit",
+   "gross": null,
+   "url": "https://en.wikipedia.org/wiki/Y._V._S._Chowdary",
+   "checkedOn": "2026-12-17",
+   "notes": "Wikipedia, Y. V. S. Chowdary: Nandamuri Harikrishna became a commercially successful actor at the age of 48 with Seetayya (2003) , directed by Chowdary."
+  },
+  "Q118903236": {
+   "title": "Boo",
+   "result": null,
+   "route": "ott",
+   "gross": null,
+   "url": "https://en.wikipedia.org/wiki/Boo_(2023_film)",
+   "checkedOn": "2026-12-17",
+   "notes": "Premiered on JioCinema on 27 May 2023, straight to streaming."
+  },
+  "Q18125831": {
+   "title": "I Am That Change",
+   "drop": true,
+   "url": "https://en.wikipedia.org/wiki/I_Am_That_Change",
+   "checkedOn": "2026-12-17",
+   "notes": "A three-minute short film released on YouTube, not a feature film."
+  }
+ }
+}

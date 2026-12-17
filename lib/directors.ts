@@ -96,6 +96,8 @@ export interface ExtraFilm {
   year: number;
   verdict: string | null;
   sentence: string | null;
+  /** The trade report or article a hand-checked result comes from. */
+  verdictUrl?: string | null;
   route: string;
   recent: boolean;
   gross: number | null;

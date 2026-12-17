@@ -23,6 +23,12 @@ const EDITORIAL: ChangeEntry[] = [
   {
     date: "2026-12-17",
     kind: "data",
+    title: "Results for 19 more director-only films",
+    body: "19 of the films directors made without one of our heroes now have a checked result, from trade reports (Pinkvilla, Sacnilk, Cinejosh’s yearly lists and others) or from Wikipedia: Mahanati was a blockbuster, Lucky Baskhar a super hit, Ghaati and Sri Sri Sri Raja Vaaru disasters. Boo went straight to streaming, and the short film I Am That Change is off the list. The rest stay unrated until a report turns up.",
+  },
+  {
+    date: "2026-12-17",
+    kind: "data",
     title: "Directors get their whole Telugu career",
     body: "A director’s page used to count only his films with one of our heroes in the lead, so Sekhar Kammula’s Anand, Anaamika and Life Is Beautiful were missing. 204 such films are now on 101 directors’ pages and in their hit rates and rankings. They come from Wikidata’s director records and link to their Wikipedia article; a result is shown only where that article states one.",
   },

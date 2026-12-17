@@ -17,6 +17,7 @@
     "Yasho Sagar",
     "Sneha Ullal"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Ullasamga_Utsahamga",
    "wikidata": "Q16254937"
   },
@@ -25,8 +26,8 @@
    "title": "Godava",
    "date": "2007-12-07",
    "year": 2007,
-   "verdict": null,
-   "sentence": null,
+   "verdict": "flop",
+   "sentence": "Wikipedia, Vaibhav Reddy: He made his acting debut in 2007, starring in the Telugu film Godava under his father's direction which didn't do well at the box office.",
    "route": "theatrical",
    "recent": false,
    "gross": null,
@@ -35,6 +36,7 @@
     "Vaibhav Reddy",
     "Shraddha Arya"
    ],
+   "verdictUrl": "https://en.wikipedia.org/wiki/Vaibhav_Reddy",
    "wiki": "https://en.wikipedia.org/wiki/Godava",
    "wikidata": "Q77892744"
   },
@@ -52,6 +54,7 @@
    "starring": [
     "Mumaith Khan"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Punnami_Naagu_(2009_film)",
    "wikidata": "Q16318257"
   },
@@ -70,6 +73,7 @@
     "Nikhil Kumaraswamy",
     "Deepti Sati"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Jaguar_(2016_film)",
    "wikidata": "Q27230233"
   },
@@ -78,8 +82,8 @@
    "title": "Mangalavaaram",
    "date": "2023-11-17",
    "year": 2023,
-   "verdict": null,
-   "sentence": null,
+   "verdict": "average",
+   "sentence": "Cinejosh, Tollywood Review 2023: Ajay Bhupathi's 'Mangalavaram' landed in the average category.",
    "route": "theatrical",
    "recent": false,
    "gross": null,
@@ -89,6 +93,7 @@
     "Nandita Swetha",
     "Priyadarshi Pulikonda"
    ],
+   "verdictUrl": "https://www.cinejosh.com/news/1/104148/tollywood-review-2023.html",
    "wiki": "https://en.wikipedia.org/wiki/Mangalavaaram",
    "wikidata": "Q123267372"
   },
@@ -107,6 +112,7 @@
     "Kamal Kamaraju",
     "Bindu Madhavi"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Avakai_Biryani",
    "wikidata": "Q4827445"
   },
@@ -126,6 +132,7 @@
     "Rajasekhar (actor)",
     "Soundarya"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Ravanna_(film)",
    "wikidata": "Q7296329"
   },
@@ -144,6 +151,7 @@
     "Baladitya",
     "Suhasini"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Chantigadu",
    "wikidata": "Q114669225"
   },
@@ -162,6 +170,7 @@
     "Yuvaraj",
     "Kamna Jethmalani"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Premikulu",
    "wikidata": "Q13003452"
   },
@@ -181,6 +190,7 @@
     "Sindhuri",
     "Nicole"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Gundamma_Gaari_Manavadu",
    "wikidata": "Q5618583"
   },
@@ -200,6 +210,7 @@
     "Avantika Mishra",
     "Sai Kumar"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Vaisakham",
    "wikidata": "Q123196233"
   },
@@ -218,6 +229,7 @@
     "Samantha Ruth Prabhu",
     "Lakshmi (actress)"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Oh!_Baby_(2019_film)",
    "wikidata": "Q60738056"
   },
@@ -237,6 +249,7 @@
     "Bhavana (Malayalam actress)",
     "Ashish Vidyarthi"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Ontari_(film)",
    "wikidata": "Q7094571"
   },
@@ -255,6 +268,7 @@
     "Tottempudi Gopichand",
     "Deeksha Seth"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Wanted_(2011_film)",
    "wikidata": "Q7968147"
   },
@@ -273,6 +287,7 @@
     "Charmme Kaur",
     "Allari Naresh"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Sundarakanda_(2008_film)",
    "wikidata": "Q7639232"
   },
@@ -292,6 +307,7 @@
     "Charmi",
     "Rimi Sen"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Nee_Thodu_Kavali",
    "wikidata": "Q6986452"
   },
@@ -311,6 +327,7 @@
     "Rajendra Prasad (actor)",
     "Karthik Raju"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Kousalya_Krishnamurthy",
    "wikidata": "Q65052965"
   },
@@ -330,6 +347,7 @@
     "Krithi Shetty",
     "Vijay Sethupathi"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Uppena",
    "wikidata": "Q85812404"
   },
@@ -348,6 +366,7 @@
     "Sundeep Kishan",
     "Anya Singh"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Ninu_Veedani_Needanu_Nene",
    "wikidata": "Q65054241"
   },
@@ -366,6 +385,7 @@
     "Vinay Rai",
     "Meera Chopra"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Vaana_(film)",
    "wikidata": "Q7907824"
   },
@@ -385,6 +405,7 @@
     "Ruhani Sharma",
     "Simrat Kaur"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Dirty_Hari",
    "wikidata": "Q98078841"
   },
@@ -404,6 +425,7 @@
     "Pavitra Lokesh",
     "Vanitha Vijayakumar"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Malli_Pelli_(2023_film)",
    "wikidata": "Q119441678"
   },
@@ -423,6 +445,7 @@
     "Mohit Chadda",
     "Shashank"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Aithe",
    "wikidata": "Q4699308"
   },
@@ -431,8 +454,8 @@
    "title": "Anukokunda Oka Roju",
    "date": "2005-06-30",
    "year": 2005,
-   "verdict": null,
-   "sentence": null,
+   "verdict": "hit",
+   "sentence": "Telugu Wikipedia: తక్కువ బడ్జెట్‌తో తీసిన ఈ సినిమా వినూతన కథనంతో మంచి విజయం సాధించింది.",
    "route": "theatrical",
    "recent": false,
    "gross": null,
@@ -442,6 +465,7 @@
     "Jagapathi Babu",
     "Shashank (actor)"
    ],
+   "verdictUrl": "https://te.wikipedia.org/wiki/%E0%B0%85%E0%B0%A8%E0%B1%81%E0%B0%95%E0%B1%8B%E0%B0%95%E0%B1%81%E0%B0%82%E0%B0%A1%E0%B0%BE_%E0%B0%92%E0%B0%95_%E0%B0%B0%E0%B1%8B%E0%B0%9C%E0%B1%81",
    "wiki": "https://en.wikipedia.org/wiki/Anukokunda_Oka_Roju",
    "wikidata": "Q4777773"
   },
@@ -460,6 +484,7 @@
     "Manoj Manchu",
     "Payal Ghosh"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Prayanam_(2009_film)",
    "wikidata": "Q7238993"
   },
@@ -478,6 +503,7 @@
     "Rajendra Prasad",
     "Aamani"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Aa_Naluguru",
    "wikidata": "Q4661035"
   },
@@ -496,6 +522,7 @@
     "Abbas (actor)",
     "Tabu (actress)"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Idi_Sangathi",
    "wikidata": "Q77892722"
   },
@@ -514,6 +541,7 @@
     "Doddanna",
     "Uday Shankar"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Aatagadharaa_Siva",
    "wikidata": "Q65319669"
   },
@@ -532,6 +560,7 @@
     "Manoj Manchu",
     "Tamannaah Bhatia"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Sree_(film)",
    "wikidata": "Q7585776"
   },
@@ -551,6 +580,7 @@
     "Ramya Krishna",
     "Dasari Narayana Rao"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Sammakka_Sarakka",
    "wikidata": "Q118215594"
   },
@@ -570,6 +600,7 @@
     "Mohan Babu",
     "Soundarya"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Kondaveeti_Simhasanam",
    "wikidata": "Q112567599"
   },
@@ -589,6 +620,7 @@
     "Srinath",
     "Gajala"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Fools_(2003_film)",
    "wikidata": "Q113540879"
   },
@@ -608,6 +640,7 @@
     "Parvati Melton",
     "Sharvanand"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Vennela",
    "wikidata": "Q7920141"
   },
@@ -616,17 +649,18 @@
    "title": "Republic",
    "date": "2021-10-01",
    "year": 2021,
-   "verdict": null,
-   "sentence": null,
+   "verdict": "flop",
+   "sentence": "Gulte: all praises but no collections; Sacnilk: about ₹11.5 crore worldwide gross on an approximate ₹20 crore budget.",
    "route": "theatrical",
    "recent": false,
-   "gross": null,
-   "grossText": null,
+   "gross": 11.5,
+   "grossText": "₹11.5 crore",
    "starring": [
     "Sai Tej",
     "Aishwarya Rajesh",
     "Ramya Krishnan"
    ],
+   "verdictUrl": "https://www.gulte.com/movienews/124481/republic-all-praises-but-no-collections",
    "wiki": "https://en.wikipedia.org/wiki/Republic_(film)",
    "wikidata": "Q105561844"
   },
@@ -646,6 +680,7 @@
     "Sivaji (Telugu actor)",
     "Natassha"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Aadanthe_Ado_Type",
    "wikidata": "Q4661102"
   },
@@ -664,6 +699,7 @@
     "Aryan Rajesh",
     "Deepika"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Evadi_Gola_Vaadidhi",
    "wikidata": "Q5415231"
   },
@@ -683,6 +719,7 @@
     "Allari Naresh",
     "Anuradha Mehta"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Nuvvante_Naakishtam",
    "wikidata": "Q18385300"
   },
@@ -700,6 +737,7 @@
    "starring": [
     "Anjali"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Chitrangada_(film)",
    "wikidata": "Q85752180"
   },
@@ -719,6 +757,7 @@
     "Unni Mukundan",
     "Murali Sharma"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Bhaagamathie",
    "wikidata": "Q25302841"
   },
@@ -737,6 +776,7 @@
     "Rajendra Prasad",
     "Naresh"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Mee_Sreyobhilashi",
    "wikidata": "Q6807472"
   },
@@ -756,6 +796,7 @@
     "Ruthika",
     "Santosh Pavan"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/6_Teens",
    "wikidata": "Q48672552"
   },
@@ -774,6 +815,7 @@
     "Rohit",
     "Sravya"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Nenu_Seetamahalakshmi",
    "wikidata": "Q65320564"
   },
@@ -793,6 +835,7 @@
     "Sri Divya",
     "George Vincent"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Mallela_Theeram_Lo_Sirimalle_Puvvu",
    "wikidata": "Q13626429"
   },
@@ -811,6 +854,7 @@
     "Prithvi Medavaram",
     "Kalapala Mounika"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Priyuraalu",
    "wikidata": "Q116457179"
   },
@@ -830,6 +874,7 @@
     "Allu Arjun",
     "Rana Daggubati"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Rudhramadevi_(film)",
    "wikidata": "Q7376917"
   },
@@ -848,6 +893,7 @@
     "Samantha Ruth Prabhu",
     "Dev Mohan"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Shaakuntalam",
    "wikidata": "Q106349982"
   },
@@ -867,6 +913,7 @@
     "Arjun Sarja",
     "Megha Akash"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Lie_(film)",
    "wikidata": "Q30611871"
   },
@@ -886,6 +933,7 @@
     "Mrunal Thakur",
     "Rashmika Mandanna"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Sita_Ramam",
    "wikidata": "Q113455828"
   },
@@ -894,8 +942,8 @@
    "title": "Money Money, More Money",
    "date": "2011-08-26",
    "year": 2011,
-   "verdict": null,
-   "sentence": null,
+   "verdict": "flop",
+   "sentence": "Telugu Wikipedia: కానీ గత చిత్రాలవలె ఈ చిత్రం విజయవంతం కాలేకపోయి చతికిలపడింది.",
    "route": "theatrical",
    "recent": false,
    "gross": null,
@@ -905,6 +953,7 @@
     "J. D. Chakravarthy",
     "Brahmaji"
    ],
+   "verdictUrl": "https://te.wikipedia.org/wiki/%E0%B0%AE%E0%B0%A8%E0%B1%80_%E0%B0%AE%E0%B0%A8%E0%B1%80_%E0%B0%AE%E0%B1%8B%E0%B0%B0%E0%B1%8D_%E0%B0%AE%E0%B0%A8%E0%B1%80",
    "wiki": "https://en.wikipedia.org/wiki/Money_Money%2C_More_Money",
    "wikidata": "Q6899172"
   },
@@ -924,6 +973,7 @@
     "Aamani",
     "K. Vishwanath"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Devasthanam_(film)",
    "wikidata": "Q5266594"
   },
@@ -943,6 +993,7 @@
     "Roja Selvamani",
     "Tanikella Bharani"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Pavitra_(2013_film)",
    "wikidata": "Q7155900"
   },
@@ -962,6 +1013,7 @@
     "Sumanth",
     "Sakshi Shivanand"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Pelli_Sambandham",
    "wikidata": "Q7161561"
   },
@@ -981,6 +1033,7 @@
     "Taapsee Pannu",
     "Mohan Babu"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Jhummandi_Naadam",
    "wikidata": "Q1010082"
   },
@@ -1000,6 +1053,7 @@
     "Brahmanandam",
     "Farjana"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Gajibiji",
    "wikidata": "Q5517606"
   },
@@ -1019,6 +1073,7 @@
     "Sangeetha",
     "Anjana"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Naa_Oopiri",
    "wikidata": "Q77893684"
   },
@@ -1027,8 +1082,8 @@
    "title": "Bham Bolenath",
    "date": "2015-03-27",
    "year": 2015,
-   "verdict": null,
-   "sentence": null,
+   "verdict": "flop",
+   "sentence": "Wikipedia, Navdeep: In 2015, he starred in another crime drama Bham Bolenath , which flopped miserably, and played a cameo in Tamil movie Idhu Enna Maayam .",
    "route": "theatrical",
    "recent": false,
    "gross": null,
@@ -1038,6 +1093,7 @@
     "Pooja Jhaveri",
     "Pradeep Machiraju"
    ],
+   "verdictUrl": "https://en.wikipedia.org/wiki/Navdeep",
    "wiki": "https://en.wikipedia.org/wiki/Bham_Bolenath",
    "wikidata": "Q19627376"
   },
@@ -1057,6 +1113,7 @@
     "Nakshatra",
     "Raghu Kunche"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Palasa_1978",
    "wikidata": "Q65924801"
   },
@@ -1076,6 +1133,7 @@
     "Khushbu Sundar",
     "Radhika Sarathkumar"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Aadavallu_Meeku_Johaarlu_(2022_film)",
    "wikidata": "Q110588569"
   },
@@ -1095,6 +1153,7 @@
     "Raasi (actress)",
     "Suman (actor)"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Devullu",
    "wikidata": "Q13000063"
   },
@@ -1114,6 +1173,7 @@
     "Malavika",
     "Sangeetha"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Navvuthu_Bathakalira",
    "wikidata": "Q16252214"
   },
@@ -1132,6 +1192,7 @@
     "Jai Akash",
     "Shamita Shetty"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Pilisthe_Palukutha",
    "wikidata": "Q16253012"
   },
@@ -1151,6 +1212,7 @@
     "Baladitya",
     "Nakul"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Keelu_Gurram_(2005_film)",
    "wikidata": "Q12993548"
   },
@@ -1170,6 +1232,7 @@
     "Vadde Naveen",
     "Rathi"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Ayodhya_(2005_Telugu_film)",
    "wikidata": "Q12990617"
   },
@@ -1188,6 +1251,7 @@
     "Anushka Shetty",
     "Sonu Sood"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Arundhati_(2009_film)",
    "wikidata": "Q3595528"
   },
@@ -1207,6 +1271,7 @@
     "Bhanupriya",
     "Rishi"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Avatharam_(2014_Telugu_film)",
    "wikidata": "Q21584244"
   },
@@ -1225,6 +1290,7 @@
     "Rajendra Prasad",
     "Kalyani"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Onamalu",
    "wikidata": "Q7091685"
   },
@@ -1233,8 +1299,8 @@
    "title": "Ghaati",
    "date": "2025-09-05",
    "year": 2025,
-   "verdict": null,
-   "sentence": null,
+   "verdict": "disaster",
+   "sentence": "Pinkvilla: a disaster, headed to end its run under ₹10 crore in India; Koimoi: recovers less than 15% of its budget.",
    "route": "theatrical",
    "recent": false,
    "gross": null,
@@ -1243,6 +1309,7 @@
     "Vikram Prabhu",
     "Anushka Shetty"
    ],
+   "verdictUrl": "https://www.pinkvilla.com/entertainment/box-office/ghaati-box-office-anushka-shetty-starrer-is-a-disaster-headed-to-end-its-run-under-rs-10-crore-in-india-1396680",
    "wiki": "https://en.wikipedia.org/wiki/Ghaati",
    "wikidata": "Q131455085"
   },
@@ -1262,6 +1329,7 @@
     "Kajal Aggarwal",
     "Siva Balaji"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Chandamama_(2007_film)",
    "wikidata": "Q5070927"
   },
@@ -1280,6 +1348,7 @@
     "Tottempudi Gopichand",
     "Taapsee Pannu"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Mogudu_(film)",
    "wikidata": "Q6890738"
   },
@@ -1299,6 +1368,7 @@
     "Ramya Krishnan",
     "Brahmanandam"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Ranga_Maarthaanda",
    "wikidata": "Q117487888"
   },
@@ -1318,6 +1388,7 @@
     "Taapsee Pannu",
     "Lakshmi Manchu"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Gundello_Godari",
    "wikidata": "Q5618612"
   },
@@ -1337,6 +1408,7 @@
     "Piaa Bajpai",
     "Archana Kavi"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Backbench_Student",
    "wikidata": "Q16243374"
   },
@@ -1356,6 +1428,7 @@
     "Sai Ronak",
     "Sirisha Vanka"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Paathasala",
    "wikidata": "Q7121483"
   },
@@ -1364,8 +1437,8 @@
    "title": "Anando Brahma",
    "date": "2017-08-18",
    "year": 2017,
-   "verdict": null,
-   "sentence": null,
+   "verdict": "hit",
+   "sentence": "Cinejosh, Review 2017: Taapsee's Anando Brahma scored a hit.",
    "route": "theatrical",
    "recent": false,
    "gross": 15,
@@ -1375,6 +1448,7 @@
     "Srinivasa Reddy",
     "Vennela Kishore"
    ],
+   "verdictUrl": "https://cinejosh.com/news/3/57957/review-2017-tollywood-hits.html",
    "wiki": "https://en.wikipedia.org/wiki/Anando_Brahma",
    "wikidata": "Q38805289"
   },
@@ -1394,6 +1468,7 @@
     "Reshma Rathore",
     "Saikumar Pampana"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Ee_Rojullo",
    "wikidata": "Q5347014"
   },
@@ -1413,6 +1488,7 @@
     "Sri Divya",
     "Anandhi"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Bus_Stop_(2012_film)",
    "wikidata": "Q5001200"
   },
@@ -1432,6 +1508,7 @@
     "Tanikella Bharani",
     "Surya"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Grahanam",
    "wikidata": "Q5593446"
   },
@@ -1451,6 +1528,7 @@
     "Bhumika Chawla",
     "S. P. Balasubrahmanyam"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Maya_Bazar_(2006_film)",
    "wikidata": "Q16316254"
   },
@@ -1469,6 +1547,7 @@
     "J. D. Chakravarthy",
     "Sakshi Sivanand"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Maa_Pelliki_Randi",
    "wikidata": "Q16250961"
   },
@@ -1488,6 +1567,7 @@
     "Vineeth",
     "Laya"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Nee_Premakai",
    "wikidata": "Q16955516"
   },
@@ -1507,6 +1587,7 @@
     "Karthik",
     "Neha Bamb"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Dost_(2004_film)",
    "wikidata": "Q5299328"
   },
@@ -1526,6 +1607,7 @@
     "Vijaya Nirmala",
     "Angana Roy"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Sri_Sri_(film)",
    "wikidata": "Q27957968"
   },
@@ -1545,6 +1627,7 @@
     "Ramya Krishna",
     "Raasi"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Oke_Maata",
    "wikidata": "Q18385373"
   },
@@ -1564,6 +1647,7 @@
     "Sneha (actress)",
     "P. Ravishankar"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Tholi_Valapu",
    "wikidata": "Q7786684"
   },
@@ -1572,17 +1656,18 @@
    "title": "Mahanati",
    "date": "2018-05-09",
    "year": 2018,
-   "verdict": null,
-   "sentence": null,
+   "verdict": "blockbuster",
+   "sentence": "123telugu: went on to become a huge blockbuster; Telugu360 also calls it a blockbuster. Wikipedia: est. ₹83 crore on a ₹25 crore budget.",
    "route": "theatrical",
    "recent": false,
-   "gross": 85,
-   "grossText": "₹85–90 crore",
+   "gross": 83,
+   "grossText": "₹83 crore",
    "starring": [
     "Keerthy Suresh",
     "Dulquer Salmaan",
     "Samantha Ruth Prabhu"
    ],
+   "verdictUrl": "https://www.123telugu.com/mnews/classic-biopic-mahanati-completes-50-days.html",
    "wiki": "https://en.wikipedia.org/wiki/Mahanati",
    "wikidata": "Q39048745"
   },
@@ -1601,6 +1686,7 @@
     "Baladitya",
     "Sri Ramya"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/1940_Lo_Oka_Gramam",
    "wikidata": "Q4564719"
   },
@@ -1619,6 +1705,7 @@
     "Manjula Ghattamaneni",
     "Surya"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Show_(film)",
    "wikidata": "Q16316220"
   },
@@ -1638,6 +1725,7 @@
     "Sivaji (Telugu actor)",
     "Laya (actress)"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Missamma_(2003_film)",
    "wikidata": "Q6878190"
   },
@@ -1657,6 +1745,7 @@
     "Manasa",
     "Kota Srinivasa Rao"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Nandanavanam_120km",
    "wikidata": "Q6963186"
   },
@@ -1676,6 +1765,7 @@
     "Genelia D'Souza",
     "Sonu Sood"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Mr._Medhavi",
    "wikidata": "Q6928908"
   },
@@ -1695,6 +1785,7 @@
     "Avantika Mishra",
     "Sushma Raj"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Maaya_(2014_film)",
    "wikidata": "Q20649498"
   },
@@ -1714,6 +1805,7 @@
     "Sanusha",
     "R. Sarathkumar"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Genius_(2012_film)",
    "wikidata": "Q5533254"
   },
@@ -1733,6 +1825,7 @@
     "Chethan Cheenu",
     "Poorna"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Raju_Gari_Gadhi",
    "wikidata": "Q22682099"
   },
@@ -1751,6 +1844,7 @@
     "Ashwin Babu",
     "Avika Gor"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Raju_Gari_Gadhi_3",
    "wikidata": "Q71402074"
   },
@@ -1770,6 +1864,7 @@
     "Sindhu Tolani",
     "Madhu Sharma"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Goutham_SSC",
    "wikidata": "Q5590145"
   },
@@ -1789,6 +1884,7 @@
     "Bhumika Chawla",
     "Kim Sharma"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Yagam_(2010_film)",
    "wikidata": "Q8046673"
   },
@@ -1808,6 +1904,7 @@
     "Jagapati Babu",
     "Meena (actress)"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Kathanayakudu_(2008_film)",
    "wikidata": "Q16250236"
   },
@@ -1816,8 +1913,8 @@
    "title": "Prema Ishq Kaadhal",
    "date": "2013-12-06",
    "year": 2013,
-   "verdict": null,
-   "sentence": null,
+   "verdict": "hit",
+   "sentence": "Telugu Wikipedia: ఈ చిత్రం విమర్శకుల ప్రశంసలు అందుకుంది, బాక్స్ ఆఫీస్ వద్ద విజయవంతమైంది.",
    "route": "theatrical",
    "recent": false,
    "gross": null,
@@ -1827,6 +1924,7 @@
     "Sree Vishnu",
     "Harish Verma"
    ],
+   "verdictUrl": "https://te.wikipedia.org/wiki/%E0%B0%AA%E0%B1%8D%E0%B0%B0%E0%B1%87%E0%B0%AE_%E0%B0%87%E0%B0%B7%E0%B1%8D%E0%B0%95%E0%B1%8D_%E0%B0%95%E0%B0%BE%E0%B0%A6%E0%B0%B2%E0%B1%8D_(2013_%E0%B0%B8%E0%B0%BF%E0%B0%A8%E0%B0%BF%E0%B0%AE%E0%B0%BE)",
    "wiki": "https://en.wikipedia.org/wiki/Prema_Ishq_Kaadhal",
    "wikidata": "Q13522849"
   },
@@ -1846,6 +1944,7 @@
     "Gajala",
     "Nandamuri Harikrishna"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Sravanamasam",
    "wikidata": "Q16338759"
   },
@@ -1864,6 +1963,7 @@
     "Posani Krishna Murali",
     "Gaina"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Rajavari_Chepala_Cheruvu",
    "wikidata": "Q13007798"
   },
@@ -1881,6 +1981,7 @@
    "starring": [
     "Master Sai Kumar"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Bommalata",
    "wikidata": "Q4940869"
   },
@@ -1900,6 +2001,7 @@
     "Arya (actor)",
     "Prakash Raj"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Size_Zero",
    "wikidata": "Q19363454"
   },
@@ -1919,6 +2021,7 @@
     "Nithya Menen",
     "Regina Cassandra"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Awe_(film)",
    "wikidata": "Q48673880"
   },
@@ -1938,6 +2041,7 @@
     "Rohan Gudlavalleti",
     "Chinmayi Ghatrazu"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/LBW_(Life_Before_Wedding)",
    "wikidata": "Q111940123"
   },
@@ -1957,6 +2061,7 @@
     "Lakshmi Manchu",
     "Naga Shourya"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Chandamama_Kathalu",
    "wikidata": "Q15526601"
   },
@@ -1976,6 +2081,7 @@
     "Samiksha",
     "Flora Saini"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/143_(2004_film)",
    "wikidata": "Q14948446"
   },
@@ -1994,6 +2100,7 @@
     "Charmy Kaur",
     "Satyadev (actor)"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Jyothi_Lakshmi_(film)",
    "wikidata": "Q19892266"
   },
@@ -2012,6 +2119,7 @@
     "Akash Puri",
     "Neha Shetty"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Mehbooba_(2018_film)",
    "wikidata": "Q61989953"
   },
@@ -2031,6 +2139,7 @@
     "Tuya Chakraborthy",
     "Anketa Maharana"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/4_Letters",
    "wikidata": "Q115783473"
   },
@@ -2050,6 +2159,7 @@
     "Raghava Lawrence",
     "Charmme Kaur"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Style_(2006_film)",
    "wikidata": "Q7629389"
   },
@@ -2069,6 +2179,7 @@
     "Dheekshith Shetty",
     "Anu Emmanuel"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/The_Girlfriend_(2025_film)",
    "wikidata": "Q136765333"
   },
@@ -2088,6 +2199,7 @@
     "Satyam Rajesh",
     "Ashutosh Rana"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Viswamitra_(film)",
    "wikidata": "Q84705277"
   },
@@ -2106,6 +2218,7 @@
     "Akash Puri",
     "Ulka Gupta"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Andhra_Pori",
    "wikidata": "Q20751309"
   },
@@ -2125,6 +2238,7 @@
     "Arvind Krishna",
     "Urvashi Rai"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Grey%3A_The_Spy_Who_Loved_Me",
    "wikidata": "Q118760596"
   },
@@ -2144,6 +2258,7 @@
     "Aamani",
     "Priyanka Kothari"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Madhyanam_Hathya",
    "wikidata": "Q6727648"
   },
@@ -2163,6 +2278,7 @@
     "Sudeepa",
     "Abhimanyu Singh"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Rakthacharithram",
    "wikidata": "Q1010071"
   },
@@ -2171,8 +2287,8 @@
    "title": "Rakta Charitra 2",
    "date": "2010-12-03",
    "year": 2010,
-   "verdict": null,
-   "sentence": null,
+   "verdict": "flop",
+   "sentence": "Telugu Wikipedia: ఈ సినిమా బాక్సాఫీస్ వద్ద విఫలమైంది , కానీ సంవత్సరాలుగా విమర్శకులు, ప్రేక్షకులు దీనిని రామ్ గోపాల్ వర్మ తన ఫిల్మోగ్రఫీలో ఉత్తమ సినిమాలలో ఒకటిగా భావించారు.",
    "route": "theatrical",
    "recent": false,
    "gross": null,
@@ -2182,6 +2298,7 @@
     "Suriya",
     "Sudeepa"
    ],
+   "verdictUrl": "https://te.wikipedia.org/wiki/%E0%B0%B0%E0%B0%95%E0%B1%8D%E0%B0%A4_%E0%B0%9A%E0%B0%B0%E0%B0%BF%E0%B0%A4%E0%B1%8D%E0%B0%B0_2",
    "wiki": "https://en.wikipedia.org/wiki/Rakthacharithram_2",
    "wikidata": "Q65051886"
   },
@@ -2201,6 +2318,7 @@
     "Sharwanand",
     "Anaika Soti"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Satya_2",
    "wikidata": "Q15043351"
   },
@@ -2219,6 +2337,7 @@
     "Navdeep",
     "Tejaswi Madivada"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Ice_Cream_(2014_film)",
    "wikidata": "Q17414744"
   },
@@ -2237,6 +2356,7 @@
     "J. D. Chakravarthy",
     "Mrudhula Bhaskar"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Ice_Cream_2",
    "wikidata": "Q18125844"
   },
@@ -2255,6 +2375,7 @@
     "Nandu",
     "Anaika Soti"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/365_Days_(2015_film)",
    "wikidata": "Q20735523"
   },
@@ -2274,6 +2395,7 @@
     "Jagapati Babu",
     "Surbhi"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Attack_(2016_film)",
    "wikidata": "Q19363408"
   },
@@ -2293,6 +2415,7 @@
     "Vamsi Nakkanti",
     "Vamsi Chaganti"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Vangaveeti_(film)",
    "wikidata": "Q27962527"
   },
@@ -2301,8 +2424,8 @@
    "title": "Lakshmi's NTR",
    "date": "2019-03-29",
    "year": 2019,
-   "verdict": null,
-   "sentence": null,
+   "verdict": "hit",
+   "sentence": "FilmiBeat: Ram Gopal Varma gets his biggest hit ever.",
    "route": "theatrical",
    "recent": false,
    "gross": 7,
@@ -2312,6 +2435,7 @@
     "Yagna Shetty",
     "Sritej"
    ],
+   "verdictUrl": "https://filmibeat.com/telugu/news/2019/lakshmi-s-ntr-box-office-collections-5-days-ram-gopal-varma-gets-his-biggest-hit-ever-284575.html",
    "wiki": "https://en.wikipedia.org/wiki/Lakshmi's_NTR",
    "wikidata": "Q60461858"
   },
@@ -2331,6 +2455,7 @@
     "Dhananjay Prabhune",
     "Brahmanandam"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Amma_Rajyam_Lo_Kadapa_Biddalu",
    "wikidata": "Q76401690"
   },
@@ -2349,6 +2474,7 @@
     "Srikanth Iyengar",
     "Sahithi"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Murder_(2020_film)",
    "wikidata": "Q104830640"
   },
@@ -2367,6 +2493,7 @@
     "Sriram",
     "Aarthi Chhabria"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Okariki_Okaru",
    "wikidata": "Q7081831"
   },
@@ -2385,6 +2512,7 @@
     "Rohit Khurana",
     "Sindhura Gadde"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Sangamam_(2008_film)",
    "wikidata": "Q13010849"
   },
@@ -2404,6 +2532,7 @@
     "Vijay Sai",
     "Sonu Sood"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Ammayilu_Abbayilu",
    "wikidata": "Q21161553"
   },
@@ -2423,6 +2552,7 @@
     "Abbas",
     "Ravi Babu"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Anasuya_(film)",
    "wikidata": "Q4751993"
   },
@@ -2441,6 +2571,7 @@
     "Tanish",
     "Maadhavi Latha"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Nacchavule",
    "wikidata": "Q6957139"
   },
@@ -2459,6 +2590,7 @@
     "Vikram Veer",
     "Sri Divya"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Manasara_(film)",
    "wikidata": "Q13005493"
   },
@@ -2478,6 +2610,7 @@
     "Havish Koneru",
     "Yami Gautam"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Nuvvila",
    "wikidata": "Q7070652"
   },
@@ -2486,8 +2619,8 @@
    "title": "Avunu",
    "date": "2012-09-21",
    "year": 2012,
-   "verdict": null,
-   "sentence": null,
+   "verdict": "above_average",
+   "sentence": "Cinejosh, List of Tollywood Hits 2012: Avunu, above average.",
    "route": "theatrical",
    "recent": false,
    "gross": null,
@@ -2496,6 +2629,7 @@
     "Poorna",
     "Harshvardhan Rane"
    ],
+   "verdictUrl": "https://www.cinejosh.com/news/1/25252/list-of-tollywood-hits-2012.html",
    "wiki": "https://en.wikipedia.org/wiki/Avunu_(film)",
    "wikidata": "Q4829568"
   },
@@ -2515,6 +2649,7 @@
     "Harshvardhan Rane",
     "Sanjjana"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Avunu_2",
    "wikidata": "Q18611344"
   },
@@ -2534,6 +2669,7 @@
     "Rakesh Rachakonda",
     "Abhishek Varma"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Adhugo",
    "wikidata": "Q96371473"
   },
@@ -2552,6 +2688,7 @@
     "Ravi Babu",
     "Neha Chauhan"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Aaviri",
    "wikidata": "Q72988378"
   },
@@ -2571,6 +2708,7 @@
     "Gayathri Raguram",
     "Aravind Akash"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Maa_Bapu_Bommaku_Pellanta",
    "wikidata": "Q25574958"
   },
@@ -2590,6 +2728,7 @@
     "Rambha",
     "Laya"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Kodanda_Ramudu",
    "wikidata": "Q6425206"
   },
@@ -2608,6 +2747,7 @@
     "Rehman",
     "Vijayashanti"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Sri_Srimati_Satyabhama",
    "wikidata": "Q16338877"
   },
@@ -2627,6 +2767,7 @@
     "Srikanth (Telugu actor)",
     "Jayalakshmi"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Sakutumba_Saparivaara_Sametam",
    "wikidata": "Q7403225"
   },
@@ -2645,6 +2786,7 @@
     "Dilip Thadeshwar",
     "Rekha"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Jabili",
    "wikidata": "Q112629088"
   },
@@ -2664,6 +2806,7 @@
     "Soundarya",
     "Prakash Raj"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Premaku_Swagatam",
    "wikidata": "Q7240208"
   },
@@ -2682,6 +2825,7 @@
     "Sachin",
     "Sandali Sinha"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Orey_Pandu",
    "wikidata": "Q65320034"
   },
@@ -2700,6 +2844,7 @@
     "Ali (actor)",
     "Venu Madhav (actor)"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Hungama_(2005_film)",
    "wikidata": "Q16845560"
   },
@@ -2719,6 +2864,7 @@
     "Srikanth (Telugu actor)",
     "Sindhu Tolani"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Sarada_Saradaga",
    "wikidata": "Q24039653"
   },
@@ -2738,6 +2884,7 @@
     "Diah Nicholas",
     "Mohan Babu"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Yamaleela_2",
    "wikidata": "Q18395848"
   },
@@ -2757,6 +2904,7 @@
     "Sivaji (Telugu actor)",
     "Anisha Singh"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Ayyare",
    "wikidata": "Q24521650"
   },
@@ -2776,6 +2924,7 @@
     "Sonia",
     "Poonam Kaur"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Vinayakudu_(film)",
    "wikidata": "Q7931413"
   },
@@ -2795,6 +2944,7 @@
     "Saranya Mohan",
     "Rao Ramesh"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Villagelo_Vinayakudu",
    "wikidata": "Q7930749"
   },
@@ -2803,8 +2953,8 @@
    "title": "Dhoom Dhaam",
    "date": "2024-11-08",
    "year": 2024,
-   "verdict": null,
-   "sentence": null,
+   "verdict": "flop",
+   "sentence": "Cinejosh, hits and misses of 2024: Dhoom Dhaam, flop.",
    "route": "theatrical",
    "recent": false,
    "gross": null,
@@ -2814,6 +2964,7 @@
     "Hebah Patel",
     "Vennela Kishore"
    ],
+   "verdictUrl": "https://www.cinejosh.com/news/1/115026/here-are-the-hits-and-misses-in-tollywood-in-2024.html",
    "wiki": "https://en.wikipedia.org/wiki/Dhoom_Dhaam_(2024_film)",
    "wikidata": "Q129750759"
   },
@@ -2833,6 +2984,7 @@
     "Sakkshi Mhadolkar",
     "Bandi Saroj Kumar"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Mowgli_(2025_film)",
    "wikidata": "Q137394697"
   },
@@ -2852,6 +3004,7 @@
     "D. Ramanaidu",
     "Vizag Prasad"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Hope_(2006_film)",
    "wikidata": "Q8875351"
   },
@@ -2871,6 +3024,7 @@
     "Kamal Kamaraju",
     "Vikram Gokhale"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Kalavaramaye_Madilo",
    "wikidata": "Q6351654"
   },
@@ -2890,6 +3044,7 @@
     "Raashii Khanna",
     "Nandita Swetha"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Srinivasa_Kalyanam_(2018_film)",
    "wikidata": "Q56277113"
   },
@@ -2898,17 +3053,18 @@
    "title": "Sri Sri Sri Raja Vaaru",
    "date": "2025-06-06",
    "year": 2025,
-   "verdict": null,
-   "sentence": null,
+   "verdict": "disaster",
+   "sentence": "Sacnilk: verdict Disaster; ₹1.25 crore India net, ₹1.45 crore gross.",
    "route": "theatrical",
    "recent": false,
-   "gross": null,
-   "grossText": null,
+   "gross": 1.45,
+   "grossText": "₹1.45 crore",
    "starring": [
     "Narne Nithiin",
     "Sampada Hulivana",
     "Naresh"
    ],
+   "verdictUrl": "https://www.sacnilk.com/movie/Sri_Sri_Sri_Raajavaru_2025",
    "wiki": "https://en.wikipedia.org/wiki/Sri_Sri_Sri_Raja_Vaaru",
    "wikidata": "Q134704473"
   },
@@ -2928,6 +3084,7 @@
     "Anish Kuruvilla",
     "Ravi Raju"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Dollar_Dreams",
    "wikidata": "Q5289212"
   },
@@ -2947,6 +3104,7 @@
     "Kamalinee Mukherjee",
     "Satya Krishnan"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Anand_(2004_film)",
    "wikidata": "Q4751233"
   },
@@ -2966,6 +3124,7 @@
     "Sudhakar Komakula",
     "Kaushik Darbha"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Life_Is_Beautiful_(2012_film)",
    "wikidata": "Q6544847"
   },
@@ -2985,6 +3144,7 @@
     "Pasupathy",
     "Vaibhav Reddy"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Anaamika",
    "wikidata": "Q15616769"
   },
@@ -3004,6 +3164,7 @@
     "Rishi",
     "Sherlyn Chopra"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/A_Film_by_Aravind",
    "wikidata": "Q16057814"
   },
@@ -3023,6 +3184,7 @@
     "Kamal Kamaraju",
     "Srinivas Avasarala"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Aravind_2",
    "wikidata": "Q4784507"
   },
@@ -3041,6 +3203,7 @@
     "Raja (Telugu actor)",
     "Gajala"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Vijayam",
    "wikidata": "Q23306169"
   },
@@ -3060,6 +3223,7 @@
     "Rachel",
     "Esteban"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Welcome_Obama",
    "wikidata": "Q16310871"
   },
@@ -3079,6 +3243,7 @@
     "Bramhanandam",
     "Nagendra Babu"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Hands_Up_(2000_film)",
    "wikidata": "Q13012125"
   },
@@ -3097,6 +3262,7 @@
     "Venu Madhav (actor)",
     "Suhasini (Telugu actress)"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Bhookailas_(2007_film)",
    "wikidata": "Q4901964"
   },
@@ -3116,6 +3282,7 @@
     "Chaitanya Krishna",
     "Dipa Shah"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Ninnu_Kalisaka",
    "wikidata": "Q18795418"
   },
@@ -3135,6 +3302,7 @@
     "Anushka Shetty",
     "Poonam Kaur"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Souryam",
    "wikidata": "Q7565222"
   },
@@ -3154,6 +3322,7 @@
     "Satya",
     "Shakalaka Shankar"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Bhagyanagara_Veedhullo_Gammattu",
    "wikidata": "Q96373489"
   },
@@ -3173,6 +3342,7 @@
     "Rekha",
     "Tanu Roy"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Anandam",
    "wikidata": "Q4751336"
   },
@@ -3192,6 +3362,7 @@
     "Namitha",
     "Rohit (Telugu actor)"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Sontham_(2002_film)",
    "wikidata": "Q16962204"
   },
@@ -3211,26 +3382,9 @@
     "Renuka Menon",
     "J. D. Chakravarthy"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Anandamanandamaye",
    "wikidata": "Q16246629"
-  },
-  {
-   "director": "Sukumar",
-   "title": "I Am That Change",
-   "date": "2014-08-14",
-   "year": 2014,
-   "verdict": null,
-   "sentence": null,
-   "route": "theatrical",
-   "recent": false,
-   "gross": null,
-   "grossText": null,
-   "starring": [
-    "Allu Arjun",
-    "Tanishq Reddy"
-   ],
-   "wiki": "https://en.wikipedia.org/wiki/I_Am_That_Change",
-   "wikidata": "Q18125831"
   },
   {
    "director": "Sunil Reddy",
@@ -3248,6 +3402,7 @@
     "Theertha",
     "L.B. Sriram"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Sontha_Vooru_(2009_film)",
    "wikidata": "Q7562397"
   },
@@ -3266,6 +3421,7 @@
     "Manoj Nandam",
     "Priyanka Pallavi"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Oka_Criminal_Prema_Katha",
    "wikidata": "Q18128947"
   },
@@ -3284,6 +3440,7 @@
     "Chetan Maddineni",
     "Dimple Hayathi"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Gulf_(film)",
    "wikidata": "Q110887623"
   },
@@ -3303,6 +3460,7 @@
     "Kanchi Kaul",
     "Swetha Agarwal"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Idi_Maa_Ashokgadi_Love_Story",
    "wikidata": "Q5988625"
   },
@@ -3320,6 +3478,7 @@
    "starring": [
     "Dasari Narayana Rao"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Mestri_(film)",
    "wikidata": "Q97357589"
   },
@@ -3339,6 +3498,7 @@
     "Suhasini Maniratnam",
     "Y. G. Mahendran"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Anantha_(film)",
    "wikidata": "Q137783011"
   },
@@ -3358,6 +3518,7 @@
     "Sheela Kaur",
     "Kadhal Dhandapani"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Raju_Bhai",
    "wikidata": "Q13007805"
   },
@@ -3376,6 +3537,7 @@
     "Sachiin J. Joshi",
     "Esha Gupta"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Veedevadu",
    "wikidata": "Q28797336"
   },
@@ -3395,6 +3557,7 @@
     "Santhoshi",
     "Ayesha Jhulka"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Jai_(2004_Telugu_film)",
    "wikidata": "Q6124194"
   },
@@ -3414,6 +3577,7 @@
     "Vamsi Krishna",
     "Poonam Kaur"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Oka_V_Chitram",
    "wikidata": "Q28408017"
   },
@@ -3433,6 +3597,7 @@
     "Anoop Kumar",
     "Ishana"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Keka_(2008_film)",
    "wikidata": "Q6385331"
   },
@@ -3451,6 +3616,7 @@
     "Prince Cecil",
     "Nanditha Raj"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Neeku_Naaku_Dash_Dash",
    "wikidata": "Q18391651"
   },
@@ -3470,6 +3636,7 @@
     "Daksha Nagarkar",
     "Chaswa"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Hora_Hori",
    "wikidata": "Q58411849"
   },
@@ -3489,6 +3656,7 @@
     "Geethika Tiwary",
     "Rajat Bedi"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Ahimsa_(2023_film)",
    "wikidata": "Q121337995"
   },
@@ -3508,6 +3676,7 @@
     "Niti Taylor",
     "Madalasa Sharma"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Mem_Vayasuku_Vacham",
    "wikidata": "Q18127973"
   },
@@ -3527,6 +3696,7 @@
     "Riya Suman",
     "Tanya Hope"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Paper_Boy",
    "wikidata": "Q20856909"
   },
@@ -3546,6 +3716,7 @@
     "Riya Suman",
     "Tanya Hope"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Paper_Boy",
    "wikidata": "Q29832031"
   },
@@ -3564,6 +3735,7 @@
     "Navdeep",
     "Ankitha"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Manasu_Maata_Vinadhu",
    "wikidata": "Q6747050"
   },
@@ -3583,6 +3755,7 @@
     "Navdeep",
     "Shraddha Das"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Mugguru",
    "wikidata": "Q6932144"
   },
@@ -3602,6 +3775,7 @@
     "Celina Jaitly",
     "Archana Shastry"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Suryam",
    "wikidata": "Q18415410"
   },
@@ -3621,6 +3795,7 @@
     "Murali Krishna",
     "V. Samudra"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Mallepuvvu",
    "wikidata": "Q6744131"
   },
@@ -3640,6 +3815,7 @@
     "Samrat Reddy",
     "Chandramohan"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Panchakshari",
    "wikidata": "Q7130253"
   },
@@ -3659,6 +3835,7 @@
     "Krishnam Raju",
     "R. Sarathkumar"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Chandi_(film)",
    "wikidata": "Q16245444"
   },
@@ -3677,6 +3854,7 @@
     "Neha Hinge",
     "Rajath Krishna"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Srivalli_(2017_film)",
    "wikidata": "Q30592092"
   },
@@ -3685,17 +3863,18 @@
    "title": "Oopiri",
    "date": "2016-03-25",
    "year": 2016,
-   "verdict": null,
-   "sentence": null,
+   "verdict": "hit",
+   "sentence": "IndiaGlitz: declared a \"mega blockbuster\"; Wikipedia: est. ₹85 crore on a ₹50–60 crore budget, so the lower result is used.",
    "route": "theatrical",
    "recent": false,
-   "gross": null,
-   "grossText": null,
+   "gross": 85,
+   "grossText": "₹85 crore",
    "starring": [
     "Akkineni Nagarjuna",
     "Karthi",
     "Tamannaah Bhatia"
    ],
+   "verdictUrl": "https://indiaglitz.com/oopiri-storm-to-continue-at-box-office-telugu-_amp-news-155675",
    "wiki": "https://en.wikipedia.org/wiki/Oopiri",
    "wikidata": "Q19899083"
   },
@@ -3704,8 +3883,8 @@
    "title": "Anumanaspadam",
    "date": "2007-02-10",
    "year": 2007,
-   "verdict": null,
-   "sentence": null,
+   "verdict": "flop",
+   "sentence": "Telugu Wikipedia: ఈ సినిమా ఆర్థికంగా పెద్ద విజయం సాధించలేక పోయింది.",
    "route": "theatrical",
    "recent": false,
    "gross": null,
@@ -3715,6 +3894,7 @@
     "Hamsa Nandini",
     "Tanikella Bharani"
    ],
+   "verdictUrl": "https://te.wikipedia.org/wiki/%E0%B0%85%E0%B0%A8%E0%B1%81%E0%B0%AE%E0%B0%BE%E0%B0%A8%E0%B0%BE%E0%B0%B8%E0%B1%8D%E0%B0%AA%E0%B0%A6%E0%B0%82",
    "wiki": "https://en.wikipedia.org/wiki/Anumanaspadam",
    "wikidata": "Q4777787"
   },
@@ -3734,6 +3914,7 @@
     "Karthika Nair",
     "J. D. Chakravarthy"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Josh_(2009_Telugu_film)",
    "wikidata": "Q12998142"
   },
@@ -3752,6 +3933,7 @@
     "Manoj Manchu",
     "Sheena Shahabadi"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Bindaas_(2010_film)",
    "wikidata": "Q4913972"
   },
@@ -3771,6 +3953,7 @@
     "Radha Bessy",
     "Kesava Karri"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/C%2Fo_Kancharapalem",
    "wikidata": "Q61995937"
   },
@@ -3779,16 +3962,17 @@
    "title": "Lucky Baskhar",
    "date": "2024-10-31",
    "year": 2024,
-   "verdict": null,
-   "sentence": null,
+   "verdict": "super_hit",
+   "sentence": "Pinkvilla final report: a super-hit, ₹107 crore worldwide (Sacnilk: blockbuster; lower result used).",
    "route": "theatrical",
    "recent": false,
-   "gross": 114,
-   "grossText": "₹114 crore",
+   "gross": 107,
+   "grossText": "₹107 crore",
    "starring": [
     "Dulquer Salmaan",
     "Meenakshi Chaudhary"
    ],
+   "verdictUrl": "https://www.pinkvilla.com/entertainment/box-office/lucky-baskhar-final-box-office-collection-worldwide-dulquer-salmaan-and-meenakshi-chaudhary-starrer-ends-theatrical-run-at-rs-107-crore-1360214",
    "wiki": "https://en.wikipedia.org/wiki/Lucky_Baskhar",
    "wikidata": "Q125453590"
   },
@@ -3808,6 +3992,7 @@
     "Laya (actress)",
     "Sapthami Gowda"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Thammudu_(2025_film)",
    "wikidata": "Q135285259"
   },
@@ -3818,7 +4003,7 @@
    "year": 2023,
    "verdict": null,
    "sentence": null,
-   "route": "theatrical",
+   "route": "ott",
    "recent": false,
    "gross": null,
    "grossText": null,
@@ -3827,6 +4012,7 @@
     "Vishwak Sen",
     "Reba Monica John"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Boo_(2023_film)",
    "wikidata": "Q118903236"
   },
@@ -3845,6 +4031,7 @@
     "Charan Dodla",
     "Shriya Saran"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Ishtam_(2001_Telugu_film)",
    "wikidata": "Q16249342"
   },
@@ -3864,6 +4051,7 @@
     "Bhanupriya",
     "Suman"
    ],
+   "verdictUrl": null,
    "wiki": "https://en.wikipedia.org/wiki/Lahiri_Lahiri_Lahirilo",
    "wikidata": "Q26720516"
   },
@@ -3872,8 +4060,8 @@
    "title": "Seetayya",
    "date": "2003-08-22",
    "year": 2003,
-   "verdict": null,
-   "sentence": null,
+   "verdict": "hit",
+   "sentence": "Wikipedia, Y. V. S. Chowdary: Nandamuri Harikrishna became a commercially successful actor at the age of 48 with Seetayya (2003) , directed by Chowdary.",
    "route": "theatrical",
    "recent": false,
    "gross": 9,
@@ -3883,6 +4071,7 @@
     "Soundarya",
     "Simran"
    ],
+   "verdictUrl": "https://en.wikipedia.org/wiki/Y._V._S._Chowdary",
    "wiki": "https://en.wikipedia.org/wiki/Seetayya",
    "wikidata": "Q16948192"
   }

@@ -7,6 +7,9 @@
  * Verdicts come from the film's own article with the same parser the main import uses; films already in
  * snapshot.json keep the snapshot's result (editor checks included). No result is guessed.
  *
+ * Results checked by hand (lib/data/tolly/director-extra-verdicts.json, keyed by Wikidata id) replace the parsed
+ * ones: a trade-report or Wikipedia result with its link, straight-to-streaming, or a film to leave out.
+ *
  * Usage: npx tsx scripts/director-extra-films.mts <candidates.csv> <articles.json>
  */
 import { readFileSync, writeFileSync } from "node:fs";
@@ -61,6 +64,8 @@ function parseCsv(text: string): Record<string, string>[] {
 }
 
 const DAY = 864e5;
+interface Checked { title: string; result?: string | null; route?: string; drop?: boolean; gross?: number | null; url: string; notes: string }
+const CHECKED: Record<string, Checked> = JSON.parse(readFileSync("lib/data/tolly/director-extra-verdicts.json", "utf8")).films;
 /** Left out by hand: the same film is already on the site under another spelling, or this is another version of one. */
 const DROP: Record<string, string> = {
   Q7499243: "Siva Manasulo Sruthi is on the site as Shiva Manasulo Shruti.",
@@ -76,6 +81,8 @@ const skipped: Record<string, number> = {};
 const skip = (why: string) => (skipped[why] = (skipped[why] ?? 0) + 1);
 for (const r of parseCsv(readFileSync(csvPath, "utf8"))) {
   if (DROP[r.wikidata]) { skip("same film as one already counted"); continue; }
+  const checked = CHECKED[r.wikidata];
+  if (checked?.drop) { skip("not a feature film"); continue; }
   const snap = byQid.get(r.wikidata);
   const artTitle = r.wikipedia ? decodeURIComponent(r.wikipedia.split("/wiki/")[1]).replace(/_/g, " ") : null;
   const art = artTitle ? articles[artTitle] : undefined;
@@ -87,9 +94,11 @@ for (const r of parseCsv(readFileSync(csvPath, "utf8"))) {
   const year = date ? Number(date.slice(0, 4)) : Number(r.year) || null;
   if (!year || year < 2000) { skip(year ? "before 2000" : "no release year"); continue; }
   if ((date ?? `${year}-12-31`) > asOf || (!date && looksUnreleased(plainText(infoboxField(text, "released") ?? "")))) { skip("not released yet"); continue; }
-  const v = MISREAD[r.wikidata] ? null : snap ? snap.verdict : articleVerdict(text);
-  const ott = !v && DIRECT_OTT.test(text);
-  const gross = snap ? snap.gross : parseCrore(infoboxField(text, "gross"));
+  const parsed = MISREAD[r.wikidata] ? null : snap ? snap.verdict : articleVerdict(text);
+  const v = checked?.result ? { verdict: checked.result, sentence: checked.notes } : parsed;
+  const ott = checked?.route === "ott" || (!v && DIRECT_OTT.test(text));
+  const parsedGross = snap ? snap.gross : parseCrore(infoboxField(text, "gross"));
+  const gross = checked?.gross != null ? { low: checked.gross, text: `₹${checked.gross} crore` } : parsedGross;
   const recent = !!date && (Date.parse(asOf) - Date.parse(date)) / DAY < 120;
   films.push({
     director: r.director,
@@ -103,6 +112,7 @@ for (const r of parseCsv(readFileSync(csvPath, "utf8"))) {
     gross: gross ? gross.low : null,
     grossText: gross?.text ?? null,
     starring: (snap?.starring ?? starring(infoboxField(text, "starring"))).slice(0, 3),
+    verdictUrl: v ? (checked?.result ? checked.url : null) : null,
     wiki: `https://en.wikipedia.org/wiki/${encodeURIComponent((art?.title ?? snap!.article).replace(/ /g, "_"))}`,
     wikidata: r.wikidata,
   });
