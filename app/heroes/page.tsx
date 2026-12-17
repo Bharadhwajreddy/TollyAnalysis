@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Dashboard } from "@/components/dashboard/dashboard";
 import { HeroesBoard } from "@/components/heroes/board";
+import { Podium } from "@/components/home2/podium";
 import { PageBand } from "@/components/scorecard/page-band";
 import { DATA_MODE } from "@/lib/env";
 import { tollyIndexEnabled } from "@/lib/features";
@@ -18,6 +19,7 @@ export default async function HeroesPage(props: PageProps<"/heroes">) {
   const d = await getHeroesPage();
   const all = d.ranked.length + d.unranked.length + d.outside.length;
   const top = d.ranked[0];
+  const tied = (r: number) => d.ranked.filter((h) => h.rank === r).length > 1;
 
   return (
     <div className="wrap pg" id="top">
@@ -27,6 +29,21 @@ export default async function HeroesPage(props: PageProps<"/heroes">) {
           <>
             The full <em>leaderboard</em>
           </>
+        }
+        podium={
+          <Podium
+            label="Top three heroes"
+            places={d.ranked.slice(0, 3).map((h) => ({
+              s: h.s,
+              href: `/hero/${h.s}`,
+              n: h.n,
+              img: h.img,
+              v: h.idx.toFixed(1),
+              rank: h.rank,
+              tied: tied(h.rank),
+              label: `${tied(h.rank) ? "Joint " : ""}No. ${h.rank}: ${h.n}, Tolly Index ${h.idx.toFixed(1)}`,
+            }))}
+          />
         }
         aside={
           <dl className="pb-stats">

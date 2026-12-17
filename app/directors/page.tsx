@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ByPointer } from "@/components/ui/by-pointer";
 import { DirectorBoard } from "@/components/directors/board";
+import { Podium } from "@/components/home2/podium";
 import { TicketKey, Tickets } from "@/components/home2/tickets";
 import { initials } from "@/components/home2/util";
 import { PageHead, PhStat, Sec } from "@/components/scorecard/page-head";
@@ -94,14 +95,21 @@ export default async function DirectorsPage(props: PageProps<"/directors">) {
         }
         aside={
           top ? (
-            <>
-              <PhStat accent v={`${top.hits} of ${top.judged}`} l={<>No. 1: {top.n}</>} />
-              <PhStat v={ranked.length} l="directors ranked" />
-              <PhStat v={rising.length} l="up and coming" />
-            </>
+            <Podium
+              label="Top three directors"
+              places={[...ranked]
+                .sort((a, b) => a.rank - b.rank)
+                .slice(0, 3)
+                .map((d) => ({ s: d.s, href: `/director/${d.s}`, n: d.n, img: d.img, v: d.idx.toFixed(1), rank: d.rank, tied: false, label: `No. ${d.rank}: ${d.n}, Director Index ${d.idx.toFixed(1)}` }))}
+            />
           ) : null
         }
-      />
+      >
+        <div className="ph-aside2">
+          <PhStat v={ranked.length} l="directors ranked" />
+          <PhStat v={rising.length} l="up and coming" />
+        </div>
+      </PageHead>
 
       <DirectorBoard rows={ranked} heroes={board.heroes} init={parseState(sp)} thisYear={thisYear} min={MIN_JUDGED} />
 
