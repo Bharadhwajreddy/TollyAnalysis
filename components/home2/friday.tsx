@@ -490,8 +490,8 @@ export function Friday({ films, heroes, directors, announced, builtOn }: { films
           </h2>
           <p>Here&rsquo;s what opens this week and the weeks after. <ByPointer touch="Tap a film" mouse="Point at a film" /> to see the form its hero and director walk in with and whether they&rsquo;ve teamed up before, then put down your prediction before the first show.</p>
         </div>
-        <Link href="/releases" className="cmp" style={{ margin: 0 }}>
-          Full release calendar →
+        <Link href="/friday" className="cmp" style={{ margin: 0 }}>
+          Friday hub: collections and OTT →
         </Link>
       </div>
       {week ? (

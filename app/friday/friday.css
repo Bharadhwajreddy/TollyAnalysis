@@ -1,0 +1,505 @@
+/* Friday hub (/friday). Everything is scoped under .fh so it never touches another page. */
+
+.fh .fh-grid {
+  display: grid;
+  gap: 14px;
+  padding: 0 var(--pad) var(--pad);
+  grid-template-columns: 1fr;
+}
+@media (min-width: 900px) {
+  .fh .fh-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1360px) {
+  .fh .fh-grid:has(> .fh-film:nth-child(3)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.fh .fh-film {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+.fh .fh-film:target {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.fh .fh-fhead {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.fh .fh-date {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 56px;
+  border-radius: 10px;
+  background: var(--head);
+  background-image: var(--head-bg);
+  color: var(--head-ink);
+  font: 600 12px/1 var(--body);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.fh .fh-date b {
+  font: 700 24px/1 var(--num);
+  letter-spacing: 0;
+  margin-bottom: 3px;
+  color: var(--accent);
+}
+.fh .fh-id {
+  min-width: 0;
+  flex: 1;
+}
+.fh .fh-title {
+  margin: 0;
+  font: var(--disp-w) 24px/1.05 var(--disp);
+  text-transform: var(--disp-case);
+  letter-spacing: var(--disp-track);
+  overflow-wrap: anywhere;
+}
+.fh .fh-title a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.fh .fh-title a:hover {
+  color: var(--link);
+  text-decoration: underline;
+}
+.fh .fh-ext {
+  font-size: 0.7em;
+  color: var(--muted);
+}
+.fh .fh-who {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--ink-2);
+  line-height: 1.6;
+}
+.fh .fh-who a {
+  color: var(--link);
+}
+.fh .fh-hero {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+  vertical-align: middle;
+}
+.fh .fh-hero img {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--surface-3);
+}
+.fh .fh-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin: 8px 0 0;
+  font-size: 13px;
+}
+.fh .fh-kind,
+.fh .fh-verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  padding: 0 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  color: var(--ink-2);
+}
+.fh .fh-kind::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: color-mix(in oklab, var(--ink-2) 50%, var(--surface));
+}
+.fh .fh-kind.k-ott::before {
+  background: var(--form-out);
+}
+.fh .fh-kind.k-dubbed::before {
+  background: var(--slot-b);
+}
+.fh .fh-verdict {
+  border-color: transparent;
+}
+.fh .fh-verdict.v-bb {
+  background: var(--r-bb);
+  color: var(--r-bb-ink);
+}
+.fh .fh-verdict.v-h {
+  background: var(--r-h);
+  color: var(--r-h-ink);
+}
+.fh .fh-verdict.v-a {
+  background: var(--r-a);
+  color: var(--r-a-ink);
+}
+.fh .fh-verdict.v-f {
+  background: var(--r-f);
+  color: var(--r-f-ink);
+}
+.fh .fh-verdict.v-d {
+  background: var(--r-d);
+  color: var(--r-d-ink);
+}
+.fh .fh-verdict.v-none {
+  background: transparent;
+  border: 1px dashed var(--field);
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* Money: three (or four) stat cells */
+.fh .fh-money {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+.fh .fh-money > div {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  min-width: 0;
+}
+.fh .fh-money dt {
+  font: 700 11px/1 var(--body);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.fh .fh-money dd {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 13px;
+}
+.fh .fh-money dd b {
+  font: 700 24px/1 var(--num-t);
+  color: var(--ink);
+}
+.fh .fh-money dd small,
+.fh .fh-days small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.fh .fh-none {
+  color: var(--muted);
+  font-style: italic;
+  font-size: 13px;
+}
+.fh .fh-src {
+  font-size: 12px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.fh .fh-src a {
+  color: var(--link);
+}
+
+/* Recovery bar */
+.fh .fh-rec-l {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+  margin-bottom: 6px;
+}
+.fh .fh-rec-l b {
+  font: 700 20px/1 var(--num-t);
+  color: var(--ink);
+}
+.fh .fh-bar {
+  position: relative;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  border: 1px solid var(--rule);
+  overflow: hidden;
+}
+.fh .fh-bar > span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 999px;
+  background: var(--r-f);
+  transition: width var(--t-slow) var(--ease);
+}
+.fh .st-halfway .fh-bar > span {
+  background: var(--r-a);
+}
+.fh .st-close .fh-bar > span {
+  background: var(--r-h);
+}
+.fh .st-recovered .fh-bar > span {
+  background: var(--r-bb);
+}
+.fh .fh-rec-s {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.fh .fh-rec.is-empty .fh-rec-s {
+  margin: 0;
+  color: var(--muted);
+  font-style: italic;
+}
+.fh .fh-fine {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Day by day */
+.fh details > summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 700;
+  color: var(--link);
+}
+.fh details > summary::-webkit-details-marker {
+  display: none;
+}
+.fh details > summary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.fh .fh-chev {
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform var(--t-fast) var(--ease);
+  flex: none;
+}
+.fh details[open] > summary .fh-chev {
+  transform: rotate(45deg);
+}
+.fh .fh-days {
+  border-top: 1px solid var(--rule);
+}
+.fh .fh-tbl {
+  overflow-x: auto;
+}
+.fh .fh-days table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.fh .fh-days th,
+.fh .fh-days td {
+  text-align: left;
+  padding: 8px 8px 8px 0;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+.fh .fh-days thead th {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.fh .fh-days tbody th small,
+.fh .fh-days td small {
+  display: block;
+}
+.fh .fh-days td:nth-child(2),
+.fh .fh-days td:nth-child(3) {
+  font-family: var(--num-t);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.fh .fh-ott {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.fh .fh-ott-k {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 1px 7px;
+  border-radius: 6px;
+  font: 700 11px/1.6 var(--body);
+  letter-spacing: 0.08em;
+  background: color-mix(in oklab, var(--k-ott) 16%, var(--surface));
+  color: var(--ink);
+}
+.fh .fh-soon {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.fh .fh-empty {
+  color: var(--muted);
+  font-style: italic;
+}
+.fh .fh-stale {
+  margin-top: 20px;
+  padding: 14px var(--pad);
+  border-color: var(--warn);
+  color: var(--ink);
+}
+
+/* Earlier weeks */
+.fh .fh-earlier {
+  padding: 0 var(--pad) var(--pad);
+  display: grid;
+  gap: 8px;
+}
+.fh .fh-week {
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+}
+.fh .fh-week > summary {
+  padding: 0 14px;
+  flex-wrap: wrap;
+  color: var(--ink);
+}
+.fh .fh-week > summary .fh-chev {
+  color: var(--link);
+}
+.fh .fh-wk-n {
+  font-weight: 500;
+  color: var(--muted);
+  font-size: 14px;
+}
+.fh .fh-week .fh-grid {
+  padding: 4px 14px 14px;
+}
+
+/* Upcoming Fridays */
+.fh .fh-up {
+  list-style: none;
+  margin: 0;
+  padding: 0 var(--pad) var(--pad);
+  display: grid;
+  gap: 10px;
+}
+@media (min-width: 900px) {
+  .fh .fh-up {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1360px) {
+  .fh .fh-up {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.fh .fh-upw {
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: var(--surface-2);
+  min-width: 0;
+}
+.fh .fh-upd {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.fh .fh-upd b {
+  font: var(--disp-w) 22px/1 var(--disp);
+  text-transform: var(--disp-case);
+}
+.fh .fh-upd span {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-ink);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.fh .fh-upw ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.fh .fh-upt {
+  display: block;
+  font-weight: 700;
+}
+.fh .fh-upt a {
+  color: var(--ink);
+}
+.fh .fh-upm {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+}
+.fh .fh-upm a {
+  color: var(--link);
+}
+.fh .fh-upw .fh-none {
+  margin: 0;
+}
+
+.fh .fh-how p {
+  margin: 0 0 10px;
+  max-width: 75ch;
+  color: var(--ink-2);
+}
+.fh .fh-how a {
+  color: var(--link);
+}
+.fh .fh-stamp {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+@media (max-width: 560px) {
+  .fh .fh-film {
+    padding: 14px;
+  }
+  .fh .fh-title {
+    font-size: 21px;
+  }
+  .fh .fh-money {
+    grid-template-columns: 1fr 1fr;
+  }
+  .fh .fh-money > div:first-child:nth-last-child(3) ~ div:last-child {
+    grid-column: span 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fh .fh-bar > span,
+  .fh .fh-chev {
+    transition: none;
+  }
+}

@@ -218,7 +218,7 @@ export default async function ReleasesPage(props: PageProps<"/releases">) {
         sub={
           <>
             Every Telugu film that hit theatres or went straight to OTT since {first}, plus the dubbed ones: {int(all)} in all. The quietest year had {low.total} ({low.year}), the busiest had {peak.total} ({peak.year}). New
-            films get added every week as they open.
+            films get added every week as they open. Want this week&rsquo;s collections and OTT dates instead? That&rsquo;s the <Link href="/friday">Friday hub</Link>.
           </>
         }
         aside={
