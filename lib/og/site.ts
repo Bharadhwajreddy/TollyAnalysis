@@ -2,7 +2,11 @@
 
 export const SITE_NAME = "Tollywood Analysis";
 /** The public address printed on every card and used for absolute preview URLs. */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://tollyanalysis.com").replace(/\/$/, "");
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "") ||
+  "https://tollyanalysis.com"
+).replace(/\/$/, "");
 export const SITE_HOST = SITE_URL.replace(/^https?:\/\//, "");
 
 export type CardKind = "duel" | "hero" | "top5" | "poll" | "called";

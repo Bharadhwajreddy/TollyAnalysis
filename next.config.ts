@@ -11,6 +11,8 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Share-card fonts are read from disk at request time; make sure Vercel bundles them with the card route.
+  outputFileTracingIncludes: { "/api/card/[kind]": ["./lib/og/fonts/**"] },
   // One ranking: the Tolly Index, Star Score and Rankings pages all live on the Heroes page; Trends is part of Releases.
   // Not permanent while the site is in beta.
   async redirects() {
