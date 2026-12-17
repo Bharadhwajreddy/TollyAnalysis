@@ -10,7 +10,9 @@
  *   5. A film from this year or later with no release date counts only if IMDb already has audience
  *      ratings for it (it is out); otherwise it is treated as not yet released.
  *   0. Box-office results checked by an editor (lib/data/tolly/verdict-overrides.json) replace the
- *      film's result, gross and budget, and can confirm or rule out a Telugu release.
+ *      film's result, gross and budget, and can confirm or rule out a Telugu release. `result: "none"`
+ *      clears a wrong result (no verdict until a real one is checked); `route: "ott"` marks a film that
+ *      went straight to streaming (no box-office verdict). A null result leaves the film's result as it is.
  *   6. Heroes from other industries (homeLanguage in the roster): a Tamil, Malayalam or Kannada film counts only
  *      with evidence of a Telugu release: a Telugu title on IMDb or a Telugu Wikipedia article.
  *
@@ -35,13 +37,31 @@ const norm = (t: string) => t.replace(/_/g, " ").trim();
 
 // 0. Editor-checked box-office results (film-verdicts.csv via scripts/tolly/import-manual.mts).
 const overridesPath = "lib/data/tolly/verdict-overrides.json";
-const overrides: Record<string, { result: string | null; gross: { low: number; high: number; text: string } | null; budget: { low: number; high: number; text: string } | null; urls: string[]; teluguRelease: string | null; notes: string | null; checkedOn: string | null }> =
+type Override = {
+  /** A result on the trade scale, "none" to clear the film's result, or null to leave it as it is. */
+  result: string | null;
+  gross: { low: number; high: number; text: string } | null;
+  budget: { low: number; high: number; text: string } | null;
+  urls: string[];
+  teluguRelease: string | null;
+  /** "ott": released straight to streaming, so there is no box-office verdict. */
+  route?: "ott" | "theatrical" | null;
+  notes: string | null;
+  checkedOn: string | null;
+};
+const overrides: Record<string, Override> =
   existsSync(overridesPath) ? JSON.parse(readFileSync(overridesPath, "utf8")).films : {};
 let overridden = 0;
-for (const f of snap.films as { key: string; verdict: unknown; gross: unknown; budget: unknown; teluguRelease?: string; languages: string[] }[]) {
+let cleared = 0;
+for (const f of snap.films as { key: string; verdict: unknown; gross: unknown; budget: unknown; teluguRelease?: string; route?: string; languages: string[] }[]) {
   const o = overrides[f.key];
   if (!o) continue;
-  if (o.result) {
+  if (o.route === "ott") f.route = "ott";
+  else if (o.route === "theatrical") delete f.route;
+  if (o.result === "none" || o.route === "ott") {
+    if (f.verdict) cleared++;
+    f.verdict = null;
+  } else if (o.result) {
     f.verdict = { verdict: o.result, sentence: `Checked against trade reports${o.checkedOn ? ` on ${o.checkedOn}` : ""}${o.notes ? `: ${o.notes}` : "."}`, source: "editor-check", url: o.urls[0] ?? null };
     overridden++;
   }
@@ -218,5 +238,5 @@ snap.credits = kept;
 
 // Save first, so a closed output pipe (e.g. piping into head) can never lose the result.
 if (!dry) writeFileSync(path, JSON.stringify(snap, null, 1) + "\n");
-console.log(`editor-checked box-office results: ${overridden}; share/net figures set aside: ${notGross}; starring lists cleaned: ${cleaned}; credits now counted: ${kept.filter((c) => c.include).length}; duplicate rows dropped: ${dropped}${dry ? " (dry run)" : "; snapshot.json updated"}`);
+console.log(`editor-checked box-office results: ${overridden}; results cleared (unchecked or straight to streaming): ${cleared}; share/net figures set aside: ${notGross}; starring lists cleaned: ${cleaned}; credits now counted: ${kept.filter((c) => c.include).length}; duplicate rows dropped: ${dropped}${dry ? " (dry run)" : "; snapshot.json updated"}`);
 for (const l of changes.sort()) console.log(l);

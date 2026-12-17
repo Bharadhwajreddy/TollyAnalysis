@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { normaliseTradeVerdict, parseTradePage } from "@/lib/import/trade-blog";
+import { findFilmPost, normaliseTradeVerdict, parseFilmPost, parseTradePage } from "@/lib/import/trade-blog";
 import { articleVerdict, classifySentence, heroProseVerdicts, teluguVerdict } from "@/lib/import/verdict";
 
 describe("sentence verdicts", () => {
@@ -56,6 +56,24 @@ The film was a box-office failure.
 
 The film was successful at the box office, collecting a share of ₹21 crore.`;
     expect(articleVerdict(wt)?.verdict).toBe("hit");
+  });
+  it("ignores a verdict that belongs to another film", () => {
+    // Andhrawala: the industry hit is Simhadri.
+    const andhrawala = `'''Andhrawala''' is a 2004 film. It is Rama Rao Jr.’s immediate follow up to the Telugu industry hit Simhadri.
+Despite the historic anticipation, the movie underperformed at the box office.`;
+    expect(articleVerdict(andhrawala)?.verdict).toBe("flop");
+    // Bhalevadivi Basu: the tremendous success is Narasimha Naidu's.
+    const basu = `'''Bhalevadivi Basu''' is a 2001 film. Bhalevadivi Basu generated significant anticipation as it followed the tremendous success of Narasimha Naidu and was intended to change his image.
+However, the film was not commercially successful.`;
+    expect(articleVerdict(basu)?.verdict).toBe("flop");
+    // Sri Rama Rajyam: the 1963 blockbuster is Lava Kusa.
+    const ramaRajyam = `'''Sri Rama Rajyam''' is a 2011 film. Sri Rama Rajyam is a reboot of the 1963 blockbuster film Lava Kusa, which is itself based on the Ramayanam.
+Upon its release, Sri Rama Rajyam received positive reviews and became a commercial success.`;
+    expect(articleVerdict(ramaRajyam)?.verdict).toBe("hit");
+    // With nothing else to go on, a sentence about another film gives no verdict at all.
+    expect(articleVerdict(`'''X''' is a 2012 film. It is a sequel to the blockbuster Y.`)).toBeNull();
+    // The film's own result is still read.
+    expect(articleVerdict(`'''X''' is a 2003 film. The film became the industry hit of 2003.`)?.verdict).toBe("blockbuster");
   });
 });
 
@@ -121,5 +139,35 @@ describe("trade blog lists", () => {
     expect(rows).toContainEqual(expect.objectContaining({ title: "KITHAKITHALU", year: 2006, verdict: "super_hit" }));
     expect(rows).toContainEqual(expect.objectContaining({ title: "Krack", year: 2021, verdict: "blockbuster" }));
     expect(rows).toContainEqual(expect.objectContaining({ title: "Khiladi", year: 2022, verdict: "flop" }));
+  });
+});
+
+describe("trade blog film pages", () => {
+  // Every film page carries the template wording, released or not (here: a page with no result yet).
+  const page = (verdictLine: string) => `<html><head><script>{"description": "Yatra 2 Telugu Movie Box Office Collection, Budget, Profit, Verdict Hit or Flop Here is"}</script></head>
+<div class="post-body"><div>HomeTelugu Movie Box Office Verdict Hit or FlopYatra 2 Telugu Movie Budget, Hit or Flop, Box Office Collection</div>
+<p>Yatra 2 Movie Budget, Total Box Office, Profit, Loss and Verdict Hit or Flop?:-</p>
+<p>Release Date:- 8 February 2024<br/>Budget:- 50 crores<br/>Box Office Verdict (Hit or Flop):- ${verdictLine}</p>
+<p>Tags: Box Office Verdict Hit or Flop Hit-or-Flop Telugu</p></div></html>`;
+  it("never reads the template heading 'Verdict Hit or Flop' as a verdict", () => {
+    expect(parseFilmPost(page("--"))).toBeNull();
+    expect(parseFilmPost("<div class='post-body'>Kalki Telugu Movie Verdict Hit or Flop. Hits and Flops of 2019.</div>")).toBeNull();
+    expect(parseFilmPost("<div class='post-body'>Verdict: Hit / Flop? Check below.</div>")).toBeNull();
+  });
+  it("still reads a stated verdict", () => {
+    expect(parseFilmPost(page("Flop"))?.verdict).toBe("flop");
+    expect(parseFilmPost(page("Super Hit"))?.verdict).toBe("super_hit");
+    expect(parseFilmPost("<div class='post-body'>The film was declared a Blockbuster by trade analysts.</div>")?.verdict).toBe("blockbuster");
+  });
+  it("matches a film's own post only", () => {
+    const urls = [
+      "https://www.mtwikiblog.com/2023/11/Kalki-2898-AD-Telugu-Movie-Box-Office-Hit-or-Flop.html",
+      "https://www.mtwikiblog.com/2026/10/dada-telugu-movie-2026-budget-hit-or.html",
+      "https://www.mtwikiblog.com/2021/10/lakshya-2021-budget-hit-or.html",
+    ];
+    expect(findFilmPost(urls, "Kalki", 2019)).toBeNull();
+    expect(findFilmPost(urls, "Dada", 2026)).toBe(urls[1]);
+    expect(findFilmPost(urls, "Lakshya", 2021)).toBe(urls[2]);
+    expect(findFilmPost(urls, "Lakshya", 2019)).toBeNull();
   });
 });

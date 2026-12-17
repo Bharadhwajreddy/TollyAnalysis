@@ -6,7 +6,8 @@
  *   hero-social*.csv      → (several files allowed, e.g. hero-social-new-heroes.csv; merged by hero_id)
  *   films-to-look-up.csv  → lib/data/tolly/manual-links.json    (IMDb ids found by an editor; ids only)
  *   film-verdicts.csv     → lib/data/tolly/verdict-overrides.json (box-office results checked against trade
- *                           reports, with source links; applied by scripts/fix-credits.mts)
+ *                           reports, with source links; applied by scripts/fix-credits.mts). verified_result
+ *                           "none" clears a wrong result; "ott" marks a straight-to-streaming film.
  *                         → .cache/tolly/manual-letterboxd.json  (Letterboxd ratings: kept out of the public repo)
  * The filled files themselves are copied to data-private/ (gitignored, included in tolly:snapshot).
  *
@@ -165,15 +166,18 @@ if (existsSync(verdictFile)) {
       problems.push(`film-verdicts: unknown film_key "${key}"`);
       continue;
     }
-    const result = (r.verified_result || "").toLowerCase().replace(/[\s-]+/g, "_");
+    // "none" clears a wrong result; "ott" marks a film that went straight to streaming (no box-office verdict).
+    const raw = (r.verified_result || "").toLowerCase().replace(/[\s-]+/g, "_");
+    const ott = raw === "ott";
+    const result = ott ? "none" : raw;
     const release = (r.telugu_release || "").toLowerCase();
     if (!result && !release) continue;
-    if (result && !RESULTS.includes(result)) {
-      problems.push(`${key}: result "${r.verified_result}" is not one of ${RESULTS.join(", ")}`);
+    if (result && result !== "none" && !RESULTS.includes(result)) {
+      problems.push(`${key}: result "${r.verified_result}" is not one of ${RESULTS.join(", ")}, none or ott`);
       continue;
     }
     const urls = [r.source_url_1, r.source_url_2].filter((u) => /^https?:\/\//.test(u || ""));
-    if (result && !urls.length) {
+    if (((result && result !== "none") || ott) && !urls.length) {
       problems.push(`${key}: a result needs at least one source link; not used`);
       continue;
     }
@@ -181,7 +185,7 @@ if (existsSync(verdictFile)) {
     const gross = r.worldwide_gross_crore ? crore(r.worldwide_gross_crore) : null;
     const budget = r.budget_crore ? crore(r.budget_crore) : null;
     if (r.worldwide_gross_crore && !gross) problems.push(`${key}: gross "${r.worldwide_gross_crore}" is not a number of crore`);
-    out[key] = { result: result || null, gross, budget, urls, teluguRelease: release || null, checkedOn: r.checked_on || null, notes: r.notes || null };
+    out[key] = { result: result || null, gross, budget, urls, teluguRelease: release || null, ...(ott ? { route: "ott" } : {}), checkedOn: r.checked_on || null, notes: r.notes || null };
     verdictsImported++;
   }
   writeFileSync(path, JSON.stringify({ source: "Box-office results checked by an editor against trade reports (links per film)", films: out }, null, 1) + "\n");

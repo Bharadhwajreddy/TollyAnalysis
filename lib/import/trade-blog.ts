@@ -76,13 +76,30 @@ export function parseTradePage(html: string, pageYear: number | null = null): Tr
   return rows;
 }
 
+/**
+ * The blog's own template wording ("Verdict Hit or Flop", "Box Office Verdict (Hit or Flop):-", "Hits and
+ * Flops") sits on every film page, released or not. It names no result, so it is removed before reading.
+ */
+const TEMPLATE_PHRASE = /\(?\s*\b(?:hits?|flops?)[\s-]*(?:or|and|\/|&)[\s-]*(?:flops?|hits?|not|miss)\s*\)?\s*\??/gi;
+
 /** Per-film posts ("<Film> Telugu Movie (2024) Budget, Hit or Flop…"): the stated final verdict, if any. */
 export function parseFilmPost(html: string): { verdict: TradeVerdict; raw: string } | null {
-  const body = text(html.slice(Math.max(0, html.indexOf("post-body"))));
+  const body = text(html.slice(Math.max(0, html.indexOf("post-body")))).replace(TEMPLATE_PHRASE, " ");
   const m =
-    /(?:final )?(?:box office )?verdict\s*[:\-–]?\s*(?:is\s*)?((?:all time |triple |double )?(?:industry hit|blockbuster|super ?hitt?|semi ?hit|hit|above average|average|below average|flop|disaster))\b/i.exec(body) ??
+    /(?:final )?(?:box office )?verdict\s*[:\-–]*\s*(?:is\s*)?((?:all time |triple |double )?(?:industry hit|blockbuster|super ?hitt?|semi ?hit|hit|above average|average|below average|flop|disaster))\b/i.exec(body) ??
     /declared (?:as )?(?:an? )?((?:all time |triple |double )?(?:industry hit|blockbuster|super ?hit|semi ?hit|hit|above average|average|below average|flop|disaster))\b/i.exec(body);
   if (!m) return null;
   const verdict = normaliseTradeVerdict(m[1]);
   return verdict ? { verdict, raw: m[1] } : null;
+}
+
+/**
+ * The blog post for one film among the sitemap's post URLs. A number after the title must be the film's
+ * own year: "kalki-2898-ad-telugu-movie…" is not the 2019 film Kalki.
+ */
+export function findFilmPost(urls: string[], title: string, year: number): string | null {
+  const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  if (slug.length < 3) return null;
+  const re = new RegExp(`/${slug}-(?:telugu|hit|box|movie|${year}\\b)`, "i");
+  return urls.find((u) => re.test(u)) ?? null;
 }

@@ -229,6 +229,19 @@ const stripInfobox = (t: string) => {
   return t;
 };
 
+/**
+ * In a film's own article, a verdict word attached to another title is that film's result, not this
+ * one's: "the immediate follow-up to the Telugu industry hit Simhadri", "followed the tremendous success
+ * of Narasimha Naidu", "a reboot of the 1963 blockbuster Lava Kusa". (Hero articles keep these phrases:
+ * there they are about one of the hero's films.)
+ */
+const OTHER_FILM: RegExp[] = [
+  /\b(?:follow[- ]?ups?|sequels?|successors?|prequels?|reboots?|remakes?|spin-?offs?|tributes?|homages?) (?:to|of) (?:the |his |her |its |their |a |an )?(?:[\w'’]+[- ]){0,4}?(?:hits?|blockbusters?|super[- ]?hits?|success(?:es)?|flops?|failures?|disasters?)\b[^,.;]*/gi,
+  /\b(?:followed|follows|capitali[sz](?:ing|ed) on|cash(?:ing|ed) in on|bank(?:ing|ed) on|buil(?:t|ding) on) (?:the |his |her |its |their )?(?:\w+ ){0,3}(?:success(?:es)?|hits?|blockbusters?|failures?|flops?) (?:of|with) [^,.;]*/gi,
+  /\b(?:the|a|an|his|her|its|their) (?:19|20)\d{2} (?:\w+ ){0,2}(?:hits?|blockbusters?|super[- ]?hits?|success(?:es)?|flops?|failures?|disasters?|classics?)\b[^,.;]*/gi,
+];
+export const withoutOtherFilms = (s: string) => OTHER_FILM.reduce((t, re) => t.replace(re, " "), s);
+
 /** Verdict from a film's own English article. Box-office sections win over the lead, the lead over the rest. */
 export function articleVerdict(wikitext: string): VerdictHit | null {
   const tiers: string[][] = [[], [], []];
@@ -245,7 +258,7 @@ export function articleVerdict(wikitext: string): VerdictHit | null {
   for (const pass of ["strong", "days", "weak"] as const) {
     for (const tier of tiers) {
       for (const s of tier) {
-        const v = classifySentence(s, pass);
+        const v = classifySentence(withoutOtherFilms(s), pass);
         if (v) return { verdict: v, sentence: s.slice(0, 280) };
       }
     }

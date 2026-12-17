@@ -18,7 +18,7 @@ import { applyIncludedCredits, EXCLUDED_CREDITS } from "@/lib/constants/editoria
 import { INITIAL_ROSTER } from "@/lib/constants/roster";
 import { editDistance, makeBilling } from "@/lib/import/billing";
 import { classifyRole, isCountedLanguage, looksUnreleased } from "@/lib/import/classify";
-import { parseFilmPost, parseTradePage, type TradeRow } from "@/lib/import/trade-blog";
+import { findFilmPost, parseFilmPost, parseTradePage, type TradeRow } from "@/lib/import/trade-blog";
 import { articleVerdict, heroProseVerdicts, teluguVerdict } from "@/lib/import/verdict";
 import { parseCrore } from "@/lib/import/money";
 import { firstLink, infoboxField, parseWikitables, plainText, splitTop } from "@/lib/import/wikitext";
@@ -348,9 +348,7 @@ async function fillVerdicts(
   for (const u of postMaps) posts.push(...[...((await cachedGet(u, dir)) ?? "").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]));
   const filmPosts = posts.filter((u) => /telugu/i.test(u) && /hit|flop|budget/i.test(u));
   for (const f of missing().filter((x) => (x.releaseDate ?? `${x.year}`) >= "2019")) {
-    const slug = f.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-    if (slug.length < 3) continue;
-    const url = filmPosts.find((u) => new RegExp(`/${slug}-(?:telugu|hit|box|movie|\\d{4})`, "i").test(u));
+    const url = findFilmPost(filmPosts, f.title, f.year);
     if (!url) continue;
     const html = await cachedGet(url, dir);
     const v = html ? parseFilmPost(html) : null;

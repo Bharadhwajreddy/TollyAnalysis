@@ -32,7 +32,7 @@ out only because no Telugu release was found).
 | Column | What to write |
 |---|---|
 | `telugu_release` | `original` (made in Telugu), `bilingual` (shot in Telugu too), `dubbed` (dubbed and released in Telugu in theatres or on OTT), or `none`. Pre-filled `original` rows only need checking. |
-| `verified_result` | Exactly one of: `blockbuster`, `super_hit`, `hit`, `above_average`, `average`, `below_average`, `flop`, `disaster`: the film's **overall** result (all languages). |
+| `verified_result` | Exactly one of: `blockbuster`, `super_hit`, `hit`, `above_average`, `average`, `below_average`, `flop`, `disaster`: the film's **overall** result (all languages). Editors may also write `none` (clear a wrong result: no verdict until a real one is checked) or `ott` (went straight to streaming: no box-office verdict, needs a source link). |
 | `worldwide_gross_crore` | Worldwide **gross** in crore rupees, number only (e.g. `245` or `240-250`). Not share, not net. |
 | `budget_crore` | Budget in crore rupees, if a source states it |
 | `source_url_1`, `source_url_2` | Two independent sources wherever possible; a result with no link is thrown away |
