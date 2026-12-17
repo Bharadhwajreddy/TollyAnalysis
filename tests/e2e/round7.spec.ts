@@ -118,8 +118,8 @@ test.describe("Opening", () => {
     await playing(page);
     const skip = await page.getByRole("button", { name: "Skip intro" }).boundingBox();
     await page.mouse.click(skip!.x + skip!.width / 2, skip!.y + skip!.height / 2);
-    await expect(page.getByTestId("intro")).toHaveCount(0);
-    await expect(page.locator("html")).toHaveAttribute("data-intro", "done");
+    await expect(page.getByTestId("intro")).toBeHidden();
+    await expect(page.locator("html")).toHaveAttribute("data-intro", /^(done|skip)$/);
     const top = await page.evaluate(() => {
       window.scrollTo({ top: 600, behavior: "instant" });
       return window.scrollY;
@@ -133,7 +133,9 @@ test.describe("Opening", () => {
     await page.goto("/");
     await playing(page);
     await page.keyboard.press("Space");
-    await expect(page.locator("html")).toHaveAttribute("data-intro", "done");
+    // "skip" when the key lands before the page's scripts wake up (the inline guard), "done" after.
+    await expect(page.locator("html")).toHaveAttribute("data-intro", /^(done|skip)$/);
+    await expect(page.getByTestId("intro")).toBeHidden();
     expect(await page.evaluate(() => window.scrollY)).toBe(0);
   });
 

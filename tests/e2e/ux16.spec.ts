@@ -68,7 +68,7 @@ test.describe("Your top 3", () => {
     await box.getByLabel("1st pick").selectOption("prabhas");
     await box.getByLabel("2nd pick").selectOption("nani");
     // A hero picked once is off the other lists.
-    await expect(box.getByLabel("3rd pick").locator('option[value="prabhas"]')).toBeDisabled();
+    await expect(box.getByLabel("3rd pick").locator('option[value="prabhas"]')).toHaveAttribute("disabled", "");
     await box.getByLabel("3rd pick").selectOption("jr-ntr");
     await go.click();
     const bars = box.getByRole("list", { name: "Fans’ pick" });

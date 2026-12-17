@@ -82,8 +82,9 @@ test.describe("Other views", () => {
     expect(await page.locator("main a[href^='/hero/']").count()).toBeGreaterThan(80);
     await expect(page.locator("#not-ranked")).toContainText("Sivaji");
     await expect(page.locator("#outside")).toContainText("Suriya");
-    // No duplicate CTAs in the banner (Compare and How it works live in the header).
-    await expect(page.locator(".pband a, .pb-links")).toHaveCount(0);
+    // No duplicate CTAs in the banner (Compare and How it works live in the header). The podium's faces are links to the top three.
+    await expect(page.locator(".pband a:not(.podium a), .pb-links")).toHaveCount(0);
+    await expect(page.locator(".pband .podium a")).toHaveCount(3);
     // A ranked star from another industry is said to be ranked, not "outside".
     await expect(page.locator("#outside")).toContainText("Karthi");
     await page.locator("#index").getByRole("radio", { name: "Hits" }).click();
@@ -91,8 +92,9 @@ test.describe("Other views", () => {
     await page.getByPlaceholder("Find a hero").fill("suri");
     await expect(page.locator("main tr.r")).toHaveCount(1);
     await expect(page.locator("#outside")).toContainText("Suriya");
-    // No duplicate CTAs in the banner (Compare and How it works live in the header).
-    await expect(page.locator(".pband a, .pb-links")).toHaveCount(0);
+    // No duplicate CTAs in the banner (Compare and How it works live in the header). The podium's faces are links to the top three.
+    await expect(page.locator(".pband a:not(.podium a), .pb-links")).toHaveCount(0);
+    await expect(page.locator(".pband .podium a")).toHaveCount(3);
     // A ranked star from another industry is said to be ranked, not "outside".
     await expect(page.locator("#outside")).toContainText("Karthi");
     await expect(page.locator("#index")).toContainText("No ranked hero matches");
