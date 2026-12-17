@@ -468,6 +468,34 @@
   --series-kannada: var(--slot-d);
   --series-other: var(--muted);
 }
+
+/* Font pairings on the bench (app/fonts/pairing.ts switches them, one line). Case and tracking follow the face. */
+html[data-fonts="teko-hind"] {
+  --disp: var(--font-teko), "Arial Narrow", sans-serif;
+  --num: var(--font-teko), "Arial Narrow", sans-serif;
+  --num-t: var(--font-teko), "Arial Narrow", sans-serif;
+  --body: var(--font-hind), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --disp-w: 600;
+  --disp-track: 0.02em;
+}
+html[data-fonts="rozha-mukta"] {
+  --disp: var(--font-rozha), Georgia, serif;
+  --num: var(--font-khand), "Arial Narrow", sans-serif;
+  --num-t: var(--font-khand), "Arial Narrow", sans-serif;
+  --body: var(--font-mukta), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --disp-case: none;
+  --disp-track: 0;
+  --disp-w: 400;
+}
+html[data-fonts="ramabhadra-guntur"] {
+  --disp: var(--font-ramabhadra), system-ui, sans-serif;
+  --num: var(--font-hind-guntur), system-ui, sans-serif;
+  --num-t: var(--font-hind-guntur), system-ui, sans-serif;
+  --body: var(--font-hind-guntur), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --disp-case: none;
+  --disp-track: 0;
+  --disp-w: 400;
+}
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;

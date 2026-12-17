@@ -18,6 +18,8 @@ import { INTRO_GUARD } from "@/lib/intro";
 import { THEME_GUARD } from "@/lib/theme";
 import { getTollyRanking } from "@/lib/tolly/view";
 import "./fonts/inter.css";
+import { PAIRING_CLASSES } from "./fonts/alternates";
+import { FONT_PAIRING } from "./fonts/pairing";
 import "./globals.css";
 import "./pages2.css";
 
@@ -72,7 +74,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       : [];
   return (
     // data-scroll-behavior: page navigations jump to the new page's top at once; smooth scrolling stays for in-page links.
-    <html lang="en" className={`${barlow.variable} ${playfair.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en" className={`${barlow.variable} ${playfair.variable} ${PAIRING_CLASSES[FONT_PAIRING]}`.trim()} data-fonts={FONT_PAIRING} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body className="flex min-h-dvh flex-col">
         <script dangerouslySetInnerHTML={{ __html: THEME_GUARD + INTRO_GUARD }} />
         <ChartDefs />
