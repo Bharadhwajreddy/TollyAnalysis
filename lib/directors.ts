@@ -1,5 +1,6 @@
 import "server-only";
 import { load } from "@/lib/repositories";
+import { directorIndex, type DirectorFactorKey } from "@/lib/director-index";
 
 /**
  * Directors: the same career analysis as heroes, built from the films the site already tracks.
@@ -9,8 +10,8 @@ import { load } from "@/lib/repositories";
  *   director's Telugu work.
  * - A hit is a hit, super hit or blockbuster, the same rule as for heroes. Films too recent to judge, direct to
  *   OTT, or with no reported result do not count towards the hit rate.
- * - Ranking (editorial rule): hit rate first; on a tie, more films with a known result; then more hits; then
- *   the larger total reported worldwide gross. A director needs MIN_JUDGED films with a known result to be
+ * - Ranking: the Director Index (lib/director-index.ts: hit rate, hits, box office, consistency and recent
+ *   form, scaled like the heroes' Tolly Index). A director needs MIN_JUDGED films with a known result to be
  *   ranked, so one lucky film cannot top the table.
  */
 export const MIN_JUDGED = 4;
@@ -100,11 +101,14 @@ export interface Director {
   gapMonths: number | null;
   ranked: boolean;
   rank: number | null;
+  /** Director Index (one decimal) and its five factors, for ranked directors. */
+  index: number | null;
+  factors: Record<DirectorFactorKey, number | null> | null;
 }
 
 const HIT = new Set(["hit", "blockbuster"]);
 
-/** Ranking order used everywhere: hit rate, then films with a result, then hits, then total gross, then name. */
+/** Hit-rate order (the "Hit %" sort and the tie-break behind it): hit rate, then films with a result, then hits, then total gross, then name. */
 export function compareDirectors(a: Director, b: Director) {
   return (
     (b.hitRate ?? -1) - (a.hitRate ?? -1) ||
@@ -203,11 +207,31 @@ export async function getDirectors(): Promise<Director[]> {
       gapMonths,
       ranked: judgedFilms.length >= MIN_JUDGED,
       rank: null,
+      index: null,
+      factors: null,
     };
   });
 
-  const ranked = out.filter((d) => d.ranked).sort(compareDirectors);
-  ranked.forEach((d, i) => (d.rank = i + 1));
+  const pool = out.filter((d) => d.ranked);
+  const scores = directorIndex(
+    pool.map((d) => {
+      const judged = d.films.filter((f) => f.outcome !== "unknown");
+      const recent = judged.slice(-5);
+      return {
+        slug: d.slug,
+        name: d.name,
+        judged: d.judged,
+        hits: d.hits,
+        flops: judged.filter((f) => f.result === "flop" || f.result === "disaster").length,
+        recentJudged: recent.length,
+        recentHits: recent.filter((f) => f.outcome === "hit").length,
+        totalGross: d.totalGross,
+        grossFilms: d.grossFilms,
+      };
+    }),
+  );
+  const bySlug = new Map(pool.map((d) => [d.slug, d]));
+  const ranked = scores.map((r) => Object.assign(bySlug.get(r.slug)!, { rank: r.rank, index: r.index, factors: r.factors }));
   cached = [...ranked, ...out.filter((d) => !d.ranked).sort((a, b) => b.films.length - a.films.length || compareDirectors(a, b))];
   return cached;
 }

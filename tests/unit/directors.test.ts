@@ -3,7 +3,7 @@ import { compareDirectors, directorSlug, getDirectors, MIN_JUDGED, slugify, type
 
 const d = (name: string, hitRate: number | null, judged: number, hits: number, totalGross: number) => ({ name, hitRate, judged, hits, totalGross }) as Director;
 
-describe("director ranking", () => {
+describe("director hit-rate order", () => {
   it("orders by hit rate, then films with a result, then hits, then box office", () => {
     const list = [d("A", 0.8, 5, 4, 900), d("B", 1, 4, 4, 100), d("C", 1, 9, 9, 50), d("D", 1, 4, 4, 300), d("E", 0.8, 10, 8, 10)];
     expect(list.sort(compareDirectors).map((x) => x.name)).toEqual(["C", "D", "B", "E", "A"]);
@@ -20,11 +20,13 @@ describe("directors from the real data", async () => {
   const all = await getDirectors();
   const ranked = all.filter((x) => x.ranked);
 
-  it("ranks only directors with enough films with a known result, in ranking order", () => {
+  it("ranks only directors with enough films with a known result, by the Director Index", () => {
     expect(ranked.length).toBeGreaterThan(30);
     expect(ranked.every((x) => x.judged >= MIN_JUDGED)).toBe(true);
     expect(ranked.map((x) => x.rank)).toEqual(ranked.map((_, i) => i + 1));
-    for (let i = 1; i < ranked.length; i++) expect(compareDirectors(ranked[i - 1], ranked[i])).toBeLessThanOrEqual(0);
+    for (let i = 1; i < ranked.length; i++) expect(ranked[i - 1].index!).toBeGreaterThanOrEqual(ranked[i].index!);
+    expect(ranked.every((x) => x.index !== null && x.index >= 0 && x.index <= 100 && x.factors !== null)).toBe(true);
+    expect(all.filter((x) => !x.ranked).every((x) => x.index === null && x.rank === null)).toBe(true);
   });
 
   it("counts only Telugu films from 2000 on, each film once", () => {
