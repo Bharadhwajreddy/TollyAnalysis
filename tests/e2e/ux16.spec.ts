@@ -105,6 +105,6 @@ test.describe("Friday extras", () => {
       await expect(win).toContainText(/₹[\d,.]+ cr/);
     }
     const charts = page.getByTestId("day-chart");
-    if (await charts.count()) await expect(charts.first().locator("svg")).toHaveAttribute("aria-label", /running total from ₹/);
+    if (await charts.count()) await expect(charts.first().locator("svg")).toHaveAttribute("aria-label", / collections, from ₹[\d,.]+ cr to ₹[\d,.]+ cr in \d+ reports$/);
   });
 });

@@ -279,7 +279,7 @@ export function DirectorBoard({ rows, heroes, init, thisYear, min }: { rows: DBR
         <p role="status" aria-live="polite" aria-atomic="true">
           Showing <b>{shownAll.length}</b> of {rows.length} directors
           {narrowed && shownAll.length ? <span className="dnote"> · places from the full table</span> : null}
-          {s.sort === "name" ? <span className="dnote"> · # is his Director Index place</span> : null}
+          {s.sort === "name" ? <span className="dnote"> · # is his place on the Director Index</span> : null}
         </p>
         {chips.length > 0 && (
           <ul className="dchips" aria-label="Filters on">

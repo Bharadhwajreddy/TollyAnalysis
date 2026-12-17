@@ -13,18 +13,21 @@
  */
 import { blendedRate, percentileRanks, round } from "@/lib/tolly/index";
 
-export const DIRECTOR_FACTORS = [
-  { key: "success", label: "Hit rate", weight: 35, how: "Hits out of films with a verdict, pulled toward the typical director (5 extra films at the average rate)" },
-  { key: "hits", label: "Hits", weight: 20, how: "Number of hits, super hits and blockbusters, percentile among ranked directors" },
-  { key: "gross", label: "Box office", weight: 20, how: "Total reported worldwide gross, percentile (needs 3 films with a figure)" },
-  { key: "safe", label: "Consistency", weight: 15, how: "Share of his films with a verdict that did not flop, percentile" },
-  { key: "recent", label: "Recent form", weight: 10, how: "Hit rate of his last 5 films with a verdict, pulled toward the typical director (2 extra films)" },
-] as const;
-export type DirectorFactorKey = (typeof DIRECTOR_FACTORS)[number]["key"];
-export const DIRECTOR_WEIGHTS = Object.fromEntries(DIRECTOR_FACTORS.map((f) => [f.key, f.weight])) as Record<DirectorFactorKey, number>;
 export const DIRECTOR_SUCCESS_PRIOR = 5;
 export const DIRECTOR_RECENT_PRIOR = 2;
 export const DIRECTOR_MIN_GROSS_FILMS = 3;
+/** His last few films with a verdict, for recent form. */
+export const DIRECTOR_RECENT_FILMS = 5;
+
+export const DIRECTOR_FACTORS = [
+  { key: "success", label: "Hit rate", weight: 35, how: `Hits out of films with a verdict, plus ${DIRECTOR_SUCCESS_PRIOR} extra films at the usual rate so one lucky start can’t top it` },
+  { key: "hits", label: "Hits", weight: 20, how: "Hits, super hits and blockbusters, as a percentile among ranked directors" },
+  { key: "gross", label: "Box office", weight: 20, how: `Total reported worldwide gross, as a percentile. Needs ${DIRECTOR_MIN_GROSS_FILMS} films with a figure` },
+  { key: "safe", label: "Consistency", weight: 15, how: "How many of his films with a verdict stayed away from flop, as a percentile" },
+  { key: "recent", label: "Recent form", weight: 10, how: `Hit rate of his last ${DIRECTOR_RECENT_FILMS} films with a verdict, plus ${DIRECTOR_RECENT_PRIOR} extra films at the usual rate` },
+] as const;
+export type DirectorFactorKey = (typeof DIRECTOR_FACTORS)[number]["key"];
+export const DIRECTOR_WEIGHTS = Object.fromEntries(DIRECTOR_FACTORS.map((f) => [f.key, f.weight])) as Record<DirectorFactorKey, number>;
 
 /** What the index needs from one ranked director. */
 export interface DirectorIndexInput {
@@ -34,7 +37,7 @@ export interface DirectorIndexInput {
   hits: number;
   /** Flops and disasters among the films with a verdict. */
   flops: number;
-  /** Films with a verdict among his latest five, and hits among them. */
+  /** His last DIRECTOR_RECENT_FILMS films with a verdict, and hits among them. */
   recentJudged: number;
   recentHits: number;
   totalGross: number;

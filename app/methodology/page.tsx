@@ -13,7 +13,7 @@ import { andList } from "@/lib/voice";
 
 export const metadata: Metadata = { title: "How it works", description: "How the Tolly Index gets cooked. Every ingredient and every quantity, all on the table." };
 
-/** The ingredients of the Tolly Index, without the quantities. */
+/** The five ingredients of the Tolly Index (the quantities are in #formula). */
 const INGREDIENTS = [
   { name: "Audience", what: "Did people love his films, and do they still talk about them years later?", te: "Theatre lo whistles kottara, leka interval lone intiki vellipoyara?" },
   { name: "Box office", what: "How often his films hit and how big those hits were.", te: "Collections poster meeda kaadu, trade reports lo chusam." },
@@ -77,7 +77,7 @@ export default async function MethodologyPage() {
           <blockquote className="quote">Idhe mana app ki secret masala kada bro, idhi cheppesthe inkem undhi! Biryani hotel vaadu recipe bayataki chepthada? Memu kuda anthe.</blockquote>
           <div className="prose">
             <p>
-              We kept the quantities secret before. You kept asking, so the full recipe is <Link href="#formula">right below</Link>. <span className="muted">Mee interest ki Johaar.</span>
+              That was then. You fans kept asking, so the <Link href="#formula">full recipe</Link> is out now, every last gram. <span className="muted">Mee interest ki Johaar.</span>
             </p>
             <p>
               Photo finish? We show one decimal but rank on the full number. So if two heroes both show 71.2, the one a hair ahead takes the higher spot. No sharing the podium. Biryani evaru isthunnaru?
@@ -99,11 +99,11 @@ export default async function MethodologyPage() {
         </ol>
       </Sec>
 
-      <Sec id="formula" kicker="Full recipe" title="The Tolly Index formula" intro={<>Every number here comes straight from the code that ranks the heroes. <span className="muted">Lekkalu anni table meeda.</span></>}>
+      <Sec id="formula" kicker="Full recipe" title="The Tolly Index formula" intro={<>Same numbers that rank the heroes, nothing hidden. <span className="muted">Lekkalu anni table meeda.</span></>}>
         <TollyFormula />
       </Sec>
 
-      <Sec id="director-index" kicker="Behind the camera" title="The Director Index" intro={<>The directors table runs on this one. <span className="muted">Captain of the ship ki kuda oka score.</span></>}>
+      <Sec id="director-index" kicker="Behind the camera" title="The Director Index" intro={<>Who calls the shots? This decides the directors table. <span className="muted">Captain of the ship ki kuda oka score.</span></>}>
         <DirectorFormula />
       </Sec>
 

@@ -27,8 +27,8 @@ export function mainValues(rows: readonly HDirector[]) {
       w: (d) => (d.grossN >= 3 ? (d.gross / mG) * 100 : 0),
       sub: (d) => (d.grossN >= 3 ? `${d.grossN} films with a figure` : "too few figures"),
     },
-    rate: { h: "Hit %", n: (d) => pct(d.rate), u: () => "", w: (d) => d.rate * 100, sub: (d) => `${d.hits} of ${d.judged} ${d.judged === 1 ? "hit" : "hits"}` },
-    hits: { h: "Hits", n: (d) => String(d.hits), u: (d) => (d.hits === 1 ? " hit" : " hits"), w: (d) => (d.hits / mH) * 100, sub: (d) => `of ${d.judged} with a verdict` },
+    rate: { h: "Hit %", n: (d) => pct(d.rate), u: () => "", w: (d) => d.rate * 100, sub: (d) => `${d.hits} of ${plural(d.judged, "film")}` },
+    hits: { h: "Hits", n: (d) => String(d.hits), u: (d) => (d.hits === 1 ? " hit" : " hits"), w: (d) => (d.hits / mH) * 100, sub: (d) => `from ${plural(d.judged, "film")} with a verdict` },
     form: { h: "Form", n: (d) => `${d.form}/${d.formN || 5}`, u: () => "", w: (d) => (d.formN ? (d.form / d.formN) * 100 : 0), sub: (d) => `hits in his last ${d.formN || 5}` },
   };
   return v;

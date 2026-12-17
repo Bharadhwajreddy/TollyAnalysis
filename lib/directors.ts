@@ -1,6 +1,6 @@
 import "server-only";
 import { load } from "@/lib/repositories";
-import { directorIndex, type DirectorFactorKey } from "@/lib/director-index";
+import { DIRECTOR_RECENT_FILMS, directorIndex, type DirectorFactorKey } from "@/lib/director-index";
 
 /**
  * Directors: the same career analysis as heroes, built from the films the site already tracks.
@@ -216,7 +216,7 @@ export async function getDirectors(): Promise<Director[]> {
   const scores = directorIndex(
     pool.map((d) => {
       const judged = d.films.filter((f) => f.outcome !== "unknown");
-      const recent = judged.slice(-5);
+      const recent = judged.slice(-DIRECTOR_RECENT_FILMS);
       return {
         slug: d.slug,
         name: d.name,

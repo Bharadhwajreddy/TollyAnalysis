@@ -226,7 +226,7 @@ function Money({ f }: { f: HubFilm }) {
   );
 }
 
-/** Running totals as bars, one per report, so the climb shows at a glance. The table below has every figure. */
+/** Collections so far as bars, one per report, so the climb shows. The table below has every figure. */
 function DayChart({ f }: { f: HubFilm }) {
   const pts = f.dayWise;
   if (pts.length < 2) return null;
@@ -238,14 +238,14 @@ function DayChart({ f }: { f: HubFilm }) {
   const last = pts[pts.length - 1];
   return (
     <figure className="fh-chart" data-testid="day-chart">
-      <svg viewBox={`0 0 ${W} ${H + 18}`} role="img" aria-label={`${f.title}: running total from ${cr(pts[0].grossCr)} to ${cr(last.grossCr)} over ${plural(pts.length, "report")}`}>
+      <svg viewBox={`0 0 ${W} ${H + 18}`} role="img" aria-label={`${f.title} collections, from ${cr(pts[0].grossCr)} to ${cr(last.grossCr)} in ${plural(pts.length, "report")}`}>
         <line x1={0} x2={W} y1={H} y2={H} className="fh-ch-base" />
         {pts.map((p, i) => {
           const h = Math.max(3, (p.grossCr / max) * (H - 18));
           const x = i * (bw + gap);
           return (
             <g key={p.date}>
-              <title>{`${p.day ? `Day ${p.day}` : "Report"}, ${dm(p.date)}: ${cr(p.grossCr)}`}</title>
+              <title>{`${p.day ? `Day ${p.day}` : "Report"} · ${dm(p.date)} · ${cr(p.grossCr)}`}</title>
               <rect className="fh-ch-hit" x={x - gap / 2} y={0} width={bw + gap} height={H} />
               <path className={i === pts.length - 1 ? "fh-ch-bar is-last" : "fh-ch-bar"} d={`M${x},${H}V${H - h + 4}q0,-4 4,-4h${bw - 8}q4,0 4,4V${H}Z`} />
               <text className="fh-ch-x" x={x + bw / 2} y={H + 13} textAnchor="middle">
@@ -258,7 +258,7 @@ function DayChart({ f }: { f: HubFilm }) {
           {cr(last.grossCr)}
         </text>
       </svg>
-      <figcaption className="sr">Running total after each report. The day by day table has every figure and source.</figcaption>
+      <figcaption className="sr">Collections so far, report by report.</figcaption>
     </figure>
   );
 }
@@ -428,7 +428,7 @@ function Winner({ week }: { week: HubWeek }) {
           <Title f={w.f} />
         </b>
         <p>
-          {cr(l.grossCr)} {l.day ? `by day ${l.day}` : `as of ${dm(l.date)}`}. {w.next && w.lead !== null ? (w.lead > 0 ? `Ahead of ${w.next.title} by ${cr(w.lead)}.` : `Level with ${w.next.title}.`) : "Only film with a total on record so far."}
+          {cr(l.grossCr)} {l.day ? `by day ${l.day}` : `as of ${dm(l.date)}`}. {w.next && w.lead !== null ? (w.lead > 0 ? `${cr(w.lead)} clear of ${w.next.title}. Box office king this week.` : `Neck and neck with ${w.next.title}.`) : "Only film with collections out so far."}
         </p>
         <Src s={l.source} />
       </div>

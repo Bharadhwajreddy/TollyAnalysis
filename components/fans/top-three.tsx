@@ -106,7 +106,7 @@ export function TopThree({ heroes, compact = false }: { heroes: FanHero[]; compa
           <h2 id={`${id}-h`} className="disp">
             Your top 3
           </h2>
-          <p>{data?.voted ? "Your three are locked in. Here’s what the crowd says." : "Who are your top three? Pick them and see what the crowd says."}</p>
+          <p>{data?.voted ? "Locked in. Now see what the gang says." : "Your top three heroes? Lock them in ra."}</p>
         </div>
         {compact ? (
           <Link className="cmp" href="/heroes#fans-pick" style={{ margin: 0 }}>
@@ -128,7 +128,7 @@ export function TopThree({ heroes, compact = false }: { heroes: FanHero[]; compa
                   aria-label={`${place} pick`}
                   disabled={!data}
                 >
-                  <option value="">Pick a hero…</option>
+                  <option value="">Pick a hero</option>
                   {sorted.map((h) => (
                     <option key={h.s} value={h.s} disabled={picks.includes(h.s) && picks[i] !== h.s}>
                       {h.n}
@@ -138,7 +138,7 @@ export function TopThree({ heroes, compact = false }: { heroes: FanHero[]; compa
               </label>
             ))}
             <button type="submit" className="pbtn pri ft-go" disabled={!ready || busy || !data}>
-              {busy ? "Locking…" : data?.voted ? "Update my top 3" : "Lock my top 3"}
+              {busy ? "Locking in" : data?.voted ? "Update my top 3" : "Lock my top 3"}
             </button>
             {err ? (
               <p className="ft-err" role="alert">
@@ -166,7 +166,7 @@ export function TopThree({ heroes, compact = false }: { heroes: FanHero[]; compa
         {data?.voted ? (
           <div className="ft-res" role="status">
             <p className="ft-count">
-              {data.voters === 1 ? "1 fan has voted. That’s you." : `${data.voters} fans have voted.`} 1st gets 3 points, 2nd gets 2, 3rd gets 1.
+              {data.voters === 1 ? "Only you so far. Bring your gang." : `${data.voters} fans voted so far.`} 3 pts for your 1st, 2 for 2nd, 1 for 3rd.
             </p>
             <ol className="ft-bars" aria-label="Fans’ pick">
               {rows.map((r, i) => {
@@ -190,7 +190,7 @@ export function TopThree({ heroes, compact = false }: { heroes: FanHero[]; compa
                 );
               })}
             </ol>
-            {!data.persistent ? <p className="ft-temp">Practice round: this server keeps votes in memory, so they reset when it restarts.</p> : null}
+            {!data.persistent ? <p className="ft-temp">Practice round. Votes reset when the server restarts.</p> : null}
           </div>
         ) : null}
       </div>

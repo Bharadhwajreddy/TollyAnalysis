@@ -69,55 +69,55 @@ export function TollyFormula() {
     <div className="fx" data-testid="tolly-formula">
       <ol className="fx-steps">
         <li>
-          <h3>Step 1 · Every film gets a score</h3>
+          <h3>Step 1 · Every film gets marks</h3>
           <p>
-            Each film is marked against films released within {COHORT_YEARS} year of it, so a 2004 film fights 2003 to 2005 films only.
+            A film fights only its own batch, films from {COHORT_YEARS} {COHORT_YEARS === 1 ? "year" : "years"} either side. So a 2004 film fights {2004 - COHORT_YEARS} to {2004 + COHORT_YEARS} films only.
           </p>
           <p className="fx-eq">
             film = {w.rating}% Rating + {w.reach}% Reach + {w.stay}% Stay
           </p>
           <ul>
             <li>
-              <b>Rating</b>: the audience rating out of 10 from a big ratings site, pulled toward the cohort average when few people voted.{" "}
-              <code>R′ = v÷(v+m)·R + m÷(v+m)·C</code>, where m is the cohort&rsquo;s median vote count and C its average rating. Then <code>(R′ − 1) ÷ 9 × 100</code>.
+              <b>Rating</b> is the audience rating out of 10 from a big ratings site. Few votes? It gets pulled toward the batch average.{" "}
+              <code>R′ = v÷(v+m)·R + m÷(v+m)·C</code>, where m is the batch&rsquo;s median vote count and C its average rating. Then <code>(R′ − 1) ÷ 9 × 100</code>.
             </li>
             <li>
-              <b>Reach</b>: {frac(REACH_PARTS.votes)} how many people voted, {frac(REACH_PARTS.editions)} how many Wikipedia languages carry the film. Both as a percentile in the cohort.
+              <b>Reach</b> is {frac(REACH_PARTS.votes)} how many people voted and {frac(REACH_PARTS.editions)} how many Wikipedia languages have a page on it. Both as a percentile in its batch.
             </li>
             <li>
-              <b>Stay</b>: Wikipedia page views today, as a percentile in the cohort. Old film still getting searched means it stayed.
+              <b>Stay</b> is Wikipedia page views today, as a percentile in its batch. Old film still getting searched means it stayed with people.
             </li>
           </ul>
           <p>
-            Thin evidence gets pulled to the middle. Confidence <code>c = min(1, log₁₀(1 + votes) ÷ {fullAt})</code>, full at {FULL_CONFIDENCE_VOTES.toLocaleString("en-IN")} votes. Final film score{" "}
-            <code>= c × film + (1 − c) × cohort average</code>.
+            Few votes means less trust, so the film slides to the middle. Trust <code>c = min(1, log₁₀(1 + votes) ÷ {fullAt})</code>, full at {FULL_CONFIDENCE_VOTES.toLocaleString("en-IN")} votes. Final film score{" "}
+            <code>= c × film + (1 − c) × batch average</code>.
           </p>
         </li>
         <li>
-          <h3>Step 2 · His films become one audience score</h3>
+          <h3>Step 2 · All his films, one audience score</h3>
           <p className="fx-eq">
             audience = (Σ c × film + {HERO_PRIOR_FILMS} × M) ÷ (Σ c + {HERO_PRIOR_FILMS})
           </p>
           <p>
-            M is the average of every scored film, so {HERO_PRIOR_FILMS} average films sit in everyone&rsquo;s record. Two bangers alone can&rsquo;t top the chart. A hero needs {HERO_MIN_COMPLETE} fully scored films, and they
-            must be {pct(HERO_MIN_SHARE)}% of his films with a result.
+            M is the average of every scored film. Every hero starts with {HERO_PRIOR_FILMS} average films in his record, so two bangers alone can&rsquo;t take him to the top. To get ranked he needs {HERO_MIN_COMPLETE} fully scored
+            films, and they must be {pct(HERO_MIN_SHARE)}% of his films with a result.
           </p>
         </li>
         <li>
-          <h3>Step 3 · Fifteen numbers, one Tolly Index</h3>
-          <p>Each factor is marked 0 to 100 against the other ranked heroes, then mixed by these weights.</p>
-          <Weights rows={HERO_FACTORS} caption="The fifteen factors of the Tolly Index and their weights" />
+          <h3>Step 3 · {HERO_FACTORS.length} factors, one Tolly Index</h3>
+          <p>Each factor gets 0 to 100 against the other ranked heroes. Then everything goes in the pot in these amounts.</p>
+          <Weights rows={HERO_FACTORS} caption={`The ${HERO_FACTORS.length} factors of the Tolly Index and their weights`} />
           <ul>
             <li>
-              Hit rates get {SUCCESS_PRIOR_FILMS} extra films at the typical hit rate ({RECENT_PRIOR_FILMS} for recent form), so 2 hits from 2 films isn&rsquo;t a clean 100.
+              Hit rates get {SUCCESS_PRIOR_FILMS} extra films at the usual hit rate ({RECENT_PRIOR_FILMS} for recent form). So 2 hits from 2 films won&rsquo;t get a clean 100.
             </li>
             <li>
-              Money factors count only with {MIN_GROSS_FILMS} reported grosses covering {pct(MIN_GROSS_SHARE)}% of his films.
+              Money factors need {MIN_GROSS_FILMS} reported grosses, covering {pct(MIN_GROSS_SHARE)}% of his films.
             </li>
             <li>
-              Fame runs on a log scale, {bigNum(FAME_LOG10_FLOOR)} followers is 0 and {bigNum(FAME_LOG10_CEILING)} is 100.
+              Fame is on a log scale. {bigNum(FAME_LOG10_FLOOR)} followers is 0, {bigNum(FAME_LOG10_CEILING)} is 100.
             </li>
-            <li>No data for a factor? It sits out and the rest scale up to fill its place. Nobody gets a zero for a gap in our data.</li>
+            <li>No data for a factor? It sits out and the rest fill its place. No hero gets a zero for a gap in our data.</li>
           </ul>
         </li>
       </ol>
@@ -129,13 +129,13 @@ export function TollyFormula() {
 export function DirectorFormula() {
   return (
     <div className="fx" data-testid="director-formula">
-      <p>Same idea, built for the men behind the camera. Every director with enough films with a verdict gets marked on five things.</p>
-      <Weights rows={DIRECTOR_FACTORS} caption="The five factors of the Director Index and their weights" />
+      <p>Same masala, made for the men behind the camera. Every ranked director gets marked on {DIRECTOR_FACTORS.length} things.</p>
+      <Weights rows={DIRECTOR_FACTORS} caption={`The ${DIRECTOR_FACTORS.length} factors of the Director Index and their weights`} />
       <ul>
         <li>
-          Hit rate gets {DIRECTOR_SUCCESS_PRIOR} extra films at the typical director&rsquo;s rate, recent form gets {DIRECTOR_RECENT_PRIOR}.
+          Hit rate gets {DIRECTOR_SUCCESS_PRIOR} extra films at the usual director&rsquo;s rate. Recent form gets {DIRECTOR_RECENT_PRIOR}.
         </li>
-        <li>Box office needs {DIRECTOR_MIN_GROSS_FILMS} films with a reported gross. Fewer than that, it sits out and the rest scale up.</li>
+        <li>Box office needs {DIRECTOR_MIN_GROSS_FILMS} films with a reported gross. Fewer than that? It sits out and the rest fill in.</li>
         <li>Dead heat? The full number decides, then more films with a verdict, then more hits.</li>
       </ul>
     </div>
