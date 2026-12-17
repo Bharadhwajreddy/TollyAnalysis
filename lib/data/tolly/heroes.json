@@ -134,7 +134,7 @@
    "gap": 1
   },
   "heroRules": {
-   "successPrior": 0.4976958525345622,
+   "successPrior": 0.4685483870967742,
    "successPriorFilms": 5,
    "recentPriorFilms": 2,
    "minGrossFilms": 3,
@@ -181,7 +181,7 @@
   },
   "provenance": {
    "imdb": {
-    "wikidata": 1542,
+    "wikidata": 1511,
     "imdb cast list": 71,
     "missing": 36,
     "unique imdb title and year": 17,
@@ -190,18 +190,18 @@
     "imdb cast list (close title)": 3
    },
    "wikidata": {
-    "wikipedia": 1559,
+    "wikipedia": 1528,
     "missing": 110,
     "wikidata cast list": 4,
     "imdb id on wikidata": 5
    },
    "releaseDate": {
-    "wikipedia": 1559,
+    "wikipedia": 1528,
     "missing": 115,
     "wikidata": 4
    },
    "language": {
-    "wikipedia": 1564,
+    "wikipedia": 1533,
     "filmography": 107,
     "wikidata": 7
    }
@@ -213,8 +213,8 @@
    "exact release date": 1
   },
   "critics": {
-   "films": 175,
-   "correlation": 0.58
+   "films": 172,
+   "correlation": 0.59
   },
   "movielens": {
    "films": 0,
@@ -227,8 +227,8 @@
    "correlation": null
   },
   "leadCheck": {
-   "credits": 1728,
-   "top3": 1440,
+   "credits": 1697,
+   "top3": 1409,
    "lower": 138,
    "notListed": 150
   }
@@ -244,33 +244,33 @@
    "judged": 19,
    "qualified": true,
    "reason": null,
-   "index": 75.5,
+   "index": 75.7,
    "band": 1.3,
    "best": [
     {
      "title": "Pushpa: The Rise",
      "year": 2021,
-     "index": 84.8
+     "index": 85.1
     },
     {
      "title": "Vedam",
      "year": 2010,
-     "index": 83.6
+     "index": 83.9
     },
     {
-     "title": "Arya",
-     "year": 2004,
-     "index": 83.3
+     "title": "Arya 2",
+     "year": 2009,
+     "index": 83.6
     }
    ],
-   "spread": 8.7,
+   "spread": 8.6,
    "pillars": {
     "rating": 61.9,
-    "reach": 88.3,
-    "stay": 85.1
+    "reach": 89,
+    "stay": 85.9
    },
    "missing": [],
-   "filmIndex": 71.9,
+   "filmIndex": 72.2,
    "followers": {
     "total": 36373898,
     "asOf": "2026-11-08"
@@ -280,11 +280,11 @@
    "career": {
     "slug": "allu-arjun",
     "judged": 20,
-    "hits": 14,
+    "hits": 13,
     "recentJudged": 5,
     "recentHits": 4,
     "leadFilms": 20,
-    "blockbusters": 2,
+    "blockbusters": 5,
     "bigFilms": 6,
     "totalGross": 2883.2,
     "topGross": 1642,
@@ -296,39 +296,39 @@
    },
    "factors": {
     "audience": {
-     "value": 71.9,
+     "value": 72.2,
      "share": 37
     },
     "success": {
-     "value": 66,
+     "value": 61.4,
      "share": 9
     },
     "hits": {
-     "value": 87.3,
+     "value": 86.8,
      "share": 6
     },
     "blockbusters": {
-     "value": 80.9,
+     "value": 94.3,
      "share": 4
     },
     "bigFilms": {
-     "value": 90.6,
+     "value": 90.3,
      "share": 3
     },
     "totalGross": {
-     "value": 96.9,
+     "value": 96.8,
      "share": 6
     },
     "topGross": {
-     "value": 96.9,
+     "value": 96.8,
      "share": 3
     },
     "avgGross": {
-     "value": 93.8,
+     "value": 93.5,
      "share": 4
     },
     "recent": {
-     "value": 71.4,
+     "value": 70.5,
      "share": 7
     },
     "fame": {
@@ -336,23 +336,23 @@
      "share": 10
     },
     "consistency": {
-     "value": 49.1,
+     "value": 51.9,
      "share": 4
     },
     "films": {
-     "value": 56.4,
+     "value": 54.7,
      "share": 3
     },
     "years": {
-     "value": 67.3,
+     "value": 67.9,
      "share": 2
     },
     "peak": {
-     "value": 24.5,
+     "value": 23.6,
      "share": 1
     },
     "gap": {
-     "value": 16.4,
+     "value": 15.1,
      "share": 1
     }
    },
@@ -378,7 +378,7 @@
    "judged": 29,
    "qualified": true,
    "reason": null,
-   "index": 73.1,
+   "index": 72.7,
    "band": 1.3,
    "best": [
     {
@@ -389,22 +389,22 @@
     {
      "title": "Jersey",
      "year": 2019,
-     "index": 85.5
+     "index": 86.3
     },
     {
      "title": "Hi Nanna",
      "year": 2023,
-     "index": 82.8
+     "index": 83.5
     }
    ],
-   "spread": 9.6,
+   "spread": 9.7,
    "pillars": {
     "rating": 64.6,
-    "reach": 70.7,
-    "stay": 77.5
+    "reach": 71.9,
+    "stay": 78.5
    },
    "missing": [],
-   "filmIndex": 67.7,
+   "filmIndex": 68.2,
    "followers": {
     "total": 15542803,
     "asOf": "2026-11-08"
@@ -430,39 +430,39 @@
    },
    "factors": {
     "audience": {
-     "value": 67.7,
+     "value": 68.2,
      "share": 37
     },
     "success": {
-     "value": 76.5,
+     "value": 76.1,
      "share": 9
     },
     "hits": {
-     "value": 96.4,
+     "value": 96.2,
      "share": 6
     },
     "blockbusters": {
-     "value": 80.9,
+     "value": 73.6,
      "share": 4
     },
     "bigFilms": {
-     "value": 81.3,
+     "value": 80.6,
      "share": 3
     },
     "totalGross": {
-     "value": 81.3,
+     "value": 80.6,
      "share": 6
     },
     "topGross": {
-     "value": 75,
+     "value": 74.2,
      "share": 3
     },
     "avgGross": {
-     "value": 75,
+     "value": 74.2,
      "share": 4
     },
     "recent": {
-     "value": 71.4,
+     "value": 70.5,
      "share": 7
     },
     "fame": {
@@ -470,23 +470,23 @@
      "share": 10
     },
     "consistency": {
-     "value": 37.3,
+     "value": 37.7,
      "share": 4
     },
     "films": {
-     "value": 85.5,
+     "value": 84.9,
      "share": 3
     },
     "years": {
-     "value": 55.5,
+     "value": 55.7,
      "share": 2
     },
     "peak": {
-     "value": 60.9,
+     "value": 59.4,
      "share": 1
     },
     "gap": {
-     "value": 80.9,
+     "value": 80.2,
      "share": 1
     }
    },
@@ -503,140 +503,6 @@
    }
   },
   {
-   "slug": "jr-ntr",
-   "name": "Jr NTR",
-   "films": 31,
-   "excluded": 0,
-   "provisional": 1,
-   "complete": 30,
-   "judged": 30,
-   "qualified": true,
-   "reason": null,
-   "index": 71.5,
-   "band": 1.6,
-   "best": [
-    {
-     "title": "RRR",
-     "year": 2022,
-     "index": 87.4
-    },
-    {
-     "title": "Simhadri",
-     "year": 2003,
-     "index": 82.4
-    },
-    {
-     "title": "Yamadonga",
-     "year": 2007,
-     "index": 80.9
-    }
-   ],
-   "spread": 12.4,
-   "pillars": {
-    "rating": 54.2,
-    "reach": 75.7,
-    "stay": 73.7
-   },
-   "missing": [],
-   "filmIndex": 63.8,
-   "followers": {
-    "total": 15929149,
-    "asOf": "2026-11-08"
-   },
-   "fame": 80.1,
-   "followersPending": false,
-   "career": {
-    "slug": "jr-ntr",
-    "judged": 31,
-    "hits": 18,
-    "recentJudged": 5,
-    "recentHits": 4,
-    "leadFilms": 31,
-    "blockbusters": 5,
-    "bigFilms": 6,
-    "totalGross": 2718.5,
-    "topGross": 1300,
-    "avgGross": 271.9,
-    "grossFilms": 10,
-    "yearsActive": 25,
-    "peakFilms": 3,
-    "releaseGap": 6.9
-   },
-   "factors": {
-    "audience": {
-     "value": 63.8,
-     "share": 37
-    },
-    "success": {
-     "value": 56.9,
-     "share": 9
-    },
-    "hits": {
-     "value": 90.9,
-     "share": 6
-    },
-    "blockbusters": {
-     "value": 97.3,
-     "share": 4
-    },
-    "bigFilms": {
-     "value": 90.6,
-     "share": 3
-    },
-    "totalGross": {
-     "value": 93.8,
-     "share": 6
-    },
-    "topGross": {
-     "value": 92.2,
-     "share": 3
-    },
-    "avgGross": {
-     "value": 90.6,
-     "share": 4
-    },
-    "recent": {
-     "value": 71.4,
-     "share": 7
-    },
-    "fame": {
-     "value": 80.1,
-     "share": 10
-    },
-    "consistency": {
-     "value": 5.5,
-     "share": 4
-    },
-    "films": {
-     "value": 85.5,
-     "share": 3
-    },
-    "years": {
-     "value": 80,
-     "share": 2
-    },
-    "peak": {
-     "value": 60.9,
-     "share": 1
-    },
-    "gap": {
-     "value": 69.1,
-     "share": 1
-    }
-   },
-   "profile": {
-    "slug": "jr-ntr",
-    "imdb": [
-     "nm1694524"
-    ],
-    "birthDate": "1983-05-20",
-    "birthDateBy": "wikidata",
-    "debutYear": 2001,
-    "debutYearBy": "wikidata",
-    "hasFreePhoto": true
-   }
-  },
-  {
    "slug": "mahesh-babu",
    "name": "Mahesh Babu",
    "films": 27,
@@ -646,33 +512,33 @@
    "judged": 27,
    "qualified": true,
    "reason": null,
-   "index": 71.2,
+   "index": 72.6,
    "band": 1.3,
    "best": [
     {
      "title": "Pokiri",
      "year": 2006,
-     "index": 87.2
+     "index": 87.8
     },
     {
      "title": "Athadu",
      "year": 2005,
-     "index": 86.5
+     "index": 86.7
     },
     {
      "title": "1: Nenokkadine",
      "year": 2014,
-     "index": 86.2
+     "index": 86.5
     }
    ],
    "spread": 9.9,
    "pillars": {
-    "rating": 60.5,
-    "reach": 85.9,
-    "stay": 82.8
+    "rating": 60.6,
+    "reach": 86.6,
+    "stay": 83.7
    },
    "missing": [],
-   "filmIndex": 70.9,
+   "filmIndex": 71.2,
    "followers": {
     "total": 28783399,
     "asOf": "2026-11-08"
@@ -686,7 +552,7 @@
     "recentJudged": 5,
     "recentHits": 4,
     "leadFilms": 27,
-    "blockbusters": 1,
+    "blockbusters": 5,
     "bigFilms": 7,
     "totalGross": 1493.7,
     "topGross": 260,
@@ -698,19 +564,19 @@
    },
    "factors": {
     "audience": {
-     "value": 70.9,
+     "value": 71.2,
      "share": 37
     },
     "success": {
-     "value": 45.3,
+     "value": 44.8,
      "share": 9
     },
     "hits": {
-     "value": 81.8,
+     "value": 84,
      "share": 6
     },
     "blockbusters": {
-     "value": 62.7,
+     "value": 94.3,
      "share": 4
     },
     "bigFilms": {
@@ -718,19 +584,19 @@
      "share": 3
     },
     "totalGross": {
-     "value": 87.5,
+     "value": 87.1,
      "share": 6
     },
     "topGross": {
-     "value": 81.3,
+     "value": 80.6,
      "share": 3
     },
     "avgGross": {
-     "value": 84.4,
+     "value": 83.9,
      "share": 4
     },
     "recent": {
-     "value": 71.4,
+     "value": 70.5,
      "share": 7
     },
     "fame": {
@@ -738,23 +604,23 @@
      "share": 10
     },
     "consistency": {
-     "value": 29.1,
+     "value": 33,
      "share": 4
     },
     "films": {
-     "value": 80.9,
+     "value": 80.2,
      "share": 3
     },
     "years": {
-     "value": 80,
+     "value": 80.2,
      "share": 2
     },
     "peak": {
-     "value": 24.5,
+     "value": 23.6,
      "share": 1
     },
     "gap": {
-     "value": 34.5,
+     "value": 32.1,
      "share": 1
     }
    },
@@ -771,6 +637,140 @@
    }
   },
   {
+   "slug": "jr-ntr",
+   "name": "Jr NTR",
+   "films": 31,
+   "excluded": 0,
+   "provisional": 1,
+   "complete": 30,
+   "judged": 30,
+   "qualified": true,
+   "reason": null,
+   "index": 70.8,
+   "band": 1.6,
+   "best": [
+    {
+     "title": "RRR",
+     "year": 2022,
+     "index": 87.5
+    },
+    {
+     "title": "Simhadri",
+     "year": 2003,
+     "index": 82.5
+    },
+    {
+     "title": "Yamadonga",
+     "year": 2007,
+     "index": 81.3
+    }
+   ],
+   "spread": 12.4,
+   "pillars": {
+    "rating": 54.2,
+    "reach": 76.4,
+    "stay": 74.4
+   },
+   "missing": [],
+   "filmIndex": 64.1,
+   "followers": {
+    "total": 15929149,
+    "asOf": "2026-11-08"
+   },
+   "fame": 80.1,
+   "followersPending": false,
+   "career": {
+    "slug": "jr-ntr",
+    "judged": 31,
+    "hits": 16,
+    "recentJudged": 5,
+    "recentHits": 4,
+    "leadFilms": 31,
+    "blockbusters": 5,
+    "bigFilms": 6,
+    "totalGross": 2718.5,
+    "topGross": 1300,
+    "avgGross": 271.9,
+    "grossFilms": 10,
+    "yearsActive": 25,
+    "peakFilms": 3,
+    "releaseGap": 6.9
+   },
+   "factors": {
+    "audience": {
+     "value": 64.1,
+     "share": 37
+    },
+    "success": {
+     "value": 51,
+     "share": 9
+    },
+    "hits": {
+     "value": 90.6,
+     "share": 6
+    },
+    "blockbusters": {
+     "value": 94.3,
+     "share": 4
+    },
+    "bigFilms": {
+     "value": 90.3,
+     "share": 3
+    },
+    "totalGross": {
+     "value": 93.5,
+     "share": 6
+    },
+    "topGross": {
+     "value": 91.9,
+     "share": 3
+    },
+    "avgGross": {
+     "value": 90.3,
+     "share": 4
+    },
+    "recent": {
+     "value": 70.5,
+     "share": 7
+    },
+    "fame": {
+     "value": 80.1,
+     "share": 10
+    },
+    "consistency": {
+     "value": 5.7,
+     "share": 4
+    },
+    "films": {
+     "value": 84.9,
+     "share": 3
+    },
+    "years": {
+     "value": 80.2,
+     "share": 2
+    },
+    "peak": {
+     "value": 59.4,
+     "share": 1
+    },
+    "gap": {
+     "value": 67.9,
+     "share": 1
+    }
+   },
+   "profile": {
+    "slug": "jr-ntr",
+    "imdb": [
+     "nm1694524"
+    ],
+    "birthDate": "1983-05-20",
+    "birthDateBy": "wikidata",
+    "debutYear": 2001,
+    "debutYearBy": "wikidata",
+    "hasFreePhoto": true
+   }
+  },
+  {
    "slug": "prabhas",
    "name": "Prabhas",
    "films": 24,
@@ -780,13 +780,13 @@
    "judged": 23,
    "qualified": true,
    "reason": null,
-   "index": 71.2,
+   "index": 70.2,
    "band": 1.4,
    "best": [
     {
      "title": "Baahubali 2: The Conclusion",
      "year": 2017,
-     "index": 89.8
+     "index": 89.9
     },
     {
      "title": "Baahubali: The Beginning",
@@ -796,17 +796,17 @@
     {
      "title": "Chatrapathi",
      "year": 2005,
-     "index": 83.8
+     "index": 84.2
     }
    ],
    "spread": 10,
    "pillars": {
     "rating": 56.6,
-    "reach": 84.6,
-    "stay": 86.8
+    "reach": 85.1,
+    "stay": 87.5
    },
    "missing": [],
-   "filmIndex": 69.2,
+   "filmIndex": 69.5,
    "followers": {
     "total": 14083452,
     "asOf": "2026-11-08"
@@ -816,11 +816,11 @@
    "career": {
     "slug": "prabhas",
     "judged": 24,
-    "hits": 12,
+    "hits": 10,
     "recentJudged": 5,
     "recentHits": 2,
     "leadFilms": 24,
-    "blockbusters": 5,
+    "blockbusters": 7,
     "bigFilms": 7,
     "totalGross": 5046,
     "topGross": 1810.6,
@@ -832,19 +832,19 @@
    },
    "factors": {
     "audience": {
-     "value": 69.2,
+     "value": 69.5,
      "share": 37
     },
     "success": {
-     "value": 50,
+     "value": 42.6,
      "share": 9
     },
     "hits": {
-     "value": 81.8,
+     "value": 73.6,
      "share": 6
     },
     "blockbusters": {
-     "value": 97.3,
+     "value": 98.1,
      "share": 4
     },
     "bigFilms": {
@@ -864,7 +864,7 @@
      "share": 4
     },
     "recent": {
-     "value": 42.8,
+     "value": 42,
      "share": 7
     },
     "fame": {
@@ -872,23 +872,23 @@
      "share": 10
     },
     "consistency": {
-     "value": 24.5,
+     "value": 28.3,
      "share": 4
     },
     "films": {
-     "value": 74.5,
+     "value": 73.6,
      "share": 3
     },
     "years": {
-     "value": 80,
+     "value": 80.2,
      "share": 2
     },
     "peak": {
-     "value": 24.5,
+     "value": 23.6,
      "share": 1
     },
     "gap": {
-     "value": 38.2,
+     "value": 35.8,
      "share": 1
     }
    },
@@ -905,140 +905,6 @@
    }
   },
   {
-   "slug": "chiranjeevi",
-   "name": "Chiranjeevi",
-   "films": 19,
-   "excluded": 0,
-   "provisional": 1,
-   "complete": 18,
-   "judged": 18,
-   "qualified": true,
-   "reason": null,
-   "index": 66.2,
-   "band": 1.5,
-   "best": [
-    {
-     "title": "Indra",
-     "year": 2002,
-     "index": 82.3
-    },
-    {
-     "title": "Tagore",
-     "year": 2003,
-     "index": 78.8
-    },
-    {
-     "title": "Sye Raa Narasimha Reddy",
-     "year": 2019,
-     "index": 77.3
-    }
-   ],
-   "spread": 9.2,
-   "pillars": {
-    "rating": 57.2,
-    "reach": 72.8,
-    "stay": 75.9
-   },
-   "missing": [],
-   "filmIndex": 64,
-   "followers": {
-    "total": 6066828,
-    "asOf": "2026-11-08"
-   },
-   "fame": 69.6,
-   "followersPending": false,
-   "career": {
-    "slug": "chiranjeevi",
-    "judged": 19,
-    "hits": 11,
-    "recentJudged": 5,
-    "recentHits": 3,
-    "leadFilms": 19,
-    "blockbusters": 1,
-    "bigFilms": 5,
-    "totalGross": 1146.7,
-    "topGross": 300,
-    "avgGross": 163.8,
-    "grossFilms": 7,
-    "yearsActive": 27,
-    "peakFilms": 3,
-    "releaseGap": 9
-   },
-   "factors": {
-    "audience": {
-     "value": 64,
-     "share": 37
-    },
-    "success": {
-     "value": 56.2,
-     "share": 9
-    },
-    "hits": {
-     "value": 76.4,
-     "share": 6
-    },
-    "blockbusters": {
-     "value": 62.7,
-     "share": 4
-    },
-    "bigFilms": {
-     "value": 81.3,
-     "share": 3
-    },
-    "totalGross": {
-     "value": 78.1,
-     "share": 6
-    },
-    "topGross": {
-     "value": 87.5,
-     "share": 3
-    },
-    "avgGross": {
-     "value": 87.5,
-     "share": 4
-    },
-    "recent": {
-     "value": 57.1,
-     "share": 7
-    },
-    "fame": {
-     "value": 69.6,
-     "share": 10
-    },
-    "consistency": {
-     "value": 44.5,
-     "share": 4
-    },
-    "films": {
-     "value": 49.1,
-     "share": 3
-    },
-    "years": {
-     "value": 95.5,
-     "share": 2
-    },
-    "peak": {
-     "value": 60.9,
-     "share": 1
-    },
-    "gap": {
-     "value": 41.8,
-     "share": 1
-    }
-   },
-   "profile": {
-    "slug": "chiranjeevi",
-    "imdb": [
-     "nm0158112"
-    ],
-    "birthDate": "1955-08-22",
-    "birthDateBy": "wikidata",
-    "debutYear": 1978,
-    "debutYearBy": "wikidata",
-    "hasFreePhoto": true
-   }
-  },
-  {
    "slug": "pawan-kalyan",
    "name": "Pawan Kalyan",
    "films": 24,
@@ -1048,33 +914,33 @@
    "judged": 21,
    "qualified": true,
    "reason": null,
-   "index": 65.7,
+   "index": 66.1,
    "band": 1.4,
    "best": [
     {
      "title": "Kushi",
      "year": 2001,
-     "index": 83
+     "index": 83.3
     },
     {
      "title": "Jalsa",
      "year": 2008,
-     "index": 82.3
+     "index": 82.7
     },
     {
      "title": "Attarintiki Daredi",
      "year": 2013,
-     "index": 80.6
+     "index": 81
     }
    ],
    "spread": 9.8,
    "pillars": {
     "rating": 56.3,
-    "reach": 76.4,
-    "stay": 73
+    "reach": 77.2,
+    "stay": 73.8
    },
    "missing": [],
-   "filmIndex": 64.4,
+   "filmIndex": 64.7,
    "followers": {
     "total": 10286274,
     "asOf": "2026-11-08"
@@ -1084,11 +950,11 @@
    "career": {
     "slug": "pawan-kalyan",
     "judged": 24,
-    "hits": 12,
+    "hits": 11,
     "recentJudged": 5,
     "recentHits": 2,
     "leadFilms": 24,
-    "blockbusters": 1,
+    "blockbusters": 3,
     "bigFilms": 6,
     "totalGross": 1354.1,
     "topGross": 295,
@@ -1100,39 +966,39 @@
    },
    "factors": {
     "audience": {
-     "value": 64.4,
+     "value": 64.7,
      "share": 37
     },
     "success": {
-     "value": 50,
+     "value": 46,
      "share": 9
     },
     "hits": {
-     "value": 81.8,
+     "value": 79.2,
      "share": 6
     },
     "blockbusters": {
-     "value": 62.7,
+     "value": 84.9,
      "share": 4
     },
     "bigFilms": {
-     "value": 90.6,
+     "value": 90.3,
      "share": 3
     },
     "totalGross": {
-     "value": 84.4,
+     "value": 83.9,
      "share": 6
     },
     "topGross": {
-     "value": 84.4,
+     "value": 83.9,
      "share": 3
     },
     "avgGross": {
-     "value": 81.3,
+     "value": 80.6,
      "share": 4
     },
     "recent": {
-     "value": 42.8,
+     "value": 42,
      "share": 7
     },
     "fame": {
@@ -1140,23 +1006,23 @@
      "share": 10
     },
     "consistency": {
-     "value": 32.7,
+     "value": 35.8,
      "share": 4
     },
     "films": {
-     "value": 74.5,
+     "value": 73.6,
      "share": 3
     },
     "years": {
-     "value": 95.5,
+     "value": 95.3,
      "share": 2
     },
     "peak": {
-     "value": 24.5,
+     "value": 23.6,
      "share": 1
     },
     "gap": {
-     "value": 19.1,
+     "value": 17.9,
      "share": 1
     }
    },
@@ -1173,6 +1039,274 @@
    }
   },
   {
+   "slug": "chiranjeevi",
+   "name": "Chiranjeevi",
+   "films": 19,
+   "excluded": 0,
+   "provisional": 1,
+   "complete": 18,
+   "judged": 18,
+   "qualified": true,
+   "reason": null,
+   "index": 65.5,
+   "band": 1.5,
+   "best": [
+    {
+     "title": "Indra",
+     "year": 2002,
+     "index": 82.4
+    },
+    {
+     "title": "Tagore",
+     "year": 2003,
+     "index": 78.9
+    },
+    {
+     "title": "Sye Raa Narasimha Reddy",
+     "year": 2019,
+     "index": 78.4
+    }
+   ],
+   "spread": 9.2,
+   "pillars": {
+    "rating": 57.2,
+    "reach": 73.6,
+    "stay": 76.8
+   },
+   "missing": [],
+   "filmIndex": 64.4,
+   "followers": {
+    "total": 6066828,
+    "asOf": "2026-11-08"
+   },
+   "fame": 69.6,
+   "followersPending": false,
+   "career": {
+    "slug": "chiranjeevi",
+    "judged": 19,
+    "hits": 10,
+    "recentJudged": 5,
+    "recentHits": 2,
+    "leadFilms": 19,
+    "blockbusters": 3,
+    "bigFilms": 5,
+    "totalGross": 1146.7,
+    "topGross": 300,
+    "avgGross": 163.8,
+    "grossFilms": 7,
+    "yearsActive": 27,
+    "peakFilms": 3,
+    "releaseGap": 9
+   },
+   "factors": {
+    "audience": {
+     "value": 64.4,
+     "share": 37
+    },
+    "success": {
+     "value": 51.4,
+     "share": 9
+    },
+    "hits": {
+     "value": 73.6,
+     "share": 6
+    },
+    "blockbusters": {
+     "value": 84.9,
+     "share": 4
+    },
+    "bigFilms": {
+     "value": 80.6,
+     "share": 3
+    },
+    "totalGross": {
+     "value": 77.4,
+     "share": 6
+    },
+    "topGross": {
+     "value": 87.1,
+     "share": 3
+    },
+    "avgGross": {
+     "value": 87.1,
+     "share": 4
+    },
+    "recent": {
+     "value": 42,
+     "share": 7
+    },
+    "fame": {
+     "value": 69.6,
+     "share": 10
+    },
+    "consistency": {
+     "value": 47.2,
+     "share": 4
+    },
+    "films": {
+     "value": 47.2,
+     "share": 3
+    },
+    "years": {
+     "value": 95.3,
+     "share": 2
+    },
+    "peak": {
+     "value": 59.4,
+     "share": 1
+    },
+    "gap": {
+     "value": 39.6,
+     "share": 1
+    }
+   },
+   "profile": {
+    "slug": "chiranjeevi",
+    "imdb": [
+     "nm0158112"
+    ],
+    "birthDate": "1955-08-22",
+    "birthDateBy": "wikidata",
+    "debutYear": 1978,
+    "debutYearBy": "wikidata",
+    "hasFreePhoto": true
+   }
+  },
+  {
+   "slug": "venkatesh",
+   "name": "Venkatesh",
+   "films": 35,
+   "excluded": 0,
+   "provisional": 2,
+   "complete": 33,
+   "judged": 33,
+   "qualified": true,
+   "reason": null,
+   "index": 65.4,
+   "band": 1.4,
+   "best": [
+    {
+     "title": "Nuvvu Naaku Nachav",
+     "year": 2001,
+     "index": 86.9
+    },
+    {
+     "title": "Eenaadu",
+     "year": 2009,
+     "index": 80.1
+    },
+    {
+     "title": "Malliswari",
+     "year": 2004,
+     "index": 80
+    }
+   ],
+   "spread": 11.6,
+   "pillars": {
+    "rating": 59.6,
+    "reach": 61.3,
+    "stay": 64.5
+   },
+   "missing": [],
+   "filmIndex": 60.6,
+   "followers": {
+    "total": 2833412,
+    "asOf": "2026-11-08"
+   },
+   "fame": 61.3,
+   "followersPending": false,
+   "career": {
+    "slug": "venkatesh",
+    "judged": 32,
+    "hits": 19,
+    "recentJudged": 5,
+    "recentHits": 4,
+    "leadFilms": 35,
+    "blockbusters": 3,
+    "bigFilms": 3,
+    "totalGross": 845.2,
+    "topGross": 258,
+    "avgGross": 65,
+    "grossFilms": 13,
+    "yearsActive": 27,
+    "peakFilms": 3,
+    "releaseGap": 7.7
+   },
+   "factors": {
+    "audience": {
+     "value": 60.6,
+     "share": 37
+    },
+    "success": {
+     "value": 57.7,
+     "share": 9
+    },
+    "hits": {
+     "value": 94.3,
+     "share": 6
+    },
+    "blockbusters": {
+     "value": 84.9,
+     "share": 4
+    },
+    "bigFilms": {
+     "value": 71,
+     "share": 3
+    },
+    "totalGross": {
+     "value": 71,
+     "share": 6
+    },
+    "topGross": {
+     "value": 77.4,
+     "share": 3
+    },
+    "avgGross": {
+     "value": 71,
+     "share": 4
+    },
+    "recent": {
+     "value": 70.5,
+     "share": 7
+    },
+    "fame": {
+     "value": 61.3,
+     "share": 10
+    },
+    "consistency": {
+     "value": 7.5,
+     "share": 4
+    },
+    "films": {
+     "value": 89.6,
+     "share": 3
+    },
+    "years": {
+     "value": 95.3,
+     "share": 2
+    },
+    "peak": {
+     "value": 59.4,
+     "share": 1
+    },
+    "gap": {
+     "value": 61.3,
+     "share": 1
+    }
+   },
+   "profile": {
+    "slug": "venkatesh",
+    "imdb": [
+     "nm0893142"
+    ],
+    "birthDate": "1960-12-13",
+    "birthDateBy": "wikidata",
+    "debutYear": 1986,
+    "debutYearBy": "wikidata",
+    "hasFreePhoto": true
+   }
+  },
+  {
    "slug": "ram-charan",
    "name": "Ram Charan",
    "films": 16,
@@ -1182,33 +1316,33 @@
    "judged": 14,
    "qualified": true,
    "reason": null,
-   "index": 65.1,
+   "index": 65.3,
    "band": 1.9,
    "best": [
     {
      "title": "RRR",
      "year": 2022,
-     "index": 87.4
+     "index": 87.5
     },
     {
      "title": "Magadheera",
      "year": 2009,
-     "index": 86.8
+     "index": 87.1
     },
     {
      "title": "Rangasthalam",
      "year": 2018,
-     "index": 86
+     "index": 86.3
     }
    ],
-   "spread": 10.8,
+   "spread": 10.7,
    "pillars": {
-    "rating": 55.2,
-    "reach": 85.3,
-    "stay": 83
+    "rating": 55.1,
+    "reach": 86.1,
+    "stay": 84.1
    },
    "missing": [],
-   "filmIndex": 67.3,
+   "filmIndex": 67.6,
    "followers": {
     "total": 27632358,
     "asOf": "2026-11-08"
@@ -1234,39 +1368,39 @@
    },
    "factors": {
     "audience": {
-     "value": 67.3,
+     "value": 67.6,
      "share": 37
     },
     "success": {
-     "value": 49.9,
+     "value": 49.3,
      "share": 9
     },
     "hits": {
-     "value": 62.7,
+     "value": 67.9,
      "share": 6
     },
     "blockbusters": {
-     "value": 90,
+     "value": 84.9,
      "share": 4
     },
     "bigFilms": {
-     "value": 81.3,
+     "value": 80.6,
      "share": 3
     },
     "totalGross": {
-     "value": 90.6,
+     "value": 90.3,
      "share": 6
     },
     "topGross": {
-     "value": 92.2,
+     "value": 91.9,
      "share": 3
     },
     "avgGross": {
-     "value": 96.9,
+     "value": 96.8,
      "share": 4
     },
     "recent": {
-     "value": 28.5,
+     "value": 27.7,
      "share": 7
     },
     "fame": {
@@ -1274,23 +1408,23 @@
      "share": 10
     },
     "consistency": {
-     "value": 12.7,
+     "value": 17,
      "share": 4
     },
     "films": {
-     "value": 39.1,
+     "value": 37.7,
      "share": 3
     },
     "years": {
-     "value": 60.9,
+     "value": 61.3,
      "share": 2
     },
     "peak": {
-     "value": 24.5,
+     "value": 23.6,
      "share": 1
     },
     "gap": {
-     "value": 10.9,
+     "value": 9.4,
      "share": 1
     }
    },
@@ -1307,140 +1441,6 @@
    }
   },
   {
-   "slug": "venkatesh",
-   "name": "Venkatesh",
-   "films": 35,
-   "excluded": 0,
-   "provisional": 2,
-   "complete": 33,
-   "judged": 33,
-   "qualified": true,
-   "reason": null,
-   "index": 64.8,
-   "band": 1.4,
-   "best": [
-    {
-     "title": "Nuvvu Naaku Nachav",
-     "year": 2001,
-     "index": 86.7
-    },
-    {
-     "title": "Eenaadu",
-     "year": 2009,
-     "index": 79.9
-    },
-    {
-     "title": "Malliswari",
-     "year": 2004,
-     "index": 79.7
-    }
-   ],
-   "spread": 11.6,
-   "pillars": {
-    "rating": 59.6,
-    "reach": 60.6,
-    "stay": 63.7
-   },
-   "missing": [],
-   "filmIndex": 60.3,
-   "followers": {
-    "total": 2833412,
-    "asOf": "2026-11-08"
-   },
-   "fame": 61.3,
-   "followersPending": false,
-   "career": {
-    "slug": "venkatesh",
-    "judged": 33,
-    "hits": 20,
-    "recentJudged": 5,
-    "recentHits": 4,
-    "leadFilms": 35,
-    "blockbusters": 1,
-    "bigFilms": 3,
-    "totalGross": 845.2,
-    "topGross": 258,
-    "avgGross": 65,
-    "grossFilms": 13,
-    "yearsActive": 27,
-    "peakFilms": 3,
-    "releaseGap": 7.7
-   },
-   "factors": {
-    "audience": {
-     "value": 60.3,
-     "share": 37
-    },
-    "success": {
-     "value": 59.2,
-     "share": 9
-    },
-    "hits": {
-     "value": 94.5,
-     "share": 6
-    },
-    "blockbusters": {
-     "value": 62.7,
-     "share": 4
-    },
-    "bigFilms": {
-     "value": 71.9,
-     "share": 3
-    },
-    "totalGross": {
-     "value": 71.9,
-     "share": 6
-    },
-    "topGross": {
-     "value": 78.1,
-     "share": 3
-    },
-    "avgGross": {
-     "value": 71.9,
-     "share": 4
-    },
-    "recent": {
-     "value": 71.4,
-     "share": 7
-    },
-    "fame": {
-     "value": 61.3,
-     "share": 10
-    },
-    "consistency": {
-     "value": 7.3,
-     "share": 4
-    },
-    "films": {
-     "value": 90,
-     "share": 3
-    },
-    "years": {
-     "value": 95.5,
-     "share": 2
-    },
-    "peak": {
-     "value": 60.9,
-     "share": 1
-    },
-    "gap": {
-     "value": 62.7,
-     "share": 1
-    }
-   },
-   "profile": {
-    "slug": "venkatesh",
-    "imdb": [
-     "nm0893142"
-    ],
-    "birthDate": "1960-12-13",
-    "birthDateBy": "wikidata",
-    "debutYear": 1986,
-    "debutYearBy": "wikidata",
-    "hasFreePhoto": true
-   }
-  },
-  {
    "slug": "balakrishna",
    "name": "Balakrishna",
    "films": 35,
@@ -1450,44 +1450,44 @@
    "judged": 33,
    "qualified": true,
    "reason": null,
-   "index": 62.8,
+   "index": 61.5,
    "band": 1.4,
    "best": [
     {
      "title": "Narasimha Naidu",
      "year": 2001,
-     "index": 72.5
+     "index": 72.8
     },
     {
      "title": "Akhanda",
      "year": 2021,
-     "index": 70.1
+     "index": 70.7
     },
     {
      "title": "Legend",
      "year": 2014,
-     "index": 69
+     "index": 69.6
     }
    ],
-   "spread": 10,
+   "spread": 10.2,
    "pillars": {
-    "rating": 47.4,
-    "reach": 55.6,
-    "stay": 53.3
+    "rating": 47.1,
+    "reach": 56.4,
+    "stay": 54.1
    },
    "missing": [],
-   "filmIndex": 52.1,
+   "filmIndex": 52.4,
    "followers": null,
    "fame": null,
    "followersPending": false,
    "career": {
     "slug": "balakrishna",
     "judged": 31,
-    "hits": 16,
+    "hits": 14,
     "recentJudged": 5,
     "recentHits": 4,
     "leadFilms": 35,
-    "blockbusters": 4,
+    "blockbusters": 3,
     "bigFilms": 4,
     "totalGross": 905.3,
     "topGross": 150,
@@ -1499,39 +1499,39 @@
    },
    "factors": {
     "audience": {
-     "value": 52.1,
+     "value": 52.4,
      "share": 41.1
     },
     "success": {
-     "value": 51.4,
+     "value": 45.4,
      "share": 10
     },
     "hits": {
-     "value": 89.1,
+     "value": 88.7,
      "share": 6.7
     },
     "blockbusters": {
-     "value": 94.5,
+     "value": 84.9,
      "share": 4.4
     },
     "bigFilms": {
-     "value": 75,
+     "value": 74.2,
      "share": 3.3
     },
     "totalGross": {
-     "value": 75,
+     "value": 74.2,
      "share": 6.7
     },
     "topGross": {
-     "value": 71.9,
+     "value": 71,
      "share": 3.3
     },
     "avgGross": {
-     "value": 78.1,
+     "value": 77.4,
      "share": 4.4
     },
     "recent": {
-     "value": 71.4,
+     "value": 70.5,
      "share": 7.8
     },
     "fame": {
@@ -1539,23 +1539,23 @@
      "share": 0
     },
     "consistency": {
-     "value": 24.5,
+     "value": 22.6,
      "share": 4.4
     },
     "films": {
-     "value": 90,
+     "value": 89.6,
      "share": 3.3
     },
     "years": {
-     "value": 87.3,
+     "value": 86.8,
      "share": 2.2
     },
     "peak": {
-     "value": 60.9,
+     "value": 59.4,
      "share": 1.1
     },
     "gap": {
-     "value": 44.5,
+     "value": 42.5,
      "share": 1.1
     }
    },
@@ -1581,30 +1581,30 @@
    "judged": 37,
    "qualified": true,
    "reason": null,
-   "index": 62.2,
-   "band": 1.4,
+   "index": 60.5,
+   "band": 1.5,
    "best": [
     {
      "title": "Manmadhudu",
      "year": 2002,
-     "index": 85.6
+     "index": 85.8
     },
     {
      "title": "Manam",
      "year": 2014,
-     "index": 83.4
+     "index": 83.7
     },
     {
      "title": "Mass",
      "year": 2004,
-     "index": 71.2
+     "index": 71.5
     }
    ],
    "spread": 10,
    "pillars": {
-    "rating": 55.4,
-    "reach": 59,
-    "stay": 60
+    "rating": 55.3,
+    "reach": 59.6,
+    "stay": 60.8
    },
    "missing": [
     {
@@ -1615,7 +1615,7 @@
      ]
     }
    ],
-   "filmIndex": 57.3,
+   "filmIndex": 57.6,
    "followers": {
     "total": 6008072,
     "asOf": "2026-11-08"
@@ -1624,10 +1624,10 @@
    "followersPending": false,
    "career": {
     "slug": "nagarjuna",
-    "judged": 34,
-    "hits": 19,
+    "judged": 33,
+    "hits": 17,
     "recentJudged": 5,
-    "recentHits": 2,
+    "recentHits": 1,
     "leadFilms": 38,
     "blockbusters": 3,
     "bigFilms": 2,
@@ -1641,19 +1641,19 @@
    },
    "factors": {
     "audience": {
-     "value": 57.3,
+     "value": 57.6,
      "share": 44
     },
     "success": {
-     "value": 55.1,
+     "value": 50.9,
      "share": 10.7
     },
     "hits": {
-     "value": 92.7,
+     "value": 92.5,
      "share": 7.1
     },
     "blockbusters": {
-     "value": 90,
+     "value": 84.9,
      "share": 4.8
     },
     "bigFilms": {
@@ -1673,7 +1673,7 @@
      "share": 0
     },
     "recent": {
-     "value": 42.8,
+     "value": 27.7,
      "share": 8.3
     },
     "fame": {
@@ -1681,23 +1681,23 @@
      "share": 11.9
     },
     "consistency": {
-     "value": 24.5,
+     "value": 28.3,
      "share": 4.8
     },
     "films": {
-     "value": 92.7,
+     "value": 92.5,
      "share": 3.6
     },
     "years": {
-     "value": 87.3,
+     "value": 86.8,
      "share": 2.4
     },
     "peak": {
-     "value": 81.8,
+     "value": 81.1,
      "share": 1.2
     },
     "gap": {
-     "value": 65.5,
+     "value": 64.2,
      "share": 1.2
     }
    },
@@ -1723,33 +1723,33 @@
    "judged": 54,
    "qualified": true,
    "reason": null,
-   "index": 61.6,
+   "index": 60.1,
    "band": 1.2,
    "best": [
     {
      "title": "Vikramarkudu",
      "year": 2006,
-     "index": 83.4
+     "index": 84.1
     },
     {
      "title": "Kick",
      "year": 2009,
-     "index": 82.4
+     "index": 82.7
     },
     {
      "title": "Khadgam",
      "year": 2002,
-     "index": 78.8
+     "index": 79.1
     }
    ],
-   "spread": 10,
+   "spread": 10.1,
    "pillars": {
-    "rating": 55.1,
-    "reach": 55.1,
-    "stay": 58.7
+    "rating": 55,
+    "reach": 55.8,
+    "stay": 59.5
    },
    "missing": [],
-   "filmIndex": 56.3,
+   "filmIndex": 56.6,
    "followers": {
     "total": 4575752,
     "asOf": "2026-11-08"
@@ -1759,11 +1759,11 @@
    "career": {
     "slug": "ravi-teja",
     "judged": 56,
-    "hits": 29,
+    "hits": 27,
     "recentJudged": 5,
-    "recentHits": 1,
+    "recentHits": 0,
     "leadFilms": 57,
-    "blockbusters": 7,
+    "blockbusters": 8,
     "bigFilms": 2,
     "totalGross": 769.7,
     "topGross": 245,
@@ -1775,11 +1775,11 @@
    },
    "factors": {
     "audience": {
-     "value": 56.3,
+     "value": 56.6,
      "share": 44
     },
     "success": {
-     "value": 51.6,
+     "value": 48.1,
      "share": 10.7
     },
     "hits": {
@@ -1807,7 +1807,7 @@
      "share": 0
     },
     "recent": {
-     "value": 28.5,
+     "value": 13.4,
      "share": 8.3
     },
     "fame": {
@@ -1819,19 +1819,19 @@
      "share": 4.8
     },
     "films": {
-     "value": 96.4,
+     "value": 96.2,
      "share": 3.6
     },
     "years": {
-     "value": 95.5,
+     "value": 95.3,
      "share": 2.4
     },
     "peak": {
-     "value": 90,
+     "value": 89.6,
      "share": 1.2
     },
     "gap": {
-     "value": 93.6,
+     "value": 93.4,
      "share": 1.2
     }
    },
@@ -1848,140 +1848,6 @@
    }
   },
   {
-   "slug": "varun-tej",
-   "name": "Varun Tej",
-   "films": 15,
-   "excluded": 0,
-   "provisional": 1,
-   "complete": 14,
-   "judged": 14,
-   "qualified": true,
-   "reason": null,
-   "index": 58.2,
-   "band": 1.6,
-   "best": [
-    {
-     "title": "Fidaa",
-     "year": 2017,
-     "index": 76.6
-    },
-    {
-     "title": "Tholi Prema",
-     "year": 2018,
-     "index": 67
-    },
-    {
-     "title": "Kanche",
-     "year": 2015,
-     "index": 65
-    }
-   ],
-   "spread": 9.2,
-   "pillars": {
-    "rating": 56.1,
-    "reach": 54.7,
-    "stay": 55.7
-   },
-   "missing": [],
-   "filmIndex": 55.6,
-   "followers": {
-    "total": 6917069,
-    "asOf": "2026-11-08"
-   },
-   "fame": 71,
-   "followersPending": false,
-   "career": {
-    "slug": "varun-tej",
-    "judged": 14,
-    "hits": 9,
-    "recentJudged": 5,
-    "recentHits": 3,
-    "leadFilms": 15,
-    "blockbusters": 1,
-    "bigFilms": 2,
-    "totalGross": 515.7,
-    "topGross": 127.2,
-    "avgGross": 57.3,
-    "grossFilms": 9,
-    "yearsActive": 13,
-    "peakFilms": 2,
-    "releaseGap": 8.4
-   },
-   "factors": {
-    "audience": {
-     "value": 55.6,
-     "share": 37
-    },
-    "success": {
-     "value": 60.5,
-     "share": 9
-    },
-    "hits": {
-     "value": 70,
-     "share": 6
-    },
-    "blockbusters": {
-     "value": 62.7,
-     "share": 4
-    },
-    "bigFilms": {
-     "value": 65.6,
-     "share": 3
-    },
-    "totalGross": {
-     "value": 62.5,
-     "share": 6
-    },
-    "topGross": {
-     "value": 62.5,
-     "share": 3
-    },
-    "avgGross": {
-     "value": 65.6,
-     "share": 4
-    },
-    "recent": {
-     "value": 57.1,
-     "share": 7
-    },
-    "fame": {
-     "value": 71,
-     "share": 10
-    },
-    "consistency": {
-     "value": 44.5,
-     "share": 4
-    },
-    "films": {
-     "value": 34.5,
-     "share": 3
-    },
-    "years": {
-     "value": 30,
-     "share": 2
-    },
-    "peak": {
-     "value": 24.5,
-     "share": 1
-    },
-    "gap": {
-     "value": 52.7,
-     "share": 1
-    }
-   },
-   "profile": {
-    "slug": "varun-tej",
-    "imdb": [
-     "nm7674551"
-    ],
-    "birthDate": "1990-01-19",
-    "birthDateBy": "wikidata",
-    "debutYear": 2014,
-    "debutYearBy": "wikidata",
-    "hasFreePhoto": true
-   }
-  },
-  {
    "slug": "naga-chaitanya",
    "name": "Naga Chaitanya",
    "films": 21,
@@ -1991,33 +1857,33 @@
    "judged": 20,
    "qualified": true,
    "reason": null,
-   "index": 57.8,
+   "index": 58.1,
    "band": 1.6,
    "best": [
     {
      "title": "Ye Maaya Chesave",
      "year": 2010,
-     "index": 77.8
+     "index": 78
     },
     {
      "title": "100% Love",
      "year": 2011,
-     "index": 73.3
+     "index": 73.8
     },
     {
      "title": "Majili",
      "year": 2019,
-     "index": 71.8
+     "index": 73
     }
    ],
-   "spread": 10.3,
+   "spread": 10.4,
    "pillars": {
-    "rating": 55.7,
-    "reach": 54.8,
-    "stay": 55.1
+    "rating": 55.6,
+    "reach": 55.9,
+    "stay": 56.2
    },
    "missing": [],
-   "filmIndex": 55.5,
+   "filmIndex": 55.9,
    "followers": {
     "total": 9962561,
     "asOf": "2026-11-08"
@@ -2043,15 +1909,15 @@
    },
    "factors": {
     "audience": {
-     "value": 55.5,
+     "value": 55.9,
      "share": 37
     },
     "success": {
-     "value": 64.2,
+     "value": 63.5,
      "share": 9
     },
     "hits": {
-     "value": 76.4,
+     "value": 79.2,
      "share": 6
     },
     "blockbusters": {
@@ -2059,23 +1925,23 @@
      "share": 4
     },
     "bigFilms": {
-     "value": 54.7,
+     "value": 56.5,
      "share": 3
     },
     "totalGross": {
-     "value": 68.8,
+     "value": 67.7,
      "share": 6
     },
     "topGross": {
-     "value": 50,
+     "value": 51.6,
      "share": 3
     },
     "avgGross": {
-     "value": 56.3,
+     "value": 58.1,
      "share": 4
     },
     "recent": {
-     "value": 57.1,
+     "value": 56.2,
      "share": 7
     },
     "fame": {
@@ -2083,23 +1949,23 @@
      "share": 10
     },
     "consistency": {
-     "value": 20,
+     "value": 20.8,
      "share": 4
     },
     "films": {
-     "value": 64.5,
+     "value": 63.2,
      "share": 3
     },
     "years": {
-     "value": 42.7,
+     "value": 42.5,
      "share": 2
     },
     "peak": {
-     "value": 60.9,
+     "value": 59.4,
      "share": 1
     },
     "gap": {
-     "value": 74.5,
+     "value": 73.6,
      "share": 1
     }
    },
@@ -2116,149 +1982,6 @@
    }
   },
   {
-   "slug": "allari-naresh",
-   "name": "Allari Naresh",
-   "films": 59,
-   "excluded": 0,
-   "provisional": 3,
-   "complete": 55,
-   "judged": 56,
-   "qualified": true,
-   "reason": null,
-   "index": 56.5,
-   "band": 0.8,
-   "best": [
-    {
-     "title": "Gamyam",
-     "year": 2008,
-     "index": 73.2
-    },
-    {
-     "title": "Sambho Siva Sambho",
-     "year": 2010,
-     "index": 59.9
-    },
-    {
-     "title": "Ugram",
-     "year": 2023,
-     "index": 57.1
-    }
-   ],
-   "spread": 6.1,
-   "pillars": {
-    "rating": 54.8,
-    "reach": 32,
-    "stay": 30.1
-   },
-   "missing": [
-    {
-     "title": "Rambabu Gadi Pellam",
-     "year": 2010,
-     "missing": [
-      "IMDb title",
-      "release year from a second source"
-     ]
-    }
-   ],
-   "filmIndex": 46.8,
-   "followers": {
-    "total": 1781539,
-    "asOf": "2026-11-08"
-   },
-   "fame": 56.3,
-   "followersPending": false,
-   "career": {
-    "slug": "allari-naresh",
-    "judged": 52,
-    "hits": 25,
-    "recentJudged": 5,
-    "recentHits": 1,
-    "leadFilms": 59,
-    "blockbusters": 1,
-    "bigFilms": 0,
-    "totalGross": 27.6,
-    "topGross": 9.5,
-    "avgGross": 6.9,
-    "grossFilms": 4,
-    "yearsActive": 25,
-    "peakFilms": 8,
-    "releaseGap": 3.8
-   },
-   "factors": {
-    "audience": {
-     "value": 46.8,
-     "share": 44
-    },
-    "success": {
-     "value": 48.2,
-     "share": 10.7
-    },
-    "hits": {
-     "value": 98.2,
-     "share": 7.1
-    },
-    "blockbusters": {
-     "value": 62.7,
-     "share": 4.8
-    },
-    "bigFilms": {
-     "value": null,
-     "share": 0
-    },
-    "totalGross": {
-     "value": null,
-     "share": 0
-    },
-    "topGross": {
-     "value": null,
-     "share": 0
-    },
-    "avgGross": {
-     "value": null,
-     "share": 0
-    },
-    "recent": {
-     "value": 28.5,
-     "share": 8.3
-    },
-    "fame": {
-     "value": 56.3,
-     "share": 11.9
-    },
-    "consistency": {
-     "value": 80.9,
-     "share": 4.8
-    },
-    "films": {
-     "value": 100,
-     "share": 3.6
-    },
-    "years": {
-     "value": 80,
-     "share": 2.4
-    },
-    "peak": {
-     "value": 100,
-     "share": 1.2
-    },
-    "gap": {
-     "value": 98.2,
-     "share": 1.2
-    }
-   },
-   "profile": {
-    "slug": "allari-naresh",
-    "imdb": [
-     "nm2863651"
-    ],
-    "birthDate": "1982-06-30",
-    "birthDateBy": "wikidata",
-    "debutYear": 2002,
-    "debutYearBy": "wikidata",
-    "hasFreePhoto": true
-   }
-  },
-  {
    "slug": "karthi",
    "name": "Karthi",
    "films": 17,
@@ -2268,33 +1991,33 @@
    "judged": 15,
    "qualified": true,
    "reason": null,
-   "index": 56.3,
+   "index": 56.8,
    "band": 2.8,
    "best": [
     {
      "title": "Kaithi",
      "year": 2019,
-     "index": 89.4
+     "index": 90
     },
     {
      "title": "Meiyazhagan",
      "year": 2024,
-     "index": 84.8
+     "index": 85.5
     },
     {
      "title": "Aayirathil Oruvan",
      "year": 2010,
-     "index": 84.6
+     "index": 84.9
     }
    ],
-   "spread": 13.9,
+   "spread": 14,
    "pillars": {
-    "rating": 60.6,
-    "reach": 74.2,
-    "stay": 76.6
+    "rating": 60.5,
+    "reach": 75.2,
+    "stay": 77.6
    },
    "missing": [],
-   "filmIndex": 65.8,
+   "filmIndex": 66.2,
    "followers": {
     "total": 8240096,
     "asOf": "2026-11-18"
@@ -2320,19 +2043,19 @@
    },
    "factors": {
     "audience": {
-     "value": 65.8,
+     "value": 66.2,
      "share": 44
     },
     "success": {
-     "value": 42.4,
+     "value": 41.7,
      "share": 10.7
     },
     "hits": {
-     "value": 45.5,
+     "value": 55.7,
      "share": 7.1
     },
     "blockbusters": {
-     "value": 62.7,
+     "value": 59.4,
      "share": 4.8
     },
     "bigFilms": {
@@ -2352,7 +2075,7 @@
      "share": 0
     },
     "recent": {
-     "value": 42.8,
+     "value": 42,
      "share": 8.3
     },
     "fame": {
@@ -2360,11 +2083,11 @@
      "share": 11.9
     },
     "consistency": {
-     "value": 3.6,
+     "value": 3.8,
      "share": 4.8
     },
     "films": {
-     "value": 41.8,
+     "value": 39.6,
      "share": 3.6
     },
     "years": {
@@ -2372,11 +2095,11 @@
      "share": 2.4
     },
     "peak": {
-     "value": 60.9,
+     "value": 59.4,
      "share": 1.2
     },
     "gap": {
-     "value": 59.1,
+     "value": 57.5,
      "share": 1.2
     }
    },
@@ -2388,6 +2111,149 @@
     "birthDate": "1977-05-25",
     "birthDateBy": "wikidata",
     "debutYear": 2007,
+    "debutYearBy": "wikidata",
+    "hasFreePhoto": true
+   }
+  },
+  {
+   "slug": "allari-naresh",
+   "name": "Allari Naresh",
+   "films": 59,
+   "excluded": 0,
+   "provisional": 3,
+   "complete": 55,
+   "judged": 56,
+   "qualified": true,
+   "reason": null,
+   "index": 56.3,
+   "band": 0.8,
+   "best": [
+    {
+     "title": "Gamyam",
+     "year": 2008,
+     "index": 73.4
+    },
+    {
+     "title": "Sambho Siva Sambho",
+     "year": 2010,
+     "index": 60.2
+    },
+    {
+     "title": "Ugram",
+     "year": 2023,
+     "index": 57.6
+    }
+   ],
+   "spread": 6.2,
+   "pillars": {
+    "rating": 54.7,
+    "reach": 32.4,
+    "stay": 30.5
+   },
+   "missing": [
+    {
+     "title": "Rambabu Gadi Pellam",
+     "year": 2010,
+     "missing": [
+      "IMDb title",
+      "release year from a second source"
+     ]
+    }
+   ],
+   "filmIndex": 46.9,
+   "followers": {
+    "total": 1781539,
+    "asOf": "2026-11-08"
+   },
+   "fame": 56.3,
+   "followersPending": false,
+   "career": {
+    "slug": "allari-naresh",
+    "judged": 52,
+    "hits": 25,
+    "recentJudged": 5,
+    "recentHits": 1,
+    "leadFilms": 59,
+    "blockbusters": 1,
+    "bigFilms": 0,
+    "totalGross": 27.6,
+    "topGross": 9.5,
+    "avgGross": 6.9,
+    "grossFilms": 4,
+    "yearsActive": 25,
+    "peakFilms": 8,
+    "releaseGap": 3.8
+   },
+   "factors": {
+    "audience": {
+     "value": 46.9,
+     "share": 44
+    },
+    "success": {
+     "value": 48,
+     "share": 10.7
+    },
+    "hits": {
+     "value": 98.1,
+     "share": 7.1
+    },
+    "blockbusters": {
+     "value": 59.4,
+     "share": 4.8
+    },
+    "bigFilms": {
+     "value": null,
+     "share": 0
+    },
+    "totalGross": {
+     "value": null,
+     "share": 0
+    },
+    "topGross": {
+     "value": null,
+     "share": 0
+    },
+    "avgGross": {
+     "value": null,
+     "share": 0
+    },
+    "recent": {
+     "value": 27.7,
+     "share": 8.3
+    },
+    "fame": {
+     "value": 56.3,
+     "share": 11.9
+    },
+    "consistency": {
+     "value": 81.1,
+     "share": 4.8
+    },
+    "films": {
+     "value": 100,
+     "share": 3.6
+    },
+    "years": {
+     "value": 80.2,
+     "share": 2.4
+    },
+    "peak": {
+     "value": 100,
+     "share": 1.2
+    },
+    "gap": {
+     "value": 98.1,
+     "share": 1.2
+    }
+   },
+   "profile": {
+    "slug": "allari-naresh",
+    "imdb": [
+     "nm2863651"
+    ],
+    "birthDate": "1982-06-30",
+    "birthDateBy": "wikidata",
+    "debutYear": 2002,
     "debutYearBy": "wikidata",
     "hasFreePhoto": true
    }
@@ -2408,27 +2274,27 @@
     {
      "title": "Arjun Reddy",
      "year": 2017,
-     "index": 86.8
+     "index": 87.2
     },
     {
      "title": "Geetha Govindam",
      "year": 2018,
-     "index": 84
+     "index": 84.5
     },
     {
      "title": "Pelli Choopulu",
      "year": 2016,
-     "index": 83
+     "index": 83.2
     }
    ],
    "spread": 11.4,
    "pillars": {
     "rating": 57.8,
-    "reach": 80.8,
-    "stay": 88.8
+    "reach": 81.9,
+    "stay": 90
    },
    "missing": [],
-   "filmIndex": 67.3,
+   "filmIndex": 67.7,
    "followers": {
     "total": 26950299,
     "asOf": "2026-11-08"
@@ -2454,39 +2320,39 @@
    },
    "factors": {
     "audience": {
-     "value": 67.3,
+     "value": 67.7,
      "share": 37
     },
     "success": {
-     "value": 40.6,
+     "value": 39.6,
      "share": 9
     },
     "hits": {
-     "value": 26.4,
+     "value": 32.1,
      "share": 6
     },
     "blockbusters": {
-     "value": 80.9,
+     "value": 73.6,
      "share": 4
     },
     "bigFilms": {
-     "value": 54.7,
+     "value": 56.5,
      "share": 3
     },
     "totalGross": {
-     "value": 65.6,
+     "value": 64.5,
      "share": 6
     },
     "topGross": {
-     "value": 65.6,
+     "value": 64.5,
      "share": 3
     },
     "avgGross": {
-     "value": 68.8,
+     "value": 67.7,
      "share": 4
     },
     "recent": {
-     "value": 14.2,
+     "value": 13.4,
      "share": 7
     },
     "fame": {
@@ -2494,23 +2360,23 @@
      "share": 10
     },
     "consistency": {
-     "value": 9.1,
+     "value": 9.4,
      "share": 4
     },
     "films": {
-     "value": 23.6,
+     "value": 24.5,
      "share": 3
     },
     "years": {
-     "value": 14.5,
+     "value": 15.1,
      "share": 2
     },
     "peak": {
-     "value": 24.5,
+     "value": 23.6,
      "share": 1
     },
     "gap": {
-     "value": 56.4,
+     "value": 54.7,
      "share": 1
     }
    },
@@ -2527,6 +2393,283 @@
    }
   },
   {
+   "slug": "sai-durgha-tej",
+   "name": "Sai Durgha Tej",
+   "films": 15,
+   "excluded": 0,
+   "provisional": 0,
+   "complete": 14,
+   "judged": 15,
+   "qualified": true,
+   "reason": null,
+   "index": 54.7,
+   "band": 1.3,
+   "best": [
+    {
+     "title": "Virupaksha",
+     "year": 2023,
+     "index": 67
+    },
+    {
+     "title": "Bro",
+     "year": 2023,
+     "index": 60.2
+    },
+    {
+     "title": "Chitralahari",
+     "year": 2019,
+     "index": 59
+    }
+   ],
+   "spread": 7.4,
+   "pillars": {
+    "rating": 54.5,
+    "reach": 44.1,
+    "stay": 52.8
+   },
+   "missing": [
+    {
+     "title": "Soul of Satya",
+     "year": 2023,
+     "missing": [
+      "IMDb title",
+      "release year from a second source"
+     ]
+    }
+   ],
+   "filmIndex": 52.2,
+   "followers": {
+    "total": 6907568,
+    "asOf": "2026-11-08"
+   },
+   "fame": 71,
+   "followersPending": false,
+   "career": {
+    "slug": "sai-durgha-tej",
+    "judged": 10,
+    "hits": 6,
+    "recentJudged": 5,
+    "recentHits": 3,
+    "leadFilms": 15,
+    "blockbusters": 0,
+    "bigFilms": 2,
+    "totalGross": 356.6,
+    "topGross": 122.9,
+    "avgGross": 50.9,
+    "grossFilms": 7,
+    "yearsActive": 10,
+    "peakFilms": 3,
+    "releaseGap": 5.8
+   },
+   "factors": {
+    "audience": {
+     "value": 52.2,
+     "share": 37
+    },
+    "success": {
+     "value": 55.6,
+     "share": 9
+    },
+    "hits": {
+     "value": 55.7,
+     "share": 6
+    },
+    "blockbusters": {
+     "value": 24.5,
+     "share": 4
+    },
+    "bigFilms": {
+     "value": 66.1,
+     "share": 3
+    },
+    "totalGross": {
+     "value": 58.1,
+     "share": 6
+    },
+    "topGross": {
+     "value": 58.1,
+     "share": 3
+    },
+    "avgGross": {
+     "value": 61.3,
+     "share": 4
+    },
+    "recent": {
+     "value": 56.2,
+     "share": 7
+    },
+    "fame": {
+     "value": 71,
+     "share": 10
+    },
+    "consistency": {
+     "value": 66,
+     "share": 4
+    },
+    "films": {
+     "value": 34.9,
+     "share": 3
+    },
+    "years": {
+     "value": 10.4,
+     "share": 2
+    },
+    "peak": {
+     "value": 59.4,
+     "share": 1
+    },
+    "gap": {
+     "value": 83,
+     "share": 1
+    }
+   },
+   "profile": {
+    "slug": "sai-durgha-tej",
+    "imdb": [
+     "nm4753603"
+    ],
+    "birthDate": "1987-10-15",
+    "birthDateBy": "wikidata",
+    "debutYear": 2014,
+    "debutYearBy": "wikidata",
+    "hasFreePhoto": true
+   }
+  },
+  {
+   "slug": "varun-tej",
+   "name": "Varun Tej",
+   "films": 15,
+   "excluded": 0,
+   "provisional": 1,
+   "complete": 14,
+   "judged": 14,
+   "qualified": true,
+   "reason": null,
+   "index": 53.7,
+   "band": 1.7,
+   "best": [
+    {
+     "title": "Fidaa",
+     "year": 2017,
+     "index": 77.2
+    },
+    {
+     "title": "Tholi Prema",
+     "year": 2018,
+     "index": 67.5
+    },
+    {
+     "title": "Kanche",
+     "year": 2015,
+     "index": 65.9
+    }
+   ],
+   "spread": 9.3,
+   "pillars": {
+    "rating": 55.9,
+    "reach": 56,
+    "stay": 56.9
+   },
+   "missing": [],
+   "filmIndex": 56.1,
+   "followers": {
+    "total": 6917069,
+    "asOf": "2026-11-08"
+   },
+   "fame": 71,
+   "followersPending": false,
+   "career": {
+    "slug": "varun-tej",
+    "judged": 14,
+    "hits": 6,
+    "recentJudged": 5,
+    "recentHits": 1,
+    "leadFilms": 15,
+    "blockbusters": 1,
+    "bigFilms": 2,
+    "totalGross": 515.7,
+    "topGross": 127.2,
+    "avgGross": 57.3,
+    "grossFilms": 9,
+    "yearsActive": 13,
+    "peakFilms": 2,
+    "releaseGap": 8.4
+   },
+   "factors": {
+    "audience": {
+     "value": 56.1,
+     "share": 37
+    },
+    "success": {
+     "value": 43.9,
+     "share": 9
+    },
+    "hits": {
+     "value": 55.7,
+     "share": 6
+    },
+    "blockbusters": {
+     "value": 59.4,
+     "share": 4
+    },
+    "bigFilms": {
+     "value": 66.1,
+     "share": 3
+    },
+    "totalGross": {
+     "value": 61.3,
+     "share": 6
+    },
+    "topGross": {
+     "value": 61.3,
+     "share": 3
+    },
+    "avgGross": {
+     "value": 64.5,
+     "share": 4
+    },
+    "recent": {
+     "value": 27.7,
+     "share": 7
+    },
+    "fame": {
+     "value": 71,
+     "share": 10
+    },
+    "consistency": {
+     "value": 43.4,
+     "share": 4
+    },
+    "films": {
+     "value": 34.9,
+     "share": 3
+    },
+    "years": {
+     "value": 31.1,
+     "share": 2
+    },
+    "peak": {
+     "value": 23.6,
+     "share": 1
+    },
+    "gap": {
+     "value": 50.9,
+     "share": 1
+    }
+   },
+   "profile": {
+    "slug": "varun-tej",
+    "imdb": [
+     "nm7674551"
+    ],
+    "birthDate": "1990-01-19",
+    "birthDateBy": "wikidata",
+    "debutYear": 2014,
+    "debutYearBy": "wikidata",
+    "hasFreePhoto": true
+   }
+  },
+  {
    "slug": "srikanth",
    "name": "Srikanth",
    "films": 58,
@@ -2536,13 +2679,13 @@
    "judged": 58,
    "qualified": true,
    "reason": null,
-   "index": 55.1,
+   "index": 53.4,
    "band": 0.9,
    "best": [
     {
      "title": "Khadgam",
      "year": 2002,
-     "index": 78.8
+     "index": 79.1
     },
     {
      "title": "Kshemamga Velli Labamgarandi",
@@ -2557,9 +2700,9 @@
    ],
    "spread": 6.3,
    "pillars": {
-    "rating": 55.9,
-    "reach": 24.4,
-    "stay": 21.1
+    "rating": 55.8,
+    "reach": 24.6,
+    "stay": 21.3
    },
    "missing": [
     {
@@ -2607,10 +2750,10 @@
    "followersPending": false,
    "career": {
     "slug": "srikanth",
-    "judged": 31,
-    "hits": 13,
+    "judged": 30,
+    "hits": 12,
     "recentJudged": 5,
-    "recentHits": 3,
+    "recentHits": 2,
     "leadFilms": 58,
     "blockbusters": 1,
     "bigFilms": null,
@@ -2628,15 +2771,15 @@
      "share": 44
     },
     "success": {
-     "value": 43,
+     "value": 41,
      "share": 10.7
     },
     "hits": {
-     "value": 85.5,
+     "value": 84,
      "share": 7.1
     },
     "blockbusters": {
-     "value": 62.7,
+     "value": 59.4,
      "share": 4.8
     },
     "bigFilms": {
@@ -2656,7 +2799,7 @@
      "share": 0
     },
     "recent": {
-     "value": 57.1,
+     "value": 42,
      "share": 8.3
     },
     "fame": {
@@ -2664,19 +2807,19 @@
      "share": 11.9
     },
     "consistency": {
-     "value": 78.2,
+     "value": 79.2,
      "share": 4.8
     },
     "films": {
-     "value": 98.2,
+     "value": 98.1,
      "share": 3.6
     },
     "years": {
-     "value": 73.6,
+     "value": 74.5,
      "share": 2.4
     },
     "peak": {
-     "value": 97.3,
+     "value": 97.2,
      "share": 1.2
     },
     "gap": {
@@ -2697,149 +2840,6 @@
    }
   },
   {
-   "slug": "sai-durgha-tej",
-   "name": "Sai Durgha Tej",
-   "films": 15,
-   "excluded": 0,
-   "provisional": 0,
-   "complete": 14,
-   "judged": 15,
-   "qualified": true,
-   "reason": null,
-   "index": 54.1,
-   "band": 1.3,
-   "best": [
-    {
-     "title": "Virupaksha",
-     "year": 2023,
-     "index": 66.4
-    },
-    {
-     "title": "Bro",
-     "year": 2023,
-     "index": 59.7
-    },
-    {
-     "title": "Chitralahari",
-     "year": 2019,
-     "index": 57.9
-    }
-   ],
-   "spread": 7.3,
-   "pillars": {
-    "rating": 54.7,
-    "reach": 43,
-    "stay": 51.5
-   },
-   "missing": [
-    {
-     "title": "Soul of Satya",
-     "year": 2023,
-     "missing": [
-      "IMDb title",
-      "release year from a second source"
-     ]
-    }
-   ],
-   "filmIndex": 51.9,
-   "followers": {
-    "total": 6907568,
-    "asOf": "2026-11-08"
-   },
-   "fame": 71,
-   "followersPending": false,
-   "career": {
-    "slug": "sai-durgha-tej",
-    "judged": 10,
-    "hits": 6,
-    "recentJudged": 5,
-    "recentHits": 3,
-    "leadFilms": 15,
-    "blockbusters": 0,
-    "bigFilms": 2,
-    "totalGross": 356.6,
-    "topGross": 122.9,
-    "avgGross": 50.9,
-    "grossFilms": 7,
-    "yearsActive": 10,
-    "peakFilms": 3,
-    "releaseGap": 5.8
-   },
-   "factors": {
-    "audience": {
-     "value": 51.9,
-     "share": 37
-    },
-    "success": {
-     "value": 56.6,
-     "share": 9
-    },
-    "hits": {
-     "value": 45.5,
-     "share": 6
-    },
-    "blockbusters": {
-     "value": 24.5,
-     "share": 4
-    },
-    "bigFilms": {
-     "value": 65.6,
-     "share": 3
-    },
-    "totalGross": {
-     "value": 59.4,
-     "share": 6
-    },
-    "topGross": {
-     "value": 59.4,
-     "share": 3
-    },
-    "avgGross": {
-     "value": 59.4,
-     "share": 4
-    },
-    "recent": {
-     "value": 57.1,
-     "share": 7
-    },
-    "fame": {
-     "value": 71,
-     "share": 10
-    },
-    "consistency": {
-     "value": 64.5,
-     "share": 4
-    },
-    "films": {
-     "value": 34.5,
-     "share": 3
-    },
-    "years": {
-     "value": 10,
-     "share": 2
-    },
-    "peak": {
-     "value": 60.9,
-     "share": 1
-    },
-    "gap": {
-     "value": 83.6,
-     "share": 1
-    }
-   },
-   "profile": {
-    "slug": "sai-durgha-tej",
-    "imdb": [
-     "nm4753603"
-    ],
-    "birthDate": "1987-10-15",
-    "birthDateBy": "wikidata",
-    "debutYear": 2014,
-    "debutYearBy": "wikidata",
-    "hasFreePhoto": true
-   }
-  },
-  {
    "slug": "nikhil-siddhartha",
    "name": "Nikhil Siddhartha",
    "films": 19,
@@ -2850,29 +2850,29 @@
    "qualified": true,
    "reason": null,
    "index": 53.3,
-   "band": 1.8,
+   "band": 1.9,
    "best": [
     {
      "title": "Karthikeya 2",
      "year": 2022,
-     "index": 77.7
+     "index": 78.1
     },
     {
      "title": "Karthikeya",
      "year": 2014,
-     "index": 70.8
+     "index": 71.2
     },
     {
      "title": "Ekkadiki Pothavu Chinnavada",
      "year": 2016,
-     "index": 60.3
+     "index": 60.9
     }
    ],
-   "spread": 10.6,
+   "spread": 10.7,
    "pillars": {
-    "rating": 58.2,
-    "reach": 41.9,
-    "stay": 34.3
+    "rating": 58.1,
+    "reach": 42.7,
+    "stay": 35
    },
    "missing": [
     {
@@ -2883,7 +2883,7 @@
      ]
     }
    ],
-   "filmIndex": 51.5,
+   "filmIndex": 51.8,
    "followers": {
     "total": 3563362,
     "asOf": "2026-11-08"
@@ -2909,39 +2909,39 @@
    },
    "factors": {
     "audience": {
-     "value": 51.5,
+     "value": 51.8,
      "share": 37
     },
     "success": {
-     "value": 56.8,
+     "value": 56.1,
      "share": 9
     },
     "hits": {
-     "value": 72.7,
+     "value": 73.6,
      "share": 6
     },
     "blockbusters": {
-     "value": 62.7,
+     "value": 59.4,
      "share": 4
     },
     "bigFilms": {
-     "value": 54.7,
+     "value": 56.5,
      "share": 3
     },
     "totalGross": {
-     "value": 53.1,
+     "value": 54.8,
      "share": 6
     },
     "topGross": {
-     "value": 56.3,
+     "value": 54.8,
      "share": 3
     },
     "avgGross": {
-     "value": 40.6,
+     "value": 41.9,
      "share": 4
     },
     "recent": {
-     "value": 57.1,
+     "value": 56.2,
      "share": 7
     },
     "fame": {
@@ -2949,11 +2949,11 @@
      "share": 10
     },
     "consistency": {
-     "value": 16.4,
+     "value": 17,
      "share": 4
     },
     "films": {
-     "value": 49.1,
+     "value": 47.2,
      "share": 3
     },
     "years": {
@@ -2961,11 +2961,11 @@
      "share": 2
     },
     "peak": {
-     "value": 24.5,
+     "value": 23.6,
      "share": 1
     },
     "gap": {
-     "value": 40,
+     "value": 37.7,
      "share": 1
     }
    },
@@ -2991,33 +2991,33 @@
    "judged": 9,
    "qualified": true,
    "reason": null,
-   "index": 52.3,
+   "index": 52.5,
    "band": 2.3,
    "best": [
     {
      "title": "Ghazi",
      "year": 2017,
-     "index": 76.6
+     "index": 77.2
     },
     {
      "title": "Leader",
      "year": 2010,
-     "index": 73.8
+     "index": 74
     },
     {
      "title": "Bheemla Nayak",
      "year": 2022,
-     "index": 66.4
+     "index": 67.1
     }
    ],
-   "spread": 10.6,
+   "spread": 10.7,
    "pillars": {
-    "rating": 60.4,
-    "reach": 63.1,
-    "stay": 57.1
+    "rating": 60.3,
+    "reach": 64,
+    "stay": 58.1
    },
    "missing": [],
-   "filmIndex": 59.5,
+   "filmIndex": 59.8,
    "followers": {
     "total": 11310978,
     "asOf": "2026-11-08"
@@ -3043,39 +3043,39 @@
    },
    "factors": {
     "audience": {
-     "value": 59.5,
+     "value": 59.8,
      "share": 37
     },
     "success": {
-     "value": 62.4,
+     "value": 61.2,
      "share": 9
     },
     "hits": {
-     "value": 37.3,
+     "value": 42.5,
      "share": 6
     },
     "blockbusters": {
-     "value": 80.9,
+     "value": 73.6,
      "share": 4
     },
     "bigFilms": {
-     "value": 23.4,
+     "value": 24.2,
      "share": 3
     },
     "totalGross": {
-     "value": 15.6,
+     "value": 16.1,
      "share": 6
     },
     "topGross": {
-     "value": 28.1,
+     "value": 29,
      "share": 3
     },
     "avgGross": {
-     "value": 50,
+     "value": 51.6,
      "share": 4
     },
     "recent": {
-     "value": 71.4,
+     "value": 70.5,
      "share": 7
     },
     "fame": {
@@ -3083,23 +3083,23 @@
      "share": 10
     },
     "consistency": {
-     "value": 16.4,
+     "value": 17,
      "share": 4
     },
     "films": {
-     "value": 11.8,
+     "value": 12.3,
      "share": 3
     },
     "years": {
-     "value": 30,
+     "value": 31.1,
      "share": 2
     },
     "peak": {
-     "value": 24.5,
+     "value": 23.6,
      "share": 1
     },
     "gap": {
-     "value": 23.6,
+     "value": 22.6,
      "share": 1
     }
    },
@@ -3125,33 +3125,33 @@
    "judged": 30,
    "qualified": true,
    "reason": null,
-   "index": 52,
+   "index": 52.1,
    "band": 1.3,
    "best": [
     {
      "title": "Sye",
      "year": 2004,
-     "index": 78.2
+     "index": 78.5
     },
     {
      "title": "A Aa",
      "year": 2016,
-     "index": 75
+     "index": 75.4
     },
     {
      "title": "Bheeshma",
      "year": 2020,
-     "index": 67.9
+     "index": 68.8
     }
    ],
-   "spread": 9.8,
+   "spread": 10,
    "pillars": {
-    "rating": 53.8,
-    "reach": 51.8,
-    "stay": 55.3
+    "rating": 53.7,
+    "reach": 52.6,
+    "stay": 56
    },
    "missing": [],
-   "filmIndex": 54.5,
+   "filmIndex": 54.8,
    "followers": {
     "total": 6088978,
     "asOf": "2026-11-08"
@@ -3177,39 +3177,39 @@
    },
    "factors": {
     "audience": {
-     "value": 54.5,
+     "value": 54.8,
      "share": 37
     },
     "success": {
-     "value": 30.8,
+     "value": 30.4,
      "share": 9
     },
     "hits": {
-     "value": 62.7,
+     "value": 67.9,
      "share": 6
     },
     "blockbusters": {
-     "value": 90,
+     "value": 84.9,
      "share": 4
     },
     "bigFilms": {
-     "value": 23.4,
+     "value": 24.2,
      "share": 3
     },
     "totalGross": {
-     "value": 46.9,
+     "value": 48.4,
      "share": 6
     },
     "topGross": {
-     "value": 46.9,
+     "value": 48.4,
      "share": 3
     },
     "avgGross": {
-     "value": 31.3,
+     "value": 32.3,
      "share": 4
     },
     "recent": {
-     "value": 28.5,
+     "value": 27.7,
      "share": 7
     },
     "fame": {
@@ -3217,23 +3217,23 @@
      "share": 10
     },
     "consistency": {
-     "value": 32.7,
+     "value": 28.3,
      "share": 4
     },
     "films": {
-     "value": 85.5,
+     "value": 84.9,
      "share": 3
     },
     "years": {
-     "value": 73.6,
+     "value": 74.5,
      "share": 2
     },
     "peak": {
-     "value": 60.9,
+     "value": 59.4,
      "share": 1
     },
     "gap": {
-     "value": 59.1,
+     "value": 57.5,
      "share": 1
     }
    },
@@ -3259,30 +3259,30 @@
    "judged": 22,
    "qualified": true,
    "reason": null,
-   "index": 51.8,
+   "index": 51.9,
    "band": 1.5,
    "best": [
     {
      "title": "Prasthanam",
      "year": 2010,
-     "index": 75.5
+     "index": 75.8
     },
     {
      "title": "Gamyam",
      "year": 2008,
-     "index": 73.2
+     "index": 73.4
     },
     {
      "title": "Padi Padi Leche Manasu",
      "year": 2018,
-     "index": 64.1
+     "index": 64.7
     }
    ],
-   "spread": 9.8,
+   "spread": 9.9,
    "pillars": {
     "rating": 60.8,
-    "reach": 45.1,
-    "stay": 47.3
+    "reach": 46,
+    "stay": 48.2
    },
    "missing": [
     {
@@ -3294,7 +3294,7 @@
      ]
     }
    ],
-   "filmIndex": 54.3,
+   "filmIndex": 54.7,
    "followers": {
     "total": 1365461,
     "asOf": "2026-11-08"
@@ -3320,39 +3320,39 @@
    },
    "factors": {
     "audience": {
-     "value": 54.3,
+     "value": 54.7,
      "share": 37
     },
     "success": {
-     "value": 48.2,
+     "value": 47.7,
      "share": 9
     },
     "hits": {
-     "value": 76.4,
+     "value": 79.2,
      "share": 6
     },
     "blockbusters": {
-     "value": 80.9,
+     "value": 73.6,
      "share": 4
     },
     "bigFilms": {
-     "value": 23.4,
+     "value": 24.2,
      "share": 3
     },
     "totalGross": {
-     "value": 43.8,
+     "value": 45.2,
      "share": 6
     },
     "topGross": {
-     "value": 31.3,
+     "value": 32.3,
      "share": 3
     },
     "avgGross": {
-     "value": 28.1,
+     "value": 29,
      "share": 4
     },
     "recent": {
-     "value": 42.8,
+     "value": 42,
      "share": 7
     },
     "fame": {
@@ -3360,23 +3360,23 @@
      "share": 10
     },
     "consistency": {
-     "value": 32.7,
+     "value": 33,
      "share": 4
     },
     "films": {
-     "value": 74.5,
+     "value": 73.6,
      "share": 3
     },
     "years": {
-     "value": 70,
+     "value": 70.8,
      "share": 2
     },
     "peak": {
-     "value": 60.9,
+     "value": 59.4,
      "share": 1
     },
     "gap": {
-     "value": 26.4,
+     "value": 25.5,
      "share": 1
     }
    },
@@ -3402,33 +3402,33 @@
    "judged": 10,
    "qualified": true,
    "reason": null,
-   "index": 51,
+   "index": 51.3,
    "band": 3.1,
    "best": [
     {
      "title": "Major",
      "year": 2022,
-     "index": 80.1
+     "index": 80.7
     },
     {
      "title": "Evaru",
      "year": 2019,
-     "index": 74.7
+     "index": 76
     },
     {
      "title": "HIT: The Second Case",
      "year": 2022,
-     "index": 73.9
+     "index": 74.4
     }
    ],
-   "spread": 14.3,
+   "spread": 14.6,
    "pillars": {
     "rating": 65.9,
-    "reach": 60.1,
-    "stay": 52.9
+    "reach": 61,
+    "stay": 54.1
    },
    "missing": [],
-   "filmIndex": 61,
+   "filmIndex": 61.4,
    "followers": {
     "total": 2120798,
     "asOf": "2026-11-08"
@@ -3454,39 +3454,39 @@
    },
    "factors": {
     "audience": {
-     "value": 61,
+     "value": 61.4,
      "share": 37
     },
     "success": {
-     "value": 68.1,
+     "value": 66.8,
      "share": 9
     },
     "hits": {
-     "value": 37.3,
+     "value": 42.5,
      "share": 6
     },
     "blockbusters": {
-     "value": 62.7,
+     "value": 59.4,
      "share": 4
     },
     "bigFilms": {
-     "value": 23.4,
+     "value": 24.2,
      "share": 3
     },
     "totalGross": {
-     "value": 25,
+     "value": 25.8,
      "share": 6
     },
     "topGross": {
-     "value": 37.5,
+     "value": 38.7,
      "share": 3
     },
     "avgGross": {
-     "value": 37.5,
+     "value": 38.7,
      "share": 4
     },
     "recent": {
-     "value": 71.4,
+     "value": 70.5,
      "share": 7
     },
     "fame": {
@@ -3494,11 +3494,11 @@
      "share": 10
     },
     "consistency": {
-     "value": 1.8,
+     "value": 1.9,
      "share": 4
     },
     "films": {
-     "value": 16.4,
+     "value": 17,
      "share": 3
     },
     "years": {
@@ -3506,11 +3506,11 @@
      "share": 2
     },
     "peak": {
-     "value": 24.5,
+     "value": 23.6,
      "share": 1
     },
     "gap": {
-     "value": 9.1,
+     "value": 7.5,
      "share": 1
     }
    },
@@ -3536,33 +3536,33 @@
    "judged": 21,
    "qualified": true,
    "reason": null,
-   "index": 50,
+   "index": 50.5,
    "band": 1.1,
    "best": [
     {
      "title": "Ready",
      "year": 2008,
-     "index": 75.1
+     "index": 75.3
     },
     {
      "title": "Hello Guru Prema Kosame",
      "year": 2018,
-     "index": 69.4
+     "index": 70
     },
     {
      "title": "Jagadam",
      "year": 2007,
-     "index": 66.4
+     "index": 66.7
     }
    ],
-   "spread": 7.7,
+   "spread": 7.8,
    "pillars": {
-    "rating": 53.9,
-    "reach": 55.8,
-    "stay": 60.9
+    "rating": 53.7,
+    "reach": 56.8,
+    "stay": 61.9
    },
    "missing": [],
-   "filmIndex": 55.8,
+   "filmIndex": 56.1,
    "followers": {
     "total": 7285623,
     "asOf": "2026-11-08"
@@ -3588,15 +3588,15 @@
    },
    "factors": {
     "audience": {
-     "value": 55.8,
+     "value": 56.1,
      "share": 37
     },
     "success": {
-     "value": 38.8,
+     "value": 38.3,
      "share": 9
     },
     "hits": {
-     "value": 62.7,
+     "value": 67.9,
      "share": 6
     },
     "blockbusters": {
@@ -3604,23 +3604,23 @@
      "share": 4
     },
     "bigFilms": {
-     "value": 23.4,
+     "value": 24.2,
      "share": 3
     },
     "totalGross": {
-     "value": 50,
+     "value": 51.6,
      "share": 6
     },
     "topGross": {
-     "value": 25,
+     "value": 25.8,
      "share": 3
     },
     "avgGross": {
-     "value": 34.4,
+     "value": 35.5,
      "share": 4
     },
     "recent": {
-     "value": 28.5,
+     "value": 27.7,
      "share": 7
     },
     "fame": {
@@ -3628,23 +3628,23 @@
      "share": 10
     },
     "consistency": {
-     "value": 55.5,
+     "value": 56.6,
      "share": 4
     },
     "films": {
-     "value": 70,
+     "value": 68.9,
      "share": 3
     },
     "years": {
-     "value": 60.9,
+     "value": 61.3,
      "share": 2
     },
     "peak": {
-     "value": 24.5,
+     "value": 23.6,
      "share": 1
     },
     "gap": {
-     "value": 30.9,
+     "value": 29.2,
      "share": 1
     }
    },
@@ -3661,563 +3661,6 @@
    }
   },
   {
-   "slug": "naga-shaurya",
-   "name": "Naga Shaurya",
-   "films": 18,
-   "excluded": 0,
-   "provisional": 1,
-   "complete": 16,
-   "judged": 17,
-   "qualified": true,
-   "reason": null,
-   "index": 49.9,
-   "band": 1.5,
-   "best": [
-    {
-     "title": "Chalo",
-     "year": 2018,
-     "index": 64.3
-    },
-    {
-     "title": "Oohalu Gusagusalade",
-     "year": 2014,
-     "index": 60.7
-    },
-    {
-     "title": "Rangabali",
-     "year": 2023,
-     "index": 50.8
-    }
-   ],
-   "spread": 7.4,
-   "pillars": {
-    "rating": 56.4,
-    "reach": 32.8,
-    "stay": 36.1
-   },
-   "missing": [
-    {
-     "title": "Nee Jathaleka",
-     "year": 2016,
-     "missing": [
-      "IMDb title",
-      "release year from a second source"
-     ]
-    }
-   ],
-   "filmIndex": 48.5,
-   "followers": {
-    "total": 1090068,
-    "asOf": "2026-11-08"
-   },
-   "fame": 50.9,
-   "followersPending": false,
-   "career": {
-    "slug": "naga-shaurya",
-    "judged": 14,
-    "hits": 8,
-    "recentJudged": 5,
-    "recentHits": 2,
-    "leadFilms": 18,
-    "blockbusters": 0,
-    "bigFilms": 0,
-    "totalGross": 45.4,
-    "topGross": 24,
-    "avgGross": 11.4,
-    "grossFilms": 4,
-    "yearsActive": 13,
-    "peakFilms": 5,
-    "releaseGap": 5.5
-   },
-   "factors": {
-    "audience": {
-     "value": 48.5,
-     "share": 44
-    },
-    "success": {
-     "value": 55.2,
-     "share": 10.7
-    },
-    "hits": {
-     "value": 62.7,
-     "share": 7.1
-    },
-    "blockbusters": {
-     "value": 24.5,
-     "share": 4.8
-    },
-    "bigFilms": {
-     "value": null,
-     "share": 0
-    },
-    "totalGross": {
-     "value": null,
-     "share": 0
-    },
-    "topGross": {
-     "value": null,
-     "share": 0
-    },
-    "avgGross": {
-     "value": null,
-     "share": 0
-    },
-    "recent": {
-     "value": 42.8,
-     "share": 8.3
-    },
-    "fame": {
-     "value": 50.9,
-     "share": 11.9
-    },
-    "consistency": {
-     "value": 61.8,
-     "share": 4.8
-    },
-    "films": {
-     "value": 44.5,
-     "share": 3.6
-    },
-    "years": {
-     "value": 30,
-     "share": 2.4
-    },
-    "peak": {
-     "value": 90,
-     "share": 1.2
-    },
-    "gap": {
-     "value": 85.5,
-     "share": 1.2
-    }
-   },
-   "profile": {
-    "slug": "naga-shaurya",
-    "imdb": [
-     "nm6601752"
-    ],
-    "birthDate": "1989-01-22",
-    "birthDateBy": "wikidata",
-    "debutYear": 2011,
-    "debutYearBy": "wikidata",
-    "hasFreePhoto": true
-   }
-  },
-  {
-   "slug": "kiran-abbavaram",
-   "name": "Kiran Abbavaram",
-   "films": 12,
-   "excluded": 0,
-   "provisional": 3,
-   "complete": 9,
-   "judged": 9,
-   "qualified": true,
-   "reason": null,
-   "index": 48.9,
-   "band": 1,
-   "best": [
-    {
-     "title": "KA",
-     "year": 2024,
-     "index": 51.8
-    },
-    {
-     "title": "Raja Vaaru Rani Gaaru",
-     "year": 2019,
-     "index": 46.1
-    },
-    {
-     "title": "Vinaro Bhagyamu Vishnu Katha",
-     "year": 2023,
-     "index": 45.5
-    }
-   ],
-   "spread": 4.9,
-   "pillars": {
-    "rating": 55.5,
-    "reach": 27.9,
-    "stay": 26.5
-   },
-   "missing": [],
-   "filmIndex": 45.5,
-   "followers": {
-    "total": 1958242,
-    "asOf": "2026-11-08"
-   },
-   "fame": 57.3,
-   "followersPending": false,
-   "career": {
-    "slug": "kiran-abbavaram",
-    "judged": 9,
-    "hits": 7,
-    "recentJudged": 5,
-    "recentHits": 4,
-    "leadFilms": 12,
-    "blockbusters": 0,
-    "bigFilms": 0,
-    "totalGross": 166.5,
-    "topGross": 60,
-    "avgGross": 33.3,
-    "grossFilms": 5,
-    "yearsActive": 8,
-    "peakFilms": 3,
-    "releaseGap": 6
-   },
-   "factors": {
-    "audience": {
-     "value": 45.5,
-     "share": 37
-    },
-    "success": {
-     "value": 67.8,
-     "share": 9
-    },
-    "hits": {
-     "value": 52.7,
-     "share": 6
-    },
-    "blockbusters": {
-     "value": 24.5,
-     "share": 4
-    },
-    "bigFilms": {
-     "value": 23.4,
-     "share": 3
-    },
-    "totalGross": {
-     "value": 28.1,
-     "share": 6
-    },
-    "topGross": {
-     "value": 40.6,
-     "share": 3
-    },
-    "avgGross": {
-     "value": 43.8,
-     "share": 4
-    },
-    "recent": {
-     "value": 71.4,
-     "share": 7
-    },
-    "fame": {
-     "value": 57.3,
-     "share": 10
-    },
-    "consistency": {
-     "value": 87.3,
-     "share": 4
-    },
-    "films": {
-     "value": 23.6,
-     "share": 3
-    },
-    "years": {
-     "value": 6.4,
-     "share": 2
-    },
-    "peak": {
-     "value": 60.9,
-     "share": 1
-    },
-    "gap": {
-     "value": 80.9,
-     "share": 1
-    }
-   },
-   "profile": {
-    "slug": "kiran-abbavaram",
-    "imdb": [
-     "nm10954569"
-    ],
-    "birthDate": "1992-07-15",
-    "birthDateBy": "wikidata",
-    "debutYear": 2019,
-    "debutYearBy": "wikidata",
-    "hasFreePhoto": true
-   }
-  },
-  {
-   "slug": "tarun",
-   "name": "Tarun",
-   "films": 20,
-   "excluded": 0,
-   "provisional": 0,
-   "complete": 18,
-   "judged": 20,
-   "qualified": true,
-   "reason": null,
-   "index": 48.5,
-   "band": 1.9,
-   "best": [
-    {
-     "title": "Nuvve Kavali",
-     "year": 2000,
-     "index": 74.7
-    },
-    {
-     "title": "Nee Manasu Naaku Telusu",
-     "year": 2003,
-     "index": 61
-    },
-    {
-     "title": "Priyamaina Neeku",
-     "year": 2001,
-     "index": 56.7
-    }
-   ],
-   "spread": 7.6,
-   "pillars": {
-    "rating": 54.6,
-    "reach": 40.4,
-    "stay": 45
-   },
-   "missing": [
-    {
-     "title": "Nuvve Nuvve",
-     "year": 2002,
-     "missing": [
-      "IMDb rating with 10+ votes"
-     ]
-    },
-    {
-     "title": "Veta",
-     "year": 2014,
-     "missing": [
-      "IMDb rating with 10+ votes"
-     ]
-    }
-   ],
-   "filmIndex": 52.2,
-   "followers": null,
-   "fame": null,
-   "followersPending": false,
-   "career": {
-    "slug": "tarun",
-    "judged": 16,
-    "hits": 5,
-    "recentJudged": 5,
-    "recentHits": 1,
-    "leadFilms": 20,
-    "blockbusters": 1,
-    "bigFilms": null,
-    "totalGross": null,
-    "topGross": null,
-    "avgGross": null,
-    "grossFilms": 0,
-    "yearsActive": 19,
-    "peakFilms": 3,
-    "releaseGap": 4.9
-   },
-   "factors": {
-    "audience": {
-     "value": 52.2,
-     "share": 50
-    },
-    "success": {
-     "value": 35.7,
-     "share": 12.2
-    },
-    "hits": {
-     "value": 37.3,
-     "share": 8.1
-    },
-    "blockbusters": {
-     "value": 62.7,
-     "share": 5.4
-    },
-    "bigFilms": {
-     "value": null,
-     "share": 0
-    },
-    "totalGross": {
-     "value": null,
-     "share": 0
-    },
-    "topGross": {
-     "value": null,
-     "share": 0
-    },
-    "avgGross": {
-     "value": null,
-     "share": 0
-    },
-    "recent": {
-     "value": 28.5,
-     "share": 9.5
-    },
-    "fame": {
-     "value": null,
-     "share": 0
-    },
-    "consistency": {
-     "value": 58.2,
-     "share": 5.4
-    },
-    "films": {
-     "value": 56.4,
-     "share": 4.1
-    },
-    "years": {
-     "value": 55.5,
-     "share": 2.7
-    },
-    "peak": {
-     "value": 60.9,
-     "share": 1.4
-    },
-    "gap": {
-     "value": 90,
-     "share": 1.4
-    }
-   },
-   "profile": {
-    "slug": "tarun",
-    "imdb": [
-     "nm0850761"
-    ],
-    "birthDate": "1983-01-08",
-    "birthDateBy": "wikidata",
-    "debutYear": 1990,
-    "debutYearBy": "wikidata",
-    "hasFreePhoto": false
-   }
-  },
-  {
-   "slug": "raj-tarun",
-   "name": "Raj Tarun",
-   "films": 20,
-   "excluded": 0,
-   "provisional": 2,
-   "complete": 18,
-   "judged": 18,
-   "qualified": true,
-   "reason": null,
-   "index": 48.3,
-   "band": 1.3,
-   "best": [
-    {
-     "title": "Kumari 21F",
-     "year": 2015,
-     "index": 61.5
-    },
-    {
-     "title": "Uyyala Jampala",
-     "year": 2013,
-     "index": 55.8
-    },
-    {
-     "title": "Cinema Choopistha Mava",
-     "year": 2015,
-     "index": 51
-    }
-   ],
-   "spread": 6.4,
-   "pillars": {
-    "rating": 57.3,
-    "reach": 32.2,
-    "stay": 21.1
-   },
-   "missing": [],
-   "filmIndex": 46.2,
-   "followers": {
-    "total": 1021780,
-    "asOf": "2026-11-08"
-   },
-   "fame": 50.2,
-   "followersPending": false,
-   "career": {
-    "slug": "raj-tarun",
-    "judged": 14,
-    "hits": 7,
-    "recentJudged": 5,
-    "recentHits": 2,
-    "leadFilms": 20,
-    "blockbusters": 0,
-    "bigFilms": 0,
-    "totalGross": 16,
-    "topGross": 11,
-    "avgGross": 8,
-    "grossFilms": 2,
-    "yearsActive": 13,
-    "peakFilms": 3,
-    "releaseGap": 4.5
-   },
-   "factors": {
-    "audience": {
-     "value": 46.2,
-     "share": 44
-    },
-    "success": {
-     "value": 49.9,
-     "share": 10.7
-    },
-    "hits": {
-     "value": 52.7,
-     "share": 7.1
-    },
-    "blockbusters": {
-     "value": 24.5,
-     "share": 4.8
-    },
-    "bigFilms": {
-     "value": null,
-     "share": 0
-    },
-    "totalGross": {
-     "value": null,
-     "share": 0
-    },
-    "topGross": {
-     "value": null,
-     "share": 0
-    },
-    "avgGross": {
-     "value": null,
-     "share": 0
-    },
-    "recent": {
-     "value": 42.8,
-     "share": 8.3
-    },
-    "fame": {
-     "value": 50.2,
-     "share": 11.9
-    },
-    "consistency": {
-     "value": 75.5,
-     "share": 4.8
-    },
-    "films": {
-     "value": 56.4,
-     "share": 3.6
-    },
-    "years": {
-     "value": 30,
-     "share": 2.4
-    },
-    "peak": {
-     "value": 60.9,
-     "share": 1.2
-    },
-    "gap": {
-     "value": 93.6,
-     "share": 1.2
-    }
-   },
-   "profile": {
-    "slug": "raj-tarun",
-    "imdb": [
-     "nm6044567"
-    ],
-    "birthDate": "1992-05-11",
-    "birthDateBy": "wikidata",
-    "debutYear": 2013,
-    "debutYearBy": "wikidata",
-    "hasFreePhoto": true
-   }
-  },
-  {
    "slug": "sumanth",
    "name": "Sumanth",
    "films": 26,
@@ -4227,13 +3670,13 @@
    "judged": 24,
    "qualified": true,
    "reason": null,
-   "index": 48.3,
+   "index": 48.9,
    "band": 1.5,
    "best": [
     {
      "title": "Godavari",
      "year": 2006,
-     "index": 70.7
+     "index": 71.3
     },
     {
      "title": "Yuvakudu",
@@ -4241,16 +3684,16 @@
      "index": 58.8
     },
     {
-     "title": "Satyam",
-     "year": 2003,
-     "index": 57.4
+     "title": "Malli Raava",
+     "year": 2017,
+     "index": 57.7
     }
    ],
-   "spread": 7.5,
+   "spread": 7.6,
    "pillars": {
-    "rating": 56.6,
-    "reach": 33.4,
-    "stay": 30.7
+    "rating": 56.5,
+    "reach": 33.9,
+    "stay": 31.1
    },
    "missing": [
     {
@@ -4261,7 +3704,7 @@
      ]
     }
    ],
-   "filmIndex": 48.6,
+   "filmIndex": 48.8,
    "followers": {
     "total": 1308034,
     "asOf": "2026-11-08"
@@ -4287,15 +3730,15 @@
    },
    "factors": {
     "audience": {
-     "value": 48.6,
+     "value": 48.8,
      "share": 44
     },
     "success": {
-     "value": 39.5,
+     "value": 38.9,
      "share": 10.7
     },
     "hits": {
-     "value": 52.7,
+     "value": 63.2,
      "share": 7.1
     },
     "blockbusters": {
@@ -4319,7 +3762,7 @@
      "share": 0
     },
     "recent": {
-     "value": 28.5,
+     "value": 27.7,
      "share": 8.3
     },
     "fame": {
@@ -4327,23 +3770,23 @@
      "share": 11.9
     },
     "consistency": {
-     "value": 60,
+     "value": 60.4,
      "share": 4.8
     },
     "films": {
-     "value": 78.2,
+     "value": 77.4,
      "share": 3.6
     },
     "years": {
-     "value": 95.5,
+     "value": 95.3,
      "share": 2.4
     },
     "peak": {
-     "value": 60.9,
+     "value": 59.4,
      "share": 1.2
     },
     "gap": {
-     "value": 30.9,
+     "value": 29.2,
      "share": 1.2
     }
    },
@@ -4360,6 +3803,152 @@
    }
   },
   {
+   "slug": "tarun",
+   "name": "Tarun",
+   "films": 20,
+   "excluded": 0,
+   "provisional": 0,
+   "complete": 18,
+   "judged": 20,
+   "qualified": true,
+   "reason": null,
+   "index": 48.7,
+   "band": 1.9,
+   "best": [
+    {
+     "title": "Nuvve Kavali",
+     "year": 2000,
+     "index": 74.7
+    },
+    {
+     "title": "Nee Manasu Naaku Telusu",
+     "year": 2003,
+     "index": 61.3
+    },
+    {
+     "title": "Priyamaina Neeku",
+     "year": 2001,
+     "index": 56.9
+    }
+   ],
+   "spread": 7.6,
+   "pillars": {
+    "rating": 54.6,
+    "reach": 40.7,
+    "stay": 45.3
+   },
+   "missing": [
+    {
+     "title": "Nuvve Nuvve",
+     "year": 2002,
+     "missing": [
+      "IMDb rating with 10+ votes"
+     ]
+    },
+    {
+     "title": "Veta",
+     "year": 2014,
+     "missing": [
+      "IMDb rating with 10+ votes"
+     ]
+    }
+   ],
+   "filmIndex": 52.3,
+   "followers": null,
+   "fame": null,
+   "followersPending": false,
+   "career": {
+    "slug": "tarun",
+    "judged": 16,
+    "hits": 5,
+    "recentJudged": 5,
+    "recentHits": 1,
+    "leadFilms": 20,
+    "blockbusters": 1,
+    "bigFilms": null,
+    "totalGross": null,
+    "topGross": null,
+    "avgGross": null,
+    "grossFilms": 0,
+    "yearsActive": 19,
+    "peakFilms": 3,
+    "releaseGap": 4.9
+   },
+   "factors": {
+    "audience": {
+     "value": 52.3,
+     "share": 50
+    },
+    "success": {
+     "value": 35,
+     "share": 12.2
+    },
+    "hits": {
+     "value": 42.5,
+     "share": 8.1
+    },
+    "blockbusters": {
+     "value": 59.4,
+     "share": 5.4
+    },
+    "bigFilms": {
+     "value": null,
+     "share": 0
+    },
+    "totalGross": {
+     "value": null,
+     "share": 0
+    },
+    "topGross": {
+     "value": null,
+     "share": 0
+    },
+    "avgGross": {
+     "value": null,
+     "share": 0
+    },
+    "recent": {
+     "value": 27.7,
+     "share": 9.5
+    },
+    "fame": {
+     "value": null,
+     "share": 0
+    },
+    "consistency": {
+     "value": 60.4,
+     "share": 5.4
+    },
+    "films": {
+     "value": 54.7,
+     "share": 4.1
+    },
+    "years": {
+     "value": 55.7,
+     "share": 2.7
+    },
+    "peak": {
+     "value": 59.4,
+     "share": 1.4
+    },
+    "gap": {
+     "value": 89.6,
+     "share": 1.4
+    }
+   },
+   "profile": {
+    "slug": "tarun",
+    "imdb": [
+     "nm0850761"
+    ],
+    "birthDate": "1983-01-08",
+    "birthDateBy": "wikidata",
+    "debutYear": 1990,
+    "debutYearBy": "wikidata",
+    "hasFreePhoto": false
+   }
+  },
+  {
    "slug": "vishnu-manchu",
    "name": "Vishnu Manchu",
    "films": 20,
@@ -4369,30 +3958,30 @@
    "judged": 19,
    "qualified": true,
    "reason": null,
-   "index": 48.2,
+   "index": 48.4,
    "band": 1.4,
    "best": [
     {
      "title": "Dhee",
      "year": 2007,
-     "index": 70.2
+     "index": 70.4
     },
     {
      "title": "Doosukeltha",
      "year": 2013,
-     "index": 55.9
+     "index": 56.4
     },
     {
      "title": "Pandavulu Pandavulu Tummeda",
      "year": 2014,
-     "index": 54
+     "index": 54.4
     }
    ],
    "spread": 7.2,
    "pillars": {
-    "rating": 51.8,
-    "reach": 50,
-    "stay": 35.5
+    "rating": 51.6,
+    "reach": 50.9,
+    "stay": 36.1
    },
    "missing": [
     {
@@ -4404,7 +3993,7 @@
      ]
     }
    ],
-   "filmIndex": 49.6,
+   "filmIndex": 49.8,
    "followers": {
     "total": 6992124,
     "asOf": "2026-11-08"
@@ -4430,15 +4019,15 @@
    },
    "factors": {
     "audience": {
-     "value": 49.6,
+     "value": 49.8,
      "share": 44
     },
     "success": {
-     "value": 40.6,
+     "value": 39.6,
      "share": 10.7
     },
     "hits": {
-     "value": 26.4,
+     "value": 32.1,
      "share": 7.1
     },
     "blockbusters": {
@@ -4462,7 +4051,7 @@
      "share": 0
     },
     "recent": {
-     "value": 28.5,
+     "value": 27.7,
      "share": 8.3
     },
     "fame": {
@@ -4470,23 +4059,23 @@
      "share": 11.9
     },
     "consistency": {
-     "value": 67.3,
+     "value": 67.9,
      "share": 4.8
     },
     "films": {
-     "value": 56.4,
+     "value": 54.7,
      "share": 3.6
     },
     "years": {
-     "value": 60.9,
+     "value": 61.3,
      "share": 2.4
     },
     "peak": {
-     "value": 81.8,
+     "value": 81.1,
      "share": 1.2
     },
     "gap": {
-     "value": 36.4,
+     "value": 34,
      "share": 1.2
     }
    },
@@ -4503,271 +4092,137 @@
    }
   },
   {
-   "slug": "gopichand",
-   "name": "Gopichand",
-   "films": 21,
+   "slug": "kiran-abbavaram",
+   "name": "Kiran Abbavaram",
+   "films": 12,
    "excluded": 0,
-   "provisional": 0,
-   "complete": 21,
-   "judged": 21,
+   "provisional": 3,
+   "complete": 9,
+   "judged": 9,
    "qualified": true,
    "reason": null,
-   "index": 47.4,
+   "index": 47.9,
    "band": 1.1,
    "best": [
     {
-     "title": "Sahasam",
-     "year": 2013,
-     "index": 64.9
+     "title": "KA",
+     "year": 2024,
+     "index": 52.5
     },
     {
-     "title": "Okkadunnadu",
-     "year": 2007,
-     "index": 64.7
+     "title": "Raja Vaaru Rani Gaaru",
+     "year": 2019,
+     "index": 46.9
     },
     {
-     "title": "Golimaar",
-     "year": 2010,
-     "index": 60.1
+     "title": "Vinaro Bhagyamu Vishnu Katha",
+     "year": 2023,
+     "index": 45.9
     }
    ],
-   "spread": 6.9,
+   "spread": 5.2,
    "pillars": {
-    "rating": 54.8,
-    "reach": 39.9,
-    "stay": 50.2
+    "rating": 55.3,
+    "reach": 28.6,
+    "stay": 27.2
    },
    "missing": [],
-   "filmIndex": 50.7,
+   "filmIndex": 45.7,
    "followers": {
-    "total": 738100,
+    "total": 1958242,
     "asOf": "2026-11-08"
    },
-   "fame": 46.7,
+   "fame": 57.3,
    "followersPending": false,
    "career": {
-    "slug": "gopichand",
-    "judged": 20,
-    "hits": 8,
+    "slug": "kiran-abbavaram",
+    "judged": 7,
+    "hits": 5,
     "recentJudged": 5,
-    "recentHits": 2,
-    "leadFilms": 21,
-    "blockbusters": 2,
+    "recentHits": 4,
+    "leadFilms": 12,
+    "blockbusters": 0,
     "bigFilms": 0,
-    "totalGross": 142.2,
-    "topGross": 30,
-    "avgGross": 20.3,
-    "grossFilms": 7,
-    "yearsActive": 21,
-    "peakFilms": 2,
-    "releaseGap": 8.8
+    "totalGross": 166.5,
+    "topGross": 60,
+    "avgGross": 33.3,
+    "grossFilms": 5,
+    "yearsActive": 8,
+    "peakFilms": 3,
+    "releaseGap": 6
    },
    "factors": {
     "audience": {
-     "value": 50.7,
+     "value": 45.7,
      "share": 37
     },
     "success": {
-     "value": 42,
+     "value": 61.2,
      "share": 9
     },
     "hits": {
-     "value": 62.7,
+     "value": 42.5,
      "share": 6
     },
     "blockbusters": {
-     "value": 80.9,
+     "value": 24.5,
      "share": 4
     },
     "bigFilms": {
-     "value": 23.4,
+     "value": 24.2,
      "share": 3
     },
     "totalGross": {
-     "value": 21.9,
+     "value": 29,
      "share": 6
     },
     "topGross": {
-     "value": 18.8,
+     "value": 41.9,
      "share": 3
     },
     "avgGross": {
-     "value": 21.9,
+     "value": 45.2,
      "share": 4
     },
     "recent": {
-     "value": 42.8,
+     "value": 70.5,
      "share": 7
     },
     "fame": {
-     "value": 46.7,
+     "value": 57.3,
      "share": 10
     },
     "consistency": {
-     "value": 70,
+     "value": 86.8,
      "share": 4
     },
     "films": {
-     "value": 64.5,
+     "value": 24.5,
      "share": 3
     },
     "years": {
-     "value": 65.5,
+     "value": 6.6,
      "share": 2
     },
     "peak": {
-     "value": 24.5,
+     "value": 59.4,
      "share": 1
     },
     "gap": {
-     "value": 44.5,
+     "value": 80.2,
      "share": 1
     }
    },
    "profile": {
-    "slug": "gopichand",
+    "slug": "kiran-abbavaram",
     "imdb": [
-     "nm1385228"
+     "nm10954569"
     ],
-    "birthDate": "1979-06-12",
+    "birthDate": "1992-07-15",
     "birthDateBy": "wikidata",
-    "debutYear": 2001,
-    "debutYearBy": "wikidata",
-    "hasFreePhoto": true
-   }
-  },
-  {
-   "slug": "anand-deverakonda",
-   "name": "Anand Deverakonda",
-   "films": 6,
-   "excluded": 0,
-   "provisional": 0,
-   "complete": 6,
-   "judged": 6,
-   "qualified": true,
-   "reason": null,
-   "index": 47.1,
-   "band": 3.2,
-   "best": [
-    {
-     "title": "Baby",
-     "year": 2023,
-     "index": 69.5
-    },
-    {
-     "title": "Middle Class Melodies",
-     "year": 2020,
-     "index": 62.9
-    },
-    {
-     "title": "Pushpaka Vimanam",
-     "year": 2021,
-     "index": 52.2
-    }
-   ],
-   "spread": 10.6,
-   "pillars": {
-    "rating": 59.3,
-    "reach": 34.1,
-    "stay": 61.7
-   },
-   "missing": [],
-   "filmIndex": 54,
-   "followers": {
-    "total": 708940,
-    "asOf": "2026-11-08"
-   },
-   "fame": 46.3,
-   "followersPending": false,
-   "career": {
-    "slug": "anand-deverakonda",
-    "judged": 3,
-    "hits": 3,
-    "recentJudged": 3,
-    "recentHits": 3,
-    "leadFilms": 6,
-    "blockbusters": 0,
-    "bigFilms": 0,
-    "totalGross": 86.1,
-    "topGross": 80,
-    "avgGross": 43,
-    "grossFilms": 2,
-    "yearsActive": 6,
-    "peakFilms": 1,
-    "releaseGap": 10.8
-   },
-   "factors": {
-    "audience": {
-     "value": 54,
-     "share": 44
-    },
-    "success": {
-     "value": 68.6,
-     "share": 10.7
-    },
-    "hits": {
-     "value": 19.1,
-     "share": 7.1
-    },
-    "blockbusters": {
-     "value": 24.5,
-     "share": 4.8
-    },
-    "bigFilms": {
-     "value": null,
-     "share": 0
-    },
-    "totalGross": {
-     "value": null,
-     "share": 0
-    },
-    "topGross": {
-     "value": null,
-     "share": 0
-    },
-    "avgGross": {
-     "value": null,
-     "share": 0
-    },
-    "recent": {
-     "value": 79.9,
-     "share": 8.3
-    },
-    "fame": {
-     "value": 46.3,
-     "share": 11.9
-    },
-    "consistency": {
-     "value": 16.4,
-     "share": 4.8
-    },
-    "films": {
-     "value": 2.7,
-     "share": 3.6
-    },
-    "years": {
-     "value": 0.9,
-     "share": 2.4
-    },
-    "peak": {
-     "value": 2.7,
-     "share": 1.2
-    },
-    "gap": {
-     "value": 26.4,
-     "share": 1.2
-    }
-   },
-   "profile": {
-    "slug": "anand-deverakonda",
-    "imdb": [
-     "nm10710806"
-    ],
-    "birthDate": null,
-    "birthDateBy": null,
     "debutYear": 2019,
     "debutYearBy": "wikidata",
-    "hasFreePhoto": false
+    "hasFreePhoto": true
    }
   },
   {
@@ -4780,17 +4235,17 @@
    "judged": 46,
    "qualified": true,
    "reason": null,
-   "index": 47,
+   "index": 47.7,
    "band": 0.6,
    "best": [
     {
-     "title": "Manoharam",
-     "year": 2000,
-     "index": 52.4
-    },
-    {
      "title": "Family Circus",
      "year": 2001,
+     "index": 52.6
+    },
+    {
+     "title": "Manoharam",
+     "year": 2000,
      "index": 52.4
     },
     {
@@ -4801,9 +4256,9 @@
    ],
    "spread": 3.4,
    "pillars": {
-    "rating": 54.3,
-    "reach": 26.3,
-    "stay": 20.7
+    "rating": 54.2,
+    "reach": 26.6,
+    "stay": 20.9
    },
    "missing": [
     {
@@ -4862,11 +4317,11 @@
      "share": 50
     },
     "success": {
-     "value": 25,
+     "value": 24.6,
      "share": 12.2
     },
     "hits": {
-     "value": 52.7,
+     "value": 63.2,
      "share": 8.1
     },
     "blockbusters": {
@@ -4890,7 +4345,7 @@
      "share": 0
     },
     "recent": {
-     "value": 14.2,
+     "value": 13.4,
      "share": 9.5
     },
     "fame": {
@@ -4898,23 +4353,23 @@
      "share": 0
     },
     "consistency": {
-     "value": 96.4,
+     "value": 96.2,
      "share": 5.4
     },
     "films": {
-     "value": 94.5,
+     "value": 94.3,
      "share": 4.1
     },
     "years": {
-     "value": 95.5,
+     "value": 95.3,
      "share": 2.7
     },
     "peak": {
-     "value": 90,
+     "value": 89.6,
      "share": 1.4
     },
     "gap": {
-     "value": 96.4,
+     "value": 96.2,
      "share": 1.4
     }
    },
@@ -4931,6 +4386,149 @@
    }
   },
   {
+   "slug": "naga-shaurya",
+   "name": "Naga Shaurya",
+   "films": 18,
+   "excluded": 0,
+   "provisional": 1,
+   "complete": 16,
+   "judged": 17,
+   "qualified": true,
+   "reason": null,
+   "index": 47.3,
+   "band": 1.6,
+   "best": [
+    {
+     "title": "Chalo",
+     "year": 2018,
+     "index": 65.1
+    },
+    {
+     "title": "Oohalu Gusagusalade",
+     "year": 2014,
+     "index": 61.3
+    },
+    {
+     "title": "Rangabali",
+     "year": 2023,
+     "index": 51.1
+    }
+   ],
+   "spread": 7.6,
+   "pillars": {
+    "rating": 56.2,
+    "reach": 33.6,
+    "stay": 37
+   },
+   "missing": [
+    {
+     "title": "Nee Jathaleka",
+     "year": 2016,
+     "missing": [
+      "IMDb title",
+      "release year from a second source"
+     ]
+    }
+   ],
+   "filmIndex": 48.7,
+   "followers": {
+    "total": 1090068,
+    "asOf": "2026-11-08"
+   },
+   "fame": 50.9,
+   "followersPending": false,
+   "career": {
+    "slug": "naga-shaurya",
+    "judged": 11,
+    "hits": 5,
+    "recentJudged": 5,
+    "recentHits": 2,
+    "leadFilms": 18,
+    "blockbusters": 0,
+    "bigFilms": 0,
+    "totalGross": 45.4,
+    "topGross": 24,
+    "avgGross": 11.4,
+    "grossFilms": 4,
+    "yearsActive": 13,
+    "peakFilms": 5,
+    "releaseGap": 5.5
+   },
+   "factors": {
+    "audience": {
+     "value": 48.7,
+     "share": 44
+    },
+    "success": {
+     "value": 45.9,
+     "share": 10.7
+    },
+    "hits": {
+     "value": 42.5,
+     "share": 7.1
+    },
+    "blockbusters": {
+     "value": 24.5,
+     "share": 4.8
+    },
+    "bigFilms": {
+     "value": null,
+     "share": 0
+    },
+    "totalGross": {
+     "value": null,
+     "share": 0
+    },
+    "topGross": {
+     "value": null,
+     "share": 0
+    },
+    "avgGross": {
+     "value": null,
+     "share": 0
+    },
+    "recent": {
+     "value": 42,
+     "share": 8.3
+    },
+    "fame": {
+     "value": 50.9,
+     "share": 11.9
+    },
+    "consistency": {
+     "value": 60.4,
+     "share": 4.8
+    },
+    "films": {
+     "value": 42.5,
+     "share": 3.6
+    },
+    "years": {
+     "value": 31.1,
+     "share": 2.4
+    },
+    "peak": {
+     "value": 89.6,
+     "share": 1.2
+    },
+    "gap": {
+     "value": 84.9,
+     "share": 1.2
+    }
+   },
+   "profile": {
+    "slug": "naga-shaurya",
+    "imdb": [
+     "nm6601752"
+    ],
+    "birthDate": "1989-01-22",
+    "birthDateBy": "wikidata",
+    "debutYear": 2011,
+    "debutYearBy": "wikidata",
+    "hasFreePhoto": true
+   }
+  },
+  {
    "slug": "sree-vishnu",
    "name": "Sree Vishnu",
    "films": 19,
@@ -4940,33 +4538,33 @@
    "judged": 15,
    "qualified": true,
    "reason": null,
-   "index": 46.9,
+   "index": 46.5,
    "band": 1.5,
    "best": [
     {
      "title": "Brochevarevarura",
      "year": 2019,
-     "index": 72.2
+     "index": 73.4
     },
     {
      "title": "Mental Madhilo",
      "year": 2017,
-     "index": 58.8
+     "index": 59.4
     },
     {
      "title": "Vunnadhi Okate Zindagi",
      "year": 2017,
-     "index": 54
+     "index": 54.7
     }
    ],
-   "spread": 8.3,
+   "spread": 8.6,
    "pillars": {
     "rating": 60.3,
-    "reach": 34.8,
-    "stay": 41.8
+    "reach": 35.8,
+    "stay": 42.8
    },
    "missing": [],
-   "filmIndex": 51,
+   "filmIndex": 51.3,
    "followers": {
     "total": 709692,
     "asOf": "2026-11-08"
@@ -4976,7 +4574,7 @@
    "career": {
     "slug": "sree-vishnu",
     "judged": 13,
-    "hits": 7,
+    "hits": 6,
     "recentJudged": 5,
     "recentHits": 2,
     "leadFilms": 19,
@@ -4992,39 +4590,39 @@
    },
    "factors": {
     "audience": {
-     "value": 51,
+     "value": 51.3,
      "share": 37
     },
     "success": {
-     "value": 52.7,
+     "value": 46.3,
      "share": 9
     },
     "hits": {
-     "value": 52.7,
+     "value": 55.7,
      "share": 6
     },
     "blockbusters": {
-     "value": 62.7,
+     "value": 59.4,
      "share": 4
     },
     "bigFilms": {
-     "value": 23.4,
+     "value": 24.2,
      "share": 3
     },
     "totalGross": {
-     "value": 37.5,
+     "value": 38.7,
      "share": 6
     },
     "topGross": {
-     "value": 34.4,
+     "value": 35.5,
      "share": 3
     },
     "avgGross": {
-     "value": 18.8,
+     "value": 19.4,
      "share": 4
     },
     "recent": {
-     "value": 42.8,
+     "value": 42,
      "share": 7
     },
     "fame": {
@@ -5032,23 +4630,23 @@
      "share": 10
     },
     "consistency": {
-     "value": 52.7,
+     "value": 51.9,
      "share": 4
     },
     "films": {
-     "value": 49.1,
+     "value": 47.2,
      "share": 3
     },
     "years": {
-     "value": 14.5,
+     "value": 15.1,
      "share": 2
     },
     "peak": {
-     "value": 60.9,
+     "value": 59.4,
      "share": 1
     },
     "gap": {
-     "value": 77.3,
+     "value": 76.4,
      "share": 1
     }
    },
@@ -5074,33 +4672,33 @@
    "judged": 5,
    "qualified": true,
    "reason": null,
-   "index": 46.1,
-   "band": 2.3,
+   "index": 46.5,
+   "band": 2.4,
    "best": [
     {
      "title": "Hello!",
      "year": 2017,
-     "index": 74.7
+     "index": 75.3
     },
     {
      "title": "Most Eligible Bachelor",
      "year": 2021,
-     "index": 63.5
+     "index": 64.2
     },
     {
      "title": "Mr. Majnu",
      "year": 2019,
-     "index": 60.5
+     "index": 61.5
     }
    ],
-   "spread": 9.2,
+   "spread": 9.3,
    "pillars": {
-    "rating": 53.7,
-    "reach": 61.7,
-    "stay": 72.4
+    "rating": 53.4,
+    "reach": 63.2,
+    "stay": 73.8
    },
    "missing": [],
-   "filmIndex": 58.2,
+   "filmIndex": 58.5,
    "followers": {
     "total": 6071964,
     "asOf": "2026-11-08"
@@ -5126,15 +4724,15 @@
    },
    "factors": {
     "audience": {
-     "value": 58.2,
+     "value": 58.5,
      "share": 37
     },
     "success": {
-     "value": 44.9,
+     "value": 43.4,
      "share": 9
     },
     "hits": {
-     "value": 10.9,
+     "value": 15.1,
      "share": 6
     },
     "blockbusters": {
@@ -5142,23 +4740,23 @@
      "share": 4
     },
     "bigFilms": {
-     "value": 23.4,
+     "value": 24.2,
      "share": 3
     },
     "totalGross": {
-     "value": 40.6,
+     "value": 41.9,
      "share": 6
     },
     "topGross": {
-     "value": 43.8,
+     "value": 45.2,
      "share": 3
     },
     "avgGross": {
-     "value": 53.1,
+     "value": 54.8,
      "share": 4
     },
     "recent": {
-     "value": 42.8,
+     "value": 42,
      "share": 7
     },
     "fame": {
@@ -5166,23 +4764,23 @@
      "share": 10
     },
     "consistency": {
-     "value": 44.5,
+     "value": 43.4,
      "share": 4
     },
     "films": {
-     "value": 2.7,
+     "value": 2.8,
      "share": 3
     },
     "years": {
-     "value": 21.8,
+     "value": 22.6,
      "share": 2
     },
     "peak": {
-     "value": 2.7,
+     "value": 2.8,
      "share": 1
     },
     "gap": {
-     "value": 3.6,
+     "value": 3.8,
      "share": 1
     }
    },
@@ -5208,33 +4806,33 @@
    "judged": 7,
    "qualified": true,
    "reason": null,
-   "index": 45.7,
+   "index": 45.8,
    "band": 1.2,
    "best": [
     {
      "title": "Gouravam",
      "year": 2013,
-     "index": 51.2
+     "index": 51.4
     },
     {
      "title": "Okka Kshanam",
      "year": 2017,
-     "index": 50.7
+     "index": 51.3
     },
     {
      "title": "Srirastu Subhamastu",
      "year": 2016,
-     "index": 49.5
+     "index": 49.8
     }
    ],
-   "spread": 4.1,
+   "spread": 4.2,
    "pillars": {
-    "rating": 54.7,
-    "reach": 29.6,
-    "stay": 42.5
+    "rating": 54.5,
+    "reach": 30.3,
+    "stay": 43.5
    },
    "missing": [],
-   "filmIndex": 49,
+   "filmIndex": 49.2,
    "followers": {
     "total": 2984503,
     "asOf": "2026-11-08"
@@ -5260,15 +4858,15 @@
    },
    "factors": {
     "audience": {
-     "value": 49,
+     "value": 49.2,
      "share": 44
     },
     "success": {
-     "value": 49.9,
+     "value": 48.3,
      "share": 10.7
     },
     "hits": {
-     "value": 10.9,
+     "value": 15.1,
      "share": 7.1
     },
     "blockbusters": {
@@ -5292,7 +4890,7 @@
      "share": 0
     },
     "recent": {
-     "value": 49.9,
+     "value": 49,
      "share": 8.3
     },
     "fame": {
@@ -5300,23 +4898,23 @@
      "share": 11.9
     },
     "consistency": {
-     "value": 90.9,
+     "value": 90.6,
      "share": 4.8
     },
     "films": {
-     "value": 8.2,
+     "value": 8.5,
      "share": 3.6
     },
     "years": {
-     "value": 21.8,
+     "value": 22.6,
      "share": 2.4
     },
     "peak": {
-     "value": 2.7,
+     "value": 2.8,
      "share": 1.2
     },
     "gap": {
-     "value": 7.3,
+     "value": 5.7,
      "share": 1.2
     }
    },
@@ -5333,137 +4931,6 @@
    }
   },
   {
-   "slug": "sumanth-ashwin",
-   "name": "Sumanth Ashwin",
-   "films": 12,
-   "excluded": 0,
-   "provisional": 0,
-   "complete": 12,
-   "judged": 12,
-   "qualified": true,
-   "reason": null,
-   "index": 44.7,
-   "band": 0.6,
-   "best": [
-    {
-     "title": "Anthaka Mundu Aa Tarvatha",
-     "year": 2013,
-     "index": 47.3
-    },
-    {
-     "title": "Kerintha",
-     "year": 2015,
-     "index": 46.3
-    },
-    {
-     "title": "Tuneega Tuneega",
-     "year": 2012,
-     "index": 45.5
-    }
-   ],
-   "spread": 2,
-   "pillars": {
-    "rating": 54.6,
-    "reach": 25.5,
-    "stay": 19.6
-   },
-   "missing": [],
-   "filmIndex": 46.7,
-   "followers": null,
-   "fame": null,
-   "followersPending": false,
-   "career": {
-    "slug": "sumanth-ashwin",
-    "judged": 8,
-    "hits": 4,
-    "recentJudged": 5,
-    "recentHits": 2,
-    "leadFilms": 12,
-    "blockbusters": 0,
-    "bigFilms": null,
-    "totalGross": null,
-    "topGross": null,
-    "avgGross": null,
-    "grossFilms": 0,
-    "yearsActive": 11,
-    "peakFilms": 2,
-    "releaseGap": 8.7
-   },
-   "factors": {
-    "audience": {
-     "value": 46.7,
-     "share": 50
-    },
-    "success": {
-     "value": 49.9,
-     "share": 12.2
-    },
-    "hits": {
-     "value": 26.4,
-     "share": 8.1
-    },
-    "blockbusters": {
-     "value": 24.5,
-     "share": 5.4
-    },
-    "bigFilms": {
-     "value": null,
-     "share": 0
-    },
-    "totalGross": {
-     "value": null,
-     "share": 0
-    },
-    "topGross": {
-     "value": null,
-     "share": 0
-    },
-    "avgGross": {
-     "value": null,
-     "share": 0
-    },
-    "recent": {
-     "value": 42.8,
-     "share": 9.5
-    },
-    "fame": {
-     "value": null,
-     "share": 0
-    },
-    "consistency": {
-     "value": 100,
-     "share": 5.4
-    },
-    "films": {
-     "value": 23.6,
-     "share": 4.1
-    },
-    "years": {
-     "value": 14.5,
-     "share": 2.7
-    },
-    "peak": {
-     "value": 24.5,
-     "share": 1.4
-    },
-    "gap": {
-     "value": 48.2,
-     "share": 1.4
-    }
-   },
-   "profile": {
-    "slug": "sumanth-ashwin",
-    "imdb": [
-     "nm5896360"
-    ],
-    "birthDate": "1988-06-30",
-    "birthDateBy": "wikidata",
-    "debutYear": 2012,
-    "debutYearBy": "wikidata",
-    "hasFreePhoto": true
-   }
-  },
-  {
    "slug": "sundeep-kishan",
    "name": "Sundeep Kishan",
    "films": 21,
@@ -5473,33 +4940,33 @@
    "judged": 20,
    "qualified": true,
    "reason": null,
-   "index": 44.5,
+   "index": 45,
    "band": 0.6,
    "best": [
     {
      "title": "Venkatadri Express",
      "year": 2013,
-     "index": 56
+     "index": 56.6
     },
     {
      "title": "Michael",
      "year": 2023,
-     "index": 52.9
+     "index": 53.3
     },
     {
      "title": "Nakshatram",
      "year": 2017,
-     "index": 51
+     "index": 51.2
     }
    ],
-   "spread": 3.8,
+   "spread": 3.9,
    "pillars": {
-    "rating": 54.3,
-    "reach": 29.7,
-    "stay": 41.4
+    "rating": 54.2,
+    "reach": 30.4,
+    "stay": 42.3
    },
    "missing": [],
-   "filmIndex": 47.5,
+   "filmIndex": 47.6,
    "followers": {
     "total": 5281939,
     "asOf": "2026-11-08"
@@ -5525,15 +4992,15 @@
    },
    "factors": {
     "audience": {
-     "value": 47.5,
+     "value": 47.6,
      "share": 37
     },
     "success": {
-     "value": 32.6,
+     "value": 32.1,
      "share": 9
     },
     "hits": {
-     "value": 45.5,
+     "value": 55.7,
      "share": 6
     },
     "blockbusters": {
@@ -5541,23 +5008,23 @@
      "share": 4
     },
     "bigFilms": {
-     "value": 23.4,
+     "value": 24.2,
      "share": 3
     },
     "totalGross": {
-     "value": 9.4,
+     "value": 9.7,
      "share": 6
     },
     "topGross": {
-     "value": 4.7,
+     "value": 4.8,
      "share": 3
     },
     "avgGross": {
-     "value": 6.3,
+     "value": 6.5,
      "share": 4
     },
     "recent": {
-     "value": 57.1,
+     "value": 56.2,
      "share": 7
     },
     "fame": {
@@ -5565,23 +5032,23 @@
      "share": 10
     },
     "consistency": {
-     "value": 94.5,
+     "value": 94.3,
      "share": 4
     },
     "films": {
-     "value": 64.5,
+     "value": 63.2,
      "share": 3
     },
     "years": {
-     "value": 42.7,
+     "value": 42.5,
      "share": 2
     },
     "peak": {
-     "value": 60.9,
+     "value": 59.4,
      "share": 1
     },
     "gap": {
-     "value": 62.7,
+     "value": 61.3,
      "share": 1
     }
    },
@@ -5598,6 +5065,140 @@
    }
   },
   {
+   "slug": "raj-tarun",
+   "name": "Raj Tarun",
+   "films": 20,
+   "excluded": 0,
+   "provisional": 2,
+   "complete": 18,
+   "judged": 18,
+   "qualified": true,
+   "reason": null,
+   "index": 44.5,
+   "band": 1.3,
+   "best": [
+    {
+     "title": "Kumari 21F",
+     "year": 2015,
+     "index": 62.5
+    },
+    {
+     "title": "Uyyala Jampala",
+     "year": 2013,
+     "index": 56.2
+    },
+    {
+     "title": "Cinema Choopistha Mava",
+     "year": 2015,
+     "index": 51.4
+    }
+   ],
+   "spread": 6.7,
+   "pillars": {
+    "rating": 57.2,
+    "reach": 33,
+    "stay": 21.6
+   },
+   "missing": [],
+   "filmIndex": 46.5,
+   "followers": {
+    "total": 1021780,
+    "asOf": "2026-11-08"
+   },
+   "fame": 50.2,
+   "followersPending": false,
+   "career": {
+    "slug": "raj-tarun",
+    "judged": 12,
+    "hits": 5,
+    "recentJudged": 5,
+    "recentHits": 0,
+    "leadFilms": 20,
+    "blockbusters": 0,
+    "bigFilms": 0,
+    "totalGross": 16,
+    "topGross": 11,
+    "avgGross": 8,
+    "grossFilms": 2,
+    "yearsActive": 13,
+    "peakFilms": 3,
+    "releaseGap": 4.5
+   },
+   "factors": {
+    "audience": {
+     "value": 46.5,
+     "share": 44
+    },
+    "success": {
+     "value": 43.2,
+     "share": 10.7
+    },
+    "hits": {
+     "value": 42.5,
+     "share": 7.1
+    },
+    "blockbusters": {
+     "value": 24.5,
+     "share": 4.8
+    },
+    "bigFilms": {
+     "value": null,
+     "share": 0
+    },
+    "totalGross": {
+     "value": null,
+     "share": 0
+    },
+    "topGross": {
+     "value": null,
+     "share": 0
+    },
+    "avgGross": {
+     "value": null,
+     "share": 0
+    },
+    "recent": {
+     "value": 13.4,
+     "share": 8.3
+    },
+    "fame": {
+     "value": 50.2,
+     "share": 11.9
+    },
+    "consistency": {
+     "value": 75.5,
+     "share": 4.8
+    },
+    "films": {
+     "value": 54.7,
+     "share": 3.6
+    },
+    "years": {
+     "value": 31.1,
+     "share": 2.4
+    },
+    "peak": {
+     "value": 59.4,
+     "share": 1.2
+    },
+    "gap": {
+     "value": 93.4,
+     "share": 1.2
+    }
+   },
+   "profile": {
+    "slug": "raj-tarun",
+    "imdb": [
+     "nm6044567"
+    ],
+    "birthDate": "1992-05-11",
+    "birthDateBy": "wikidata",
+    "debutYear": 2013,
+    "debutYearBy": "wikidata",
+    "hasFreePhoto": true
+   }
+  },
+  {
    "slug": "varun-sandesh",
    "name": "Varun Sandesh",
    "films": 27,
@@ -5607,30 +5208,30 @@
    "judged": 24,
    "qualified": true,
    "reason": null,
-   "index": 44.2,
+   "index": 44.4,
    "band": 1.9,
    "best": [
     {
      "title": "Happy Days",
      "year": 2007,
-     "index": 81.7
+     "index": 82
     },
     {
      "title": "Kotha Bangaru Lokam",
      "year": 2008,
-     "index": 62.6
+     "index": 62.8
     },
     {
      "title": "D for Dopidi",
      "year": 2013,
-     "index": 50.6
+     "index": 50.8
     }
    ],
-   "spread": 9.2,
+   "spread": 9.3,
    "pillars": {
-    "rating": 55.8,
-    "reach": 26.9,
-    "stay": 33.1
+    "rating": 55.7,
+    "reach": 27.3,
+    "stay": 33.4
    },
    "missing": [
     {
@@ -5678,11 +5279,11 @@
      "share": 44
     },
     "success": {
-     "value": 39.2,
+     "value": 38.2,
      "share": 10.7
     },
     "hits": {
-     "value": 19.1,
+     "value": 25.5,
      "share": 7.1
     },
     "blockbusters": {
@@ -5706,7 +5307,7 @@
      "share": 0
     },
     "recent": {
-     "value": 28.5,
+     "value": 27.7,
      "share": 8.3
     },
     "fame": {
@@ -5714,23 +5315,23 @@
      "share": 11.9
     },
     "consistency": {
-     "value": 44.5,
+     "value": 43.4,
      "share": 4.8
     },
     "films": {
-     "value": 80.9,
+     "value": 80.2,
      "share": 3.6
     },
     "years": {
-     "value": 60.9,
+     "value": 61.3,
      "share": 2.4
     },
     "peak": {
-     "value": 90,
+     "value": 89.6,
      "share": 1.2
     },
     "gap": {
-     "value": 90,
+     "value": 89.6,
      "share": 1.2
     }
    },
@@ -5747,218 +5348,210 @@
    }
   },
   {
-   "slug": "satyadev",
-   "name": "Satyadev",
-   "films": 12,
+   "slug": "gopichand",
+   "name": "Gopichand",
+   "films": 21,
    "excluded": 0,
-   "provisional": 1,
-   "complete": 10,
-   "judged": 11,
+   "provisional": 0,
+   "complete": 21,
+   "judged": 21,
    "qualified": true,
    "reason": null,
-   "index": 43.3,
-   "band": 1.3,
+   "index": 44.2,
+   "band": 1.1,
    "best": [
     {
-     "title": "Uma Maheswara Ugra Roopasya",
-     "year": 2020,
-     "index": 55.3
+     "title": "Sahasam",
+     "year": 2013,
+     "index": 65.5
     },
     {
-     "title": "Zebra",
-     "year": 2024,
-     "index": 50.3
+     "title": "Okkadunnadu",
+     "year": 2007,
+     "index": 65
     },
     {
-     "title": "Thimmarusu",
-     "year": 2021,
-     "index": 46
+     "title": "Golimaar",
+     "year": 2010,
+     "index": 60.3
     }
    ],
-   "spread": 5.3,
+   "spread": 6.9,
    "pillars": {
-    "rating": 58,
-    "reach": 32.6,
-    "stay": 24.2
+    "rating": 54.6,
+    "reach": 40.6,
+    "stay": 51.2
    },
-   "missing": [
-    {
-     "title": "Letter",
-     "year": 2015,
-     "missing": [
-      "IMDb rating with 10+ votes"
-     ]
-    }
-   ],
-   "filmIndex": 47.3,
+   "missing": [],
+   "filmIndex": 50.9,
    "followers": {
-    "total": 1038522,
+    "total": 738100,
     "asOf": "2026-11-08"
    },
-   "fame": 50.4,
+   "fame": 46.7,
    "followersPending": false,
    "career": {
-    "slug": "satyadev",
-    "judged": 7,
-    "hits": 2,
+    "slug": "gopichand",
+    "judged": 19,
+    "hits": 6,
     "recentJudged": 5,
-    "recentHits": 2,
-    "leadFilms": 12,
-    "blockbusters": 0,
+    "recentHits": 0,
+    "leadFilms": 21,
+    "blockbusters": 2,
     "bigFilms": 0,
-    "totalGross": 19.8,
-    "topGross": 14.3,
-    "avgGross": 9.9,
-    "grossFilms": 2,
-    "yearsActive": 12,
-    "peakFilms": 3,
-    "releaseGap": 7.4
+    "totalGross": 142.2,
+    "topGross": 30,
+    "avgGross": 20.3,
+    "grossFilms": 7,
+    "yearsActive": 21,
+    "peakFilms": 2,
+    "releaseGap": 8.8
    },
    "factors": {
     "audience": {
-     "value": 47.3,
-     "share": 44
+     "value": 50.9,
+     "share": 37
     },
     "success": {
-     "value": 37.4,
-     "share": 10.7
+     "value": 34.8,
+     "share": 9
     },
     "hits": {
-     "value": 10.9,
-     "share": 7.1
+     "value": 55.7,
+     "share": 6
     },
     "blockbusters": {
-     "value": 24.5,
-     "share": 4.8
+     "value": 73.6,
+     "share": 4
     },
     "bigFilms": {
-     "value": null,
-     "share": 0
+     "value": 24.2,
+     "share": 3
     },
     "totalGross": {
-     "value": null,
-     "share": 0
+     "value": 22.6,
+     "share": 6
     },
     "topGross": {
-     "value": null,
-     "share": 0
+     "value": 19.4,
+     "share": 3
     },
     "avgGross": {
-     "value": null,
-     "share": 0
+     "value": 22.6,
+     "share": 4
     },
     "recent": {
-     "value": 42.8,
-     "share": 8.3
+     "value": 13.4,
+     "share": 7
     },
     "fame": {
-     "value": 50.4,
-     "share": 11.9
+     "value": 46.7,
+     "share": 10
     },
     "consistency": {
-     "value": 85.5,
-     "share": 4.8
+     "value": 72.6,
+     "share": 4
     },
     "films": {
-     "value": 23.6,
-     "share": 3.6
+     "value": 63.2,
+     "share": 3
     },
     "years": {
-     "value": 21.8,
-     "share": 2.4
+     "value": 66,
+     "share": 2
     },
     "peak": {
-     "value": 60.9,
-     "share": 1.2
+     "value": 23.6,
+     "share": 1
     },
     "gap": {
-     "value": 67.3,
-     "share": 1.2
+     "value": 42.5,
+     "share": 1
     }
    },
    "profile": {
-    "slug": "satyadev",
+    "slug": "gopichand",
     "imdb": [
-     "nm8488982"
+     "nm1385228"
     ],
-    "birthDate": "1989-07-04",
+    "birthDate": "1979-06-12",
     "birthDateBy": "wikidata",
-    "debutYear": 2011,
+    "debutYear": 2001,
     "debutYearBy": "wikidata",
     "hasFreePhoto": true
    }
   },
   {
-   "slug": "nara-rohit",
-   "name": "Nara Rohit",
-   "films": 20,
+   "slug": "anand-deverakonda",
+   "name": "Anand Deverakonda",
+   "films": 6,
    "excluded": 0,
-   "provisional": 2,
-   "complete": 18,
-   "judged": 18,
+   "provisional": 0,
+   "complete": 6,
+   "judged": 6,
    "qualified": true,
    "reason": null,
-   "index": 42.9,
-   "band": 1,
+   "index": 43.3,
+   "band": 3.3,
    "best": [
     {
-     "title": "Savitri",
-     "year": 2016,
-     "index": 55.5
+     "title": "Baby",
+     "year": 2023,
+     "index": 70.3
     },
     {
-     "title": "Baanam",
-     "year": 2009,
-     "index": 51.3
+     "title": "Middle Class Melodies",
+     "year": 2020,
+     "index": 63.9
     },
     {
-     "title": "Jyo Achyutananda",
-     "year": 2016,
-     "index": 50.3
+     "title": "Pushpaka Vimanam",
+     "year": 2021,
+     "index": 52.6
     }
    ],
-   "spread": 4.7,
+   "spread": 10.9,
    "pillars": {
-    "rating": 56.9,
-    "reach": 29.3,
-    "stay": 25.7
+    "rating": 59.2,
+    "reach": 35,
+    "stay": 63.2
    },
    "missing": [],
-   "filmIndex": 46.7,
+   "filmIndex": 54.3,
    "followers": {
-    "total": 127753,
+    "total": 708940,
     "asOf": "2026-11-08"
    },
-   "fame": 27.7,
+   "fame": 46.3,
    "followersPending": false,
    "career": {
-    "slug": "nara-rohit",
-    "judged": 12,
-    "hits": 4,
-    "recentJudged": 5,
+    "slug": "anand-deverakonda",
+    "judged": 1,
+    "hits": 1,
+    "recentJudged": 1,
     "recentHits": 1,
-    "leadFilms": 20,
+    "leadFilms": 6,
     "blockbusters": 0,
     "bigFilms": 0,
-    "totalGross": 17,
-    "topGross": 16.8,
-    "avgGross": 8.5,
+    "totalGross": 86.1,
+    "topGross": 80,
+    "avgGross": 43,
     "grossFilms": 2,
-    "yearsActive": 17,
-    "peakFilms": 6,
-    "releaseGap": 6.4
+    "yearsActive": 6,
+    "peakFilms": 1,
+    "releaseGap": 10.8
    },
    "factors": {
     "audience": {
-     "value": 46.7,
+     "value": 54.3,
      "share": 44
     },
     "success": {
-     "value": 38.2,
+     "value": 55.7,
      "share": 10.7
     },
     "hits": {
-     "value": 26.4,
+     "value": 3.8,
      "share": 7.1
     },
     "blockbusters": {
@@ -5982,44 +5575,44 @@
      "share": 0
     },
     "recent": {
-     "value": 28.5,
+     "value": 64.6,
      "share": 8.3
     },
     "fame": {
-     "value": 27.7,
+     "value": 46.3,
      "share": 11.9
     },
     "consistency": {
-     "value": 89.1,
+     "value": 13.2,
      "share": 4.8
     },
     "films": {
-     "value": 56.4,
+     "value": 2.8,
      "share": 3.6
     },
     "years": {
-     "value": 50,
+     "value": 0.9,
      "share": 2.4
     },
     "peak": {
-     "value": 97.3,
+     "value": 2.8,
      "share": 1.2
     },
     "gap": {
-     "value": 72.7,
+     "value": 25.5,
      "share": 1.2
     }
    },
    "profile": {
-    "slug": "nara-rohit",
+    "slug": "anand-deverakonda",
     "imdb": [
-     "nm3611091"
+     "nm10710806"
     ],
-    "birthDate": "1984-07-25",
-    "birthDateBy": "wikidata",
-    "debutYear": 2009,
+    "birthDate": null,
+    "birthDateBy": null,
+    "debutYear": 2019,
     "debutYearBy": "wikidata",
-    "hasFreePhoto": true
+    "hasFreePhoto": false
    }
   },
   {
@@ -6032,33 +5625,33 @@
    "judged": 20,
    "qualified": true,
    "reason": null,
-   "index": 42.7,
-   "band": 0.9,
+   "index": 43,
+   "band": 1,
    "best": [
     {
      "title": "Bimbisara",
      "year": 2022,
-     "index": 62.9
+     "index": 63.5
     },
     {
      "title": "Pataas",
      "year": 2015,
-     "index": 58.8
+     "index": 59.6
     },
     {
      "title": "Athanokkade",
      "year": 2005,
-     "index": 53.4
+     "index": 53.6
     }
    ],
-   "spread": 5.5,
+   "spread": 5.6,
    "pillars": {
-    "rating": 54.9,
-    "reach": 38.8,
-    "stay": 35.7
+    "rating": 54.8,
+    "reach": 39.6,
+    "stay": 36.4
    },
    "missing": [],
-   "filmIndex": 49.4,
+   "filmIndex": 49.6,
    "followers": {
     "total": 1563038,
     "asOf": "2026-11-08"
@@ -6084,15 +5677,15 @@
    },
    "factors": {
     "audience": {
-     "value": 49.4,
+     "value": 49.6,
      "share": 37
     },
     "success": {
-     "value": 30,
+     "value": 29.4,
      "share": 9
     },
     "hits": {
-     "value": 37.3,
+     "value": 42.5,
      "share": 6
     },
     "blockbusters": {
@@ -6100,23 +5693,23 @@
      "share": 4
     },
     "bigFilms": {
-     "value": 23.4,
+     "value": 24.2,
      "share": 3
     },
     "totalGross": {
-     "value": 18.8,
+     "value": 19.4,
      "share": 6
     },
     "topGross": {
-     "value": 15.6,
+     "value": 16.1,
      "share": 3
     },
     "avgGross": {
-     "value": 15.6,
+     "value": 16.1,
      "share": 4
     },
     "recent": {
-     "value": 42.8,
+     "value": 42,
      "share": 7
     },
     "fame": {
@@ -6124,23 +5717,23 @@
      "share": 10
     },
     "consistency": {
-     "value": 83.6,
+     "value": 83,
      "share": 4
     },
     "films": {
-     "value": 64.5,
+     "value": 63.2,
      "share": 3
     },
     "years": {
-     "value": 70,
+     "value": 70.8,
      "share": 2
     },
     "peak": {
-     "value": 24.5,
+     "value": 23.6,
      "share": 1
     },
     "gap": {
-     "value": 21.8,
+     "value": 20.8,
      "share": 1
     }
    },
@@ -6157,140 +5750,6 @@
    }
   },
   {
-   "slug": "aadi-saikumar",
-   "name": "Aadi Saikumar",
-   "films": 22,
-   "excluded": 0,
-   "provisional": 3,
-   "complete": 19,
-   "judged": 19,
-   "qualified": true,
-   "reason": null,
-   "index": 42.4,
-   "band": 0.6,
-   "best": [
-    {
-     "title": "Prema Kavali",
-     "year": 2011,
-     "index": 47.5
-    },
-    {
-     "title": "Crazy Fellow",
-     "year": 2022,
-     "index": 46.8
-    },
-    {
-     "title": "Garam",
-     "year": 2016,
-     "index": 45.6
-    }
-   ],
-   "spread": 2.8,
-   "pillars": {
-    "rating": 53.5,
-    "reach": 24.1,
-    "stay": 25.1
-   },
-   "missing": [],
-   "filmIndex": 44.2,
-   "followers": {
-    "total": 14326,
-    "asOf": "2026-11-08"
-   },
-   "fame": 3.9,
-   "followersPending": false,
-   "career": {
-    "slug": "aadi-saikumar",
-    "judged": 21,
-    "hits": 5,
-    "recentJudged": 5,
-    "recentHits": 2,
-    "leadFilms": 22,
-    "blockbusters": 1,
-    "bigFilms": 0,
-    "totalGross": 25.5,
-    "topGross": 15,
-    "avgGross": 6.4,
-    "grossFilms": 4,
-    "yearsActive": 16,
-    "peakFilms": 5,
-    "releaseGap": 6.2
-   },
-   "factors": {
-    "audience": {
-     "value": 44.2,
-     "share": 44
-    },
-    "success": {
-     "value": 28.8,
-     "share": 10.7
-    },
-    "hits": {
-     "value": 37.3,
-     "share": 7.1
-    },
-    "blockbusters": {
-     "value": 62.7,
-     "share": 4.8
-    },
-    "bigFilms": {
-     "value": null,
-     "share": 0
-    },
-    "totalGross": {
-     "value": null,
-     "share": 0
-    },
-    "topGross": {
-     "value": null,
-     "share": 0
-    },
-    "avgGross": {
-     "value": null,
-     "share": 0
-    },
-    "recent": {
-     "value": 42.8,
-     "share": 8.3
-    },
-    "fame": {
-     "value": 3.9,
-     "share": 11.9
-    },
-    "consistency": {
-     "value": 98.2,
-     "share": 4.8
-    },
-    "films": {
-     "value": 70,
-     "share": 3.6
-    },
-    "years": {
-     "value": 42.7,
-     "share": 2.4
-    },
-    "peak": {
-     "value": 90,
-     "share": 1.2
-    },
-    "gap": {
-     "value": 77.3,
-     "share": 1.2
-    }
-   },
-   "profile": {
-    "slug": "aadi-saikumar",
-    "imdb": [
-     "nm4925980"
-    ],
-    "birthDate": "1987-12-23",
-    "birthDateBy": "wikidata",
-    "debutYear": 2011,
-    "debutYearBy": "wikidata",
-    "hasFreePhoto": true
-   }
-  },
-  {
    "slug": "bellamkonda-sreenivas",
    "name": "Bellamkonda Sreenivas",
    "films": 12,
@@ -6300,33 +5759,33 @@
    "judged": 10,
    "qualified": true,
    "reason": null,
-   "index": 42.2,
+   "index": 42.5,
    "band": 1.4,
    "best": [
     {
      "title": "Rakshasudu",
      "year": 2019,
-     "index": 62.6
+     "index": 64.1
     },
     {
      "title": "Jaya Janaki Nayaka",
      "year": 2017,
-     "index": 54.1
+     "index": 54.8
     },
     {
      "title": "Alludu Seenu",
      "year": 2014,
-     "index": 53.8
+     "index": 54.3
     }
    ],
-   "spread": 6.7,
+   "spread": 7,
    "pillars": {
-    "rating": 51.7,
-    "reach": 43.8,
-    "stay": 49.5
+    "rating": 51.5,
+    "reach": 45,
+    "stay": 50.8
    },
    "missing": [],
-   "filmIndex": 50.6,
+   "filmIndex": 51,
    "followers": {
     "total": 1469005,
     "asOf": "2026-11-08"
@@ -6352,15 +5811,15 @@
    },
    "factors": {
     "audience": {
-     "value": 50.6,
+     "value": 51,
      "share": 37
     },
     "success": {
-     "value": 46.8,
+     "value": 45.9,
      "share": 9
     },
     "hits": {
-     "value": 37.3,
+     "value": 42.5,
      "share": 6
     },
     "blockbusters": {
@@ -6368,23 +5827,23 @@
      "share": 4
     },
     "bigFilms": {
-     "value": 23.4,
+     "value": 24.2,
      "share": 3
     },
     "totalGross": {
-     "value": 12.5,
+     "value": 12.9,
      "share": 6
     },
     "topGross": {
-     "value": 21.9,
+     "value": 22.6,
      "share": 3
     },
     "avgGross": {
-     "value": 25,
+     "value": 25.8,
      "share": 4
     },
     "recent": {
-     "value": 42.8,
+     "value": 42,
      "share": 7
     },
     "fame": {
@@ -6392,23 +5851,23 @@
      "share": 10
     },
     "consistency": {
-     "value": 72.7,
+     "value": 69.8,
      "share": 4
     },
     "films": {
-     "value": 23.6,
+     "value": 24.5,
      "share": 3
     },
     "years": {
-     "value": 21.8,
+     "value": 22.6,
      "share": 2
     },
     "peak": {
-     "value": 24.5,
+     "value": 23.6,
      "share": 1
     },
     "gap": {
-     "value": 19.1,
+     "value": 17.9,
      "share": 1
     }
    },
@@ -6434,7 +5893,7 @@
    "judged": 11,
    "qualified": true,
    "reason": null,
-   "index": 42,
+   "index": 42.3,
    "band": 1.7,
    "best": [
     {
@@ -6445,22 +5904,22 @@
     {
      "title": "Adhipathi",
      "year": 2001,
-     "index": 49.3
+     "index": 49.5
     },
     {
-     "title": "Tappu Chesi Pappu Koodu",
-     "year": 2002,
-     "index": 49.1
+     "title": "Gayatri",
+     "year": 2018,
+     "index": 49.5
     }
    ],
    "spread": 6.9,
    "pillars": {
-    "rating": 47.8,
-    "reach": 47.4,
-    "stay": 37.4
+    "rating": 47.6,
+    "reach": 47.9,
+    "stay": 37.8
    },
    "missing": [],
-   "filmIndex": 48.8,
+   "filmIndex": 48.9,
    "followers": {
     "total": 785119,
     "asOf": "2026-11-08"
@@ -6486,15 +5945,15 @@
    },
    "factors": {
     "audience": {
-     "value": 48.8,
+     "value": 48.9,
      "share": 44
     },
     "success": {
-     "value": 37.4,
+     "value": 36.2,
      "share": 10.7
     },
     "hits": {
-     "value": 10.9,
+     "value": 15.1,
      "share": 7.1
     },
     "blockbusters": {
@@ -6518,7 +5977,7 @@
      "share": 0
     },
     "recent": {
-     "value": 28.5,
+     "value": 27.7,
      "share": 8.3
     },
     "fame": {
@@ -6526,23 +5985,23 @@
      "share": 11.9
     },
     "consistency": {
-     "value": 70,
+     "value": 72.6,
      "share": 4.8
     },
     "films": {
-     "value": 23.6,
+     "value": 24.5,
      "share": 3.6
     },
     "years": {
-     "value": 87.3,
+     "value": 86.8,
      "share": 2.4
     },
     "peak": {
-     "value": 24.5,
+     "value": 23.6,
      "share": 1.2
     },
     "gap": {
-     "value": 1.8,
+     "value": 1.9,
      "share": 1.2
     }
    },
@@ -6559,73 +6018,73 @@
    }
   },
   {
-   "slug": "sushanth",
-   "name": "Sushanth",
-   "films": 6,
+   "slug": "sumanth-ashwin",
+   "name": "Sumanth Ashwin",
+   "films": 12,
    "excluded": 0,
    "provisional": 0,
-   "complete": 6,
-   "judged": 6,
+   "complete": 12,
+   "judged": 12,
    "qualified": true,
    "reason": null,
-   "index": 40.5,
-   "band": 2.3,
+   "index": 41.1,
+   "band": 0.6,
    "best": [
     {
-     "title": "Chi La Sow",
-     "year": 2018,
-     "index": 58.8
+     "title": "Anthaka Mundu Aa Tarvatha",
+     "year": 2013,
+     "index": 47.4
     },
     {
-     "title": "Kalidasu",
-     "year": 2008,
-     "index": 45.4
+     "title": "Kerintha",
+     "year": 2015,
+     "index": 46.6
     },
     {
-     "title": "Current",
-     "year": 2009,
-     "index": 43.4
+     "title": "Tuneega Tuneega",
+     "year": 2012,
+     "index": 45.6
     }
    ],
-   "spread": 6.4,
+   "spread": 2.1,
    "pillars": {
-    "rating": 55.1,
-    "reach": 30.9,
-    "stay": 31.3
+    "rating": 54.5,
+    "reach": 26,
+    "stay": 20
    },
    "missing": [],
-   "filmIndex": 49.5,
+   "filmIndex": 46.7,
    "followers": null,
    "fame": null,
    "followersPending": false,
    "career": {
-    "slug": "sushanth",
-    "judged": 3,
-    "hits": 1,
-    "recentJudged": 3,
+    "slug": "sumanth-ashwin",
+    "judged": 6,
+    "hits": 2,
+    "recentJudged": 5,
     "recentHits": 1,
-    "leadFilms": 6,
+    "leadFilms": 12,
     "blockbusters": 0,
     "bigFilms": null,
     "totalGross": null,
     "topGross": null,
     "avgGross": null,
     "grossFilms": 0,
-    "yearsActive": 14,
-    "peakFilms": 1,
-    "releaseGap": 36.1
+    "yearsActive": 11,
+    "peakFilms": 2,
+    "releaseGap": 8.7
    },
    "factors": {
     "audience": {
-     "value": 49.5,
+     "value": 46.7,
      "share": 50
     },
     "success": {
-     "value": 43.6,
+     "value": 39.5,
      "share": 12.2
     },
     "hits": {
-     "value": 1.8,
+     "value": 15.1,
      "share": 8.1
     },
     "blockbusters": {
@@ -6649,7 +6108,7 @@
      "share": 0
     },
     "recent": {
-     "value": 39.9,
+     "value": 27.7,
      "share": 9.5
     },
     "fame": {
@@ -6657,34 +6116,310 @@
      "share": 0
     },
     "consistency": {
-     "value": 75.5,
+     "value": 100,
      "share": 5.4
     },
     "films": {
-     "value": 2.7,
+     "value": 24.5,
      "share": 4.1
     },
     "years": {
-     "value": 35.5,
+     "value": 15.1,
      "share": 2.7
     },
     "peak": {
-     "value": 2.7,
+     "value": 23.6,
      "share": 1.4
     },
     "gap": {
-     "value": 0,
+     "value": 46.2,
      "share": 1.4
     }
    },
    "profile": {
-    "slug": "sushanth",
+    "slug": "sumanth-ashwin",
     "imdb": [
-     "nm3118945"
+     "nm5896360"
     ],
-    "birthDate": null,
-    "birthDateBy": null,
-    "debutYear": 2008,
+    "birthDate": "1988-06-30",
+    "birthDateBy": "wikidata",
+    "debutYear": 2012,
+    "debutYearBy": "wikidata",
+    "hasFreePhoto": true
+   }
+  },
+  {
+   "slug": "nara-rohit",
+   "name": "Nara Rohit",
+   "films": 20,
+   "excluded": 0,
+   "provisional": 2,
+   "complete": 18,
+   "judged": 18,
+   "qualified": true,
+   "reason": null,
+   "index": 41,
+   "band": 1,
+   "best": [
+    {
+     "title": "Savitri",
+     "year": 2016,
+     "index": 55.6
+    },
+    {
+     "title": "Baanam",
+     "year": 2009,
+     "index": 51.5
+    },
+    {
+     "title": "Appatlo Okadundevadu",
+     "year": 2016,
+     "index": 50.7
+    }
+   ],
+   "spread": 4.7,
+   "pillars": {
+    "rating": 56.8,
+    "reach": 30,
+    "stay": 26.2
+   },
+   "missing": [],
+   "filmIndex": 46.8,
+   "followers": {
+    "total": 127753,
+    "asOf": "2026-11-08"
+   },
+   "fame": 27.7,
+   "followersPending": false,
+   "career": {
+    "slug": "nara-rohit",
+    "judged": 11,
+    "hits": 3,
+    "recentJudged": 5,
+    "recentHits": 0,
+    "leadFilms": 20,
+    "blockbusters": 0,
+    "bigFilms": 0,
+    "totalGross": 17,
+    "topGross": 16.8,
+    "avgGross": 8.5,
+    "grossFilms": 2,
+    "yearsActive": 17,
+    "peakFilms": 6,
+    "releaseGap": 6.4
+   },
+   "factors": {
+    "audience": {
+     "value": 46.8,
+     "share": 44
+    },
+    "success": {
+     "value": 33.4,
+     "share": 10.7
+    },
+    "hits": {
+     "value": 25.5,
+     "share": 7.1
+    },
+    "blockbusters": {
+     "value": 24.5,
+     "share": 4.8
+    },
+    "bigFilms": {
+     "value": null,
+     "share": 0
+    },
+    "totalGross": {
+     "value": null,
+     "share": 0
+    },
+    "topGross": {
+     "value": null,
+     "share": 0
+    },
+    "avgGross": {
+     "value": null,
+     "share": 0
+    },
+    "recent": {
+     "value": 13.4,
+     "share": 8.3
+    },
+    "fame": {
+     "value": 27.7,
+     "share": 11.9
+    },
+    "consistency": {
+     "value": 88.7,
+     "share": 4.8
+    },
+    "films": {
+     "value": 54.7,
+     "share": 3.6
+    },
+    "years": {
+     "value": 50,
+     "share": 2.4
+    },
+    "peak": {
+     "value": 97.2,
+     "share": 1.2
+    },
+    "gap": {
+     "value": 71.7,
+     "share": 1.2
+    }
+   },
+   "profile": {
+    "slug": "nara-rohit",
+    "imdb": [
+     "nm3611091"
+    ],
+    "birthDate": "1984-07-25",
+    "birthDateBy": "wikidata",
+    "debutYear": 2009,
+    "debutYearBy": "wikidata",
+    "hasFreePhoto": true
+   }
+  },
+  {
+   "slug": "satyadev",
+   "name": "Satyadev",
+   "films": 12,
+   "excluded": 0,
+   "provisional": 1,
+   "complete": 10,
+   "judged": 11,
+   "qualified": true,
+   "reason": null,
+   "index": 40.9,
+   "band": 1.4,
+   "best": [
+    {
+     "title": "Uma Maheswara Ugra Roopasya",
+     "year": 2020,
+     "index": 56.1
+    },
+    {
+     "title": "Zebra",
+     "year": 2024,
+     "index": 50.9
+    },
+    {
+     "title": "Thimmarusu",
+     "year": 2021,
+     "index": 46.4
+    }
+   ],
+   "spread": 5.5,
+   "pillars": {
+    "rating": 57.9,
+    "reach": 33.5,
+    "stay": 24.9
+   },
+   "missing": [
+    {
+     "title": "Letter",
+     "year": 2015,
+     "missing": [
+      "IMDb rating with 10+ votes"
+     ]
+    }
+   ],
+   "filmIndex": 47.6,
+   "followers": {
+    "total": 1038522,
+    "asOf": "2026-11-08"
+   },
+   "fame": 50.4,
+   "followersPending": false,
+   "career": {
+    "slug": "satyadev",
+    "judged": 6,
+    "hits": 1,
+    "recentJudged": 5,
+    "recentHits": 1,
+    "leadFilms": 12,
+    "blockbusters": 0,
+    "bigFilms": 0,
+    "totalGross": 19.8,
+    "topGross": 14.3,
+    "avgGross": 9.9,
+    "grossFilms": 2,
+    "yearsActive": 12,
+    "peakFilms": 3,
+    "releaseGap": 7.4
+   },
+   "factors": {
+    "audience": {
+     "value": 47.6,
+     "share": 44
+    },
+    "success": {
+     "value": 30.4,
+     "share": 10.7
+    },
+    "hits": {
+     "value": 3.8,
+     "share": 7.1
+    },
+    "blockbusters": {
+     "value": 24.5,
+     "share": 4.8
+    },
+    "bigFilms": {
+     "value": null,
+     "share": 0
+    },
+    "totalGross": {
+     "value": null,
+     "share": 0
+    },
+    "topGross": {
+     "value": null,
+     "share": 0
+    },
+    "avgGross": {
+     "value": null,
+     "share": 0
+    },
+    "recent": {
+     "value": 27.7,
+     "share": 8.3
+    },
+    "fame": {
+     "value": 50.4,
+     "share": 11.9
+    },
+    "consistency": {
+     "value": 84.9,
+     "share": 4.8
+    },
+    "films": {
+     "value": 24.5,
+     "share": 3.6
+    },
+    "years": {
+     "value": 22.6,
+     "share": 2.4
+    },
+    "peak": {
+     "value": 59.4,
+     "share": 1.2
+    },
+    "gap": {
+     "value": 66,
+     "share": 1.2
+    }
+   },
+   "profile": {
+    "slug": "satyadev",
+    "imdb": [
+     "nm8488982"
+    ],
+    "birthDate": "1989-07-04",
+    "birthDateBy": "wikidata",
+    "debutYear": 2011,
     "debutYearBy": "wikidata",
     "hasFreePhoto": true
    }
@@ -6699,33 +6434,33 @@
    "judged": 11,
    "qualified": true,
    "reason": null,
-   "index": 40.2,
+   "index": 40.7,
    "band": 2.2,
    "best": [
     {
      "title": "HIT: The First Case",
      "year": 2020,
-     "index": 76.9
+     "index": 77.6
     },
     {
      "title": "Ee Nagaraniki Emaindhi",
      "year": 2018,
-     "index": 75.7
+     "index": 76.4
     },
     {
      "title": "Ori Devuda",
      "year": 2022,
-     "index": 60.7
+     "index": 61.1
     }
    ],
-   "spread": 11.1,
+   "spread": 11.2,
    "pillars": {
-    "rating": 59.7,
-    "reach": 42.8,
-    "stay": 63.5
+    "rating": 59.6,
+    "reach": 43.8,
+    "stay": 64.9
    },
    "missing": [],
-   "filmIndex": 55.6,
+   "filmIndex": 56,
    "followers": {
     "total": 1542064,
     "asOf": "2026-11-08"
@@ -6751,15 +6486,15 @@
    },
    "factors": {
     "audience": {
-     "value": 55.6,
+     "value": 56,
      "share": 37
     },
     "success": {
-     "value": 38.2,
+     "value": 37.3,
      "share": 9
     },
     "hits": {
-     "value": 26.4,
+     "value": 32.1,
      "share": 6
     },
     "blockbusters": {
@@ -6767,23 +6502,23 @@
      "share": 4
     },
     "bigFilms": {
-     "value": 23.4,
+     "value": 24.2,
      "share": 3
     },
     "totalGross": {
-     "value": 34.4,
+     "value": 35.5,
      "share": 6
     },
     "topGross": {
-     "value": 9.4,
+     "value": 9.7,
      "share": 3
     },
     "avgGross": {
-     "value": 12.5,
+     "value": 12.9,
      "share": 4
     },
     "recent": {
-     "value": 28.5,
+     "value": 27.7,
      "share": 7
     },
     "fame": {
@@ -6791,23 +6526,23 @@
      "share": 10
     },
     "consistency": {
-     "value": 10.9,
+     "value": 11.3,
      "share": 4
     },
     "films": {
-     "value": 30.9,
+     "value": 32.1,
      "share": 3
     },
     "years": {
-     "value": 10,
+     "value": 10.4,
      "share": 2
     },
     "peak": {
-     "value": 60.9,
+     "value": 59.4,
      "share": 1
     },
     "gap": {
-     "value": 48.2,
+     "value": 46.2,
      "share": 1
     }
    },
@@ -6819,6 +6554,137 @@
     "birthDate": "1995-03-29",
     "birthDateBy": "wikidata",
     "debutYear": 2017,
+    "debutYearBy": "wikidata",
+    "hasFreePhoto": true
+   }
+  },
+  {
+   "slug": "sushanth",
+   "name": "Sushanth",
+   "films": 6,
+   "excluded": 0,
+   "provisional": 0,
+   "complete": 6,
+   "judged": 6,
+   "qualified": true,
+   "reason": null,
+   "index": 40.6,
+   "band": 2.4,
+   "best": [
+    {
+     "title": "Chi La Sow",
+     "year": 2018,
+     "index": 59.6
+    },
+    {
+     "title": "Kalidasu",
+     "year": 2008,
+     "index": 45.5
+    },
+    {
+     "title": "Current",
+     "year": 2009,
+     "index": 43.4
+    }
+   ],
+   "spread": 6.6,
+   "pillars": {
+    "rating": 55.1,
+    "reach": 31.4,
+    "stay": 31.9
+   },
+   "missing": [],
+   "filmIndex": 49.7,
+   "followers": null,
+   "fame": null,
+   "followersPending": false,
+   "career": {
+    "slug": "sushanth",
+    "judged": 3,
+    "hits": 1,
+    "recentJudged": 3,
+    "recentHits": 1,
+    "leadFilms": 6,
+    "blockbusters": 0,
+    "bigFilms": null,
+    "totalGross": null,
+    "topGross": null,
+    "avgGross": null,
+    "grossFilms": 0,
+    "yearsActive": 14,
+    "peakFilms": 1,
+    "releaseGap": 36.1
+   },
+   "factors": {
+    "audience": {
+     "value": 49.7,
+     "share": 50
+    },
+    "success": {
+     "value": 41.8,
+     "share": 12.2
+    },
+    "hits": {
+     "value": 3.8,
+     "share": 8.1
+    },
+    "blockbusters": {
+     "value": 24.5,
+     "share": 5.4
+    },
+    "bigFilms": {
+     "value": null,
+     "share": 0
+    },
+    "totalGross": {
+     "value": null,
+     "share": 0
+    },
+    "topGross": {
+     "value": null,
+     "share": 0
+    },
+    "avgGross": {
+     "value": null,
+     "share": 0
+    },
+    "recent": {
+     "value": 38.7,
+     "share": 9.5
+    },
+    "fame": {
+     "value": null,
+     "share": 0
+    },
+    "consistency": {
+     "value": 77.4,
+     "share": 5.4
+    },
+    "films": {
+     "value": 2.8,
+     "share": 4.1
+    },
+    "years": {
+     "value": 36.8,
+     "share": 2.7
+    },
+    "peak": {
+     "value": 2.8,
+     "share": 1.4
+    },
+    "gap": {
+     "value": 0,
+     "share": 1.4
+    }
+   },
+   "profile": {
+    "slug": "sushanth",
+    "imdb": [
+     "nm3118945"
+    ],
+    "birthDate": null,
+    "birthDateBy": null,
+    "debutYear": 2008,
     "debutYearBy": "wikidata",
     "hasFreePhoto": true
    }
@@ -6839,27 +6705,27 @@
     {
      "title": "Vedam",
      "year": 2010,
-     "index": 83.6
+     "index": 83.9
     },
     {
      "title": "Current Theega",
      "year": 2014,
-     "index": 50.7
+     "index": 51
     },
     {
      "title": "Attack",
      "year": 2016,
-     "index": 47
+     "index": 47.1
     }
    ],
-   "spread": 15,
+   "spread": 15.1,
    "pillars": {
-    "rating": 57.5,
-    "reach": 48.4,
-    "stay": 36.8
+    "rating": 57.4,
+    "reach": 49.2,
+    "stay": 37.5
    },
    "missing": [],
-   "filmIndex": 53,
+   "filmIndex": 53.1,
    "followers": {
     "total": 2675337,
     "asOf": "2026-11-08"
@@ -6885,15 +6751,15 @@
    },
    "factors": {
     "audience": {
-     "value": 53,
+     "value": 53.1,
      "share": 44
     },
     "success": {
-     "value": 34.9,
+     "value": 33.4,
      "share": 10.7
     },
     "hits": {
-     "value": 1.8,
+     "value": 3.8,
      "share": 7.1
     },
     "blockbusters": {
@@ -6917,7 +6783,7 @@
      "share": 0
     },
     "recent": {
-     "value": 28.5,
+     "value": 27.7,
      "share": 8.3
     },
     "fame": {
@@ -6929,19 +6795,19 @@
      "share": 4.8
     },
     "films": {
-     "value": 8.2,
+     "value": 8.5,
      "share": 3.6
     },
     "years": {
-     "value": 42.7,
+     "value": 42.5,
      "share": 2.4
     },
     "peak": {
-     "value": 24.5,
+     "value": 23.6,
      "share": 1.2
     },
     "gap": {
-     "value": 12.7,
+     "value": 11.3,
      "share": 1.2
     }
    },
@@ -6958,6 +6824,140 @@
    }
   },
   {
+   "slug": "aadi-saikumar",
+   "name": "Aadi Saikumar",
+   "films": 22,
+   "excluded": 0,
+   "provisional": 3,
+   "complete": 19,
+   "judged": 19,
+   "qualified": true,
+   "reason": null,
+   "index": 39.4,
+   "band": 0.6,
+   "best": [
+    {
+     "title": "Prema Kavali",
+     "year": 2011,
+     "index": 47.6
+    },
+    {
+     "title": "Crazy Fellow",
+     "year": 2022,
+     "index": 47
+    },
+    {
+     "title": "Garam",
+     "year": 2016,
+     "index": 45.7
+    }
+   ],
+   "spread": 2.8,
+   "pillars": {
+    "rating": 53.3,
+    "reach": 24.6,
+    "stay": 25.6
+   },
+   "missing": [],
+   "filmIndex": 44.3,
+   "followers": {
+    "total": 14326,
+    "asOf": "2026-11-08"
+   },
+   "fame": 3.9,
+   "followersPending": false,
+   "career": {
+    "slug": "aadi-saikumar",
+    "judged": 19,
+    "hits": 3,
+    "recentJudged": 5,
+    "recentHits": 1,
+    "leadFilms": 22,
+    "blockbusters": 1,
+    "bigFilms": 0,
+    "totalGross": 25.5,
+    "topGross": 15,
+    "avgGross": 6.4,
+    "grossFilms": 4,
+    "yearsActive": 16,
+    "peakFilms": 5,
+    "releaseGap": 6.2
+   },
+   "factors": {
+    "audience": {
+     "value": 44.3,
+     "share": 44
+    },
+    "success": {
+     "value": 22.3,
+     "share": 10.7
+    },
+    "hits": {
+     "value": 25.5,
+     "share": 7.1
+    },
+    "blockbusters": {
+     "value": 59.4,
+     "share": 4.8
+    },
+    "bigFilms": {
+     "value": null,
+     "share": 0
+    },
+    "totalGross": {
+     "value": null,
+     "share": 0
+    },
+    "topGross": {
+     "value": null,
+     "share": 0
+    },
+    "avgGross": {
+     "value": null,
+     "share": 0
+    },
+    "recent": {
+     "value": 27.7,
+     "share": 8.3
+    },
+    "fame": {
+     "value": 3.9,
+     "share": 11.9
+    },
+    "consistency": {
+     "value": 98.1,
+     "share": 4.8
+    },
+    "films": {
+     "value": 68.9,
+     "share": 3.6
+    },
+    "years": {
+     "value": 42.5,
+     "share": 2.4
+    },
+    "peak": {
+     "value": 89.6,
+     "share": 1.2
+    },
+    "gap": {
+     "value": 76.4,
+     "share": 1.2
+    }
+   },
+   "profile": {
+    "slug": "aadi-saikumar",
+    "imdb": [
+     "nm4925980"
+    ],
+    "birthDate": "1987-12-23",
+    "birthDateBy": "wikidata",
+    "debutYear": 2011,
+    "debutYearBy": "wikidata",
+    "hasFreePhoto": true
+   }
+  },
+  {
    "slug": "sri-simha",
    "name": "Sri Simha Koduri",
    "films": 6,
@@ -6967,33 +6967,33 @@
    "judged": 6,
    "qualified": true,
    "reason": null,
-   "index": 39.2,
-   "band": 2.5,
+   "index": 39,
+   "band": 2.6,
    "best": [
     {
      "title": "Mathu Vadalara",
      "year": 2019,
-     "index": 62.6
+     "index": 63.8
     },
     {
      "title": "Mathu Vadalara 2",
      "year": 2024,
-     "index": 45.2
+     "index": 45.6
     },
     {
      "title": "Thellavarithe Guruvaram",
      "year": 2021,
-     "index": 41.3
+     "index": 41.6
     }
    ],
-   "spread": 8.6,
+   "spread": 9,
    "pillars": {
     "rating": 59.5,
-    "reach": 29.5,
-    "stay": 24.7
+    "reach": 30.3,
+    "stay": 25.4
    },
    "missing": [],
-   "filmIndex": 48.3,
+   "filmIndex": 48.5,
    "followers": {
     "total": 10941,
     "asOf": "2026-11-08"
@@ -7019,19 +7019,19 @@
    },
    "factors": {
     "audience": {
-     "value": 48.3,
+     "value": 48.5,
      "share": 44
     },
     "success": {
-     "value": 56.1,
+     "value": 54.3,
      "share": 10.7
     },
     "hits": {
-     "value": 10.9,
+     "value": 15.1,
      "share": 7.1
     },
     "blockbusters": {
-     "value": 62.7,
+     "value": 59.4,
      "share": 4.8
     },
     "bigFilms": {
@@ -7051,7 +7051,7 @@
      "share": 0
     },
     "recent": {
-     "value": 59.9,
+     "value": 58.7,
      "share": 8.3
     },
     "fame": {
@@ -7059,11 +7059,11 @@
      "share": 11.9
     },
     "consistency": {
-     "value": 50.9,
+     "value": 49.1,
      "share": 4.8
     },
     "films": {
-     "value": 2.7,
+     "value": 2.8,
      "share": 3.6
     },
     "years": {
@@ -7071,11 +7071,11 @@
      "share": 2.4
     },
     "peak": {
-     "value": 24.5,
+     "value": 23.6,
      "share": 1.2
     },
     "gap": {
-     "value": 14.5,
+     "value": 13.2,
      "share": 1.2
     }
    },
@@ -7101,33 +7101,33 @@
    "judged": 8,
    "qualified": true,
    "reason": null,
-   "index": 38.6,
-   "band": 2,
+   "index": 38.8,
+   "band": 2.1,
    "best": [
     {
      "title": "Colour Photo",
      "year": 2020,
-     "index": 69.6
+     "index": 70.6
     },
     {
      "title": "Writer Padmabhushan",
      "year": 2023,
-     "index": 52.6
+     "index": 53
     },
     {
      "title": "Prasanna Vadanam",
      "year": 2024,
-     "index": 45.2
+     "index": 45.5
     }
    ],
-   "spread": 9.3,
+   "spread": 9.5,
    "pillars": {
-    "rating": 60.4,
-    "reach": 37.8,
-    "stay": 27.2
+    "rating": 60.3,
+    "reach": 38.8,
+    "stay": 28
    },
    "missing": [],
-   "filmIndex": 49.5,
+   "filmIndex": 49.8,
    "followers": {
     "total": 536053,
     "asOf": "2026-11-08"
@@ -7153,15 +7153,15 @@
    },
    "factors": {
     "audience": {
-     "value": 49.5,
+     "value": 49.8,
      "share": 37
     },
     "success": {
-     "value": 26.8,
+     "value": 25.7,
      "share": 9
     },
     "hits": {
-     "value": 1.8,
+     "value": 3.8,
      "share": 6
     },
     "blockbusters": {
@@ -7169,23 +7169,23 @@
      "share": 4
     },
     "bigFilms": {
-     "value": 54.7,
+     "value": 56.5,
      "share": 3
     },
     "totalGross": {
-     "value": 31.3,
+     "value": 32.3,
      "share": 6
     },
     "topGross": {
-     "value": 68.8,
+     "value": 67.7,
      "share": 3
     },
     "avgGross": {
-     "value": 46.9,
+     "value": 48.4,
      "share": 4
     },
     "recent": {
-     "value": 14.2,
+     "value": 13.4,
      "share": 7
     },
     "fame": {
@@ -7193,23 +7193,23 @@
      "share": 10
     },
     "consistency": {
-     "value": 40,
+     "value": 39.6,
      "share": 4
     },
     "films": {
-     "value": 23.6,
+     "value": 24.5,
      "share": 3
     },
     "years": {
-     "value": 3.6,
+     "value": 3.8,
      "share": 2
     },
     "peak": {
-     "value": 90,
+     "value": 89.6,
      "share": 1
     },
     "gap": {
-     "value": 70.9,
+     "value": 69.8,
      "share": 1
     }
    },
@@ -7235,33 +7235,33 @@
    "judged": 17,
    "qualified": true,
    "reason": null,
-   "index": 38,
+   "index": 36.5,
    "band": 1.3,
    "best": [
     {
      "title": "V",
      "year": 2020,
-     "index": 71
+     "index": 71.8
     },
     {
      "title": "Sammohanam",
      "year": 2018,
-     "index": 54.7
+     "index": 55.4
     },
     {
      "title": "Prema Katha Chitram",
      "year": 2013,
-     "index": 53.2
+     "index": 53.6
     }
    ],
-   "spread": 7.7,
+   "spread": 7.9,
    "pillars": {
-    "rating": 57.3,
-    "reach": 37.3,
-    "stay": 28.8
+    "rating": 57.2,
+    "reach": 38.2,
+    "stay": 29.5
    },
    "missing": [],
-   "filmIndex": 48.2,
+   "filmIndex": 48.5,
    "followers": {
     "total": 1749294,
     "asOf": "2026-11-08"
@@ -7270,10 +7270,10 @@
    "followersPending": false,
    "career": {
     "slug": "sudheer-babu",
-    "judged": 12,
-    "hits": 4,
+    "judged": 11,
+    "hits": 3,
     "recentJudged": 5,
-    "recentHits": 1,
+    "recentHits": 0,
     "leadFilms": 18,
     "blockbusters": 0,
     "bigFilms": 0,
@@ -7287,15 +7287,15 @@
    },
    "factors": {
     "audience": {
-     "value": 48.2,
+     "value": 48.5,
      "share": 37
     },
     "success": {
-     "value": 38.2,
+     "value": 33.4,
      "share": 9
     },
     "hits": {
-     "value": 26.4,
+     "value": 25.5,
      "share": 6
     },
     "blockbusters": {
@@ -7303,23 +7303,23 @@
      "share": 4
     },
     "bigFilms": {
-     "value": 23.4,
+     "value": 24.2,
      "share": 3
     },
     "totalGross": {
-     "value": 3.1,
+     "value": 3.2,
      "share": 6
     },
     "topGross": {
-     "value": 4.7,
+     "value": 4.8,
      "share": 3
     },
     "avgGross": {
-     "value": 3.1,
+     "value": 3.2,
      "share": 4
     },
     "recent": {
-     "value": 28.5,
+     "value": 13.4,
      "share": 7
     },
     "fame": {
@@ -7327,23 +7327,23 @@
      "share": 10
     },
     "consistency": {
-     "value": 55.5,
+     "value": 54.7,
      "share": 4
     },
     "films": {
-     "value": 44.5,
+     "value": 42.5,
      "share": 3
     },
     "years": {
-     "value": 35.5,
+     "value": 36.8,
      "share": 2
     },
     "peak": {
-     "value": 60.9,
+     "value": 59.4,
      "share": 1
     },
     "gap": {
-     "value": 54.5,
+     "value": 52.8,
      "share": 1
     }
    },
@@ -7369,33 +7369,33 @@
    "judged": 9,
    "qualified": true,
    "reason": null,
-   "index": 35.7,
+   "index": 35.9,
    "band": 0.9,
    "best": [
     {
      "title": "Ek Mini Katha",
      "year": 2021,
-     "index": 50.8
+     "index": 51.3
     },
     {
      "title": "Thanu Nenu",
      "year": 2015,
-     "index": 43.3
+     "index": 43.1
     },
     {
      "title": "Anni Manchi Sakunamule",
      "year": 2023,
-     "index": 43
+     "index": 43.1
     }
    ],
-   "spread": 3.9,
+   "spread": 4,
    "pillars": {
-    "rating": 56.3,
-    "reach": 22.6,
-    "stay": 22.3
+    "rating": 56.1,
+    "reach": 23.2,
+    "stay": 22.8
    },
    "missing": [],
-   "filmIndex": 45.5,
+   "filmIndex": 45.6,
    "followers": {
     "total": 199930,
     "asOf": "2026-11-08"
@@ -7421,15 +7421,15 @@
    },
    "factors": {
     "audience": {
-     "value": 45.5,
+     "value": 45.6,
      "share": 37
     },
     "success": {
-     "value": 44.9,
+     "value": 43.4,
      "share": 9
     },
     "hits": {
-     "value": 10.9,
+     "value": 15.1,
      "share": 6
     },
     "blockbusters": {
@@ -7437,7 +7437,7 @@
      "share": 4
     },
     "bigFilms": {
-     "value": 23.4,
+     "value": 24.2,
      "share": 3
     },
     "totalGross": {
@@ -7453,7 +7453,7 @@
      "share": 4
     },
     "recent": {
-     "value": 42.8,
+     "value": 42,
      "share": 7
     },
     "fame": {
@@ -7461,23 +7461,23 @@
      "share": 10
     },
     "consistency": {
-     "value": 92.7,
+     "value": 92.5,
      "share": 4
     },
     "films": {
-     "value": 14.5,
+     "value": 15.1,
      "share": 3
     },
     "years": {
-     "value": 21.8,
+     "value": 22.6,
      "share": 2
     },
     "peak": {
-     "value": 81.8,
+     "value": 81.1,
      "share": 1
     },
     "gap": {
-     "value": 87.3,
+     "value": 86.8,
      "share": 1
     }
    },
@@ -7503,33 +7503,33 @@
    "judged": 9,
    "qualified": true,
    "reason": null,
-   "index": 34.8,
+   "index": 35,
    "band": 1.6,
    "best": [
     {
      "title": "RX 100",
      "year": 2018,
-     "index": 62.2
+     "index": 63
     },
     {
      "title": "Hippi",
      "year": 2019,
-     "index": 43.2
+     "index": 43.5
     },
     {
      "title": "Guna 369",
      "year": 2019,
-     "index": 43
+     "index": 43.4
     }
    ],
-   "spread": 7.3,
+   "spread": 7.5,
    "pillars": {
-    "rating": 56,
-    "reach": 28.2,
-    "stay": 25.7
+    "rating": 55.8,
+    "reach": 29,
+    "stay": 26.5
    },
    "missing": [],
-   "filmIndex": 46.1,
+   "filmIndex": 46.3,
    "followers": {
     "total": 1203713,
     "asOf": "2026-11-08"
@@ -7555,15 +7555,15 @@
    },
    "factors": {
     "audience": {
-     "value": 46.1,
+     "value": 46.3,
      "share": 37
     },
     "success": {
-     "value": 32.1,
+     "value": 31,
      "share": 9
     },
     "hits": {
-     "value": 10.9,
+     "value": 15.1,
      "share": 6
     },
     "blockbusters": {
@@ -7571,23 +7571,23 @@
      "share": 4
     },
     "bigFilms": {
-     "value": 23.4,
+     "value": 24.2,
      "share": 3
     },
     "totalGross": {
-     "value": 6.3,
+     "value": 6.5,
      "share": 6
     },
     "topGross": {
-     "value": 12.5,
+     "value": 12.9,
      "share": 3
     },
     "avgGross": {
-     "value": 9.4,
+     "value": 9.7,
      "share": 4
     },
     "recent": {
-     "value": 28.5,
+     "value": 27.7,
      "share": 7
     },
     "fame": {
@@ -7595,23 +7595,23 @@
      "share": 10
     },
     "consistency": {
-     "value": 64.5,
+     "value": 64.2,
      "share": 4
     },
     "films": {
-     "value": 11.8,
+     "value": 12.3,
      "share": 3
     },
     "years": {
-     "value": 6.4,
+     "value": 6.6,
      "share": 2
     },
     "peak": {
-     "value": 60.9,
+     "value": 59.4,
      "share": 1
     },
     "gap": {
-     "value": 50.9,
+     "value": 49.1,
      "share": 1
     }
    },
@@ -7643,12 +7643,12 @@
     {
      "title": "Super Machi",
      "year": 2022,
-     "index": 42.7
+     "index": 42.9
     },
     {
      "title": "Vijetha",
      "year": 2018,
-     "index": 42.1
+     "index": 42.3
     },
     {
      "title": "Kinnerasani",
@@ -7656,11 +7656,11 @@
      "index": 39.9
     }
    ],
-   "spread": 1.2,
+   "spread": 1.3,
    "pillars": {
-    "rating": 53.5,
-    "reach": 25.4,
-    "stay": 25.3
+    "rating": 53.4,
+    "reach": 25.9,
+    "stay": 25.9
    },
    "missing": [],
    "filmIndex": null,
@@ -7777,24 +7777,24 @@
     {
      "title": "Hanu-Man",
      "year": 2024,
-     "index": 81.4
+     "index": 82
     },
     {
      "title": "Zombie Reddy",
      "year": 2021,
-     "index": 60
+     "index": 60.8
     },
     {
      "title": "Adbhutham",
      "year": 2021,
-     "index": 56.6
+     "index": 57.3
     }
    ],
-   "spread": 12.7,
+   "spread": 12.8,
    "pillars": {
     "rating": 63.8,
-    "reach": 53,
-    "stay": 67.9
+    "reach": 53.9,
+    "stay": 69.4
    },
    "missing": [],
    "filmIndex": null,
@@ -7827,7 +7827,7 @@
      "share": 0
     },
     "success": {
-     "value": 56.1,
+     "value": 54.3,
      "share": 34.6
     },
     "hits": {
@@ -7855,7 +7855,7 @@
      "share": 0
     },
     "recent": {
-     "value": 59.9,
+     "value": 58.7,
      "share": 26.9
     },
     "fame": {
@@ -7911,24 +7911,24 @@
     {
      "title": "Agent Sai Srinivasa Athreya",
      "year": 2019,
-     "index": 78.2
+     "index": 79.1
     },
     {
      "title": "Jathi Ratnalu",
      "year": 2021,
-     "index": 73.3
+     "index": 74
     },
     {
      "title": "Miss Shetty Mr Polishetty",
      "year": 2023,
-     "index": 58.1
+     "index": 58.6
     }
    ],
-   "spread": 11.2,
+   "spread": 11.4,
    "pillars": {
-    "rating": 66.3,
-    "reach": 66.7,
-    "stay": 64.1
+    "rating": 66.4,
+    "reach": 67.8,
+    "stay": 65.6
    },
    "missing": [],
    "filmIndex": null,
@@ -7961,7 +7961,7 @@
      "share": 0
     },
     "success": {
-     "value": 64.9,
+     "value": 63.4,
      "share": 34.6
     },
     "hits": {
@@ -7989,7 +7989,7 @@
      "share": 0
     },
     "recent": {
-     "value": 71.4,
+     "value": 70.5,
      "share": 26.9
     },
     "fame": {
@@ -8045,24 +8045,24 @@
     {
      "title": "Jai Bhim",
      "year": 2021,
-     "index": 90.3
+     "index": 90.6
     },
     {
      "title": "Soorarai Pottru",
      "year": 2020,
-     "index": 90.1
+     "index": 90.4
     },
     {
      "title": "Vaaranam Aayiram",
      "year": 2008,
-     "index": 88
+     "index": 88.4
     }
    ],
-   "spread": 7.9,
+   "spread": 7.8,
    "pillars": {
     "rating": 63.5,
-    "reach": 88.5,
-    "stay": 89.7
+    "reach": 89.3,
+    "stay": 90.6
    },
    "missing": [],
    "heldBack": true,
@@ -8096,7 +8096,7 @@
      "share": 0
     },
     "success": {
-     "value": 68.5,
+     "value": 67.9,
      "share": 34.6
     },
     "hits": {
@@ -8124,7 +8124,7 @@
      "share": 0
     },
     "recent": {
-     "value": 57.1,
+     "value": 56.2,
      "share": 26.9
     },
     "fame": {
@@ -8185,19 +8185,19 @@
     {
      "title": "Aadukalam",
      "year": 2011,
-     "index": 84.3
+     "index": 84.7
     },
     {
      "title": "Velaiilla Pattadhari",
      "year": 2014,
-     "index": 83.5
+     "index": 83.9
     }
    ],
-   "spread": 8.2,
+   "spread": 8.1,
    "pillars": {
     "rating": 62.1,
-    "reach": 79,
-    "stay": 81.1
+    "reach": 80,
+    "stay": 82.4
    },
    "missing": [],
    "heldBack": true,
@@ -8228,7 +8228,7 @@
      "share": 0
     },
     "success": {
-     "value": 64.5,
+     "value": 63.9,
      "share": 56.3
     },
     "hits": {
@@ -8256,7 +8256,7 @@
      "share": 0
     },
     "recent": {
-     "value": 57.1,
+     "value": 56.2,
      "share": 43.8
     },
     "fame": {
@@ -8317,19 +8317,19 @@
     {
      "title": "Ghilli",
      "year": 2004,
-     "index": 88
+     "index": 88.2
     },
     {
      "title": "Snehithudu",
      "year": 2012,
-     "index": 85.2
+     "index": 85.4
     }
    ],
-   "spread": 7.9,
+   "spread": 7.8,
    "pillars": {
     "rating": 60.2,
-    "reach": 92.2,
-    "stay": 90
+    "reach": 92.7,
+    "stay": 90.9
    },
    "missing": [],
    "heldBack": true,
@@ -8360,7 +8360,7 @@
      "share": 0
     },
     "success": {
-     "value": 80.4,
+     "value": 79.8,
      "share": 56.3
     },
     "hits": {
@@ -8388,7 +8388,7 @@
      "share": 0
     },
     "recent": {
-     "value": 85.6,
+     "value": 84.8,
      "share": 43.8
     },
     "fame": {
@@ -8444,7 +8444,7 @@
     {
      "title": "Anbe Sivam",
      "year": 2003,
-     "index": 90
+     "index": 90.1
     },
     {
      "title": "Vikram",
@@ -8457,11 +8457,11 @@
      "index": 88.5
     }
    ],
-   "spread": 9.7,
+   "spread": 9.5,
    "pillars": {
-    "rating": 69.4,
-    "reach": 89.2,
-    "stay": 85.1
+    "rating": 69.5,
+    "reach": 89.9,
+    "stay": 85.9
    },
    "missing": [],
    "heldBack": true,
@@ -8492,7 +8492,7 @@
      "share": 0
     },
     "success": {
-     "value": 54.7,
+     "value": 54,
      "share": 56.3
     },
     "hits": {
@@ -8520,7 +8520,7 @@
      "share": 0
     },
     "recent": {
-     "value": 71.4,
+     "value": 70.5,
      "share": 43.8
     },
     "fame": {
@@ -8576,24 +8576,24 @@
     {
      "title": "Anniyan",
      "year": 2005,
-     "index": 90.6
+     "index": 90.8
     },
     {
      "title": "Pithamagan",
      "year": 2003,
-     "index": 86.7
+     "index": 86.9
     },
     {
      "title": "I",
      "year": 2015,
-     "index": 84.5
+     "index": 84.6
     }
    ],
    "spread": 12.5,
    "pillars": {
     "rating": 62.1,
-    "reach": 79.4,
-    "stay": 78
+    "reach": 80.2,
+    "stay": 78.9
    },
    "missing": [],
    "heldBack": true,
@@ -8624,7 +8624,7 @@
      "share": 0
     },
     "success": {
-     "value": 69.4,
+     "value": 68.6,
      "share": 56.3
     },
     "hits": {
@@ -8652,7 +8652,7 @@
      "share": 0
     },
     "recent": {
-     "value": 57.1,
+     "value": 56.2,
      "share": 43.8
     },
     "fame": {
@@ -8713,19 +8713,19 @@
     {
      "title": "Mankatha",
      "year": 2011,
-     "index": 82.1
+     "index": 82.7
     },
     {
      "title": "Yennai Arindhaal",
      "year": 2015,
-     "index": 78
+     "index": 78.7
     }
    ],
-   "spread": 9.1,
+   "spread": 9.2,
    "pillars": {
     "rating": 58.6,
-    "reach": 85.9,
-    "stay": 80.7
+    "reach": 86.5,
+    "stay": 81.7
    },
    "missing": [],
    "heldBack": true,
@@ -8756,7 +8756,7 @@
      "share": 0
     },
     "success": {
-     "value": 62.4,
+     "value": 61.7,
      "share": 56.3
     },
     "hits": {
@@ -8784,7 +8784,7 @@
      "share": 0
     },
     "recent": {
-     "value": 57.1,
+     "value": 56.2,
      "share": 43.8
     },
     "fame": {
@@ -8840,24 +8840,24 @@
     {
      "title": "Maharaja",
      "year": 2024,
-     "index": 88.2
+     "index": 88.5
     },
     {
      "title": "'96",
      "year": 2018,
-     "index": 87.8
+     "index": 88.2
     },
     {
      "title": "Super Deluxe",
      "year": 2019,
-     "index": 84.8
+     "index": 85.8
     }
    ],
-   "spread": 15.6,
+   "spread": 15.7,
    "pillars": {
-    "rating": 61.1,
-    "reach": 65.8,
-    "stay": 65.6
+    "rating": 61,
+    "reach": 66.9,
+    "stay": 66.8
    },
    "missing": [],
    "heldBack": true,
@@ -8888,7 +8888,7 @@
      "share": 0
     },
     "success": {
-     "value": 65.3,
+     "value": 64.2,
      "share": 56.3
     },
     "hits": {
@@ -8916,7 +8916,7 @@
      "share": 0
     },
     "recent": {
-     "value": 57.1,
+     "value": 56.2,
      "share": 43.8
     },
     "fame": {
@@ -8972,24 +8972,24 @@
     {
      "title": "Amaran",
      "year": 2024,
-     "index": 83.7
+     "index": 84.5
     },
     {
      "title": "Doctor",
      "year": 2021,
-     "index": 79.3
+     "index": 79.5
     },
     {
      "title": "Maaveeran",
      "year": 2023,
-     "index": 73.5
+     "index": 74.1
     }
    ],
    "spread": 10.2,
    "pillars": {
     "rating": 58.7,
-    "reach": 68.3,
-    "stay": 74.4
+    "reach": 69.6,
+    "stay": 75.6
    },
    "missing": [],
    "heldBack": true,
@@ -8999,8 +8999,8 @@
    "followersPending": true,
    "career": {
     "slug": "sivakarthikeyan",
-    "judged": 12,
-    "hits": 8,
+    "judged": 11,
+    "hits": 7,
     "recentJudged": 5,
     "recentHits": 2,
     "leadFilms": 15,
@@ -9020,7 +9020,7 @@
      "share": 0
     },
     "success": {
-     "value": 61.7,
+     "value": 58.4,
      "share": 56.3
     },
     "hits": {
@@ -9048,7 +9048,7 @@
      "share": 0
     },
     "recent": {
-     "value": 42.8,
+     "value": 42,
      "share": 43.8
     },
     "fame": {
@@ -9104,24 +9104,24 @@
     {
      "title": "Irumbu Thirai",
      "year": 2018,
-     "index": 76.2
+     "index": 76.8
     },
     {
      "title": "Thupparivaalan",
      "year": 2017,
-     "index": 76.1
+     "index": 76.7
     },
     {
      "title": "Sandakozhi",
      "year": 2005,
-     "index": 70.8
+     "index": 71.2
     }
    ],
-   "spread": 7.3,
+   "spread": 7.4,
    "pillars": {
-    "rating": 55.5,
-    "reach": 60.1,
-    "stay": 63.9
+    "rating": 55.4,
+    "reach": 61.1,
+    "stay": 64.9
    },
    "missing": [],
    "heldBack": true,
@@ -9152,7 +9152,7 @@
      "share": 0
     },
     "success": {
-     "value": 65.7,
+     "value": 65,
      "share": 56.3
     },
     "hits": {
@@ -9180,7 +9180,7 @@
      "share": 0
     },
     "recent": {
-     "value": 42.8,
+     "value": 42,
      "share": 43.8
     },
     "fame": {
@@ -9236,24 +9236,24 @@
     {
      "title": "Jigarthanda",
      "year": 2014,
-     "index": 87.4
+     "index": 87.5
     },
     {
      "title": "Bommarillu",
      "year": 2006,
-     "index": 85.4
+     "index": 86
     },
     {
      "title": "Nuvvostanante Nenoddantana",
      "year": 2005,
-     "index": 82.8
+     "index": 83.1
     }
    ],
    "spread": 14,
    "pillars": {
-    "rating": 60.9,
-    "reach": 64.6,
-    "stay": 63.6
+    "rating": 60.8,
+    "reach": 65.4,
+    "stay": 64.5
    },
    "missing": [],
    "heldBack": true,
@@ -9284,7 +9284,7 @@
      "share": 0
     },
     "success": {
-     "value": 57.4,
+     "value": 56.7,
      "share": 56.3
     },
     "hits": {
@@ -9312,7 +9312,7 @@
      "share": 0
     },
     "recent": {
-     "value": 57.1,
+     "value": 56.2,
      "share": 43.8
     },
     "fame": {
@@ -9368,24 +9368,24 @@
     {
      "title": "Company",
      "year": 2002,
-     "index": 88
+     "index": 88.1
     },
     {
      "title": "Oppam",
      "year": 2016,
-     "index": 77.1
+     "index": 77.3
     },
     {
      "title": "Janatha Garage",
      "year": 2016,
-     "index": 76.9
+     "index": 77.2
     }
    ],
-   "spread": 11.4,
+   "spread": 11.3,
    "pillars": {
     "rating": 55.5,
-    "reach": 75.6,
-    "stay": 68.8
+    "reach": 76.6,
+    "stay": 69.9
    },
    "missing": [],
    "heldBack": true,
@@ -9416,7 +9416,7 @@
      "share": 0
     },
     "success": {
-     "value": 61.7,
+     "value": 60.8,
      "share": 56.3
     },
     "hits": {
@@ -9444,7 +9444,7 @@
      "share": 0
     },
     "recent": {
-     "value": 57.1,
+     "value": 56.2,
      "share": 43.8
     },
     "fame": {
@@ -9500,24 +9500,24 @@
     {
      "title": "Bramayugam",
      "year": 2024,
-     "index": 78.6
+     "index": 79.4
     },
     {
      "title": "Bheeshma Parvam",
      "year": 2022,
-     "index": 75.9
+     "index": 76.4
     },
     {
      "title": "Kannur Squad",
      "year": 2023,
-     "index": 68.9
+     "index": 69.5
     }
    ],
-   "spread": 9.8,
+   "spread": 10,
    "pillars": {
     "rating": 58,
-    "reach": 60.4,
-    "stay": 46.6
+    "reach": 61.7,
+    "stay": 47.6
    },
    "missing": [],
    "heldBack": true,
@@ -9527,8 +9527,8 @@
    "followersPending": true,
    "career": {
     "slug": "mammootty",
-    "judged": 15,
-    "hits": 9,
+    "judged": 14,
+    "hits": 8,
     "recentJudged": 5,
     "recentHits": 4,
     "leadFilms": 21,
@@ -9548,7 +9548,7 @@
      "share": 0
     },
     "success": {
-     "value": 57.4,
+     "value": 54.4,
      "share": 56.3
     },
     "hits": {
@@ -9576,7 +9576,7 @@
      "share": 0
     },
     "recent": {
-     "value": 71.4,
+     "value": 70.5,
      "share": 43.8
     },
     "fame": {
@@ -9632,24 +9632,24 @@
     {
      "title": "Maheshinte Prathikaaram",
      "year": 2016,
-     "index": 85.7
+     "index": 85.9
     },
     {
      "title": "Thondimuthalum Driksakshiyum",
      "year": 2017,
-     "index": 78.5
+     "index": 79.1
     },
     {
      "title": "Trance",
      "year": 2020,
-     "index": 75.6
+     "index": 76.3
     }
    ],
-   "spread": 7.4,
+   "spread": 7.3,
    "pillars": {
-    "rating": 70.2,
-    "reach": 77.9,
-    "stay": 68.3
+    "rating": 70.3,
+    "reach": 79.1,
+    "stay": 69.5
    },
    "missing": [],
    "heldBack": true,
@@ -9680,7 +9680,7 @@
      "share": 0
     },
     "success": {
-     "value": 68.6,
+     "value": 66.8,
      "share": 56.3
     },
     "hits": {
@@ -9708,7 +9708,7 @@
      "share": 0
     },
     "recent": {
-     "value": 79.9,
+     "value": 78.7,
      "share": 43.8
     },
     "fame": {
@@ -9764,24 +9764,24 @@
     {
      "title": "Jana Gana Mana",
      "year": 2022,
-     "index": 80.6
+     "index": 81.1
     },
     {
      "title": "Salaar: Part 1 – Ceasefire",
      "year": 2023,
-     "index": 79.7
+     "index": 80
     },
     {
      "title": "The Goat Life",
      "year": 2024,
-     "index": 77.2
+     "index": 77.6
     }
    ],
    "spread": 8.4,
    "pillars": {
-    "rating": 61.9,
-    "reach": 77.6,
-    "stay": 66.4
+    "rating": 61.8,
+    "reach": 78.5,
+    "stay": 67.4
    },
    "missing": [],
    "heldBack": true,
@@ -9812,7 +9812,7 @@
      "share": 0
     },
     "success": {
-     "value": 70.7,
+     "value": 69.5,
      "share": 56.3
     },
     "hits": {
@@ -9840,7 +9840,7 @@
      "share": 0
     },
     "recent": {
-     "value": 71.4,
+     "value": 70.5,
      "share": 43.8
     },
     "fame": {
@@ -9894,14 +9894,14 @@
    "band": null,
    "best": [
     {
-     "title": "KGF: Chapter 2",
-     "year": 2022,
-     "index": 88.9
-    },
-    {
      "title": "KGF: Chapter 1",
      "year": 2018,
-     "index": 88.7
+     "index": 89
+    },
+    {
+     "title": "KGF: Chapter 2",
+     "year": 2022,
+     "index": 89
     },
     {
      "title": "Lucky",
@@ -9909,11 +9909,11 @@
      "index": 53.4
     }
    ],
-   "spread": 18.6,
+   "spread": 18.7,
    "pillars": {
-    "rating": 68.3,
-    "reach": 71.8,
-    "stay": 79.2
+    "rating": 68.2,
+    "reach": 72,
+    "stay": 79.9
    },
    "missing": [],
    "heldBack": true,
@@ -9944,7 +9944,7 @@
      "share": 0
     },
     "success": {
-     "value": 61,
+     "value": 59.4,
      "share": 56.3
     },
     "hits": {
@@ -9972,7 +9972,7 @@
      "share": 0
     },
     "recent": {
-     "value": 66.6,
+     "value": 65.6,
      "share": 43.8
     },
     "fame": {
@@ -10033,19 +10033,19 @@
     {
      "title": "Vikrant Rona",
      "year": 2022,
-     "index": 74
+     "index": 74.5
     },
     {
      "title": "Kotigobba 2",
      "year": 2016,
-     "index": 61.2
+     "index": 61.8
     }
    ],
-   "spread": 11.8,
+   "spread": 11.9,
    "pillars": {
     "rating": 56.2,
-    "reach": 54.8,
-    "stay": 43.4
+    "reach": 55.5,
+    "stay": 44
    },
    "missing": [],
    "heldBack": true,
@@ -10076,7 +10076,7 @@
      "share": 0
     },
     "success": {
-     "value": 73.5,
+     "value": 72.6,
      "share": 56.3
     },
     "hits": {
@@ -10104,7 +10104,7 @@
      "share": 0
     },
     "recent": {
-     "value": 85.6,
+     "value": 84.8,
      "share": 43.8
     },
     "fame": {
@@ -10160,24 +10160,24 @@
     {
      "title": "Andala Rakshasi",
      "year": 2012,
-     "index": 63.3
+     "index": 63.4
     },
     {
      "title": "1997",
      "year": 2021,
-     "index": 46
+     "index": 46.6
     },
     {
      "title": "Dalam",
      "year": 2013,
-     "index": 44
+     "index": 43.9
     }
    ],
-   "spread": 5.8,
+   "spread": 5.9,
    "pillars": {
     "rating": 59.2,
-    "reach": 22.2,
-    "stay": 15.2
+    "reach": 22.7,
+    "stay": 15.5
    },
    "missing": [
     {
@@ -10205,10 +10205,10 @@
    "followersPending": false,
    "career": {
     "slug": "naveen-chandra",
-    "judged": 6,
-    "hits": 4,
-    "recentJudged": 5,
-    "recentHits": 3,
+    "judged": 4,
+    "hits": 2,
+    "recentJudged": 4,
+    "recentHits": 2,
     "leadFilms": 22,
     "blockbusters": 1,
     "bigFilms": 0,
@@ -10226,7 +10226,7 @@
      "share": 0
     },
     "success": {
-     "value": 59,
+     "value": 48.3,
      "share": 34.6
     },
     "hits": {
@@ -10254,7 +10254,7 @@
      "share": 0
     },
     "recent": {
-     "value": 57.1,
+     "value": 49,
      "share": 26.9
     },
     "fame": {
@@ -10310,24 +10310,24 @@
     {
      "title": "Manasantha Nuvve",
      "year": 2001,
-     "index": 68.8
+     "index": 69.1
     },
     {
      "title": "Nuvvu Nenu",
      "year": 2001,
-     "index": 62.8
+     "index": 63
     },
     {
      "title": "Chitram",
      "year": 2000,
-     "index": 60.2
+     "index": 60.3
     }
    ],
-   "spread": 7.3,
+   "spread": 7.4,
    "pillars": {
     "rating": 57.9,
-    "reach": 39.1,
-    "stay": 51.7
+    "reach": 39.4,
+    "stay": 52.1
    },
    "missing": [
     {
@@ -10372,7 +10372,7 @@
      "share": 0
     },
     "success": {
-     "value": 27.4,
+     "value": 26.7,
      "share": 56.3
     },
     "hits": {
@@ -10400,7 +10400,7 @@
      "share": 0
     },
     "recent": {
-     "value": 14.2,
+     "value": 13.4,
      "share": 43.8
     },
     "fame": {
@@ -10461,19 +10461,19 @@
     {
      "title": "Durga",
      "year": 2000,
-     "index": 52.9
+     "index": 53
     },
     {
      "title": "Allare Allari",
      "year": 2007,
-     "index": 51.5
+     "index": 51.6
     }
    ],
    "spread": 5.4,
    "pillars": {
-    "rating": 56.3,
-    "reach": 28.2,
-    "stay": 26.8
+    "rating": 56.2,
+    "reach": 28.4,
+    "stay": 27
    },
    "missing": [
     {
@@ -10526,7 +10526,7 @@
      "share": 0
     },
     "success": {
-     "value": 35.7,
+     "value": 35,
      "share": 56.3
     },
     "hits": {
@@ -10554,7 +10554,7 @@
      "share": 0
     },
     "recent": {
-     "value": 28.5,
+     "value": 27.7,
      "share": 43.8
     },
     "fame": {
@@ -10610,12 +10610,12 @@
     {
      "title": "Hrudaya Kaleyam",
      "year": 2014,
-     "index": 47.1
+     "index": 47.3
     },
     {
      "title": "Kobbari Matta",
      "year": 2019,
-     "index": 45.4
+     "index": 46
     },
     {
      "title": "Singham 123",
@@ -10623,11 +10623,11 @@
      "index": 43.2
     }
    ],
-   "spread": 4.1,
+   "spread": 4.2,
    "pillars": {
-    "rating": 54.4,
-    "reach": 23,
-    "stay": 28.5
+    "rating": 54.1,
+    "reach": 23.7,
+    "stay": 29.3
    },
    "missing": [
     {
@@ -10647,8 +10647,8 @@
    "followersPending": false,
    "career": {
     "slug": "sampoornesh-babu",
-    "judged": 6,
-    "hits": 3,
+    "judged": 5,
+    "hits": 2,
     "recentJudged": 5,
     "recentHits": 2,
     "leadFilms": 8,
@@ -10668,7 +10668,7 @@
      "share": 0
     },
     "success": {
-     "value": 49.9,
+     "value": 43.4,
      "share": 34.6
     },
     "hits": {
@@ -10696,7 +10696,7 @@
      "share": 0
     },
     "recent": {
-     "value": 42.8,
+     "value": 42,
      "share": 26.9
     },
     "fame": {
@@ -10752,24 +10752,24 @@
     {
      "title": "Villain",
      "year": 2003,
-     "index": 64.5
+     "index": 64.6
     },
     {
      "title": "PSV Garuda Vega",
      "year": 2017,
-     "index": 60.8
+     "index": 61.6
     },
     {
      "title": "Maa Annayya",
      "year": 2000,
-     "index": 55.4
+     "index": 55.5
     }
    ],
-   "spread": 5.8,
+   "spread": 5.9,
    "pillars": {
     "rating": 58,
-    "reach": 27.7,
-    "stay": 38.9
+    "reach": 28.1,
+    "stay": 39.5
    },
    "missing": [
     {
@@ -10809,10 +10809,10 @@
    "followersPending": false,
    "career": {
     "slug": "rajasekhar",
-    "judged": 17,
-    "hits": 5,
+    "judged": 16,
+    "hits": 4,
     "recentJudged": 5,
-    "recentHits": 2,
+    "recentHits": 1,
     "leadFilms": 23,
     "blockbusters": 0,
     "bigFilms": 0,
@@ -10830,7 +10830,7 @@
      "share": 0
     },
     "success": {
-     "value": 34,
+     "value": 30.2,
      "share": 56.3
     },
     "hits": {
@@ -10858,7 +10858,7 @@
      "share": 0
     },
     "recent": {
-     "value": 42.8,
+     "value": 27.7,
      "share": 43.8
     },
     "fame": {
@@ -10914,7 +10914,7 @@
     {
      "title": "Maryada Ramanna",
      "year": 2010,
-     "index": 80.6
+     "index": 80.9
     },
     {
      "title": "Andala Ramudu",
@@ -10924,14 +10924,14 @@
     {
      "title": "Katha Screenplay Darsakatvam Appalaraju",
      "year": 2011,
-     "index": 45.1
+     "index": 45.2
     }
    ],
    "spread": 9.6,
    "pillars": {
-    "rating": 55.1,
-    "reach": 27.3,
-    "stay": 20.6
+    "rating": 54.9,
+    "reach": 27.8,
+    "stay": 20.9
    },
    "missing": [
     {
@@ -10972,10 +10972,10 @@
    "followersPending": false,
    "career": {
     "slug": "sunil",
-    "judged": 14,
-    "hits": 7,
+    "judged": 13,
+    "hits": 6,
     "recentJudged": 5,
-    "recentHits": 2,
+    "recentHits": 1,
     "leadFilms": 22,
     "blockbusters": 2,
     "bigFilms": 0,
@@ -10993,7 +10993,7 @@
      "share": 0
     },
     "success": {
-     "value": 49.9,
+     "value": 46.3,
      "share": 56.3
     },
     "hits": {
@@ -11021,7 +11021,7 @@
      "share": 0
     },
     "recent": {
-     "value": 42.8,
+     "value": 27.7,
      "share": 43.8
     },
     "fame": {
@@ -11077,24 +11077,24 @@
     {
      "title": "Balagam",
      "year": 2023,
-     "index": 58.7
+     "index": 59.2
     },
     {
      "title": "Mallesham",
      "year": 2019,
-     "index": 51.5
+     "index": 52.5
     },
     {
      "title": "Mail",
      "year": 2021,
-     "index": 42
+     "index": 42.2
     }
    ],
-   "spread": 7.7,
+   "spread": 8,
    "pillars": {
-    "rating": 57.9,
-    "reach": 25.2,
-    "stay": 16.2
+    "rating": 57.8,
+    "reach": 26,
+    "stay": 16.7
    },
    "missing": [
     {
@@ -11143,7 +11143,7 @@
      "share": 0
     },
     "success": {
-     "value": 49.9,
+     "value": 48.6,
      "share": 34.6
     },
     "hits": {
@@ -11171,7 +11171,7 @@
      "share": 0
     },
     "recent": {
-     "value": 57.1,
+     "value": 56.2,
      "share": 26.9
     },
     "fame": {
@@ -11227,7 +11227,7 @@
     {
      "title": "Masooda",
      "year": 2022,
-     "index": 53.1
+     "index": 53.6
     },
     {
      "title": "Subhalekha + Lu",
@@ -11240,11 +11240,11 @@
      "index": 36.4
     }
    ],
-   "spread": 7.4,
+   "spread": 7.6,
    "pillars": {
-    "rating": 57.8,
-    "reach": 23,
-    "stay": 22.4
+    "rating": 57.7,
+    "reach": 23.5,
+    "stay": 22.9
    },
    "missing": [
     {
@@ -11261,10 +11261,10 @@
    "followersPending": false,
    "career": {
     "slug": "thiruveer",
-    "judged": 4,
-    "hits": 3,
-    "recentJudged": 4,
-    "recentHits": 3,
+    "judged": 3,
+    "hits": 2,
+    "recentJudged": 3,
+    "recentHits": 2,
     "leadFilms": 7,
     "blockbusters": 0,
     "bigFilms": 0,
@@ -11282,7 +11282,7 @@
      "share": 0
     },
     "success": {
-     "value": 61,
+     "value": 54.3,
      "share": 56.3
     },
     "hits": {
@@ -11310,7 +11310,7 @@
      "share": 0
     },
     "recent": {
-     "value": 66.6,
+     "value": 58.7,
      "share": 43.8
     },
     "fame": {
@@ -11366,24 +11366,24 @@
     {
      "title": "DJ Tillu",
      "year": 2022,
-     "index": 61.3
+     "index": 61.9
     },
     {
      "title": "Tillu Square",
      "year": 2024,
-     "index": 55
+     "index": 55.7
     },
     {
      "title": "Krishna and His Leela",
      "year": 2020,
-     "index": 48
+     "index": 48.6
     }
    ],
-   "spread": 7.8,
+   "spread": 8,
    "pillars": {
-    "rating": 58.6,
-    "reach": 45.7,
-    "stay": 32.8
+    "rating": 58.5,
+    "reach": 46.8,
+    "stay": 33.7
    },
    "missing": [
     {
@@ -11407,10 +11407,10 @@
    "followersPending": false,
    "career": {
     "slug": "siddhu-jonnalagadda",
-    "judged": 6,
-    "hits": 5,
-    "recentJudged": 5,
-    "recentHits": 5,
+    "judged": 4,
+    "hits": 3,
+    "recentJudged": 4,
+    "recentHits": 3,
     "leadFilms": 9,
     "blockbusters": 1,
     "bigFilms": 0,
@@ -11428,7 +11428,7 @@
      "share": 0
     },
     "success": {
-     "value": 68.1,
+     "value": 59.4,
      "share": 56.3
     },
     "hits": {
@@ -11456,7 +11456,7 @@
      "share": 0
     },
     "recent": {
-     "value": 85.6,
+     "value": 65.6,
      "share": 43.8
     },
     "fame": {
@@ -11512,7 +11512,7 @@
     {
      "title": "Babu Baga Busy",
      "year": 2017,
-     "index": 42.7
+     "index": 43.1
     },
     {
      "title": "Amrutham Chandamamalo",
@@ -11520,11 +11520,11 @@
      "index": 41.6
     }
    ],
-   "spread": 0.6,
+   "spread": 0.8,
    "pillars": {
-    "rating": 51.1,
-    "reach": 31,
-    "stay": 26.2
+    "rating": 50.9,
+    "reach": 31.8,
+    "stay": 26.8
    },
    "missing": [
     {
@@ -11565,7 +11565,7 @@
      "share": 0
     },
     "success": {
-     "value": 41.5,
+     "value": 39,
      "share": 34.6
     },
     "hits": {
@@ -11593,7 +11593,7 @@
      "share": 0
     },
     "recent": {
-     "value": 33.2,
+     "value": 31.2,
      "share": 26.9
     },
     "fame": {
@@ -11649,24 +11649,24 @@
     {
      "title": "Yuva Rathna",
      "year": 2002,
-     "index": 50.8
+     "index": 50.9
     },
     {
      "title": "S5 No Exit",
      "year": 2022,
-     "index": 49.4
+     "index": 49.8
     },
     {
      "title": "Okato Number Kurraadu",
      "year": 2002,
-     "index": 48.4
+     "index": 48.5
     }
    ],
    "spread": 3.7,
    "pillars": {
-    "rating": 57.8,
-    "reach": 19.1,
-    "stay": 13
+    "rating": 57.7,
+    "reach": 19.4,
+    "stay": 13.1
    },
    "missing": [
     {
@@ -11746,10 +11746,10 @@
    "followersPending": false,
    "career": {
     "slug": "taraka-ratna",
-    "judged": 8,
-    "hits": 2,
+    "judged": 7,
+    "hits": 1,
     "recentJudged": 5,
-    "recentHits": 1,
+    "recentHits": 0,
     "leadFilms": 23,
     "blockbusters": 0,
     "bigFilms": null,
@@ -11767,7 +11767,7 @@
      "share": 0
     },
     "success": {
-     "value": 34.5,
+     "value": 27.9,
      "share": 56.3
     },
     "hits": {
@@ -11795,7 +11795,7 @@
      "share": 0
     },
     "recent": {
-     "value": 28.5,
+     "value": 13.4,
      "share": 43.8
     },
     "fame": {
@@ -11851,7 +11851,7 @@
     {
      "title": "Brahmalokam To Yamalokam Via Bhulokam",
      "year": 2010,
-     "index": 47.7
+     "index": 47.8
     },
     {
      "title": "Seesa",
@@ -11866,9 +11866,9 @@
    ],
    "spread": 2.2,
    "pillars": {
-    "rating": 52.3,
-    "reach": 12.5,
-    "stay": 13.2
+    "rating": 52.2,
+    "reach": 12.6,
+    "stay": 13.3
    },
    "missing": [
     {
@@ -12047,7 +12047,7 @@
      "share": 0
     },
     "success": {
-     "value": 21.4,
+     "value": 20.7,
      "share": 34.6
     },
     "hits": {
@@ -12075,7 +12075,7 @@
      "share": 0
     },
     "recent": {
-     "value": 14.2,
+     "value": 13.4,
      "share": 26.9
     },
     "fame": {
@@ -12131,12 +12131,12 @@
     {
      "title": "Nuvvostanante Nenoddantana",
      "year": 2005,
-     "index": 82.8
+     "index": 83.1
     },
     {
      "title": "Bhadrachalam",
      "year": 2001,
-     "index": 48.6
+     "index": 48.7
     },
     {
      "title": "Sri Mahalakshmi",
@@ -12144,11 +12144,11 @@
      "index": 47.8
     }
    ],
-   "spread": 9.5,
+   "spread": 9.6,
    "pillars": {
     "rating": 57.9,
-    "reach": 20.8,
-    "stay": 20
+    "reach": 21,
+    "stay": 20.1
    },
    "missing": [
     {
@@ -12321,7 +12321,7 @@
      "share": 0
     },
     "success": {
-     "value": 18.4,
+     "value": 17.6,
      "share": 56.3
     },
     "hits": {
@@ -12349,7 +12349,7 @@
      "share": 0
     },
     "recent": {
-     "value": 28.5,
+     "value": 27.7,
      "share": 43.8
     },
     "fame": {
@@ -12410,8 +12410,8 @@
    ],
    "spread": null,
    "pillars": {
-    "rating": 58.5,
-    "reach": 10.2,
+    "rating": 58.2,
+    "reach": 10.5,
     "stay": 1.5
    },
    "missing": [
@@ -12437,12 +12437,12 @@
    "followersPending": false,
    "career": {
     "slug": "mouli-tanuj-prasanth",
-    "judged": 2,
-    "hits": 2,
-    "recentJudged": 2,
-    "recentHits": 2,
+    "judged": 0,
+    "hits": 0,
+    "recentJudged": 0,
+    "recentHits": 0,
     "leadFilms": 4,
-    "blockbusters": 0,
+    "blockbusters": null,
     "bigFilms": null,
     "totalGross": null,
     "topGross": null,
@@ -12458,8 +12458,8 @@
      "share": 0
     },
     "success": {
-     "value": 64.1,
-     "share": 56.3
+     "value": null,
+     "share": 0
     },
     "hits": {
      "value": null,
@@ -12486,8 +12486,8 @@
      "share": 0
     },
     "recent": {
-     "value": 74.9,
-     "share": 43.8
+     "value": null,
+     "share": 0
     },
     "fame": {
      "value": null,

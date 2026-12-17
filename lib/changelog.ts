@@ -21,6 +21,12 @@ export interface ChangeEntry {
 
 const EDITORIAL: ChangeEntry[] = [
   {
+    date: "2026-12-17",
+    kind: "data",
+    title: "78 box-office results checked again",
+    body: "An editor rechecked 78 results against trade reports. Andhrawala and Nela Ticket were never hits; Pushpa 2, Baahubali: The Beginning and Indra get the Blockbuster tag they earned; Narappa went straight to streaming, so it has no box-office verdict. 35 films lose a result that came from a blog page’s “Hit or Flop” heading rather than a real verdict, until a real one is checked. Hit rates and the rankings moved with them.",
+  },
+  {
     date: "2026-12-16",
     kind: "data",
     title: "Rajinikanth and Dulquer Salmaan step out",

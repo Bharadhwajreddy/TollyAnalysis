@@ -1,90 +1,90 @@
 rank,hero,tolly_index,band,rating,reach,stay,complete_films,judged_films,provisional,spread,best_films,not_ranked_because
-1,Allu Arjun,75.5,1.3,61.9,88.3,85.1,19,19,1,8.7,Pushpa: The Rise (2021) 84.8; Vedam (2010) 83.6; Arya (2004) 83.3,
-2,Nani,73.1,1.3,64.6,70.7,77.5,29,29,2,9.6,Eega (2012) 86.6; Jersey (2019) 85.5; Hi Nanna (2023) 82.8,
-3,Jr NTR,71.5,1.6,54.2,75.7,73.7,30,30,1,12.4,RRR (2022) 87.4; Simhadri (2003) 82.4; Yamadonga (2007) 80.9,
-4,Mahesh Babu,71.2,1.3,60.5,85.9,82.8,27,27,0,9.9,Pokiri (2006) 87.2; Athadu (2005) 86.5; 1: Nenokkadine (2014) 86.2,
-5,Prabhas,71.2,1.4,56.6,84.6,86.8,23,23,1,10,Baahubali 2: The Conclusion (2017) 89.8; Baahubali: The Beginning (2015) 88.9; Chatrapathi (2005) 83.8,
-6,Chiranjeevi,66.2,1.5,57.2,72.8,75.9,18,18,1,9.2,Indra (2002) 82.3; Tagore (2003) 78.8; Sye Raa Narasimha Reddy (2019) 77.3,
-7,Pawan Kalyan,65.7,1.4,56.3,76.4,73,21,21,3,9.8,Kushi (2001) 83; Jalsa (2008) 82.3; Attarintiki Daredi (2013) 80.6,
-8,Ram Charan,65.1,1.9,55.2,85.3,83,14,14,2,10.8,RRR (2022) 87.4; Magadheera (2009) 86.8; Rangasthalam (2018) 86,
-9,Venkatesh,64.8,1.4,59.6,60.6,63.7,33,33,2,11.6,Nuvvu Naaku Nachav (2001) 86.7; Eenaadu (2009) 79.9; Malliswari (2004) 79.7,
-10,Balakrishna,62.8,1.4,47.4,55.6,53.3,33,33,2,10,Narasimha Naidu (2001) 72.5; Akhanda (2021) 70.1; Legend (2014) 69,
-11,Nagarjuna,62.2,1.4,55.4,59,60,36,37,1,10,Manmadhudu (2002) 85.6; Manam (2014) 83.4; Mass (2004) 71.2,
-12,Ravi Teja,61.6,1.2,55.1,55.1,58.7,54,54,3,10,Vikramarkudu (2006) 83.4; Kick (2009) 82.4; Khadgam (2002) 78.8,
-13,Varun Tej,58.2,1.6,56.1,54.7,55.7,14,14,1,9.2,Fidaa (2017) 76.6; Tholi Prema (2018) 67; Kanche (2015) 65,
-14,Naga Chaitanya,57.8,1.6,55.7,54.8,55.1,20,20,1,10.3,Ye Maaya Chesave (2010) 77.8; 100% Love (2011) 73.3; Majili (2019) 71.8,
-15,Allari Naresh,56.5,0.8,54.8,32,30.1,55,56,3,6.1,Gamyam (2008) 73.2; Sambho Siva Sambho (2010) 59.9; Ugram (2023) 57.1,
-16,Karthi,56.3,2.8,60.6,74.2,76.6,15,15,2,13.9,Kaithi (2019) 89.4; Meiyazhagan (2024) 84.8; Aayirathil Oruvan (2010) 84.6,
-17,Vijay Deverakonda,55.4,2.3,57.8,80.8,88.8,10,10,2,11.4,Arjun Reddy (2017) 86.8; Geetha Govindam (2018) 84; Pelli Choopulu (2016) 83,
-18,Srikanth,55.1,0.9,55.9,24.4,21.1,53,58,0,6.3,Khadgam (2002) 78.8; Kshemamga Velli Labamgarandi (2000) 57.2; Ammo! Okato Tareekhu (2000) 55.5,
-19,Sai Durgha Tej,54.1,1.3,54.7,43,51.5,14,15,0,7.3,Virupaksha (2023) 66.4; Bro (2023) 59.7; Chitralahari (2019) 57.9,
-20,Nikhil Siddhartha,53.3,1.8,58.2,41.9,34.3,18,19,0,10.6,Karthikeya 2 (2022) 77.7; Karthikeya (2014) 70.8; Ekkadiki Pothavu Chinnavada (2016) 60.3,
-21,Rana Daggubati,52.3,2.3,60.4,63.1,57.1,9,9,0,10.6,Ghazi (2017) 76.6; Leader (2010) 73.8; Bheemla Nayak (2022) 66.4,
-22,Nithiin,52,1.3,53.8,51.8,55.3,30,30,1,9.8,Sye (2004) 78.2; A Aa (2016) 75; Bheeshma (2020) 67.9,
-23,Sharwanand,51.8,1.5,60.8,45.1,47.3,21,22,2,9.8,Prasthanam (2010) 75.5; Gamyam (2008) 73.2; Padi Padi Leche Manasu (2018) 64.1,
-24,Adivi Sesh,51,3.1,65.9,60.1,52.9,10,10,1,14.3,Major (2022) 80.1; Evaru (2019) 74.7; HIT: The Second Case (2022) 73.9,
-25,Ram Pothineni,50,1.1,53.9,55.8,60.9,21,21,1,7.7,Ready (2008) 75.1; Hello Guru Prema Kosame (2018) 69.4; Jagadam (2007) 66.4,
-26,Naga Shaurya,49.9,1.5,56.4,32.8,36.1,16,17,1,7.4,Chalo (2018) 64.3; Oohalu Gusagusalade (2014) 60.7; Rangabali (2023) 50.8,
-27,Kiran Abbavaram,48.9,1,55.5,27.9,26.5,9,9,3,4.9,KA (2024) 51.8; Raja Vaaru Rani Gaaru (2019) 46.1; Vinaro Bhagyamu Vishnu Katha (2023) 45.5,
-28,Tarun,48.5,1.9,54.6,40.4,45,18,20,0,7.6,Nuvve Kavali (2000) 74.7; Nee Manasu Naaku Telusu (2003) 61; Priyamaina Neeku (2001) 56.7,
-29,Raj Tarun,48.3,1.3,57.3,32.2,21.1,18,18,2,6.4,Kumari 21F (2015) 61.5; Uyyala Jampala (2013) 55.8; Cinema Choopistha Mava (2015) 51,
-30,Sumanth,48.3,1.5,56.6,33.4,30.7,23,24,2,7.5,Godavari (2006) 70.7; Yuvakudu (2000) 58.8; Satyam (2003) 57.4,
-31,Vishnu Manchu,48.2,1.4,51.8,50,35.5,18,19,1,7.2,Dhee (2007) 70.2; Doosukeltha (2013) 55.9; Pandavulu Pandavulu Tummeda (2014) 54,
-32,Gopichand,47.4,1.1,54.8,39.9,50.2,21,21,0,6.9,Sahasam (2013) 64.9; Okkadunnadu (2007) 64.7; Golimaar (2010) 60.1,
-33,Anand Deverakonda,47.1,3.2,59.3,34.1,61.7,6,6,0,10.6,Baby (2023) 69.5; Middle Class Melodies (2020) 62.9; Pushpaka Vimanam (2021) 52.2,
-34,Jagapathi Babu,47,0.6,54.3,26.3,20.7,42,46,1,3.4,Manoharam (2000) 52.4; Family Circus (2001) 52.4; Bachi (2000) 52.3,
-35,Sree Vishnu,46.9,1.5,60.3,34.8,41.8,15,15,4,8.3,Brochevarevarura (2019) 72.2; Mental Madhilo (2017) 58.8; Vunnadhi Okate Zindagi (2017) 54,
-36,Akhil Akkineni,46.1,2.3,53.7,61.7,72.4,5,5,1,9.2,Hello! (2017) 74.7; Most Eligible Bachelor (2021) 63.5; Mr. Majnu (2019) 60.5,
-37,Allu Sirish,45.7,1.2,54.7,29.6,42.5,7,7,0,4.1,Gouravam (2013) 51.2; Okka Kshanam (2017) 50.7; Srirastu Subhamastu (2016) 49.5,
-38,Sumanth Ashwin,44.7,0.6,54.6,25.5,19.6,12,12,0,2,Anthaka Mundu Aa Tarvatha (2013) 47.3; Kerintha (2015) 46.3; Tuneega Tuneega (2012) 45.5,
-39,Sundeep Kishan,44.5,0.6,54.3,29.7,41.4,20,20,1,3.8,Venkatadri Express (2013) 56; Michael (2023) 52.9; Nakshatram (2017) 51,
-40,Varun Sandesh,44.2,1.9,55.8,26.9,33.1,22,24,3,9.2,Happy Days (2007) 81.7; Kotha Bangaru Lokam (2008) 62.6; D for Dopidi (2013) 50.6,
-41,Satyadev,43.3,1.3,58,32.6,24.2,10,11,1,5.3,Uma Maheswara Ugra Roopasya (2020) 55.3; Zebra (2024) 50.3; Thimmarusu (2021) 46,
-42,Nara Rohit,42.9,1,56.9,29.3,25.7,18,18,2,4.7,Savitri (2016) 55.5; Baanam (2009) 51.3; Jyo Achyutananda (2016) 50.3,
-43,Kalyan Ram,42.7,0.9,54.9,38.8,35.7,20,20,1,5.5,Bimbisara (2022) 62.9; Pataas (2015) 58.8; Athanokkade (2005) 53.4,
-44,Aadi Saikumar,42.4,0.6,53.5,24.1,25.1,19,19,3,2.8,Prema Kavali (2011) 47.5; Crazy Fellow (2022) 46.8; Garam (2016) 45.6,
-45,Bellamkonda Sreenivas,42.2,1.4,51.7,43.8,49.5,10,10,2,6.7,Rakshasudu (2019) 62.6; Jaya Janaki Nayaka (2017) 54.1; Alludu Seenu (2014) 53.8,
-46,Mohan Babu,42,1.7,47.8,47.4,37.4,11,11,1,6.9,Rayalaseema Ramanna Chowdary (2000) 65.1; Adhipathi (2001) 49.3; Tappu Chesi Pappu Koodu (2002) 49.1,
-47,Sushanth,40.5,2.3,55.1,30.9,31.3,6,6,0,6.4,Chi La Sow (2018) 58.8; Kalidasu (2008) 45.4; Current (2009) 43.4,
-48,Vishwak Sen,40.2,2.2,59.7,42.8,63.5,11,11,3,11.1,HIT: The First Case (2020) 76.9; Ee Nagaraniki Emaindhi (2018) 75.7; Ori Devuda (2022) 60.7,
-49,Manchu Manoj,39.7,4.4,57.5,48.4,36.8,6,6,1,15,Vedam (2010) 83.6; Current Theega (2014) 50.7; Attack (2016) 47,
-50,Sri Simha Koduri,39.2,2.5,59.5,29.5,24.7,6,6,0,8.6,Mathu Vadalara (2019) 62.6; Mathu Vadalara 2 (2024) 45.2; Thellavarithe Guruvaram (2021) 41.3,
-51,Suhas,38.6,2,60.4,37.8,27.2,8,8,4,9.3,Colour Photo (2020) 69.6; Writer Padmabhushan (2023) 52.6; Prasanna Vadanam (2024) 45.2,
-52,Sudheer Babu,38,1.3,57.3,37.3,28.8,17,17,1,7.7,V (2020) 71; Sammohanam (2018) 54.7; Prema Katha Chitram (2013) 53.2,
-53,Santosh Sobhan,35.7,0.9,56.3,22.6,22.3,9,9,1,3.9,Ek Mini Katha (2021) 50.8; Thanu Nenu (2015) 43.3; Anni Manchi Sakunamule (2023) 43,
-54,Kartikeya Gummakonda,34.8,1.6,56,28.2,25.7,9,9,0,7.3,RX 100 (2018) 62.2; Hippi (2019) 43.2; Guna 369 (2019) 43,
-,Kalyaan Dhev,,,53.5,25.4,25.3,3,3,0,1.2,Super Machi (2022) 42.7; Vijetha (2018) 42.1; Kinnerasani (2022) 39.9,only 3 complete films (needs 5)
-,Teja Sajja,,,63.8,53,67.9,4,4,1,12.7,Hanu-Man (2024) 81.4; Zombie Reddy (2021) 60; Adbhutham (2021) 56.6,only 4 complete films (needs 5)
-,Naveen Polishetty,,,66.3,66.7,64.1,4,4,1,11.2,Agent Sai Srinivasa Athreya (2019) 78.2; Jathi Ratnalu (2021) 73.3; Miss Shetty Mr Polishetty (2023) 58.1,only 4 complete films (needs 5)
-,Suriya,,,63.5,88.5,89.7,25,25,3,7.9,Jai Bhim (2021) 90.3; Soorarai Pottru (2020) 90.1; Vaaranam Aayiram (2008) 88,box-office record being checked
-,Dhanush,,,62.1,79,81.1,26,26,3,8.2,Raanjhanaa (2013) 85.5; Aadukalam (2011) 84.3; Velaiilla Pattadhari (2014) 83.5,box-office record being checked
-,Vijay,,,60.2,92.2,90,21,21,1,7.9,Thuppakki (2012) 88.8; Ghilli (2004) 88; Snehithudu (2012) 85.2,box-office record being checked
-,Kamal Haasan,,,69.4,89.2,85.1,16,16,1,9.7,Anbe Sivam (2003) 90; Vikram (2022) 89; Hey Ram (2000) 88.5,box-office record being checked
-,Vikram,,,62.1,79.4,78,19,19,1,12.5,Anniyan (2005) 90.6; Pithamagan (2003) 86.7; I (2015) 84.5,box-office record being checked
-,Ajith Kumar,,,58.6,85.9,80.7,16,16,2,9.1,Kandukondain Kandukondain (2000) 85.8; Mankatha (2011) 82.1; Yennai Arindhaal (2015) 78,box-office record being checked
-,Vijay Sethupathi,,,61.1,65.8,65.6,18,18,2,15.6,Maharaja (2024) 88.2; '96 (2018) 87.8; Super Deluxe (2019) 84.8,box-office record being checked
-,Sivakarthikeyan,,,58.7,68.3,74.4,13,13,2,10.2,Amaran (2024) 83.7; Doctor (2021) 79.3; Maaveeran (2023) 73.5,box-office record being checked
-,Vishal,,,55.5,60.1,63.9,29,29,2,7.3,Irumbu Thirai (2018) 76.2; Thupparivaalan (2017) 76.1; Sandakozhi (2005) 70.8,box-office record being checked
-,Siddharth,,,60.9,64.6,63.6,20,20,2,14,Jigarthanda (2014) 87.4; Bommarillu (2006) 85.4; Nuvvostanante Nenoddantana (2005) 82.8,box-office record being checked
-,Mohanlal,,,55.5,75.6,68.8,14,14,4,11.4,Company (2002) 88; Oppam (2016) 77.1; Janatha Garage (2016) 76.9,box-office record being checked
-,Mammootty,,,58,60.4,46.6,21,21,0,9.8,Bramayugam (2024) 78.6; Bheeshma Parvam (2022) 75.9; Kannur Squad (2023) 68.9,box-office record being checked
-,Fahadh Faasil,,,70.2,77.9,68.3,8,8,1,7.4,Maheshinte Prathikaaram (2016) 85.7; Thondimuthalum Driksakshiyum (2017) 78.5; Trance (2020) 75.6,box-office record being checked
-,Prithviraj Sukumaran,,,61.9,77.6,66.4,12,12,1,8.4,Jana Gana Mana (2022) 80.6; Salaar: Part 1 – Ceasefire (2023) 79.7; The Goat Life (2024) 77.2,box-office record being checked
-,Yash,,,68.3,71.8,79.2,4,4,0,18.6,KGF: Chapter 2 (2022) 88.9; KGF: Chapter 1 (2018) 88.7; Lucky (2012) 53.4,only 4 complete films (needs 5)
-,Kichcha Sudeep,,,56.2,54.8,43.4,17,17,2,11.8,Eega (2012) 86.6; Vikrant Rona (2022) 74; Kotigobba 2 (2016) 61.2,box-office record being checked
-,Naveen Chandra,,,59.2,22.2,15.2,16,18,4,5.8,Andala Rakshasi (2012) 63.3; 1997 (2021) 46; Dalam (2013) 44,"16 of 18 films complete (89%, needs 90%)"
-,Uday Kiran,,,57.9,39.1,51.7,14,16,0,7.3,Manasantha Nuvve (2001) 68.8; Nuvvu Nenu (2001) 62.8; Chitram (2000) 60.2,"14 of 16 films complete (88%, needs 90%)"
-,Venu Thottempudi,,,56.3,28.2,26.8,18,21,0,5.4,Chirunavvutho (2000) 62.5; Durga (2000) 52.9; Allare Allari (2007) 51.5,"18 of 21 films complete (86%, needs 90%)"
-,Sampoornesh Babu,,,54.4,23,28.5,6,7,1,4.1,Hrudaya Kaleyam (2014) 47.1; Kobbari Matta (2019) 45.4; Singham 123 (2015) 43.2,"6 of 7 films complete (86%, needs 90%)"
-,Rajasekhar,,,58,27.7,38.9,19,23,0,5.8,Villain (2003) 64.5; PSV Garuda Vega (2017) 60.8; Maa Annayya (2000) 55.4,"19 of 23 films complete (83%, needs 90%)"
-,Sunil,,,55.1,27.3,20.6,18,22,0,9.6,Maryada Ramanna (2010) 80.6; Andala Ramudu (2006) 45.8; Katha Screenplay Darsakatvam Appalaraju (2011) 45.1,"18 of 22 films complete (82%, needs 90%)"
-,Priyadarshi,,,57.9,25.2,16.2,9,11,5,7.7,Balagam (2023) 58.7; Mallesham (2019) 51.5; Mail (2021) 42,"9 of 11 films complete (82%, needs 90%)"
-,Thiruveer,,,57.8,23,22.4,3,4,3,7.4,Masooda (2022) 53.1; Subhalekha + Lu (2018) 38.8; Pareshan (2023) 36.4,only 3 complete films (needs 5)
-,Siddhu Jonnalagadda,,,58.6,45.7,32.8,5,7,2,7.8,DJ Tillu (2022) 61.3; Tillu Square (2024) 55; Krishna and His Leela (2020) 48,"5 of 7 films complete (71%, needs 90%)"
-,Srinivas Avasarala,,,51.1,31,26.2,2,3,0,0.6,Babu Baga Busy (2017) 42.7; Amrutham Chandamamalo (2013) 41.6,only 2 complete films (needs 5)
-,Taraka Ratna,,,57.8,19.1,13,14,23,0,3.7,Yuva Rathna (2002) 50.8; S5 No Exit (2022) 49.4; Okato Number Kurraadu (2002) 48.4,"14 of 23 films complete (61%, needs 90%)"
-,Sivaji,,,52.3,12.5,13.2,22,42,2,2.2,Brahmalokam To Yamalokam Via Bhulokam (2010) 47.7; Seesa (2016) 45.7; Taj Mahal (2010) 45.4,"22 of 42 films complete (52%, needs 90%)"
-,Srihari,,,57.9,20.8,20,16,35,0,9.5,Nuvvostanante Nenoddantana (2005) 82.8; Bhadrachalam (2001) 48.6; Sri Mahalakshmi (2007) 47.8,"16 of 35 films complete (46%, needs 90%)"
-,Mouli Tanuj Prasanth,,,58.5,10.2,1.5,1,3,1,,Hostel Days (2023) 34.5,only 1 complete film (needs 5)
+1,Allu Arjun,75.7,1.3,61.9,89,85.9,19,19,1,8.6,Pushpa: The Rise (2021) 85.1; Vedam (2010) 83.9; Arya 2 (2009) 83.6,
+2,Nani,72.7,1.3,64.6,71.9,78.5,29,29,2,9.7,Eega (2012) 86.6; Jersey (2019) 86.3; Hi Nanna (2023) 83.5,
+3,Mahesh Babu,72.6,1.3,60.6,86.6,83.7,27,27,0,9.9,Pokiri (2006) 87.8; Athadu (2005) 86.7; 1: Nenokkadine (2014) 86.5,
+4,Jr NTR,70.8,1.6,54.2,76.4,74.4,30,30,1,12.4,RRR (2022) 87.5; Simhadri (2003) 82.5; Yamadonga (2007) 81.3,
+5,Prabhas,70.2,1.4,56.6,85.1,87.5,23,23,1,10,Baahubali 2: The Conclusion (2017) 89.9; Baahubali: The Beginning (2015) 88.9; Chatrapathi (2005) 84.2,
+6,Pawan Kalyan,66.1,1.4,56.3,77.2,73.8,21,21,3,9.8,Kushi (2001) 83.3; Jalsa (2008) 82.7; Attarintiki Daredi (2013) 81,
+7,Chiranjeevi,65.5,1.5,57.2,73.6,76.8,18,18,1,9.2,Indra (2002) 82.4; Tagore (2003) 78.9; Sye Raa Narasimha Reddy (2019) 78.4,
+8,Venkatesh,65.4,1.4,59.6,61.3,64.5,33,33,2,11.6,Nuvvu Naaku Nachav (2001) 86.9; Eenaadu (2009) 80.1; Malliswari (2004) 80,
+9,Ram Charan,65.3,1.9,55.1,86.1,84.1,14,14,2,10.7,RRR (2022) 87.5; Magadheera (2009) 87.1; Rangasthalam (2018) 86.3,
+10,Balakrishna,61.5,1.4,47.1,56.4,54.1,33,33,2,10.2,Narasimha Naidu (2001) 72.8; Akhanda (2021) 70.7; Legend (2014) 69.6,
+11,Nagarjuna,60.5,1.5,55.3,59.6,60.8,36,37,1,10,Manmadhudu (2002) 85.8; Manam (2014) 83.7; Mass (2004) 71.5,
+12,Ravi Teja,60.1,1.2,55,55.8,59.5,54,54,3,10.1,Vikramarkudu (2006) 84.1; Kick (2009) 82.7; Khadgam (2002) 79.1,
+13,Naga Chaitanya,58.1,1.6,55.6,55.9,56.2,20,20,1,10.4,Ye Maaya Chesave (2010) 78; 100% Love (2011) 73.8; Majili (2019) 73,
+14,Karthi,56.8,2.8,60.5,75.2,77.6,15,15,2,14,Kaithi (2019) 90; Meiyazhagan (2024) 85.5; Aayirathil Oruvan (2010) 84.9,
+15,Allari Naresh,56.3,0.8,54.7,32.4,30.5,55,56,3,6.2,Gamyam (2008) 73.4; Sambho Siva Sambho (2010) 60.2; Ugram (2023) 57.6,
+16,Vijay Deverakonda,55.4,2.3,57.8,81.9,90,10,10,2,11.4,Arjun Reddy (2017) 87.2; Geetha Govindam (2018) 84.5; Pelli Choopulu (2016) 83.2,
+17,Sai Durgha Tej,54.7,1.3,54.5,44.1,52.8,14,15,0,7.4,Virupaksha (2023) 67; Bro (2023) 60.2; Chitralahari (2019) 59,
+18,Varun Tej,53.7,1.7,55.9,56,56.9,14,14,1,9.3,Fidaa (2017) 77.2; Tholi Prema (2018) 67.5; Kanche (2015) 65.9,
+19,Srikanth,53.4,0.9,55.8,24.6,21.3,53,58,0,6.3,Khadgam (2002) 79.1; Kshemamga Velli Labamgarandi (2000) 57.2; Ammo! Okato Tareekhu (2000) 55.5,
+20,Nikhil Siddhartha,53.3,1.9,58.1,42.7,35,18,19,0,10.7,Karthikeya 2 (2022) 78.1; Karthikeya (2014) 71.2; Ekkadiki Pothavu Chinnavada (2016) 60.9,
+21,Rana Daggubati,52.5,2.3,60.3,64,58.1,9,9,0,10.7,Ghazi (2017) 77.2; Leader (2010) 74; Bheemla Nayak (2022) 67.1,
+22,Nithiin,52.1,1.3,53.7,52.6,56,30,30,1,10,Sye (2004) 78.5; A Aa (2016) 75.4; Bheeshma (2020) 68.8,
+23,Sharwanand,51.9,1.5,60.8,46,48.2,21,22,2,9.9,Prasthanam (2010) 75.8; Gamyam (2008) 73.4; Padi Padi Leche Manasu (2018) 64.7,
+24,Adivi Sesh,51.3,3.1,65.9,61,54.1,10,10,1,14.6,Major (2022) 80.7; Evaru (2019) 76; HIT: The Second Case (2022) 74.4,
+25,Ram Pothineni,50.5,1.1,53.7,56.8,61.9,21,21,1,7.8,Ready (2008) 75.3; Hello Guru Prema Kosame (2018) 70; Jagadam (2007) 66.7,
+26,Sumanth,48.9,1.5,56.5,33.9,31.1,23,24,2,7.6,Godavari (2006) 71.3; Yuvakudu (2000) 58.8; Malli Raava (2017) 57.7,
+27,Tarun,48.7,1.9,54.6,40.7,45.3,18,20,0,7.6,Nuvve Kavali (2000) 74.7; Nee Manasu Naaku Telusu (2003) 61.3; Priyamaina Neeku (2001) 56.9,
+28,Vishnu Manchu,48.4,1.4,51.6,50.9,36.1,18,19,1,7.2,Dhee (2007) 70.4; Doosukeltha (2013) 56.4; Pandavulu Pandavulu Tummeda (2014) 54.4,
+29,Kiran Abbavaram,47.9,1.1,55.3,28.6,27.2,9,9,3,5.2,KA (2024) 52.5; Raja Vaaru Rani Gaaru (2019) 46.9; Vinaro Bhagyamu Vishnu Katha (2023) 45.9,
+30,Jagapathi Babu,47.7,0.6,54.2,26.6,20.9,42,46,1,3.4,Family Circus (2001) 52.6; Manoharam (2000) 52.4; Bachi (2000) 52.3,
+31,Naga Shaurya,47.3,1.6,56.2,33.6,37,16,17,1,7.6,Chalo (2018) 65.1; Oohalu Gusagusalade (2014) 61.3; Rangabali (2023) 51.1,
+32,Sree Vishnu,46.5,1.5,60.3,35.8,42.8,15,15,4,8.6,Brochevarevarura (2019) 73.4; Mental Madhilo (2017) 59.4; Vunnadhi Okate Zindagi (2017) 54.7,
+33,Akhil Akkineni,46.5,2.4,53.4,63.2,73.8,5,5,1,9.3,Hello! (2017) 75.3; Most Eligible Bachelor (2021) 64.2; Mr. Majnu (2019) 61.5,
+34,Allu Sirish,45.8,1.2,54.5,30.3,43.5,7,7,0,4.2,Gouravam (2013) 51.4; Okka Kshanam (2017) 51.3; Srirastu Subhamastu (2016) 49.8,
+35,Sundeep Kishan,45,0.6,54.2,30.4,42.3,20,20,1,3.9,Venkatadri Express (2013) 56.6; Michael (2023) 53.3; Nakshatram (2017) 51.2,
+36,Raj Tarun,44.5,1.3,57.2,33,21.6,18,18,2,6.7,Kumari 21F (2015) 62.5; Uyyala Jampala (2013) 56.2; Cinema Choopistha Mava (2015) 51.4,
+37,Varun Sandesh,44.4,1.9,55.7,27.3,33.4,22,24,3,9.3,Happy Days (2007) 82; Kotha Bangaru Lokam (2008) 62.8; D for Dopidi (2013) 50.8,
+38,Gopichand,44.2,1.1,54.6,40.6,51.2,21,21,0,6.9,Sahasam (2013) 65.5; Okkadunnadu (2007) 65; Golimaar (2010) 60.3,
+39,Anand Deverakonda,43.3,3.3,59.2,35,63.2,6,6,0,10.9,Baby (2023) 70.3; Middle Class Melodies (2020) 63.9; Pushpaka Vimanam (2021) 52.6,
+40,Kalyan Ram,43,1,54.8,39.6,36.4,20,20,1,5.6,Bimbisara (2022) 63.5; Pataas (2015) 59.6; Athanokkade (2005) 53.6,
+41,Bellamkonda Sreenivas,42.5,1.4,51.5,45,50.8,10,10,2,7,Rakshasudu (2019) 64.1; Jaya Janaki Nayaka (2017) 54.8; Alludu Seenu (2014) 54.3,
+42,Mohan Babu,42.3,1.7,47.6,47.9,37.8,11,11,1,6.9,Rayalaseema Ramanna Chowdary (2000) 65.1; Adhipathi (2001) 49.5; Gayatri (2018) 49.5,
+43,Sumanth Ashwin,41.1,0.6,54.5,26,20,12,12,0,2.1,Anthaka Mundu Aa Tarvatha (2013) 47.4; Kerintha (2015) 46.6; Tuneega Tuneega (2012) 45.6,
+44,Nara Rohit,41,1,56.8,30,26.2,18,18,2,4.7,Savitri (2016) 55.6; Baanam (2009) 51.5; Appatlo Okadundevadu (2016) 50.7,
+45,Satyadev,40.9,1.4,57.9,33.5,24.9,10,11,1,5.5,Uma Maheswara Ugra Roopasya (2020) 56.1; Zebra (2024) 50.9; Thimmarusu (2021) 46.4,
+46,Vishwak Sen,40.7,2.2,59.6,43.8,64.9,11,11,3,11.2,HIT: The First Case (2020) 77.6; Ee Nagaraniki Emaindhi (2018) 76.4; Ori Devuda (2022) 61.1,
+47,Sushanth,40.6,2.4,55.1,31.4,31.9,6,6,0,6.6,Chi La Sow (2018) 59.6; Kalidasu (2008) 45.5; Current (2009) 43.4,
+48,Manchu Manoj,39.7,4.4,57.4,49.2,37.5,6,6,1,15.1,Vedam (2010) 83.9; Current Theega (2014) 51; Attack (2016) 47.1,
+49,Aadi Saikumar,39.4,0.6,53.3,24.6,25.6,19,19,3,2.8,Prema Kavali (2011) 47.6; Crazy Fellow (2022) 47; Garam (2016) 45.7,
+50,Sri Simha Koduri,39,2.6,59.5,30.3,25.4,6,6,0,9,Mathu Vadalara (2019) 63.8; Mathu Vadalara 2 (2024) 45.6; Thellavarithe Guruvaram (2021) 41.6,
+51,Suhas,38.8,2.1,60.3,38.8,28,8,8,4,9.5,Colour Photo (2020) 70.6; Writer Padmabhushan (2023) 53; Prasanna Vadanam (2024) 45.5,
+52,Sudheer Babu,36.5,1.3,57.2,38.2,29.5,17,17,1,7.9,V (2020) 71.8; Sammohanam (2018) 55.4; Prema Katha Chitram (2013) 53.6,
+53,Santosh Sobhan,35.9,0.9,56.1,23.2,22.8,9,9,1,4,Ek Mini Katha (2021) 51.3; Thanu Nenu (2015) 43.1; Anni Manchi Sakunamule (2023) 43.1,
+54,Kartikeya Gummakonda,35,1.6,55.8,29,26.5,9,9,0,7.5,RX 100 (2018) 63; Hippi (2019) 43.5; Guna 369 (2019) 43.4,
+,Kalyaan Dhev,,,53.4,25.9,25.9,3,3,0,1.3,Super Machi (2022) 42.9; Vijetha (2018) 42.3; Kinnerasani (2022) 39.9,only 3 complete films (needs 5)
+,Teja Sajja,,,63.8,53.9,69.4,4,4,1,12.8,Hanu-Man (2024) 82; Zombie Reddy (2021) 60.8; Adbhutham (2021) 57.3,only 4 complete films (needs 5)
+,Naveen Polishetty,,,66.4,67.8,65.6,4,4,1,11.4,Agent Sai Srinivasa Athreya (2019) 79.1; Jathi Ratnalu (2021) 74; Miss Shetty Mr Polishetty (2023) 58.6,only 4 complete films (needs 5)
+,Suriya,,,63.5,89.3,90.6,25,25,3,7.8,Jai Bhim (2021) 90.6; Soorarai Pottru (2020) 90.4; Vaaranam Aayiram (2008) 88.4,box-office record being checked
+,Dhanush,,,62.1,80,82.4,26,26,3,8.1,Raanjhanaa (2013) 85.5; Aadukalam (2011) 84.7; Velaiilla Pattadhari (2014) 83.9,box-office record being checked
+,Vijay,,,60.2,92.7,90.9,21,21,1,7.8,Thuppakki (2012) 88.8; Ghilli (2004) 88.2; Snehithudu (2012) 85.4,box-office record being checked
+,Kamal Haasan,,,69.5,89.9,85.9,16,16,1,9.5,Anbe Sivam (2003) 90.1; Vikram (2022) 89; Hey Ram (2000) 88.5,box-office record being checked
+,Vikram,,,62.1,80.2,78.9,19,19,1,12.5,Anniyan (2005) 90.8; Pithamagan (2003) 86.9; I (2015) 84.6,box-office record being checked
+,Ajith Kumar,,,58.6,86.5,81.7,16,16,2,9.2,Kandukondain Kandukondain (2000) 85.8; Mankatha (2011) 82.7; Yennai Arindhaal (2015) 78.7,box-office record being checked
+,Vijay Sethupathi,,,61,66.9,66.8,18,18,2,15.7,Maharaja (2024) 88.5; '96 (2018) 88.2; Super Deluxe (2019) 85.8,box-office record being checked
+,Sivakarthikeyan,,,58.7,69.6,75.6,13,13,2,10.2,Amaran (2024) 84.5; Doctor (2021) 79.5; Maaveeran (2023) 74.1,box-office record being checked
+,Vishal,,,55.4,61.1,64.9,29,29,2,7.4,Irumbu Thirai (2018) 76.8; Thupparivaalan (2017) 76.7; Sandakozhi (2005) 71.2,box-office record being checked
+,Siddharth,,,60.8,65.4,64.5,20,20,2,14,Jigarthanda (2014) 87.5; Bommarillu (2006) 86; Nuvvostanante Nenoddantana (2005) 83.1,box-office record being checked
+,Mohanlal,,,55.5,76.6,69.9,14,14,4,11.3,Company (2002) 88.1; Oppam (2016) 77.3; Janatha Garage (2016) 77.2,box-office record being checked
+,Mammootty,,,58,61.7,47.6,21,21,0,10,Bramayugam (2024) 79.4; Bheeshma Parvam (2022) 76.4; Kannur Squad (2023) 69.5,box-office record being checked
+,Fahadh Faasil,,,70.3,79.1,69.5,8,8,1,7.3,Maheshinte Prathikaaram (2016) 85.9; Thondimuthalum Driksakshiyum (2017) 79.1; Trance (2020) 76.3,box-office record being checked
+,Prithviraj Sukumaran,,,61.8,78.5,67.4,12,12,1,8.4,Jana Gana Mana (2022) 81.1; Salaar: Part 1 – Ceasefire (2023) 80; The Goat Life (2024) 77.6,box-office record being checked
+,Yash,,,68.2,72,79.9,4,4,0,18.7,KGF: Chapter 1 (2018) 89; KGF: Chapter 2 (2022) 89; Lucky (2012) 53.4,only 4 complete films (needs 5)
+,Kichcha Sudeep,,,56.2,55.5,44,17,17,2,11.9,Eega (2012) 86.6; Vikrant Rona (2022) 74.5; Kotigobba 2 (2016) 61.8,box-office record being checked
+,Naveen Chandra,,,59.2,22.7,15.5,16,18,4,5.9,Andala Rakshasi (2012) 63.4; 1997 (2021) 46.6; Dalam (2013) 43.9,"16 of 18 films complete (89%, needs 90%)"
+,Uday Kiran,,,57.9,39.4,52.1,14,16,0,7.4,Manasantha Nuvve (2001) 69.1; Nuvvu Nenu (2001) 63; Chitram (2000) 60.3,"14 of 16 films complete (88%, needs 90%)"
+,Venu Thottempudi,,,56.2,28.4,27,18,21,0,5.4,Chirunavvutho (2000) 62.5; Durga (2000) 53; Allare Allari (2007) 51.6,"18 of 21 films complete (86%, needs 90%)"
+,Sampoornesh Babu,,,54.1,23.7,29.3,6,7,1,4.2,Hrudaya Kaleyam (2014) 47.3; Kobbari Matta (2019) 46; Singham 123 (2015) 43.2,"6 of 7 films complete (86%, needs 90%)"
+,Rajasekhar,,,58,28.1,39.5,19,23,0,5.9,Villain (2003) 64.6; PSV Garuda Vega (2017) 61.6; Maa Annayya (2000) 55.5,"19 of 23 films complete (83%, needs 90%)"
+,Sunil,,,54.9,27.8,20.9,18,22,0,9.6,Maryada Ramanna (2010) 80.9; Andala Ramudu (2006) 45.8; Katha Screenplay Darsakatvam Appalaraju (2011) 45.2,"18 of 22 films complete (82%, needs 90%)"
+,Priyadarshi,,,57.8,26,16.7,9,11,5,8,Balagam (2023) 59.2; Mallesham (2019) 52.5; Mail (2021) 42.2,"9 of 11 films complete (82%, needs 90%)"
+,Thiruveer,,,57.7,23.5,22.9,3,4,3,7.6,Masooda (2022) 53.6; Subhalekha + Lu (2018) 38.8; Pareshan (2023) 36.4,only 3 complete films (needs 5)
+,Siddhu Jonnalagadda,,,58.5,46.8,33.7,5,7,2,8,DJ Tillu (2022) 61.9; Tillu Square (2024) 55.7; Krishna and His Leela (2020) 48.6,"5 of 7 films complete (71%, needs 90%)"
+,Srinivas Avasarala,,,50.9,31.8,26.8,2,3,0,0.8,Babu Baga Busy (2017) 43.1; Amrutham Chandamamalo (2013) 41.6,only 2 complete films (needs 5)
+,Taraka Ratna,,,57.7,19.4,13.1,14,23,0,3.7,Yuva Rathna (2002) 50.9; S5 No Exit (2022) 49.8; Okato Number Kurraadu (2002) 48.5,"14 of 23 films complete (61%, needs 90%)"
+,Sivaji,,,52.2,12.6,13.3,22,42,2,2.2,Brahmalokam To Yamalokam Via Bhulokam (2010) 47.8; Seesa (2016) 45.7; Taj Mahal (2010) 45.4,"22 of 42 films complete (52%, needs 90%)"
+,Srihari,,,57.9,21,20.1,16,35,0,9.6,Nuvvostanante Nenoddantana (2005) 83.1; Bhadrachalam (2001) 48.7; Sri Mahalakshmi (2007) 47.8,"16 of 35 films complete (46%, needs 90%)"
+,Mouli Tanuj Prasanth,,,58.2,10.5,1.5,1,3,1,,Hostel Days (2023) 34.5,only 1 complete film (needs 5)
 ,Rajendra Prasad,,,,,,0,0,0,,,no Telugu lead films counted since 2000
 ,Navdeep,,,,,,0,0,0,,,no Telugu lead films counted since 2000

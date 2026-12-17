@@ -66,10 +66,13 @@ describe("every quote a film page shows", async () => {
     }
   });
 
-  it("Rangasthalam no longer quotes “grossing a total of crore”", async () => {
-    const f = ledger.films.find((x) => x.slug === "rangasthalam-2018")!;
+  it("never quotes a Wikipedia line with a dropped number (Akhanda: “grossing over crore”)", async () => {
+    const f = ledger.films.find((x) => x.slug === "akhanda-2021")!;
     const facts = await getFilmFacts(f);
-    expect(facts.quoted && facts.why?.includes("total of crore")).toBeFalsy();
+    expect(facts.quoted && facts.why?.includes("over crore")).toBeFalsy();
     expect(facts.quoted || facts.reportedOnly).toBe(true);
+    // Rangasthalam (the earlier example) is now editor-checked and shows the checked note instead.
+    const r = await getFilmFacts(ledger.films.find((x) => x.slug === "rangasthalam-2018")!);
+    expect(r.why).not.toContain("total of crore");
   });
 });

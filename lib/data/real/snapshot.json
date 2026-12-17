@@ -1990,9 +1990,9 @@
     "text": "₹59 crore"
    },
    "verdict": {
-    "verdict": "super_hit",
-    "sentence": "Upon release, Indra became a major commercial success, setting several box office records for its opening day, week, and lifetime collections.",
-    "source": "wikipedia-film",
+    "verdict": "blockbuster",
+    "sentence": "Checked against trade reports on 2026-12-17: Highest-grossing Telugu film at the time and the first past ₹50 crore; ₹32 crore share on a ~₹10 crore budget.",
+    "source": "editor-check",
     "url": "https://en.wikipedia.org/wiki/Indra_(2002_film)"
    },
    "starring": [
@@ -2420,9 +2420,9 @@
     "text": "₹164 crore"
    },
    "verdict": {
-    "verdict": "hit",
-    "sentence": "At the time of its release, Khaidi No. 150 became the fourth highest-grossing Telugu film, earning over ₹164 crore worldwide.",
-    "source": "wikipedia-film",
+    "verdict": "blockbuster",
+    "sentence": "Checked against trade reports on 2026-12-17: ₹164 crore gross on a ₹50 crore budget; fourth highest-grossing Telugu film at release.",
+    "source": "editor-check",
     "url": "https://en.wikipedia.org/wiki/Khaidi_No._150"
    },
    "starring": [
@@ -2537,10 +2537,10 @@
     "text": "₹105.5 crore"
    },
    "verdict": {
-    "verdict": "hit",
-    "sentence": "The blog's film page gives the verdict \"Hit\".",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/2021/08/Godfather-Telugu-Movie-Hit-or-Flop.html"
+    "verdict": "average",
+    "sentence": "Checked against trade reports on 2026-12-17: ₹105.5 crore gross on a ₹100 crore budget: about break-even.",
+    "source": "editor-check",
+    "url": "https://en.wikipedia.org/wiki/Godfather_(2022_film)"
    },
    "starring": [
     "Chiranjeevi",
@@ -3407,9 +3407,9 @@
     "isShare": true
    },
    "verdict": {
-    "verdict": "super_hit",
-    "sentence": "Yamadoga was a huge commercial success, earning a distributor share of over 29 crores.",
-    "source": "wikipedia-film",
+    "verdict": "blockbuster",
+    "sentence": "Checked against trade reports on 2026-12-17: Wikipedia: a blockbuster and the highest-grossing Telugu film of 2007.",
+    "source": "editor-check",
     "url": "https://en.wikipedia.org/wiki/Yamadonga"
    },
    "starring": [
@@ -3471,9 +3471,9 @@
    "budget": null,
    "gross": null,
    "verdict": {
-    "verdict": "hit",
-    "sentence": "Bujjigadu emerged as an commercial success It was later remade in Bangladesh as Pagla Deewana (2015) with Shahriaz and Pori Moni.",
-    "source": "wikipedia-film",
+    "verdict": "flop",
+    "sentence": "Checked against trade reports on 2026-12-17: Wikipedia: a box-office bomb.",
+    "source": "editor-check",
     "url": "https://en.wikipedia.org/wiki/Bujjigadu"
    },
    "starring": [
@@ -4123,9 +4123,9 @@
    "budget": null,
    "gross": null,
    "verdict": {
-    "verdict": "super_hit",
-    "sentence": "Bhalevadivi Basu generated significant anticipation as it followed the tremendous success of Narasimha Naidu and was intended to transform Nandamuri Balakrishna's image from an action hero to a family hero.",
-    "source": "wikipedia-film",
+    "verdict": "flop",
+    "sentence": "Checked against trade reports on 2026-12-17: Wikipedia: the film was not commercially successful.",
+    "source": "editor-check",
     "url": "https://en.wikipedia.org/wiki/Bhalevadivi_Basu"
    },
    "starring": [
@@ -4587,9 +4587,9 @@
     "text": "₹72 crore(India)"
    },
    "verdict": {
-    "verdict": "blockbuster",
-    "sentence": "Sri Rama Rajyam is a reboot of the 1963 blockbuster film Lava Kusa, which is itself based on the Ramayanam by Valmiki, the story focusing on Lava and Kusha, the twin sons of Rama and Sita.",
-    "source": "wikipedia-film",
+    "verdict": "hit",
+    "sentence": "Checked against trade reports on 2026-12-17: Wikipedia: a commercial success; 50 days in 49 centres.",
+    "source": "editor-check",
     "url": "https://en.wikipedia.org/wiki/Sri_Rama_Rajyam"
    },
    "starring": [
@@ -4863,10 +4863,10 @@
     "text": "₹36 crore"
    },
    "verdict": {
-    "verdict": "hit",
-    "sentence": "Listed as \"Hit\" in the blog's 2017 Telugu hits-and-flops list.",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/2019/01/telugu-box-office-collection-2017-budget-verdict-hit-or-flop.html"
+    "verdict": "flop",
+    "sentence": "Checked against trade reports on 2026-12-17: Trade reports: a box-office dud; distributors unlikely to recover ₹32 crore rights.",
+    "source": "editor-check",
+    "url": "https://en.wikipedia.org/wiki/Paisa_Vasool_(2017_film)"
    },
    "starring": [
     "Nandamuri Balakrishna",
@@ -5223,12 +5223,7 @@
    "qid": null,
    "budget": null,
    "gross": null,
-   "verdict": {
-    "verdict": "hit",
-    "sentence": "The blog's film page gives the verdict \"Hit\".",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/2026/10/dada-telugu-movie-2026-budget-hit-or.html"
-   },
+   "verdict": null,
    "starring": []
   },
   {
@@ -5748,10 +5743,10 @@
    "budget": null,
    "gross": null,
    "verdict": {
-    "verdict": "hit",
-    "sentence": "Listed as \"HIT\" in the blog's 2005 Telugu hits-and-flops list.",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/2021/05/2005-Telugu-Movies-Hits-and-Flops.html"
+    "verdict": "average",
+    "sentence": "Checked against trade reports on 2026-12-17: Wikipedia: an average grosser at the box office.",
+    "source": "editor-check",
+    "url": "https://en.wikipedia.org/wiki/Super_(2005_film)"
    },
    "starring": [
     "Nagarjuna (actor)",
@@ -6762,12 +6757,7 @@
     "text": "₹20 crore"
    },
    "gross": null,
-   "verdict": {
-    "verdict": "hit",
-    "sentence": "The blog's film page gives the verdict \"Hit\".",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/2023/12/Naa-Saami-Ranga-Telugu-Movie-Box-Office-Hit-or-Flop.html"
-   },
+   "verdict": null,
    "starring": [
     "Nagarjuna (actor)",
     "Allari Naresh",
@@ -6912,9 +6902,9 @@
     "text": "₹26.7 crore"
    },
    "verdict": {
-    "verdict": "super_hit",
-    "sentence": "It ran for a record 100 days, 175 days and 200 days.",
-    "source": "wikipedia-film",
+    "verdict": "blockbuster",
+    "sentence": "Checked against trade reports on 2026-12-17: Broke several Telugu records; record 100-, 175- and 200-day runs.",
+    "source": "editor-check",
     "url": "https://en.wikipedia.org/wiki/Kalisundam_Raa"
    },
    "starring": [
@@ -7666,9 +7656,9 @@
     "text": "₹10.2 crore"
    },
    "verdict": {
-    "verdict": "below_average",
-    "sentence": "It is a must watch film for Venky fans.\" A critic from the Way2movies website reviewed and gave a rating of 2/5 for the film and stated, \"Even Venkatesh couldn't salvage 'Shadow'.\" Mahesh S Koneru from the 123telugu website reviewed and gave a rating of 2.25/5 for the film, and s",
-    "source": "wikipedia-film",
+    "verdict": "disaster",
+    "sentence": "Checked against trade reports on 2026-12-17: ₹11.5 crore share on a ₹30 crore budget.",
+    "source": "editor-check",
     "url": "https://en.wikipedia.org/wiki/Shadow_(2013_film)"
    },
    "starring": [
@@ -8007,18 +7997,14 @@
    "qid": "Q85846743",
    "budget": null,
    "gross": null,
-   "verdict": {
-    "verdict": "hit",
-    "sentence": "The blog's film page gives the verdict \"Hit\".",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/2021/03/Narappa-Telugu-Movie-Budget-Hit-or-Flop-Box-Office-Collection-Day-Wise.html"
-   },
+   "verdict": null,
    "starring": [
     "Venkatesh (actor)",
     "Priyamani",
     "Karthik Rathnam",
     "Vasishta N. Simha"
-   ]
+   ],
+   "route": "ott"
   },
   {
    "key": "Drushyam 2",
@@ -8234,9 +8220,9 @@
     "text": "₹258–300 crore"
    },
    "verdict": {
-    "verdict": "super_hit",
-    "sentence": "It was a massive box office success, grossing over worldwide and emerged as the second-highest grossing Telugu film of the year.",
-    "source": "wikipedia-film",
+    "verdict": "blockbuster",
+    "sentence": "Checked against trade reports on 2026-12-17: Wikipedia: a massive box-office success; ₹258 crore gross on a ₹50 crore budget.",
+    "source": "editor-check",
     "url": "https://en.wikipedia.org/wiki/Sankranthiki_Vasthunam"
    },
    "starring": [
@@ -8910,12 +8896,7 @@
    "qid": "Q65051632",
    "budget": null,
    "gross": null,
-   "verdict": {
-    "verdict": "hit",
-    "sentence": "The blog's film page gives the verdict \"Hit\".",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/2023/11/Kalki-2898-AD-Telugu-Movie-Box-Office-Hit-or-Flop.html"
-   },
+   "verdict": null,
    "starring": [
     "Rajasekhar (actor)",
     "Rahul Ramakrishna",
@@ -10690,9 +10671,9 @@
    "budget": null,
    "gross": null,
    "verdict": {
-    "verdict": "hit",
-    "sentence": "The film opened to positive critical reception and was a commercial success.",
-    "source": "wikipedia-film",
+    "verdict": "blockbuster",
+    "sentence": "Checked against trade reports on 2026-12-17: Second highest-grossing Telugu film at release, after Baahubali.",
+    "source": "editor-check",
     "url": "https://en.wikipedia.org/wiki/Srimanthudu"
    },
    "starring": [
@@ -11073,9 +11054,9 @@
     "text": "₹216 crore"
    },
    "verdict": {
-    "verdict": "hit",
-    "sentence": "The film was commercially successful, grossing a total of crore, and became Ram Charan's highest grossing film until RRR(2022).",
-    "source": "wikipedia-film",
+    "verdict": "blockbuster",
+    "sentence": "Checked against trade reports on 2026-12-17: ₹216 crore gross on a ₹60 crore budget; highest-grossing Telugu film of 2018.",
+    "source": "editor-check",
     "url": "https://en.wikipedia.org/wiki/Rangasthalam"
    },
    "starring": [
@@ -11113,10 +11094,10 @@
     "text": "₹20.1 crore"
    },
    "verdict": {
-    "verdict": "hit",
-    "sentence": "Listed as \"Hit\" in the blog's Ravi Teja filmography.",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/p/ravi-teja-filmography.html"
+    "verdict": "disaster",
+    "sentence": "Checked against trade reports on 2026-12-17: Trade reports: another disaster for Ravi Teja; ~₹7.9 crore share against ~₹22 crore theatrical rights.",
+    "source": "editor-check",
+    "url": "https://en.wikipedia.org/wiki/Nela_Ticket"
    },
    "starring": [
     "Ravi Teja",
@@ -11579,12 +11560,7 @@
     "high": 4.5,
     "text": "₹4.5 crore"
    },
-   "verdict": {
-    "verdict": "hit",
-    "sentence": "The blog's film page gives the verdict \"Hit\".",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/2021/10/lakshya-telugu-movie-2021-budget-hit-or.html"
-   },
+   "verdict": null,
    "starring": [
     "Naga Shaurya",
     "Jagapathi Babu",
@@ -12013,9 +11989,9 @@
     "text": "₹1642–1800 crore"
    },
    "verdict": {
-    "verdict": "super_hit",
-    "sentence": "The film was a major commercial success, grossing between 1642 and 1800 crores worldwide, making it the second highest-grossing film in India and the fourth-highest-grossing Indian film worldwide at the time of its release, and registered the highest grossing day 1 for an Indian ",
-    "source": "wikipedia-film",
+    "verdict": "blockbuster",
+    "sentence": "Checked against trade reports on 2026-12-17: Second highest-grossing film in India (₹1,642–1,800 crore); Sacnilk: all-time blockbuster.",
+    "source": "editor-check",
     "url": "https://en.wikipedia.org/wiki/Pushpa_2%3A_The_Rule"
    },
    "starring": [
@@ -14995,12 +14971,7 @@
    "qid": "Q124061408",
    "budget": null,
    "gross": null,
-   "verdict": {
-    "verdict": "hit",
-    "sentence": "The blog's film page gives the verdict \"Hit\".",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/2023/10/Kota-Bommali-PS-Telugu-Movie-Box-Office-Hit-or-Flop.html"
-   },
+   "verdict": null,
    "starring": [
     "Srikanth (actor, born 1968)",
     "Varalaxmi Sarathkumar",
@@ -15039,9 +15010,9 @@
     "text": "₹380–521 crore"
    },
    "verdict": {
-    "verdict": "blockbuster",
-    "sentence": "Despite this, it grossed ₹140–172 crore worldwide on its opening day, making it the Rama Rao's second biggest opener to date. and was a commercial success grossing crore on a budget of crore, making it the second biggest opener of 2024, third highest-grossing Telugu film of 2024,",
-    "source": "wikipedia-film",
+    "verdict": "hit",
+    "sentence": "Checked against trade reports on 2026-12-17: Wikipedia: a commercial success; ₹380 crore gross on a ₹300 crore budget.",
+    "source": "editor-check",
     "url": "https://en.wikipedia.org/wiki/Devara%3A_Part_1"
    },
    "starring": [
@@ -15379,9 +15350,9 @@
     "text": "₹7.46 crore (re-release)"
    },
    "verdict": {
-    "verdict": "hit",
-    "sentence": "Kushi was very successful at the box office.",
-    "source": "wikipedia-film",
+    "verdict": "blockbuster",
+    "sentence": "Checked against trade reports on 2026-12-17: Wikipedia: a major blockbuster and the second highest-grossing Telugu film at the time.",
+    "source": "editor-check",
     "url": "https://en.wikipedia.org/wiki/Kushi_(2001_film)"
    },
    "starring": [
@@ -15819,9 +15790,9 @@
     "text": "₹131 crore"
    },
    "verdict": {
-    "verdict": "super_hit",
-    "sentence": "Despite the leak of half of the film prior to its release, emerged as a major box office success, and went on to become the highest grossing film in the Telugu language, surpassing Magadheera (2009), with earnings of over ₹131 crore, whilst also collecting a distributor's share o",
-    "source": "wikipedia-film",
+    "verdict": "blockbuster",
+    "sentence": "Checked against trade reports on 2026-12-17: Became the highest-grossing Telugu film ever at the time; ₹131 crore gross on a ₹55 crore budget.",
+    "source": "editor-check",
     "url": "https://en.wikipedia.org/wiki/Attarintiki_Daredi"
    },
    "starring": [
@@ -15900,10 +15871,10 @@
     "text": "₹97.5 crore"
    },
    "verdict": {
-    "verdict": "hit",
-    "sentence": "Listed as \"Hit\" in the blog's Pawan Kalyan filmography.",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/2016/12/pawan-kalyan-movies-list-hits-flops-box-office-records.html"
+    "verdict": "flop",
+    "sentence": "Checked against trade reports on 2026-12-17: Trade reports: another flop for Pawan Kalyan after steep drops from its opening (₹97.5 crore gross on ₹70 crore).",
+    "source": "editor-check",
+    "url": "https://en.wikipedia.org/wiki/Katamarayudu"
    },
    "starring": [
     "Pawan Kalyan",
@@ -16009,10 +15980,10 @@
     "text": "₹115.50 crores"
    },
    "verdict": {
-    "verdict": "flop",
-    "sentence": "Listed as \"Flop\" in the blog's 2023 Telugu hits-and-flops list.",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/p/telugu-movies-hits-and-flops-2023.html"
+    "verdict": "below_average",
+    "sentence": "Checked against trade reports on 2026-12-17: Wikipedia: a below-average grosser.",
+    "source": "editor-check",
+    "url": "https://en.wikipedia.org/wiki/Bro_(2023_film)"
    },
    "starring": [
     "Pawan Kalyan",
@@ -16383,9 +16354,9 @@
     "isShare": true
    },
    "verdict": {
-    "verdict": "hit",
-    "sentence": "The film received praise for its acting, action sequences, and direction and went on to become a commercial success at the box office with a distributors' share of ₹25-30 crore.",
-    "source": "wikipedia-film",
+    "verdict": "blockbuster",
+    "sentence": "Checked against trade reports on 2026-12-17: ₹40–50 crore gross, ₹25–30 crore share; widely called the industry hit of 2003.",
+    "source": "editor-check",
     "url": "https://en.wikipedia.org/wiki/Okkadu"
    },
    "starring": [
@@ -16733,9 +16704,9 @@
     "text": "₹101crore"
    },
    "verdict": {
-    "verdict": "hit",
-    "sentence": "Upon release, Dookudu received positive reviews and was declared a success at the box-office.",
-    "source": "wikipedia-film",
+    "verdict": "blockbuster",
+    "sentence": "Checked against trade reports on 2026-12-17: First Telugu film to gross ₹100 crore; highest-grossing Telugu film of 2011.",
+    "source": "editor-check",
     "url": "https://en.wikipedia.org/wiki/Dookudu"
    },
    "starring": [
@@ -17011,9 +16982,9 @@
     "text": "₹260 crore"
    },
    "verdict": {
-    "verdict": "hit",
-    "sentence": "After a box office run of 50 days, the film grossed over ₹260 crore worldwide, becoming one of the highest-grossing Telugu films.",
-    "source": "wikipedia-film",
+    "verdict": "blockbuster",
+    "sentence": "Checked against trade reports on 2026-12-17: ₹260 crore gross on a ₹75 crore budget; Mahesh Babu's highest grosser at the time.",
+    "source": "editor-check",
     "url": "https://en.wikipedia.org/wiki/Sarileru_Neekevvaru"
    },
    "starring": [
@@ -17187,9 +17158,9 @@
     "isShare": true
    },
    "verdict": {
-    "verdict": "super_hit",
-    "sentence": "The film celebrated a 50-day run in 125 centers and the film celebrated its silver jubilee (175 days) celebration with Chiranjeevi attending as the chief guest.",
-    "source": "wikipedia-film",
+    "verdict": "blockbuster",
+    "sentence": "Checked against trade reports on 2026-12-17: Wikipedia: a blockbuster; silver jubilee (175 days); second highest-grossing film of 2004.",
+    "source": "editor-check",
     "url": "https://en.wikipedia.org/wiki/Varsham_(2004_film)"
    },
    "starring": [
@@ -17676,9 +17647,9 @@
     "text": "₹600–650 crore"
    },
    "verdict": {
-    "verdict": "super_hit",
-    "sentence": "It received national and international acclaim for Rajamouli's direction, story, visual effects, cinematography, themes, action sequences, music, and performances, and became a record-breaking box office success.",
-    "source": "wikipedia-film",
+    "verdict": "blockbuster",
+    "sentence": "Checked against trade reports on 2026-12-17: Record-breaking box-office success, ₹600–650 crore on ₹170 crore; Sacnilk and Bollywood Hungama: blockbuster.",
+    "source": "editor-check",
     "url": "https://en.wikipedia.org/wiki/Baahubali%3A_The_Beginning"
    },
    "starring": [
@@ -17768,10 +17739,10 @@
     "text": "₹451 crore"
    },
    "verdict": {
-    "verdict": "hit",
-    "sentence": "Listed as \"Hit\" in the blog's 2019 Telugu hits-and-flops list.",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/p/telugu-box-office-hit-or-flop-2019.html"
+    "verdict": "average",
+    "sentence": "Checked against trade reports on 2026-12-17: The Telugu version underperformed; ₹451 crore gross on a ₹350 crore budget.",
+    "source": "editor-check",
+    "url": "https://en.wikipedia.org/wiki/Saaho"
    },
    "starring": [
     "Prabhas",
@@ -18305,9 +18276,9 @@
     "isShare": true
    },
    "verdict": {
-    "verdict": "super_hit",
-    "sentence": "The film was a massive commercial success, celebrating a 50-day run in 190 centres and a 100-day run in 150 centres, an all-time record in Telugu cinema at the time.",
-    "source": "wikipedia-film",
+    "verdict": "blockbuster",
+    "sentence": "Checked against trade reports on 2026-12-17: Third highest-grossing Telugu film at the time; 100 days in a record 150 centres; ~₹45–50 crore gross on ₹8.5 crore.",
+    "source": "editor-check",
     "url": "https://en.wikipedia.org/wiki/Simhadri_(2003_film)"
    },
    "starring": [
@@ -18342,9 +18313,9 @@
    },
    "gross": null,
    "verdict": {
-    "verdict": "blockbuster",
-    "sentence": "Rama Rao Jr.’s immediate follow up to the Telugu industry hit Simhadri.",
-    "source": "wikipedia-film",
+    "verdict": "flop",
+    "sentence": "Checked against trade reports on 2026-12-17: Wikipedia: underperformed at the box office; contemporary reports say it flopped badly enough that Samba was made to compensate distributors.",
+    "source": "editor-check",
     "url": "https://en.wikipedia.org/wiki/Andhrawala"
    },
    "starring": [
@@ -18377,10 +18348,10 @@
    "budget": null,
    "gross": null,
    "verdict": {
-    "verdict": "hit",
-    "sentence": "Listed as \"Hit\" in the blog's Jr NTR filmography.",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/2016/12/jr-ntr-movies-list-hits-flops-box-office-records.html"
+    "verdict": "average",
+    "sentence": "Checked against trade reports on 2026-12-17: Wikipedia: a modest box-office success.",
+    "source": "editor-check",
+    "url": "https://en.wikipedia.org/wiki/Samba_(2004_film)"
    },
    "starring": [
     "N. T. Rama Rao Jr.",
@@ -18546,9 +18517,9 @@
    "budget": null,
    "gross": null,
    "verdict": {
-    "verdict": "hit",
-    "sentence": "Despite the reviews, the film took a good opening, and became a hit at the box office.",
-    "source": "wikipedia-film",
+    "verdict": "flop",
+    "sentence": "Checked against trade reports on 2026-12-17: Wikipedia: despite a good opening, a commercial failure (₹17 crore share).",
+    "source": "editor-check",
     "url": "https://en.wikipedia.org/wiki/Kantri"
    },
    "starring": [
@@ -18939,10 +18910,10 @@
     "text": "₹74.3 crore"
    },
    "verdict": {
-    "verdict": "above_average",
-    "sentence": "Listed as \"Above Average\" in the blog's Jr NTR filmography.",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/2016/12/jr-ntr-movies-list-hits-flops-box-office-records.html"
+    "verdict": "hit",
+    "sentence": "Checked against trade reports on 2026-12-17: Wikipedia: a successful comeback; ₹74.3 crore gross on a ₹35 crore budget.",
+    "source": "editor-check",
+    "url": "https://en.wikipedia.org/wiki/Temper_(film)"
    },
    "starring": [
     "N. T. Rama Rao Jr.",
@@ -19110,9 +19081,9 @@
     "text": "₹303.22–364 crore"
    },
    "verdict": {
-    "verdict": "flop",
-    "sentence": "The film underperformed at the box office, though it became the fourth-highest grossing film of 2025.",
-    "source": "wikipedia-film",
+    "verdict": "disaster",
+    "sentence": "Checked against trade reports on 2026-12-17: ₹303 crore gross on a ₹400 crore budget; underperformed at the box office.",
+    "source": "editor-check",
     "url": "https://en.wikipedia.org/wiki/War_2_(film)"
    },
    "starring": [
@@ -19437,9 +19408,9 @@
    },
    "gross": null,
    "verdict": {
-    "verdict": "hit",
-    "sentence": "The film's successful 50-day run in 187 theaters also indicated a moderate level of success at the box office, despite the negative reviews and its overall budget.",
-    "source": "wikipedia-film",
+    "verdict": "average",
+    "sentence": "Checked against trade reports on 2026-12-17: Wikipedia: moderate success; ₹51 crore gross on a ₹42 crore budget.",
+    "source": "editor-check",
     "url": "https://en.wikipedia.org/wiki/Badrinath_(film)"
    },
    "starring": [
@@ -19615,9 +19586,9 @@
     "text": "₹100-110 crore"
    },
    "verdict": {
-    "verdict": "hit",
-    "sentence": "Race Gurram completed 50 days in 159 centres and 100 days in 26 centres.",
-    "source": "wikipedia-film",
+    "verdict": "blockbuster",
+    "sentence": "Checked against trade reports on 2026-12-17: Highest-grossing Telugu film of 2014 and Allu Arjun's biggest hit; 100 days in 26 centres.",
+    "source": "editor-check",
     "url": "https://en.wikipedia.org/wiki/Race_Gurram"
    },
    "starring": [
@@ -19821,9 +19792,9 @@
     "text": "₹350–360 crore"
    },
    "verdict": {
-    "verdict": "hit",
-    "sentence": "The film was commercially successful, grossing over ₹350–360 crore at the worldwide box office.",
-    "source": "wikipedia-film",
+    "verdict": "blockbuster",
+    "sentence": "Checked against trade reports on 2026-12-17: Highest-grossing Indian film of 2021, ₹350–360 crore worldwide.",
+    "source": "editor-check",
     "url": "https://en.wikipedia.org/wiki/Pushpa%3A_The_Rise"
    },
    "starring": [
@@ -19923,9 +19894,9 @@
    "budget": null,
    "gross": null,
    "verdict": {
-    "verdict": "blockbuster",
-    "sentence": "By then, the film was declared a blockbuster.",
-    "source": "wikipedia-film",
+    "verdict": "hit",
+    "sentence": "Checked against trade reports on 2026-12-17: Wikipedia: a commercial success (₹81 crore gross, ₹45 crore share).",
+    "source": "editor-check",
     "url": "https://en.wikipedia.org/wiki/Racha_(film)"
    },
    "starring": [
@@ -20804,9 +20775,9 @@
     "isShare": true
    },
    "verdict": {
-    "verdict": "hit",
-    "sentence": "The film was commercially successful and was one of the highest grossers of Telugu cinema in 2006. and a theatrical run of 100 days in 54 centres.",
-    "source": "wikipedia-film",
+    "verdict": "blockbuster",
+    "sentence": "Checked against trade reports on 2026-12-17: Wikipedia: a blockbuster; 100 days in 54 centres.",
+    "source": "editor-check",
     "url": "https://en.wikipedia.org/wiki/Vikramarkudu"
    },
    "starring": [
@@ -22015,10 +21986,10 @@
    },
    "gross": null,
    "verdict": {
-    "verdict": "hit",
-    "sentence": "The blog's film page gives the verdict \"Hit\".",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/2023/06/Eagle-Telugu-Movie-Box-Office-Hit-or-Flop.html"
+    "verdict": "flop",
+    "sentence": "Checked against trade reports on 2026-12-17: ~₹31 crore gross (Sacnilk) against a ~₹22 crore share break-even; trade reports of a weak run.",
+    "source": "editor-check",
+    "url": "https://en.wikipedia.org/wiki/Eagle_(2024_film)"
    },
    "starring": [
     "Ravi Teja",
@@ -22976,12 +22947,7 @@
     "high": 15.3,
     "text": "₹15.30 crore"
    },
-   "verdict": {
-    "verdict": "hit",
-    "sentence": "The blog's film page gives the verdict \"Hit\".",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/2021/08/Pakka-Commercial-Telugu-Movie-Hit-or-Flop.html"
-   },
+   "verdict": null,
    "starring": [
     "Gopichand (actor)",
     "Raashii Khanna"
@@ -23039,12 +23005,7 @@
     "high": 19.02,
     "text": "₹19.02 crore"
    },
-   "verdict": {
-    "verdict": "hit",
-    "sentence": "The blog's film page gives the verdict \"Hit\".",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/2024/04/Viswam-Telugu-Movie-Box-Office-Hit-or-Flop.html"
-   },
+   "verdict": null,
    "starring": [
     "Gopichand (actor)",
     "Kavya Thapar"
@@ -33219,12 +33180,7 @@
    "qid": "Q113685844",
    "budget": null,
    "gross": null,
-   "verdict": {
-    "verdict": "hit",
-    "sentence": "The blog's film page gives the verdict \"Hit\".",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/2022/08/Tees-Maar-Khan-Telugu-Movie-Box-Office-Hit-or-Flop.html"
-   },
+   "verdict": null,
    "starring": [
     "Aadi Saikumar",
     "Payal Rajput",
@@ -33250,12 +33206,7 @@
    "qid": "Q116029948",
    "budget": null,
    "gross": null,
-   "verdict": {
-    "verdict": "hit",
-    "sentence": "The blog's film page gives the verdict \"Hit\".",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/2022/07/Wanted-PanduGod-Telugu-Movie-Box-Office-Hit-or-Flop.html"
-   },
+   "verdict": null,
    "starring": [
     "Sunil (actor)",
     "Sudigali Sudheer",
@@ -33437,12 +33388,7 @@
    "qid": "Q120970333",
    "budget": null,
    "gross": null,
-   "verdict": {
-    "verdict": "hit",
-    "sentence": "The blog's film page gives the verdict \"Hit\".",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/2022/12/S5-No-Exit-Telugu-Movie-Box-Office-Hit-or-Flop.html"
-   },
+   "verdict": null,
    "starring": [
     "Taraka Ratna",
     "P. Sai Kumar",
@@ -41531,12 +41477,7 @@
    "qid": "Q130241863",
    "budget": null,
    "gross": null,
-   "verdict": {
-    "verdict": "hit",
-    "sentence": "The blog's film page gives the verdict \"Hit\".",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/2024/07/Sundarakanda-Telugu-Movie-Box-Office-Hit-or-Flop.html"
-   },
+   "verdict": null,
    "starring": [
     "Nara Rohith",
     "Sridevi Vijaykumar",
@@ -44191,12 +44132,7 @@
    "qid": "Q105337383",
    "budget": null,
    "gross": null,
-   "verdict": {
-    "verdict": "hit",
-    "sentence": "The blog's film page gives the verdict \"Hit\".",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/2021/10/Varudu-Kaavalenu-Telugu-Movie-Box-Office-Hit-or-Flop.html"
-   },
+   "verdict": null,
    "starring": [
     "Naga Shaurya",
     "Ritu Varma"
@@ -44290,12 +44226,7 @@
     "high": 8,
     "text": "₹8 crore"
    },
-   "verdict": {
-    "verdict": "hit",
-    "sentence": "The blog's film page gives the verdict \"Hit\".",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/2023/06/Rangabali-Telugu-Movie-Box-Office-Hit-or-Flop.html"
-   },
+   "verdict": null,
    "starring": [
     "Naga Shaurya",
     "Yukti Thareja",
@@ -44932,12 +44863,7 @@
    "qid": "Q118999254",
    "budget": null,
    "gross": null,
-   "verdict": {
-    "verdict": "hit",
-    "sentence": "The blog's film page gives the verdict \"Hit\".",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/2022/12/CSI-Sanatan-Telugu-Movie-Box-Office-Hit-or-Flop.html"
-   },
+   "verdict": null,
    "starring": [
     "Aadi Saikumar",
     "Misha Narang",
@@ -45632,12 +45558,7 @@
    "qid": "Q118903291",
    "budget": null,
    "gross": null,
-   "verdict": {
-    "verdict": "hit",
-    "sentence": "The blog's film page gives the verdict \"Hit\".",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/2023/05/Bro-Telugu-Movie-Box-Office-Hit-or-Flop.html"
-   },
+   "verdict": null,
    "starring": [
     "Naveen Chandra",
     "Avika Gor",
@@ -46101,12 +46022,7 @@
    "qid": "Q138357528",
    "budget": null,
    "gross": null,
-   "verdict": {
-    "verdict": "hit",
-    "sentence": "The blog's film page gives the verdict \"Hit\".",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/2026/02/honey-telugu-movie-2026-budget-hit-or.html"
-   },
+   "verdict": null,
    "starring": [
     "Naveen Chandra",
     "Divya Pillai",
@@ -46462,12 +46378,7 @@
    "qid": "Q120922057",
    "budget": null,
    "gross": null,
-   "verdict": {
-    "verdict": "hit",
-    "sentence": "The blog's film page gives the verdict \"Hit\".",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/2022/11/Tillu-Square-Telugu-Movie-Box-Office-Hit-or-Flop.html"
-   },
+   "verdict": null,
    "starring": [
     "Siddhu Jonnalagadda",
     "Anupama Parameswaran"
@@ -46491,12 +46402,7 @@
    "qid": "Q133820355",
    "budget": null,
    "gross": null,
-   "verdict": {
-    "verdict": "hit",
-    "sentence": "The blog's film page gives the verdict \"Hit\".",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/2025/04/jack-telugu-movie-2025-budget-hit-or.html"
-   },
+   "verdict": null,
    "starring": [
     "Siddhu Jonnalagadda",
     "Vaishnavi Chaitanya",
@@ -47133,12 +47039,7 @@
    "qid": "Q125825859",
    "budget": null,
    "gross": null,
-   "verdict": {
-    "verdict": "hit",
-    "sentence": "The blog's film page gives the verdict \"Hit\".",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/2022/08/Krishnamma-Telugu-Movie-Box-Office-Hit-or-Flop.html"
-   },
+   "verdict": null,
    "starring": [
     "Satyadev (actor)",
     "Krishna Burugula",
@@ -47756,12 +47657,7 @@
    "qid": "Q136722785",
    "budget": null,
    "gross": null,
-   "verdict": {
-    "verdict": "hit",
-    "sentence": "The blog's film page gives the verdict \"Hit\".",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/2025/10/jatadhara-telugu-movie-2025-budget-hit.html"
-   },
+   "verdict": null,
    "starring": [
     "Sudheer Babu",
     "Sonakshi Sinha",
@@ -48065,12 +47961,7 @@
    "qid": "Q64768291",
    "budget": null,
    "gross": null,
-   "verdict": {
-    "verdict": "hit",
-    "sentence": "The blog's film page gives the verdict \"Hit\".",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/2019/02/prema-katha-chitram-2-2019-telugu-movie-full-star-cast-release-date-budget-info.html"
-   },
+   "verdict": null,
    "starring": [
     "Sumanth Ashwin",
     "Nandita Swetha"
@@ -48096,12 +47987,7 @@
    "qid": "Q113040110",
    "budget": null,
    "gross": null,
-   "verdict": {
-    "verdict": "hit",
-    "sentence": "The blog's film page gives the verdict \"Hit\".",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/2022/01/7-Days-6-Nights-Telugu-Movie-Box-Office-Hit-or-Flop.html"
-   },
+   "verdict": null,
    "starring": [
     "Sumanth Ashwin",
     "Meher Chahal",
@@ -48479,12 +48365,7 @@
     "high": 7.72,
     "text": "₹7.72 crores"
    },
-   "verdict": {
-    "verdict": "hit",
-    "sentence": "The blog's film page gives the verdict \"Hit\".",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/2022/04/Alluri-Telugu-Movie-Box-Office-Hit-or-Flop.html"
-   },
+   "verdict": null,
    "starring": [
     "Sree Vishnu",
     "Kayadu Lohar",
@@ -49193,12 +49074,7 @@
    "qid": "Q111285631",
    "budget": null,
    "gross": null,
-   "verdict": {
-    "verdict": "hit",
-    "sentence": "The blog's film page gives the verdict \"Hit\".",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/2022/03/Stand-Up-Rahul-Telugu-Movie-Box-Office-Hit-or-Flop.html"
-   },
+   "verdict": null,
    "starring": [
     "Raj Tarun",
     "Varsha Bollamma"
@@ -49361,12 +49237,7 @@
    "qid": "Q137049740",
    "budget": null,
    "gross": null,
-   "verdict": {
-    "verdict": "hit",
-    "sentence": "The blog's film page gives the verdict \"Hit\".",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/2025/11/paanch-minar-telugu-movie-2025-budget.html"
-   },
+   "verdict": null,
    "starring": [
     "Raj Tarun",
     "Rashi Singh"
@@ -49401,9 +49272,9 @@
     "text": "₹20 crore"
    },
    "verdict": {
-    "verdict": "hit",
-    "sentence": "In its lifetime run, Kanche grossed 20 crore globally, with a distributor share of 14 crore, and was declared a commercial success and also the 14th highest grossing Telugu film of the year.",
-    "source": "wikipedia-film",
+    "verdict": "average",
+    "sentence": "Checked against trade reports on 2026-12-17: ₹20 crore gross on an ₹18 crore budget.",
+    "source": "editor-check",
     "url": "https://en.wikipedia.org/wiki/Kanche"
    },
    "starring": [
@@ -49612,10 +49483,10 @@
    "budget": null,
    "gross": null,
    "verdict": {
-    "verdict": "hit",
-    "sentence": "The blog's film page gives the verdict \"Hit\".",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/2023/01/Gandeevadhari-Arjuna-Telugu-Movie-Box-Office-Hit-or-Flop.html"
+    "verdict": "disaster",
+    "sentence": "Checked against trade reports on 2026-12-17: About ₹3 crore gross (Sacnilk); trade reports call it a disaster.",
+    "source": "editor-check",
+    "url": "https://en.wikipedia.org/wiki/Gandeevadhari_Arjuna"
    },
    "starring": [
     "Varun Tej",
@@ -49642,10 +49513,10 @@
    "budget": null,
    "gross": null,
    "verdict": {
-    "verdict": "hit",
-    "sentence": "The blog's film page gives the verdict \"Hit\".",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/2023/10/Operation-Valentine-Telugu-Movie-Box-Office-Hit-or-Flop.html"
+    "verdict": "disaster",
+    "sentence": "Checked against trade reports on 2026-12-17: Closing reports: a disastrous run, below ₹15 crore.",
+    "source": "editor-check",
+    "url": "https://en.wikipedia.org/wiki/Operation_Valentine_(film)"
    },
    "starring": [
     "Varun Tej",
@@ -51076,12 +50947,7 @@
    "qid": null,
    "budget": null,
    "gross": null,
-   "verdict": {
-    "verdict": "hit",
-    "sentence": "The blog's film page gives the verdict \"Hit\".",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/2021/11/Cauliflower-Telugu-Movie-Box-Office-Hit-or-Flop.html"
-   },
+   "verdict": null,
    "starring": []
   },
   {
@@ -53188,12 +53054,7 @@
    "qid": "Q112740404",
    "budget": null,
    "gross": null,
-   "verdict": {
-    "verdict": "hit",
-    "sentence": "The blog's film page gives the verdict \"Hit\".",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/2022/06/Sammathame-Telugu-Movie-Box-Office-Hit-or-Flop.html"
-   },
+   "verdict": null,
    "starring": [
     "Kiran Abbavaram",
     "Chandini Chowdary",
@@ -53308,12 +53169,7 @@
    "qid": "Q123010928",
    "budget": null,
    "gross": null,
-   "verdict": {
-    "verdict": "hit",
-    "sentence": "The blog's film page gives the verdict \"Hit\".",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/2023/09/Rules-Ranjann-Telugu-Movie-Box-Office-Hit-or-Flop.html"
-   },
+   "verdict": null,
    "starring": [
     "Kiran Abbavaram",
     "Neha Shetty"
@@ -53963,12 +53819,7 @@
    "qid": null,
    "budget": null,
    "gross": null,
-   "verdict": {
-    "verdict": "hit",
-    "sentence": "The blog's film page gives the verdict \"Hit\".",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/2021/09/Pushpaka-Vimanam-Telugu-Movie-Box-Office-Hit-or-Flop.html"
-   },
+   "verdict": null,
    "starring": [
     "Anand Deverakonda",
     "Geeth Saini",
@@ -54062,12 +53913,7 @@
     "high": 6.05,
     "text": "₹6.05 crore"
    },
-   "verdict": {
-    "verdict": "hit",
-    "sentence": "The blog's film page gives the verdict \"Hit\".",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/2024/05/Gam-Gam-Ganesha-Telugu-Movie-Box-Office-Hit-or-Flop.html"
-   },
+   "verdict": null,
    "starring": [
     "Anand Deverakonda",
     "Pragathi Srivasthava",
@@ -55587,12 +55433,7 @@
    "qid": "Q118589358",
    "budget": null,
    "gross": null,
-   "verdict": {
-    "verdict": "hit",
-    "sentence": "The blog's film page gives the verdict \"Hit\".",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/2023/06/Pareshan-Telugu-Movie-Box-Office-Hit-or-Flop.html"
-   },
+   "verdict": null,
    "starring": [
     "Thiruveer",
     "Pavani Karanam",
@@ -57443,12 +57284,7 @@
    "qid": null,
    "budget": null,
    "gross": null,
-   "verdict": {
-    "verdict": "hit",
-    "sentence": "The blog's film page gives the verdict \"Hit\".",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/2022/07/Happy-Birthday-Telugu-Movie-Box-Office-Hit-or-Flop.html"
-   },
+   "verdict": null,
    "starring": []
   },
   {
@@ -57505,12 +57341,7 @@
    "qid": null,
    "budget": null,
    "gross": null,
-   "verdict": {
-    "verdict": "hit",
-    "sentence": "The blog's film page gives the verdict \"Hit\".",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/2025/09/little-hearts-telugu-movie-2025-budget.html"
-   },
+   "verdict": null,
    "starring": []
   },
   {
@@ -70458,12 +70289,7 @@
    "qid": "Q65082341",
    "budget": null,
    "gross": null,
-   "verdict": {
-    "verdict": "hit",
-    "sentence": "The blog's film page gives the verdict \"Hit\".",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/2021/06/Hero-Telugu-Movie-Budget-Hit-or-Flop-Box-Office-Collection-Day-Wise.html"
-   },
+   "verdict": null,
    "starring": [
     "Sivakarthikeyan",
     "Arjun Sarja",
@@ -81158,12 +80984,7 @@
    "qid": "Q124246779",
    "budget": null,
    "gross": null,
-   "verdict": {
-    "verdict": "hit",
-    "sentence": "The blog's film page gives the verdict \"Hit\".",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/2023/07/Yatra-2-Telugu-Movie-Box-Office-Hit-or-Flop.html"
-   },
+   "verdict": null,
    "starring": [
     "Mammootty",
     "Jiiva"
