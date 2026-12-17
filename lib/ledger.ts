@@ -32,6 +32,7 @@ const norm = (t: string) =>
     .trim();
 
 export interface Ledger {
+  /** Every film with a tracked hero in the lead. Directors' other films live only in byDirector. */
   films: FilmAtom[];
   bySlug: Map<string, FilmAtom>;
   byId: Map<string, FilmAtom>;
@@ -119,6 +120,36 @@ export async function getLedger(): Promise<Ledger> {
   for (const f of films) {
     for (const h of f.heroes) byHero.set(h.slug, [...(byHero.get(h.slug) ?? []), f]);
     if (f.director?.slug) byDirector.set(f.director.slug, [...(byDirector.get(f.director.slug) ?? []), f]);
+  }
+  // A director's other Telugu films (no tracked hero in the lead): on his page and in his numbers only.
+  for (const d of await getDirectors()) {
+    const extras = d.films.filter((x) => x.extra);
+    if (!extras.length) continue;
+    for (const x of extras) {
+      const outcome: Outcome = x.recent ? "recent" : x.ott ? "ott" : x.result ? (OUTCOME[x.result] ?? "unknown") : "unknown";
+      const atom: FilmAtom = {
+        id: x.id,
+        slug: "",
+        title: x.title,
+        date: x.date,
+        year: x.year,
+        outcome,
+        verdict: x.result,
+        gross: x.gross,
+        budget: null,
+        score: null,
+        heroes: [],
+        director: { slug: d.slug, name: d.name },
+        language: "te",
+        dubbed: false,
+        route: x.ott ? "ott" : "theatrical",
+        wiki: x.wiki ?? undefined,
+        cast: x.cast,
+      };
+      byId.set(x.id, atom);
+      byDirector.set(d.slug, [...(byDirector.get(d.slug) ?? []), atom]);
+    }
+    byDirector.get(d.slug)!.sort((a, b) => (a.date ?? `${a.year}-07-01`).localeCompare(b.date ?? `${b.year}-07-01`) || a.title.localeCompare(b.title));
   }
   cached = { films, bySlug, byId, byHero, byDirector };
   return cached;

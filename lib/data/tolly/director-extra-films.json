@@ -1,0 +1,3890 @@
+{
+ "source": "Wikidata director records (P57) and each film's English Wikipedia article",
+ "asOf": "2026-12-17",
+ "films": [
+  {
+   "director": "A. Karunakaran",
+   "title": "Ullasamga Utsahamga",
+   "date": "2008-07-18",
+   "year": 2008,
+   "verdict": "blockbuster",
+   "sentence": "The movie was declared a blockbuster at the box office.",
+   "route": "theatrical",
+   "recent": false,
+   "gross": 8,
+   "grossText": "₹8-9 crore distributors' share",
+   "starring": [
+    "Yasho Sagar",
+    "Sneha Ullal"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Ullasamga_Utsahamga",
+   "wikidata": "Q16254937"
+  },
+  {
+   "director": "A. Kodandarami Reddy",
+   "title": "Godava",
+   "date": "2007-12-07",
+   "year": 2007,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Vaibhav Reddy",
+    "Shraddha Arya"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Godava",
+   "wikidata": "Q77892744"
+  },
+  {
+   "director": "A. Kodandarami Reddy",
+   "title": "Punnami Naagu",
+   "date": "2009-04-10",
+   "year": 2009,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Mumaith Khan"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Punnami_Naagu_(2009_film)",
+   "wikidata": "Q16318257"
+  },
+  {
+   "director": "A. Mahadev",
+   "title": "Jaguar",
+   "date": "2016-10-06",
+   "year": 2016,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Nikhil Kumaraswamy",
+    "Deepti Sati"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Jaguar_(2016_film)",
+   "wikidata": "Q27230233"
+  },
+  {
+   "director": "Ajay Bhupathi",
+   "title": "Mangalavaaram",
+   "date": "2023-11-17",
+   "year": 2023,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Payal Rajput",
+    "Nandita Swetha",
+    "Priyadarshi Pulikonda"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Mangalavaaram",
+   "wikidata": "Q123267372"
+  },
+  {
+   "director": "Anish Kuruvilla",
+   "title": "Avakai Biryani",
+   "date": "2008-11-14",
+   "year": 2008,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Kamal Kamaraju",
+    "Bindu Madhavi"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Avakai_Biryani",
+   "wikidata": "Q4827445"
+  },
+  {
+   "director": "B. Gopal",
+   "title": "Ravanna",
+   "date": "2000-03-03",
+   "year": 2000,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Krishna (Telugu actor)",
+    "Rajasekhar (actor)",
+    "Soundarya"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Ravanna_(film)",
+   "wikidata": "Q7296329"
+  },
+  {
+   "director": "B. Jaya",
+   "title": "Chantigadu",
+   "date": "2003-11-26",
+   "year": 2003,
+   "verdict": "hit",
+   "sentence": "The film was a box office success and ran for fifty days.",
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Baladitya",
+    "Suhasini"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Chantigadu",
+   "wikidata": "Q114669225"
+  },
+  {
+   "director": "B. Jaya",
+   "title": "Premikulu",
+   "date": "2005-08-04",
+   "year": 2005,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Yuvaraj",
+    "Kamna Jethmalani"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Premikulu",
+   "wikidata": "Q13003452"
+  },
+  {
+   "director": "B. Jaya",
+   "title": "Gundamma Gaari Manavadu",
+   "date": "2007-04-28",
+   "year": 2007,
+   "verdict": "hit",
+   "sentence": "The film was commercially successful and ran for fifty days.",
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Ali",
+    "Sindhuri",
+    "Nicole"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Gundamma_Gaari_Manavadu",
+   "wikidata": "Q5618583"
+  },
+  {
+   "director": "B. Jaya",
+   "title": "Vaisakham",
+   "date": "2017-07-21",
+   "year": 2017,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Harish",
+    "Avantika Mishra",
+    "Sai Kumar"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Vaisakham",
+   "wikidata": "Q123196233"
+  },
+  {
+   "director": "B. V. Nandini Reddy",
+   "title": "Oh! Baby",
+   "date": "2019-07-05",
+   "year": 2019,
+   "verdict": "hit",
+   "sentence": "It was a commercial success.",
+   "route": "theatrical",
+   "recent": false,
+   "gross": 33.9,
+   "grossText": "₹33.9–40 crore",
+   "starring": [
+    "Samantha Ruth Prabhu",
+    "Lakshmi (actress)"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Oh!_Baby_(2019_film)",
+   "wikidata": "Q60738056"
+  },
+  {
+   "director": "B. V. Ramana",
+   "title": "Ontari",
+   "date": "2008-02-14",
+   "year": 2008,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Tottempudi Gopichand",
+    "Bhavana (Malayalam actress)",
+    "Ashish Vidyarthi"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Ontari_(film)",
+   "wikidata": "Q7094571"
+  },
+  {
+   "director": "B. V. S. Ravi",
+   "title": "Wanted",
+   "date": "2011-01-26",
+   "year": 2011,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Tottempudi Gopichand",
+    "Deeksha Seth"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Wanted_(2011_film)",
+   "wikidata": "Q7968147"
+  },
+  {
+   "director": "Bapu",
+   "title": "Sundara Kanda",
+   "date": "2008-02-08",
+   "year": 2008,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Charmme Kaur",
+    "Allari Naresh"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Sundarakanda_(2008_film)",
+   "wikidata": "Q7639232"
+  },
+  {
+   "director": "Bhimaneni Srinivasa Rao",
+   "title": "Nee Thodu Kavali",
+   "date": "2002-03-28",
+   "year": 2002,
+   "verdict": "flop",
+   "sentence": "The film, which was a box office failure, is inspired by Return to Me (2000).",
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Deepak",
+    "Charmi",
+    "Rimi Sen"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Nee_Thodu_Kavali",
+   "wikidata": "Q6986452"
+  },
+  {
+   "director": "Bhimaneni Srinivasa Rao",
+   "title": "Kousalya Krishnamurthy",
+   "date": "2019-08-23",
+   "year": 2019,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Aishwarya Rajesh",
+    "Rajendra Prasad (actor)",
+    "Karthik Raju"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Kousalya_Krishnamurthy",
+   "wikidata": "Q65052965"
+  },
+  {
+   "director": "Buchi Babu Sana",
+   "title": "Uppena",
+   "date": "2021-02-12",
+   "year": 2021,
+   "verdict": "super_hit",
+   "sentence": "The film was released theatrically on 12 February 2021 and was a major commercial success at the box office.",
+   "route": "theatrical",
+   "recent": false,
+   "gross": 100,
+   "grossText": "₹100 crore",
+   "starring": [
+    "Panja Vaisshnav Tej",
+    "Krithi Shetty",
+    "Vijay Sethupathi"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Uppena",
+   "wikidata": "Q85812404"
+  },
+  {
+   "director": "Caarthick Raju",
+   "title": "Ninu Veedani Needanu Nene",
+   "date": "2019-07-12",
+   "year": 2019,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": 7.05,
+   "grossText": "₹7.05 crore",
+   "starring": [
+    "Sundeep Kishan",
+    "Anya Singh"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Ninu_Veedani_Needanu_Nene",
+   "wikidata": "Q65054241"
+  },
+  {
+   "director": "Chandra Mohan Chintada",
+   "title": "Vaana",
+   "date": "2008-01-15",
+   "year": 2008,
+   "verdict": "flop",
+   "sentence": "The film released on 15 January 2008 to mixed-to-negative reviews and was a flop at the box-office.",
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Vinay Rai",
+    "Meera Chopra"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Vaana_(film)",
+   "wikidata": "Q7907824"
+  },
+  {
+   "director": "Chandra Mohan Chintada",
+   "title": "Dirty Hari",
+   "date": "2020-12-18",
+   "year": 2020,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Shravan Reddy",
+    "Ruhani Sharma",
+    "Simrat Kaur"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Dirty_Hari",
+   "wikidata": "Q98078841"
+  },
+  {
+   "director": "Chandra Mohan Chintada",
+   "title": "Malli Pelli",
+   "date": "2023-05-26",
+   "year": 2023,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Naresh",
+    "Pavitra Lokesh",
+    "Vanitha Vijayakumar"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Malli_Pelli_(2023_film)",
+   "wikidata": "Q119441678"
+  },
+  {
+   "director": "Chandra Sekhar Yeleti",
+   "title": "Aithe",
+   "date": "2003-04-11",
+   "year": 2003,
+   "verdict": "hit",
+   "sentence": "The film ran for a hundred days and was commercially successful.",
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Pavan Malhotra",
+    "Mohit Chadda",
+    "Shashank"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Aithe",
+   "wikidata": "Q4699308"
+  },
+  {
+   "director": "Chandra Sekhar Yeleti",
+   "title": "Anukokunda Oka Roju",
+   "date": "2005-06-30",
+   "year": 2005,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Charmy Kaur",
+    "Jagapathi Babu",
+    "Shashank (actor)"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Anukokunda_Oka_Roju",
+   "wikidata": "Q4777773"
+  },
+  {
+   "director": "Chandra Sekhar Yeleti",
+   "title": "Prayanam",
+   "date": "2009-05-29",
+   "year": 2009,
+   "verdict": "below_average",
+   "sentence": "The movie received positive reviews, but was considered \"below average\" by Box Office India.",
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Manoj Manchu",
+    "Payal Ghosh"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Prayanam_(2009_film)",
+   "wikidata": "Q7238993"
+  },
+  {
+   "director": "Chandra Siddhartha",
+   "title": "Aa Naluguru",
+   "date": "2004-12-09",
+   "year": 2004,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Rajendra Prasad",
+    "Aamani"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Aa_Naluguru",
+   "wikidata": "Q4661035"
+  },
+  {
+   "director": "Chandra Siddhartha",
+   "title": "Idi Sangathi",
+   "date": "2008-02-22",
+   "year": 2008,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Abbas (actor)",
+    "Tabu (actress)"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Idi_Sangathi",
+   "wikidata": "Q77892722"
+  },
+  {
+   "director": "Chandra Siddhartha",
+   "title": "Aatagadharaa Siva",
+   "date": "2018-07-18",
+   "year": 2018,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Doddanna",
+    "Uday Shankar"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Aatagadharaa_Siva",
+   "wikidata": "Q65319669"
+  },
+  {
+   "director": "Dasarath",
+   "title": "Sri",
+   "date": "2005-12-03",
+   "year": 2005,
+   "verdict": "flop",
+   "sentence": "The film received negative reviews and underperformed at the box office, despite having a good opening.",
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Manoj Manchu",
+    "Tamannaah Bhatia"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Sree_(film)",
+   "wikidata": "Q7585776"
+  },
+  {
+   "director": "Dasari Narayana Rao",
+   "title": "Sammakka Sarakka",
+   "date": "2000-01-15",
+   "year": 2000,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Roja",
+    "Ramya Krishna",
+    "Dasari Narayana Rao"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Sammakka_Sarakka",
+   "wikidata": "Q118215594"
+  },
+  {
+   "director": "Dasari Narayana Rao",
+   "title": "Kondaveeti Simhasanam",
+   "date": "2002-02-08",
+   "year": 2002,
+   "verdict": "flop",
+   "sentence": "Despite an impressive star cast, the film was a box office failure.",
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Dasari Narayana Rao",
+    "Mohan Babu",
+    "Soundarya"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Kondaveeti_Simhasanam",
+   "wikidata": "Q112567599"
+  },
+  {
+   "director": "Dasari Narayana Rao",
+   "title": "Fools",
+   "date": "2003-02-06",
+   "year": 2003,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Dasari Narayana Rao",
+    "Srinath",
+    "Gajala"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Fools_(2003_film)",
+   "wikidata": "Q113540879"
+  },
+  {
+   "director": "Deva Katta",
+   "title": "Vennela",
+   "date": "2005-11-26",
+   "year": 2005,
+   "verdict": "hit",
+   "sentence": "The film released on 26 November 2005 and was a box office success.",
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Raja (Telugu actor)",
+    "Parvati Melton",
+    "Sharvanand"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Vennela",
+   "wikidata": "Q7920141"
+  },
+  {
+   "director": "Deva Katta",
+   "title": "Republic",
+   "date": "2021-10-01",
+   "year": 2021,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Sai Tej",
+    "Aishwarya Rajesh",
+    "Ramya Krishnan"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Republic_(film)",
+   "wikidata": "Q105561844"
+  },
+  {
+   "director": "E. V. V. Satyanarayana",
+   "title": "Aadanthe Ado Type",
+   "date": "2003-08-30",
+   "year": 2003,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Aryan Rajesh",
+    "Sivaji (Telugu actor)",
+    "Natassha"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Aadanthe_Ado_Type",
+   "wikidata": "Q4661102"
+  },
+  {
+   "director": "E. V. V. Satyanarayana",
+   "title": "Evadi Gola Vaadidhi",
+   "date": "2005-01-21",
+   "year": 2005,
+   "verdict": "hit",
+   "sentence": "This film was a commercial success and ran for 100 days in many theaters.",
+   "route": "theatrical",
+   "recent": false,
+   "gross": 10,
+   "grossText": "₹10 crore distributors' share",
+   "starring": [
+    "Aryan Rajesh",
+    "Deepika"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Evadi_Gola_Vaadidhi",
+   "wikidata": "Q5415231"
+  },
+  {
+   "director": "E. V. V. Satyanarayana",
+   "title": "Nuvvante Naakishtam",
+   "date": "2005-08-12",
+   "year": 2005,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Aryan Rajesh",
+    "Allari Naresh",
+    "Anuradha Mehta"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Nuvvante_Naakishtam",
+   "wikidata": "Q18385300"
+  },
+  {
+   "director": "G. Ashok",
+   "title": "Chitrangada",
+   "date": "2017-03-10",
+   "year": 2017,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Anjali"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Chitrangada_(film)",
+   "wikidata": "Q85752180"
+  },
+  {
+   "director": "G. Ashok",
+   "title": "Bhaagamathie",
+   "date": "2018-02-26",
+   "year": 2018,
+   "verdict": "hit",
+   "sentence": "The film became a hit, grossing around ₹67.20 crore.",
+   "route": "theatrical",
+   "recent": false,
+   "gross": 67.2,
+   "grossText": "₹67.20 crore",
+   "starring": [
+    "Anushka Shetty",
+    "Unni Mukundan",
+    "Murali Sharma"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Bhaagamathie",
+   "wikidata": "Q25302841"
+  },
+  {
+   "director": "G. Eshwar Reddy",
+   "title": "Mee Sreyobhilashi",
+   "date": "2007-12-28",
+   "year": 2007,
+   "verdict": "hit",
+   "sentence": "Upon release, the film received highly positive reviews and remained a box office hit.",
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Rajendra Prasad",
+    "Naresh"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Mee_Sreyobhilashi",
+   "wikidata": "Q6807472"
+  },
+  {
+   "director": "G. Nageswara Reddy",
+   "title": "6 Teens",
+   "date": "2001-03-16",
+   "year": 2001,
+   "verdict": "hit",
+   "sentence": "The film had 100 day run in theaters across Andhra Pradesh in 3 centers.",
+   "route": "theatrical",
+   "recent": false,
+   "gross": 5.5,
+   "grossText": "₹5.5 Crore",
+   "starring": [
+    "Rohit",
+    "Ruthika",
+    "Santosh Pavan"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/6_Teens",
+   "wikidata": "Q48672552"
+  },
+  {
+   "director": "G. Nageswara Reddy",
+   "title": "Nenu Seetamahalakshmi",
+   "date": "2003-11-08",
+   "year": 2003,
+   "verdict": "flop",
+   "sentence": "The film was a box office failure causing Sravya to revert to her birthname Neetha.",
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Rohit",
+    "Sravya"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Nenu_Seetamahalakshmi",
+   "wikidata": "Q65320564"
+  },
+  {
+   "director": "G. V. Rama Raju",
+   "title": "Mallela Theeram Lo Sirimalle Puvvu",
+   "date": "2013-07-05",
+   "year": 2013,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Kranthi",
+    "Sri Divya",
+    "George Vincent"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Mallela_Theeram_Lo_Sirimalle_Puvvu",
+   "wikidata": "Q13626429"
+  },
+  {
+   "director": "G. V. Rama Raju",
+   "title": "Priyuraalu",
+   "date": "2021-09-17",
+   "year": 2021,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Prithvi Medavaram",
+    "Kalapala Mounika"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Priyuraalu",
+   "wikidata": "Q116457179"
+  },
+  {
+   "director": "Gunasekhar",
+   "title": "Rudhramadevi",
+   "date": "2015-10-09",
+   "year": 2015,
+   "verdict": "hit",
+   "sentence": "It grossed in its first weekend at the domestic box office, and turned out to be a success.",
+   "route": "theatrical",
+   "recent": false,
+   "gross": 84,
+   "grossText": "₹84 crore",
+   "starring": [
+    "Anushka Shetty",
+    "Allu Arjun",
+    "Rana Daggubati"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Rudhramadevi_(film)",
+   "wikidata": "Q7376917"
+  },
+  {
+   "director": "Gunasekhar",
+   "title": "Shaakuntalam",
+   "date": "2023-04-14",
+   "year": 2023,
+   "verdict": "flop",
+   "sentence": "Shaakuntalam was theatrically released on 14 April 2023 to negative reviews from critics and was a box office failure.",
+   "route": "theatrical",
+   "recent": false,
+   "gross": 20,
+   "grossText": "₹20 crore",
+   "starring": [
+    "Samantha Ruth Prabhu",
+    "Dev Mohan"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Shaakuntalam",
+   "wikidata": "Q106349982"
+  },
+  {
+   "director": "Hanu Raghavapudi",
+   "title": "LIE",
+   "date": "2017-08-11",
+   "year": 2017,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": 17,
+   "grossText": "₹17 crore",
+   "starring": [
+    "Nithiin",
+    "Arjun Sarja",
+    "Megha Akash"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Lie_(film)",
+   "wikidata": "Q30611871"
+  },
+  {
+   "director": "Hanu Raghavapudi",
+   "title": "Sita Ramam",
+   "date": "2022-08-05",
+   "year": 2022,
+   "verdict": "super_hit",
+   "sentence": "Checked against trade reports on 2026-11-18: Sacnilk: blockbuster; Wikipedia: super hit. Lower result used.",
+   "route": "theatrical",
+   "recent": false,
+   "gross": 100,
+   "grossText": "₹100 crore",
+   "starring": [
+    "Dulquer Salmaan",
+    "Mrunal Thakur",
+    "Rashmika Mandanna"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Sita_Ramam",
+   "wikidata": "Q113455828"
+  },
+  {
+   "director": "J. D. Chakravarthy",
+   "title": "Money Money, More Money",
+   "date": "2011-08-26",
+   "year": 2011,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Brahmanandam",
+    "J. D. Chakravarthy",
+    "Brahmaji"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Money_Money%2C_More_Money",
+   "wikidata": "Q6899172"
+  },
+  {
+   "director": "Janardhana Maharshi",
+   "title": "Devasthanam",
+   "date": "2012-04-13",
+   "year": 2012,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "S. P. Balasubrahmanyam",
+    "Aamani",
+    "K. Vishwanath"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Devasthanam_(film)",
+   "wikidata": "Q5266594"
+  },
+  {
+   "director": "Janardhana Maharshi",
+   "title": "Pavitra",
+   "date": "2013-06-07",
+   "year": 2013,
+   "verdict": "flop",
+   "sentence": "The film was released on 7 June 2013, to negative reviews and emerged as a box office failure.",
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Shriya Saran",
+    "Roja Selvamani",
+    "Tanikella Bharani"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Pavitra_(2013_film)",
+   "wikidata": "Q7155900"
+  },
+  {
+   "director": "K. Raghavendra Rao",
+   "title": "Pelli Sambandham",
+   "date": "2000-07-27",
+   "year": 2000,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Akkineni Nageswara Rao",
+    "Sumanth",
+    "Sakshi Shivanand"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Pelli_Sambandham",
+   "wikidata": "Q7161561"
+  },
+  {
+   "director": "K. Raghavendra Rao",
+   "title": "Jhummandi Naadam",
+   "date": "2010-07-01",
+   "year": 2010,
+   "verdict": "hit",
+   "sentence": "The film released on 1 July 2010 and was a commercial success at the box office.",
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Manoj Manchu",
+    "Taapsee Pannu",
+    "Mohan Babu"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Jhummandi_Naadam",
+   "wikidata": "Q1010082"
+  },
+  {
+   "director": "K. Vasu",
+   "title": "Gajibiji",
+   "date": "2008-08-08",
+   "year": 2008,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Ali",
+    "Brahmanandam",
+    "Farjana"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Gajibiji",
+   "wikidata": "Q5517606"
+  },
+  {
+   "director": "Kanmani",
+   "title": "Naa Oopiri",
+   "date": "2005-07-01",
+   "year": 2005,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Vadde Naveen",
+    "Sangeetha",
+    "Anjana"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Naa_Oopiri",
+   "wikidata": "Q77893684"
+  },
+  {
+   "director": "Karthik Varma Dandu",
+   "title": "Bham Bolenath",
+   "date": "2015-03-27",
+   "year": 2015,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Navdeep",
+    "Pooja Jhaveri",
+    "Pradeep Machiraju"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Bham_Bolenath",
+   "wikidata": "Q19627376"
+  },
+  {
+   "director": "Karuna Kumar",
+   "title": "Palasa 1978",
+   "date": "2020-03-06",
+   "year": 2020,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Rakshit Atluri",
+    "Nakshatra",
+    "Raghu Kunche"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Palasa_1978",
+   "wikidata": "Q65924801"
+  },
+  {
+   "director": "Kishore Tirumala",
+   "title": "Aadavallu Meeku Johaarlu",
+   "date": "2022-03-04",
+   "year": 2022,
+   "verdict": "flop",
+   "sentence": "The film was a commercial failure.",
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Rashmika Mandanna",
+    "Khushbu Sundar",
+    "Radhika Sarathkumar"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Aadavallu_Meeku_Johaarlu_(2022_film)",
+   "wikidata": "Q110588569"
+  },
+  {
+   "director": "Kodi Ramakrishna",
+   "title": "Devullu",
+   "date": "2000-11-09",
+   "year": 2000,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Babloo Prithiveeraj",
+    "Raasi (actress)",
+    "Suman (actor)"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Devullu",
+   "wikidata": "Q13000063"
+  },
+  {
+   "director": "Kodi Ramakrishna",
+   "title": "Navvuthu Bathakalira",
+   "date": "2001-02-03",
+   "year": 2001,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "J. D. Chakravarthy",
+    "Malavika",
+    "Sangeetha"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Navvuthu_Bathakalira",
+   "wikidata": "Q16252214"
+  },
+  {
+   "director": "Kodi Ramakrishna",
+   "title": "Pilisthe Palukutha",
+   "date": "2003-01-23",
+   "year": 2003,
+   "verdict": "flop",
+   "sentence": "The film was a box office failure.",
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Jai Akash",
+    "Shamita Shetty"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Pilisthe_Palukutha",
+   "wikidata": "Q16253012"
+  },
+  {
+   "director": "Kodi Ramakrishna",
+   "title": "Keelu Gurram",
+   "date": "2005-02-04",
+   "year": 2005,
+   "verdict": "flop",
+   "sentence": "The film was released on 4 February 2005 alongside 786 Khaidi Premakatha and Arey, and it was a box office failure.",
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Rohit",
+    "Baladitya",
+    "Nakul"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Keelu_Gurram_(2005_film)",
+   "wikidata": "Q12993548"
+  },
+  {
+   "director": "Kodi Ramakrishna",
+   "title": "Ayodhya",
+   "date": "2005-04-21",
+   "year": 2005,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Krishna",
+    "Vadde Naveen",
+    "Rathi"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Ayodhya_(2005_Telugu_film)",
+   "wikidata": "Q12990617"
+  },
+  {
+   "director": "Kodi Ramakrishna",
+   "title": "Arundhati",
+   "date": "2009-01-16",
+   "year": 2009,
+   "verdict": "super_hit",
+   "sentence": "Released on 16 January 2009, the film was a major commercial success, grossing over ₹70 crore with a distributor's share of ₹36 crore in its Telugu version becoming the second highest-grossing Telugu film of its time to be released in Telugu.",
+   "route": "theatrical",
+   "recent": false,
+   "gross": 70,
+   "grossText": "₹70 crore",
+   "starring": [
+    "Anushka Shetty",
+    "Sonu Sood"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Arundhati_(2009_film)",
+   "wikidata": "Q3595528"
+  },
+  {
+   "director": "Kodi Ramakrishna",
+   "title": "Avatharam",
+   "date": "2014-04-18",
+   "year": 2014,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Radhika Kumaraswamy",
+    "Bhanupriya",
+    "Rishi"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Avatharam_(2014_Telugu_film)",
+   "wikidata": "Q21584244"
+  },
+  {
+   "director": "Kranthi Madhav",
+   "title": "Onamalu",
+   "date": "2012-06-27",
+   "year": 2012,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Rajendra Prasad",
+    "Kalyani"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Onamalu",
+   "wikidata": "Q7091685"
+  },
+  {
+   "director": "Krish Jagarlamudi",
+   "title": "Ghaati",
+   "date": "2025-09-05",
+   "year": 2025,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Vikram Prabhu",
+    "Anushka Shetty"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Ghaati",
+   "wikidata": "Q131455085"
+  },
+  {
+   "director": "Krishna Vamsi",
+   "title": "Chandamama",
+   "date": "2007-09-06",
+   "year": 2007,
+   "verdict": "hit",
+   "sentence": "The film was successful at the box office and completed a 100-day run on 18 December 2007.",
+   "route": "theatrical",
+   "recent": false,
+   "gross": 8,
+   "grossText": "₹8 crore distributors' share",
+   "starring": [
+    "Navdeep",
+    "Kajal Aggarwal",
+    "Siva Balaji"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Chandamama_(2007_film)",
+   "wikidata": "Q5070927"
+  },
+  {
+   "director": "Krishna Vamsi",
+   "title": "Mogudu",
+   "date": "2011-11-04",
+   "year": 2011,
+   "verdict": "flop",
+   "sentence": "The film recorded as utter flop at box office.",
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Tottempudi Gopichand",
+    "Taapsee Pannu"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Mogudu_(film)",
+   "wikidata": "Q6890738"
+  },
+  {
+   "director": "Krishna Vamsi",
+   "title": "Ranga Maarthaanda",
+   "date": "2023-03-22",
+   "year": 2023,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Prakash Raj",
+    "Ramya Krishnan",
+    "Brahmanandam"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Ranga_Maarthaanda",
+   "wikidata": "Q117487888"
+  },
+  {
+   "director": "Kumar Nagendra",
+   "title": "Gundello Godari",
+   "date": "2013-03-08",
+   "year": 2013,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Aadhi Pinisetty",
+    "Taapsee Pannu",
+    "Lakshmi Manchu"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Gundello_Godari",
+   "wikidata": "Q5618612"
+  },
+  {
+   "director": "Madhura Sreedhar Reddy",
+   "title": "Backbench Student",
+   "date": "2013-03-15",
+   "year": 2013,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Mahat Raghavendra",
+    "Piaa Bajpai",
+    "Archana Kavi"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Backbench_Student",
+   "wikidata": "Q16243374"
+  },
+  {
+   "director": "Mahi V. Raghav",
+   "title": "Paathasala",
+   "date": "2014-10-10",
+   "year": 2014,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Nandu",
+    "Sai Ronak",
+    "Sirisha Vanka"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Paathasala",
+   "wikidata": "Q7121483"
+  },
+  {
+   "director": "Mahi V. Raghav",
+   "title": "Anando Brahma",
+   "date": "2017-08-18",
+   "year": 2017,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": 15,
+   "grossText": "₹15 crore or ₹6 crore (distributor share)",
+   "starring": [
+    "Taapsee Pannu",
+    "Srinivasa Reddy",
+    "Vennela Kishore"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Anando_Brahma",
+   "wikidata": "Q38805289"
+  },
+  {
+   "director": "Maruthi",
+   "title": "Ee Rojullo",
+   "date": "2012-03-23",
+   "year": 2012,
+   "verdict": "hit",
+   "sentence": "Ee Rojullo was very successful at the box office, completing 50 days in 53 centres, 100 days on 1 July 2012, 175 days on 13 September 2012, and 365 days on 23 March 2013.",
+   "route": "theatrical",
+   "recent": false,
+   "gross": 18,
+   "grossText": "₹18 crore distributors' share",
+   "starring": [
+    "Mangam Srinivas",
+    "Reshma Rathore",
+    "Saikumar Pampana"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Ee_Rojullo",
+   "wikidata": "Q5347014"
+  },
+  {
+   "director": "Maruthi",
+   "title": "Bus Stop",
+   "date": "2012-11-11",
+   "year": 2012,
+   "verdict": "hit",
+   "sentence": "The film was a commercial success.",
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Prince Cecil",
+    "Sri Divya",
+    "Anandhi"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Bus_Stop_(2012_film)",
+   "wikidata": "Q5001200"
+  },
+  {
+   "director": "Mohan Krishna Indraganti",
+   "title": "Grahanam",
+   "date": null,
+   "year": 2004,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Thallavajhula Mohnish",
+    "Tanikella Bharani",
+    "Surya"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Grahanam",
+   "wikidata": "Q5593446"
+  },
+  {
+   "director": "Mohan Krishna Indraganti",
+   "title": "Maya Bazar",
+   "date": "2006-12-01",
+   "year": 2006,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Raja",
+    "Bhumika Chawla",
+    "S. P. Balasubrahmanyam"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Maya_Bazar_(2006_film)",
+   "wikidata": "Q16316254"
+  },
+  {
+   "director": "Muppalaneni Shiva",
+   "title": "Maa Pelliki Randi",
+   "date": "2000-07-14",
+   "year": 2000,
+   "verdict": "hit",
+   "sentence": "Chakravarthy and Sakshi Sivanand, the film had a good run upon release.",
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "J. D. Chakravarthy",
+    "Sakshi Sivanand"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Maa_Pelliki_Randi",
+   "wikidata": "Q16250961"
+  },
+  {
+   "director": "Muppalaneni Shiva",
+   "title": "Nee Premakai",
+   "date": "2002-03-01",
+   "year": 2002,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Abbas",
+    "Vineeth",
+    "Laya"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Nee_Premakai",
+   "wikidata": "Q16955516"
+  },
+  {
+   "director": "Muppalaneni Shiva",
+   "title": "Dost",
+   "date": "2004-04-30",
+   "year": 2004,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Siva Balaji",
+    "Karthik",
+    "Neha Bamb"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Dost_(2004_film)",
+   "wikidata": "Q5299328"
+  },
+  {
+   "director": "Muppalaneni Shiva",
+   "title": "Sri Sri",
+   "date": "2016-06-03",
+   "year": 2016,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Krishna (Telugu actor)",
+    "Vijaya Nirmala",
+    "Angana Roy"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Sri_Sri_(film)",
+   "wikidata": "Q27957968"
+  },
+  {
+   "director": "Muthyala Subbaiah",
+   "title": "Oke Maata",
+   "date": "2000-05-25",
+   "year": 2000,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Upendra",
+    "Ramya Krishna",
+    "Raasi"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Oke_Maata",
+   "wikidata": "Q18385373"
+  },
+  {
+   "director": "Muthyala Subbaiah",
+   "title": "Tholi Valapu",
+   "date": "2001-08-03",
+   "year": 2001,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Tottempudi Gopichand",
+    "Sneha (actress)",
+    "P. Ravishankar"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Tholi_Valapu",
+   "wikidata": "Q7786684"
+  },
+  {
+   "director": "Nag Ashwin",
+   "title": "Mahanati",
+   "date": "2018-05-09",
+   "year": 2018,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": 85,
+   "grossText": "₹85–90 crore",
+   "starring": [
+    "Keerthy Suresh",
+    "Dulquer Salmaan",
+    "Samantha Ruth Prabhu"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Mahanati",
+   "wikidata": "Q39048745"
+  },
+  {
+   "director": "Narasimha Nandi",
+   "title": "1940 Lo Oka Gramam",
+   "date": null,
+   "year": 2008,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Baladitya",
+    "Sri Ramya"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/1940_Lo_Oka_Gramam",
+   "wikidata": "Q4564719"
+  },
+  {
+   "director": "Neelakanta",
+   "title": "Show",
+   "date": "2002-09-13",
+   "year": 2002,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Manjula Ghattamaneni",
+    "Surya"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Show_(film)",
+   "wikidata": "Q16316220"
+  },
+  {
+   "director": "Neelakanta",
+   "title": "Missamma",
+   "date": "2003-11-28",
+   "year": 2003,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Bhumika Chawla",
+    "Sivaji (Telugu actor)",
+    "Laya (actress)"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Missamma_(2003_film)",
+   "wikidata": "Q6878190"
+  },
+  {
+   "director": "Neelakanta",
+   "title": "Nandanavanam 120km",
+   "date": "2006-06-30",
+   "year": 2006,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Ajay Varma",
+    "Manasa",
+    "Kota Srinivasa Rao"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Nandanavanam_120km",
+   "wikidata": "Q6963186"
+  },
+  {
+   "director": "Neelakanta",
+   "title": "Mr. Medhavi",
+   "date": "2008-01-26",
+   "year": 2008,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Raja",
+    "Genelia D'Souza",
+    "Sonu Sood"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Mr._Medhavi",
+   "wikidata": "Q6928908"
+  },
+  {
+   "director": "Neelakanta",
+   "title": "Maaya",
+   "date": "2014-08-01",
+   "year": 2014,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Harshvardhan Rane",
+    "Avantika Mishra",
+    "Sushma Raj"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Maaya_(2014_film)",
+   "wikidata": "Q20649498"
+  },
+  {
+   "director": "Ohmkar",
+   "title": "Genius",
+   "date": "2012-12-28",
+   "year": 2012,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Havish",
+    "Sanusha",
+    "R. Sarathkumar"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Genius_(2012_film)",
+   "wikidata": "Q5533254"
+  },
+  {
+   "director": "Ohmkar",
+   "title": "Raju Gari Gadhi",
+   "date": "2015-10-22",
+   "year": 2015,
+   "verdict": "hit",
+   "sentence": "The film received mixed reviews but was commercially successful.",
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Ashwin Babu",
+    "Chethan Cheenu",
+    "Poorna"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Raju_Gari_Gadhi",
+   "wikidata": "Q22682099"
+  },
+  {
+   "director": "Ohmkar",
+   "title": "Raju Gari Gadhi 3",
+   "date": "2019-10-18",
+   "year": 2019,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Ashwin Babu",
+    "Avika Gor"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Raju_Gari_Gadhi_3",
+   "wikidata": "Q71402074"
+  },
+  {
+   "director": "P. A. Arun Prasad",
+   "title": "Goutham SSC",
+   "date": "2005-12-30",
+   "year": 2005,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Navdeep",
+    "Sindhu Tolani",
+    "Madhu Sharma"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Goutham_SSC",
+   "wikidata": "Q5590145"
+  },
+  {
+   "director": "P. A. Arun Prasad",
+   "title": "Yagam",
+   "date": "2010-03-19",
+   "year": 2010,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Navdeep",
+    "Bhumika Chawla",
+    "Kim Sharma"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Yagam_(2010_film)",
+   "wikidata": "Q8046673"
+  },
+  {
+   "director": "P. Vasu",
+   "title": "Kathanayakudu",
+   "date": "2008-08-01",
+   "year": 2008,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Rajinikanth",
+    "Jagapati Babu",
+    "Meena (actress)"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Kathanayakudu_(2008_film)",
+   "wikidata": "Q16250236"
+  },
+  {
+   "director": "Pavan Sadineni",
+   "title": "Prema Ishq Kaadhal",
+   "date": "2013-12-06",
+   "year": 2013,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Harshvardhan Rane",
+    "Sree Vishnu",
+    "Harish Verma"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Prema_Ishq_Kaadhal",
+   "wikidata": "Q13522849"
+  },
+  {
+   "director": "Posani Krishna Murali",
+   "title": "Sravanamasam",
+   "date": "2005-02-26",
+   "year": 2005,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Karthikeya Goud",
+    "Gajala",
+    "Nandamuri Harikrishna"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Sravanamasam",
+   "wikidata": "Q16338759"
+  },
+  {
+   "director": "Posani Krishna Murali",
+   "title": "Rajavari Chepala Cheruvu",
+   "date": "2009-05-15",
+   "year": 2009,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Posani Krishna Murali",
+    "Gaina"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Rajavari_Chepala_Cheruvu",
+   "wikidata": "Q13007798"
+  },
+  {
+   "director": "Prakash Kovelamudi",
+   "title": "Bommalata",
+   "date": "2005-01-01",
+   "year": 2005,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Master Sai Kumar"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Bommalata",
+   "wikidata": "Q4940869"
+  },
+  {
+   "director": "Prakash Kovelamudi",
+   "title": "Size Zero",
+   "date": "2015-11-27",
+   "year": 2015,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Anushka Shetty",
+    "Arya (actor)",
+    "Prakash Raj"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Size_Zero",
+   "wikidata": "Q19363454"
+  },
+  {
+   "director": "Prasanth Varma",
+   "title": "Awe",
+   "date": "2018-02-16",
+   "year": 2018,
+   "verdict": "hit",
+   "sentence": "The film was released worldwide on 16 February 2018 to positive reviews from critics and audiences and went on to become a commercial success at the box office.",
+   "route": "theatrical",
+   "recent": false,
+   "gross": 13.25,
+   "grossText": "₹13.25 crore",
+   "starring": [
+    "Kajal Aggarwal",
+    "Nithya Menen",
+    "Regina Cassandra"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Awe_(film)",
+   "wikidata": "Q48673880"
+  },
+  {
+   "director": "Praveen Sattaru",
+   "title": "Life Before Wedding",
+   "date": "2011-02-18",
+   "year": 2011,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Asif Taj",
+    "Rohan Gudlavalleti",
+    "Chinmayi Ghatrazu"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/LBW_(Life_Before_Wedding)",
+   "wikidata": "Q111940123"
+  },
+  {
+   "director": "Praveen Sattaru",
+   "title": "Chandamama Kathalu",
+   "date": "2014-04-25",
+   "year": 2014,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Kishore (actor, born 1974)",
+    "Lakshmi Manchu",
+    "Naga Shourya"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Chandamama_Kathalu",
+   "wikidata": "Q15526601"
+  },
+  {
+   "director": "Puri Jagannadh",
+   "title": "143",
+   "date": "2004-08-27",
+   "year": 2004,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Sairam Shankar",
+    "Samiksha",
+    "Flora Saini"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/143_(2004_film)",
+   "wikidata": "Q14948446"
+  },
+  {
+   "director": "Puri Jagannadh",
+   "title": "Jyothi Lakshmi",
+   "date": "2015-06-12",
+   "year": 2015,
+   "verdict": "disaster",
+   "sentence": "The film got mixed to negative reviews becoming a disaster in Puri Jagannath's career.",
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Charmy Kaur",
+    "Satyadev (actor)"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Jyothi_Lakshmi_(film)",
+   "wikidata": "Q19892266"
+  },
+  {
+   "director": "Puri Jagannadh",
+   "title": "Mehbooba",
+   "date": "2018-05-11",
+   "year": 2018,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Akash Puri",
+    "Neha Shetty"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Mehbooba_(2018_film)",
+   "wikidata": "Q61989953"
+  },
+  {
+   "director": "R. Raghuraj",
+   "title": "4 Letters",
+   "date": "2019-02-19",
+   "year": 2019,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Eswar",
+    "Tuya Chakraborthy",
+    "Anketa Maharana"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/4_Letters",
+   "wikidata": "Q115783473"
+  },
+  {
+   "director": "Raghava Lawrence",
+   "title": "Style",
+   "date": "2006-01-12",
+   "year": 2006,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": 7,
+   "grossText": "₹7 crore distributors' share",
+   "starring": [
+    "Prabhu Deva",
+    "Raghava Lawrence",
+    "Charmme Kaur"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Style_(2006_film)",
+   "wikidata": "Q7629389"
+  },
+  {
+   "director": "Rahul Ravindran",
+   "title": "The Girlfriend",
+   "date": "2025-11-07",
+   "year": 2025,
+   "verdict": "super_hit",
+   "sentence": "The film garnered mixed reception from critics and audiences alike, who praised cast performance, the plot, the music, and direction, and grossed around ₹30 crore at the box office becoming a Super hit.",
+   "route": "theatrical",
+   "recent": false,
+   "gross": 30,
+   "grossText": "₹30 crore",
+   "starring": [
+    "Rashmika Mandanna",
+    "Dheekshith Shetty",
+    "Anu Emmanuel"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/The_Girlfriend_(2025_film)",
+   "wikidata": "Q136765333"
+  },
+  {
+   "director": "Raj Kiran",
+   "title": "Viswamitra",
+   "date": "2019-06-14",
+   "year": 2019,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Nanditha Raj",
+    "Satyam Rajesh",
+    "Ashutosh Rana"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Viswamitra_(film)",
+   "wikidata": "Q84705277"
+  },
+  {
+   "director": "Rajashekar",
+   "title": "Andhra Pori",
+   "date": "2015-06-05",
+   "year": 2015,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Akash Puri",
+    "Ulka Gupta"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Andhra_Pori",
+   "wikidata": "Q20751309"
+  },
+  {
+   "director": "Rajashekar",
+   "title": "Grey: The Spy Who Loved Me",
+   "date": "2023-05-26",
+   "year": 2023,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Ali Reza",
+    "Arvind Krishna",
+    "Urvashi Rai"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Grey%3A_The_Spy_Who_Loved_Me",
+   "wikidata": "Q118760596"
+  },
+  {
+   "director": "Ram Gopal Varma",
+   "title": "Madhyanam Hathya",
+   "date": "2004-09-03",
+   "year": 2004,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "J. D. Chakravarthy",
+    "Aamani",
+    "Priyanka Kothari"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Madhyanam_Hathya",
+   "wikidata": "Q6727648"
+  },
+  {
+   "director": "Ram Gopal Varma",
+   "title": "Rakta Charitra",
+   "date": "2010-10-22",
+   "year": 2010,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Vivek Oberoi",
+    "Sudeepa",
+    "Abhimanyu Singh"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Rakthacharithram",
+   "wikidata": "Q1010071"
+  },
+  {
+   "director": "Ram Gopal Varma",
+   "title": "Rakta Charitra 2",
+   "date": "2010-12-03",
+   "year": 2010,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Vivek Oberoi",
+    "Suriya",
+    "Sudeepa"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Rakthacharithram_2",
+   "wikidata": "Q65051886"
+  },
+  {
+   "director": "Ram Gopal Varma",
+   "title": "Satya 2",
+   "date": "2013-10-25",
+   "year": 2013,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Puneet Singh Ratn",
+    "Sharwanand",
+    "Anaika Soti"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Satya_2",
+   "wikidata": "Q15043351"
+  },
+  {
+   "director": "Ram Gopal Varma",
+   "title": "Ice Cream",
+   "date": "2014-07-12",
+   "year": 2014,
+   "verdict": "blockbuster",
+   "sentence": "Upon release, the film became a blockbuster at the box office.",
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Navdeep",
+    "Tejaswi Madivada"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Ice_Cream_(2014_film)",
+   "wikidata": "Q17414744"
+  },
+  {
+   "director": "Ram Gopal Varma",
+   "title": "Ice Cream 2",
+   "date": "2014-11-21",
+   "year": 2014,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "J. D. Chakravarthy",
+    "Mrudhula Bhaskar"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Ice_Cream_2",
+   "wikidata": "Q18125844"
+  },
+  {
+   "director": "Ram Gopal Varma",
+   "title": "365 Days",
+   "date": "2015-05-23",
+   "year": 2015,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Nandu",
+    "Anaika Soti"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/365_Days_(2015_film)",
+   "wikidata": "Q20735523"
+  },
+  {
+   "director": "Ram Gopal Varma",
+   "title": "Attack",
+   "date": "2016-04-01",
+   "year": 2016,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Manchu Manoj",
+    "Jagapati Babu",
+    "Surbhi"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Attack_(2016_film)",
+   "wikidata": "Q19363408"
+  },
+  {
+   "director": "Ram Gopal Varma",
+   "title": "Vangaveeti",
+   "date": "2016-12-23",
+   "year": 2016,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Sandeep Kumar",
+    "Vamsi Nakkanti",
+    "Vamsi Chaganti"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Vangaveeti_(film)",
+   "wikidata": "Q27962527"
+  },
+  {
+   "director": "Ram Gopal Varma",
+   "title": "Lakshmi's NTR",
+   "date": "2019-03-29",
+   "year": 2019,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": 7,
+   "grossText": "₹7 crore",
+   "starring": [
+    "J.K.Vijay Kumar",
+    "Yagna Shetty",
+    "Sritej"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Lakshmi's_NTR",
+   "wikidata": "Q60461858"
+  },
+  {
+   "director": "Ram Gopal Varma",
+   "title": "Amma Rajyam Lo Kadapa Biddalu",
+   "date": "2019-12-12",
+   "year": 2019,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Ajmal Ameer",
+    "Dhananjay Prabhune",
+    "Brahmanandam"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Amma_Rajyam_Lo_Kadapa_Biddalu",
+   "wikidata": "Q76401690"
+  },
+  {
+   "director": "Ram Gopal Varma",
+   "title": "Murder",
+   "date": "2020-12-24",
+   "year": 2020,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Srikanth Iyengar",
+    "Sahithi"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Murder_(2020_film)",
+   "wikidata": "Q104830640"
+  },
+  {
+   "director": "Rasool Ellore",
+   "title": "Okariki Okaru",
+   "date": "2003-10-09",
+   "year": 2003,
+   "verdict": "hit",
+   "sentence": "Okariki Okaru was a box-office success but Sriram did not sign any Telugu films for five years till Police Police (2010) because he was interested in making an action film.",
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Sriram",
+    "Aarthi Chhabria"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Okariki_Okaru",
+   "wikidata": "Q7081831"
+  },
+  {
+   "director": "Rasool Ellore",
+   "title": "Sangamam",
+   "date": "2008-07-11",
+   "year": 2008,
+   "verdict": "flop",
+   "sentence": "It was a box office failure.",
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Rohit Khurana",
+    "Sindhura Gadde"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Sangamam_(2008_film)",
+   "wikidata": "Q13010849"
+  },
+  {
+   "director": "Ravi Babu",
+   "title": "Ammayilu Abbayilu",
+   "date": "2003-01-30",
+   "year": 2003,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Mohit",
+    "Vijay Sai",
+    "Sonu Sood"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Ammayilu_Abbayilu",
+   "wikidata": "Q21161553"
+  },
+  {
+   "director": "Ravi Babu",
+   "title": "Anasuya",
+   "date": "2007-12-21",
+   "year": 2007,
+   "verdict": "hit",
+   "sentence": "The film received positive reviews upon release and was a box office hit, running for 50 days.",
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Bhumika",
+    "Abbas",
+    "Ravi Babu"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Anasuya_(film)",
+   "wikidata": "Q4751993"
+  },
+  {
+   "director": "Ravi Babu",
+   "title": "Nacchavule",
+   "date": "2008-12-19",
+   "year": 2008,
+   "verdict": "hit",
+   "sentence": "The film was released on 19 December 2008 and was commercially successful at the box office, winning three Nandi Awards.",
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Tanish",
+    "Maadhavi Latha"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Nacchavule",
+   "wikidata": "Q6957139"
+  },
+  {
+   "director": "Ravi Babu",
+   "title": "Manasara",
+   "date": "2010-12-10",
+   "year": 2010,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Vikram Veer",
+    "Sri Divya"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Manasara_(film)",
+   "wikidata": "Q13005493"
+  },
+  {
+   "director": "Ravi Babu",
+   "title": "Nuvvila",
+   "date": "2011-11-03",
+   "year": 2011,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Ajay",
+    "Havish Koneru",
+    "Yami Gautam"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Nuvvila",
+   "wikidata": "Q7070652"
+  },
+  {
+   "director": "Ravi Babu",
+   "title": "Avunu",
+   "date": "2012-09-21",
+   "year": 2012,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Poorna",
+    "Harshvardhan Rane"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Avunu_(film)",
+   "wikidata": "Q4829568"
+  },
+  {
+   "director": "Ravi Babu",
+   "title": "Avunu 2",
+   "date": "2015-04-03",
+   "year": 2015,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Poorna",
+    "Harshvardhan Rane",
+    "Sanjjana"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Avunu_2",
+   "wikidata": "Q18611344"
+  },
+  {
+   "director": "Ravi Babu",
+   "title": "Adhugo",
+   "date": "2018-11-07",
+   "year": 2018,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Nabha Natesh",
+    "Rakesh Rachakonda",
+    "Abhishek Varma"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Adhugo",
+   "wikidata": "Q96371473"
+  },
+  {
+   "director": "Ravi Babu",
+   "title": "Aaviri",
+   "date": "2019-11-01",
+   "year": 2019,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Ravi Babu",
+    "Neha Chauhan"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Aaviri",
+   "wikidata": "Q72988378"
+  },
+  {
+   "director": "Ravi Raja Pinisetty",
+   "title": "Maa Bapu Bommaku Pellanta",
+   "date": "2003-05-18",
+   "year": 2003,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Ajay Raghavendra",
+    "Gayathri Raguram",
+    "Aravind Akash"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Maa_Bapu_Bommaku_Pellanta",
+   "wikidata": "Q25574958"
+  },
+  {
+   "director": "S. V. Krishna Reddy",
+   "title": "Kodanda Ramudu",
+   "date": "2000-01-01",
+   "year": 2000,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "J. D. Chakravarthy",
+    "Rambha",
+    "Laya"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Kodanda_Ramudu",
+   "wikidata": "Q6425206"
+  },
+  {
+   "director": "S. V. Krishna Reddy",
+   "title": "Sri Srimati Satyabhama",
+   "date": "2000-11-03",
+   "year": 2000,
+   "verdict": "flop",
+   "sentence": "Underestimation of the audience, meaningless story, illogical scenes and cheap comedy contribute towards making this movie a flop\".",
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Rehman",
+    "Vijayashanti"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Sri_Srimati_Satyabhama",
+   "wikidata": "Q16338877"
+  },
+  {
+   "director": "S. V. Krishna Reddy",
+   "title": "Sakutumba Saparivaara Sametam",
+   "date": "2000-12-21",
+   "year": 2000,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Akkineni Nageswara Rao",
+    "Srikanth (Telugu actor)",
+    "Jayalakshmi"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Sakutumba_Saparivaara_Sametam",
+   "wikidata": "Q7403225"
+  },
+  {
+   "director": "S. V. Krishna Reddy",
+   "title": "Jabili",
+   "date": "2001-11-29",
+   "year": 2001,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Dilip Thadeshwar",
+    "Rekha"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Jabili",
+   "wikidata": "Q112629088"
+  },
+  {
+   "director": "S. V. Krishna Reddy",
+   "title": "Premaku Swagatam",
+   "date": "2002-01-18",
+   "year": 2002,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "J. D. Chakravarthy",
+    "Soundarya",
+    "Prakash Raj"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Premaku_Swagatam",
+   "wikidata": "Q7240208"
+  },
+  {
+   "director": "S. V. Krishna Reddy",
+   "title": "Orey Pandu",
+   "date": "2005-02-11",
+   "year": 2005,
+   "verdict": "disaster",
+   "sentence": "The result is, however, not: It is a clear disaster\".",
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Sachin",
+    "Sandali Sinha"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Orey_Pandu",
+   "wikidata": "Q65320034"
+  },
+  {
+   "director": "S. V. Krishna Reddy",
+   "title": "Hungama",
+   "date": "2005-04-28",
+   "year": 2005,
+   "verdict": "hit",
+   "sentence": "Hungama was successful at the box office.",
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Ali (actor)",
+    "Venu Madhav (actor)"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Hungama_(2005_film)",
+   "wikidata": "Q16845560"
+  },
+  {
+   "director": "S. V. Krishna Reddy",
+   "title": "Sarada Saradaga",
+   "date": "2006-01-27",
+   "year": 2006,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Rajendra Prasad (actor)",
+    "Srikanth (Telugu actor)",
+    "Sindhu Tolani"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Sarada_Saradaga",
+   "wikidata": "Q24039653"
+  },
+  {
+   "director": "S. V. Krishna Reddy",
+   "title": "Yamaleela 2",
+   "date": "2014-11-28",
+   "year": 2014,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "K. V. Satish",
+    "Diah Nicholas",
+    "Mohan Babu"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Yamaleela_2",
+   "wikidata": "Q18395848"
+  },
+  {
+   "director": "Saagar K. Chandra",
+   "title": "Ayyare",
+   "date": "2012-01-20",
+   "year": 2012,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Rajendra Prasad (actor)",
+    "Sivaji (Telugu actor)",
+    "Anisha Singh"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Ayyare",
+   "wikidata": "Q24521650"
+  },
+  {
+   "director": "Sai Kiran Adivi",
+   "title": "Vinayakudu",
+   "date": "2008-11-21",
+   "year": 2008,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Krishnudu",
+    "Sonia",
+    "Poonam Kaur"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Vinayakudu_(film)",
+   "wikidata": "Q7931413"
+  },
+  {
+   "director": "Sai Kiran Adivi",
+   "title": "Villagelo Vinayakudu",
+   "date": "2009-11-05",
+   "year": 2009,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Krishnudu",
+    "Saranya Mohan",
+    "Rao Ramesh"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Villagelo_Vinayakudu",
+   "wikidata": "Q7930749"
+  },
+  {
+   "director": "Sai Kishore Macha",
+   "title": "Dhoom Dhaam",
+   "date": "2024-11-08",
+   "year": 2024,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Chetan Maddineni",
+    "Hebah Patel",
+    "Vennela Kishore"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Dhoom_Dhaam_(2024_film)",
+   "wikidata": "Q129750759"
+  },
+  {
+   "director": "Sandeep Raj",
+   "title": "Mowgli",
+   "date": "2025-12-13",
+   "year": 2025,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Roshan Kanakala",
+    "Sakkshi Mhadolkar",
+    "Bandi Saroj Kumar"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Mowgli_(2025_film)",
+   "wikidata": "Q137394697"
+  },
+  {
+   "director": "Satish Kasetty",
+   "title": "Hope",
+   "date": null,
+   "year": 2006,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Kalyani",
+    "D. Ramanaidu",
+    "Vizag Prasad"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Hope_(2006_film)",
+   "wikidata": "Q8875351"
+  },
+  {
+   "director": "Satish Kasetty",
+   "title": "Kalavaramaye Madilo",
+   "date": "2009-07-17",
+   "year": 2009,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Swati Reddy",
+    "Kamal Kamaraju",
+    "Vikram Gokhale"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Kalavaramaye_Madilo",
+   "wikidata": "Q6351654"
+  },
+  {
+   "director": "Satish Vegesna",
+   "title": "Srinivasa Kalyanam",
+   "date": "2018-08-09",
+   "year": 2018,
+   "verdict": "flop",
+   "sentence": "The film opened to lukewarm reviews upon release and was a commercial failure at the box office.",
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Nitin (actor)",
+    "Raashii Khanna",
+    "Nandita Swetha"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Srinivasa_Kalyanam_(2018_film)",
+   "wikidata": "Q56277113"
+  },
+  {
+   "director": "Satish Vegesna",
+   "title": "Sri Sri Sri Raja Vaaru",
+   "date": "2025-06-06",
+   "year": 2025,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Narne Nithiin",
+    "Sampada Hulivana",
+    "Naresh"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Sri_Sri_Sri_Raja_Vaaru",
+   "wikidata": "Q134704473"
+  },
+  {
+   "director": "Sekhar Kammula",
+   "title": "Dollar Dreams",
+   "date": "2000-10-19",
+   "year": 2000,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": 0.16,
+   "grossText": "₹ 16 Lakh",
+   "starring": [
+    "Santosh Kumar",
+    "Anish Kuruvilla",
+    "Ravi Raju"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Dollar_Dreams",
+   "wikidata": "Q5289212"
+  },
+  {
+   "director": "Sekhar Kammula",
+   "title": "Anand",
+   "date": "2004-10-15",
+   "year": 2004,
+   "verdict": "super_hit",
+   "sentence": "The film was well received by critics and became a major success at the box office.",
+   "route": "theatrical",
+   "recent": false,
+   "gross": 8,
+   "grossText": "₹8-10 crore distributors' share",
+   "starring": [
+    "Raja",
+    "Kamalinee Mukherjee",
+    "Satya Krishnan"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Anand_(2004_film)",
+   "wikidata": "Q4751233"
+  },
+  {
+   "director": "Sekhar Kammula",
+   "title": "Life Is Beautiful",
+   "date": "2012-09-14",
+   "year": 2012,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Abijeet",
+    "Sudhakar Komakula",
+    "Kaushik Darbha"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Life_Is_Beautiful_(2012_film)",
+   "wikidata": "Q6544847"
+  },
+  {
+   "director": "Sekhar Kammula",
+   "title": "Anaamika",
+   "date": "2014-05-01",
+   "year": 2014,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Nayantara",
+    "Pasupathy",
+    "Vaibhav Reddy"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Anaamika",
+   "wikidata": "Q15616769"
+  },
+  {
+   "director": "Sekhar Suri",
+   "title": "A Film by Aravind",
+   "date": "2005-07-09",
+   "year": 2005,
+   "verdict": "hit",
+   "sentence": "The film was a commercial success.",
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Rajiv Kanakala",
+    "Rishi",
+    "Sherlyn Chopra"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/A_Film_by_Aravind",
+   "wikidata": "Q16057814"
+  },
+  {
+   "director": "Sekhar Suri",
+   "title": "Aravind 2",
+   "date": "2013-03-29",
+   "year": 2013,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Mangam Srinivas",
+    "Kamal Kamaraju",
+    "Srinivas Avasarala"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Aravind_2",
+   "wikidata": "Q4784507"
+  },
+  {
+   "director": "Singeetam Srinivasa Rao",
+   "title": "Vijayam",
+   "date": "2003-05-09",
+   "year": 2003,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Raja (Telugu actor)",
+    "Gajala"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Vijayam",
+   "wikidata": "Q23306169"
+  },
+  {
+   "director": "Singeetam Srinivasa Rao",
+   "title": "Welcome Obama",
+   "date": "2013-09-20",
+   "year": 2013,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Urmila Kanetkar",
+    "Rachel",
+    "Esteban"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Welcome_Obama",
+   "wikidata": "Q16310871"
+  },
+  {
+   "director": "Siva Nageswara Rao",
+   "title": "Hands Up",
+   "date": "2000-02-10",
+   "year": 2000,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Jayasudha",
+    "Bramhanandam",
+    "Nagendra Babu"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Hands_Up_(2000_film)",
+   "wikidata": "Q13012125"
+  },
+  {
+   "director": "Siva Nageswara Rao",
+   "title": "Bhookailas",
+   "date": "2007-05-25",
+   "year": 2007,
+   "verdict": "hit",
+   "sentence": "Bhookailas was a commercial success at the box office.",
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Venu Madhav (actor)",
+    "Suhasini (Telugu actress)"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Bhookailas_(2007_film)",
+   "wikidata": "Q4901964"
+  },
+  {
+   "director": "Siva Nageswara Rao",
+   "title": "Ninnu Kalisaka",
+   "date": "2009-10-02",
+   "year": 2009,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Santosh Samrat",
+    "Chaitanya Krishna",
+    "Dipa Shah"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Ninnu_Kalisaka",
+   "wikidata": "Q18795418"
+  },
+  {
+   "director": "Siva",
+   "title": "Souryam",
+   "date": "2008-09-25",
+   "year": 2008,
+   "verdict": "hit",
+   "sentence": "The film was released on 25 September 2008 and was a commercial success.",
+   "route": "theatrical",
+   "recent": false,
+   "gross": 10,
+   "grossText": "₹10 crore distributors' share",
+   "starring": [
+    "Tottempudi Gopichand",
+    "Anushka Shetty",
+    "Poonam Kaur"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Souryam",
+   "wikidata": "Q7565222"
+  },
+  {
+   "director": "Srinivasa Reddy",
+   "title": "Bhagyanagara Veedhullo Gammattu",
+   "date": "2019-12-06",
+   "year": 2019,
+   "verdict": "flop",
+   "sentence": "The film was not commercially successful.",
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Srinivasa Reddy",
+    "Satya",
+    "Shakalaka Shankar"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Bhagyanagara_Veedhullo_Gammattu",
+   "wikidata": "Q96373489"
+  },
+  {
+   "director": "Srinu Vaitla",
+   "title": "Anandam",
+   "date": "2001-09-28",
+   "year": 2001,
+   "verdict": "hit",
+   "sentence": "The film was a hit at the box office and ran for 200 days in two centers, 175 days in two centers and 100 days in all major centers.",
+   "route": "theatrical",
+   "recent": false,
+   "gross": 10,
+   "grossText": "₹10 crore distributors' share",
+   "starring": [
+    "Akash",
+    "Rekha",
+    "Tanu Roy"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Anandam",
+   "wikidata": "Q4751336"
+  },
+  {
+   "director": "Srinu Vaitla",
+   "title": "Sontham",
+   "date": "2002-08-23",
+   "year": 2002,
+   "verdict": "average",
+   "sentence": "The film was an average grosser at the box office, but its comedy scenes have achieved cult status over the years and it is one of the most frequently used films on Telugu meme pages.",
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Aryan Rajesh",
+    "Namitha",
+    "Rohit (Telugu actor)"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Sontham_(2002_film)",
+   "wikidata": "Q16962204"
+  },
+  {
+   "director": "Srinu Vaitla",
+   "title": "Anandamanandamaye",
+   "date": "2004-02-06",
+   "year": 2004,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Jai Akash",
+    "Renuka Menon",
+    "J. D. Chakravarthy"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Anandamanandamaye",
+   "wikidata": "Q16246629"
+  },
+  {
+   "director": "Sukumar",
+   "title": "I Am That Change",
+   "date": "2014-08-14",
+   "year": 2014,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Allu Arjun",
+    "Tanishq Reddy"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/I_Am_That_Change",
+   "wikidata": "Q18125831"
+  },
+  {
+   "director": "Sunil Reddy",
+   "title": "Sontha Vooru",
+   "date": "2009-03-21",
+   "year": 2009,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Raja",
+    "Theertha",
+    "L.B. Sriram"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Sontha_Vooru_(2009_film)",
+   "wikidata": "Q7562397"
+  },
+  {
+   "director": "Sunil Reddy",
+   "title": "Oka Criminal Prema Katha",
+   "date": "2014-07-18",
+   "year": 2014,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Manoj Nandam",
+    "Priyanka Pallavi"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Oka_Criminal_Prema_Katha",
+   "wikidata": "Q18128947"
+  },
+  {
+   "director": "Sunil Reddy",
+   "title": "Gulf",
+   "date": "2017-10-13",
+   "year": 2017,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Chetan Maddineni",
+    "Dimple Hayathi"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Gulf_(film)",
+   "wikidata": "Q110887623"
+  },
+  {
+   "director": "Suresh Krissna",
+   "title": "Idi Maa Ashokgadi Love Story",
+   "date": "2003-01-31",
+   "year": 2003,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Siva Balaji",
+    "Kanchi Kaul",
+    "Swetha Agarwal"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Idi_Maa_Ashokgadi_Love_Story",
+   "wikidata": "Q5988625"
+  },
+  {
+   "director": "Suresh Krissna",
+   "title": "Mestri",
+   "date": "2009-03-12",
+   "year": 2009,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Dasari Narayana Rao"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Mestri_(film)",
+   "wikidata": "Q97357589"
+  },
+  {
+   "director": "Suresh Krissna",
+   "title": "Anantha",
+   "date": "2026-01-13",
+   "year": 2026,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Jagapathi Babu",
+    "Suhasini Maniratnam",
+    "Y. G. Mahendran"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Anantha_(film)",
+   "wikidata": "Q137783011"
+  },
+  {
+   "director": "Surya Kiran",
+   "title": "Raju Bhai",
+   "date": "2007-05-18",
+   "year": 2007,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Manoj Manchu",
+    "Sheela Kaur",
+    "Kadhal Dhandapani"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Raju_Bhai",
+   "wikidata": "Q13007805"
+  },
+  {
+   "director": "Tatineni Satya",
+   "title": "Veedevadu",
+   "date": "2017-09-15",
+   "year": 2017,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Sachiin J. Joshi",
+    "Esha Gupta"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Veedevadu",
+   "wikidata": "Q28797336"
+  },
+  {
+   "director": "Teja",
+   "title": "Jai",
+   "date": "2004-03-25",
+   "year": 2004,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Navdeep",
+    "Santhoshi",
+    "Ayesha Jhulka"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Jai_(2004_Telugu_film)",
+   "wikidata": "Q6124194"
+  },
+  {
+   "director": "Teja",
+   "title": "Oka V Chitram",
+   "date": "2006-05-19",
+   "year": 2006,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Aadhi Pinisetty",
+    "Vamsi Krishna",
+    "Poonam Kaur"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Oka_V_Chitram",
+   "wikidata": "Q28408017"
+  },
+  {
+   "director": "Teja",
+   "title": "Keka",
+   "date": "2008-10-26",
+   "year": 2008,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Ajay",
+    "Anoop Kumar",
+    "Ishana"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Keka_(2008_film)",
+   "wikidata": "Q6385331"
+  },
+  {
+   "director": "Teja",
+   "title": "Neeku Naaku Dash Dash",
+   "date": "2012-04-12",
+   "year": 2012,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Prince Cecil",
+    "Nanditha Raj"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Neeku_Naaku_Dash_Dash",
+   "wikidata": "Q18391651"
+  },
+  {
+   "director": "Teja",
+   "title": "Hora Hori",
+   "date": "2015-09-11",
+   "year": 2015,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Dileep Reddy",
+    "Daksha Nagarkar",
+    "Chaswa"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Hora_Hori",
+   "wikidata": "Q58411849"
+  },
+  {
+   "director": "Teja",
+   "title": "Ahimsa",
+   "date": "2023-06-02",
+   "year": 2023,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Abhiram Daggubati",
+    "Geethika Tiwary",
+    "Rajat Bedi"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Ahimsa_(2023_film)",
+   "wikidata": "Q121337995"
+  },
+  {
+   "director": "Trinadha Rao Nakkina",
+   "title": "Mem Vayasuku Vacham",
+   "date": "2012-06-23",
+   "year": 2012,
+   "verdict": "hit",
+   "sentence": "Mem Vayasuku Vacham was a success at the box office.",
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Tanish",
+    "Niti Taylor",
+    "Madalasa Sharma"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Mem_Vayasuku_Vacham",
+   "wikidata": "Q18127973"
+  },
+  {
+   "director": "V. Jayashankarr",
+   "title": "Paper Boy",
+   "date": "2018-08-31",
+   "year": 2018,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Santosh Sobhan",
+    "Riya Suman",
+    "Tanya Hope"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Paper_Boy",
+   "wikidata": "Q20856909"
+  },
+  {
+   "director": "V. Jayashankarr",
+   "title": "Paper Boy",
+   "date": "2018-08-31",
+   "year": 2018,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Santosh Sobhan",
+    "Riya Suman",
+    "Tanya Hope"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Paper_Boy",
+   "wikidata": "Q29832031"
+  },
+  {
+   "director": "V. N. Aditya",
+   "title": "Manasu Maata Vinadhu",
+   "date": "2005-02-12",
+   "year": 2005,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Navdeep",
+    "Ankitha"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Manasu_Maata_Vinadhu",
+   "wikidata": "Q6747050"
+  },
+  {
+   "director": "V. N. Aditya",
+   "title": "Mugguru",
+   "date": "2011-08-14",
+   "year": 2011,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Reema Sen",
+    "Navdeep",
+    "Shraddha Das"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Mugguru",
+   "wikidata": "Q6932144"
+  },
+  {
+   "director": "V. Samudra",
+   "title": "Suryam",
+   "date": "2004-12-02",
+   "year": 2004,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Manchu Vishnu",
+    "Celina Jaitly",
+    "Archana Shastry"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Suryam",
+   "wikidata": "Q18415410"
+  },
+  {
+   "director": "V. Samudra",
+   "title": "Mallepuvvu",
+   "date": "2008-09-19",
+   "year": 2008,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Bhumika",
+    "Murali Krishna",
+    "V. Samudra"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Mallepuvvu",
+   "wikidata": "Q6744131"
+  },
+  {
+   "director": "V. Samudra",
+   "title": "Panchakshari",
+   "date": "2010-06-11",
+   "year": 2010,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Anushka Shetty",
+    "Samrat Reddy",
+    "Chandramohan"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Panchakshari",
+   "wikidata": "Q7130253"
+  },
+  {
+   "director": "V. Samudra",
+   "title": "Chandi",
+   "date": "2013-11-08",
+   "year": 2013,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Priyamani",
+    "Krishnam Raju",
+    "R. Sarathkumar"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Chandi_(film)",
+   "wikidata": "Q16245444"
+  },
+  {
+   "director": "V. Vijayendra Prasad",
+   "title": "Srivalli",
+   "date": "2017-09-15",
+   "year": 2017,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Neha Hinge",
+    "Rajath Krishna"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Srivalli_(2017_film)",
+   "wikidata": "Q30592092"
+  },
+  {
+   "director": "Vamshi Paidipally",
+   "title": "Oopiri",
+   "date": "2016-03-25",
+   "year": 2016,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Akkineni Nagarjuna",
+    "Karthi",
+    "Tamannaah Bhatia"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Oopiri",
+   "wikidata": "Q19899083"
+  },
+  {
+   "director": "Vamsy",
+   "title": "Anumanaspadam",
+   "date": "2007-02-10",
+   "year": 2007,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Aryan Rajesh",
+    "Hamsa Nandini",
+    "Tanikella Bharani"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Anumanaspadam",
+   "wikidata": "Q4777787"
+  },
+  {
+   "director": "Vasu Varma",
+   "title": "Josh",
+   "date": "2009-09-05",
+   "year": 2009,
+   "verdict": "flop",
+   "sentence": "Despite receiving positive reviews, film was not commercially successful.",
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Akkineni Naga Chaitanya",
+    "Karthika Nair",
+    "J. D. Chakravarthy"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Josh_(2009_Telugu_film)",
+   "wikidata": "Q12998142"
+  },
+  {
+   "director": "Veeru Potla",
+   "title": "Bindaas",
+   "date": "2010-02-05",
+   "year": 2010,
+   "verdict": "hit",
+   "sentence": "Made on a budget of , the film collected a distributor's share of more than 8 crore and was considered a hit.",
+   "route": "theatrical",
+   "recent": false,
+   "gross": 8,
+   "grossText": "₹8 crore distributors' share",
+   "starring": [
+    "Manoj Manchu",
+    "Sheena Shahabadi"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Bindaas_(2010_film)",
+   "wikidata": "Q4913972"
+  },
+  {
+   "director": "Venkatesh Maha",
+   "title": "C/o Kancharapalem",
+   "date": null,
+   "year": 2018,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": 7,
+   "grossText": "₹7 crore",
+   "starring": [
+    "Subba Rao",
+    "Radha Bessy",
+    "Kesava Karri"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/C%2Fo_Kancharapalem",
+   "wikidata": "Q61995937"
+  },
+  {
+   "director": "Venky Atluri",
+   "title": "Lucky Baskhar",
+   "date": "2024-10-31",
+   "year": 2024,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": 114,
+   "grossText": "₹114 crore",
+   "starring": [
+    "Dulquer Salmaan",
+    "Meenakshi Chaudhary"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Lucky_Baskhar",
+   "wikidata": "Q125453590"
+  },
+  {
+   "director": "Venu Sriram",
+   "title": "Thammudu",
+   "date": "2025-07-04",
+   "year": 2025,
+   "verdict": "disaster",
+   "sentence": "The film received mixed-to-negative reviews from critics and was a box-office disaster.",
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Nithin",
+    "Laya (actress)",
+    "Sapthami Gowda"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Thammudu_(2025_film)",
+   "wikidata": "Q135285259"
+  },
+  {
+   "director": "Vijay",
+   "title": "Boo",
+   "date": "2023-05-27",
+   "year": 2023,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Rakul Preet Singh",
+    "Vishwak Sen",
+    "Reba Monica John"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Boo_(2023_film)",
+   "wikidata": "Q118903236"
+  },
+  {
+   "director": "Vikram Kumar",
+   "title": "Ishtam",
+   "date": "2001-11-30",
+   "year": 2001,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Charan Dodla",
+    "Shriya Saran"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Ishtam_(2001_Telugu_film)",
+   "wikidata": "Q16249342"
+  },
+  {
+   "director": "Y. V. S. Chowdary",
+   "title": "Lahiri Lahiri Lahirilo",
+   "date": "2002-05-01",
+   "year": 2002,
+   "verdict": "hit",
+   "sentence": "This film is a hit at the box-office.",
+   "route": "theatrical",
+   "recent": false,
+   "gross": null,
+   "grossText": null,
+   "starring": [
+    "Nandamuri Harikrishna",
+    "Bhanupriya",
+    "Suman"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Lahiri_Lahiri_Lahirilo",
+   "wikidata": "Q26720516"
+  },
+  {
+   "director": "Y. V. S. Chowdary",
+   "title": "Seetayya",
+   "date": "2003-08-22",
+   "year": 2003,
+   "verdict": null,
+   "sentence": null,
+   "route": "theatrical",
+   "recent": false,
+   "gross": 9,
+   "grossText": "₹9 crore distributors' share",
+   "starring": [
+    "Nandamuri Harikrishna",
+    "Soundarya",
+    "Simran"
+   ],
+   "wiki": "https://en.wikipedia.org/wiki/Seetayya",
+   "wikidata": "Q16948192"
+  }
+ ]
+}

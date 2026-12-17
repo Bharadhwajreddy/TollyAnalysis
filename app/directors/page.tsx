@@ -88,7 +88,7 @@ export default async function DirectorsPage(props: PageProps<"/directors">) {
         }
         sub={
           <>
-            Heroes get the whistles, but somebody has to make the film work. {int(board.total)} directors made {int(board.films)} Telugu films with a hero we track, and {ranked.length} of them have the {MIN_JUDGED}{" "}
+            Heroes get the whistles, but somebody has to make the film work. {int(board.total)} directors made {int(board.films)} Telugu films between them, and {ranked.length} of them have the {MIN_JUDGED}{" "}
             verdicts it takes to make the table. Below: who delivers, which heroes they deliver with, and the new names knocking on the door.
           </>
         }

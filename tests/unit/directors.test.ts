@@ -37,4 +37,17 @@ describe("directors from the real data", async () => {
     expect(rajamouli.films.filter((f) => f.title === "RRR")).toHaveLength(1);
     expect(rajamouli.films.find((f) => f.title === "RRR")!.heroes.map((h) => h.slug).sort()).toEqual(["jr-ntr", "ram-charan"]);
   });
+  it("counts his films without one of our heroes too, once each, linked to Wikipedia", () => {
+    const kammula = all.find((x) => x.slug === "sekhar-kammula")!;
+    const titles = kammula.films.map((f) => f.title);
+    for (const t of ["Anand", "Life Is Beautiful", "Godavari", "Fidaa"]) expect(titles).toContain(t);
+    const anand = kammula.films.find((f) => f.title === "Anand")!;
+    expect(anand.extra).toBe(true);
+    expect(anand.heroes).toEqual([]);
+    expect(anand.wiki).toMatch(/^https:\/\/en\.wikipedia\.org\/wiki\//);
+    for (const x of all) {
+      const keys = x.films.map((f) => `${f.year}|${f.title.toLowerCase()}`);
+      expect(new Set(keys).size).toBe(keys.length);
+    }
+  });
 });

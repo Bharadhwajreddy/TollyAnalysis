@@ -32,7 +32,7 @@ export function directorRow(d: Director, ledger: Ledger): HDirector {
     rate: d.hitRate ?? 0,
     gross: d.totalGross,
     grossN: d.grossFilms,
-    biggest: d.biggest ? { t: d.biggest.title, y: d.biggest.year, g: d.biggest.gross, s: big?.slug ?? null } : null,
+    biggest: d.biggest ? { t: d.biggest.title, y: d.biggest.year, g: d.biggest.gross, s: big?.slug || null } : null,
     last5: films.slice(-5).map(mark),
     heroes: d.heroes.slice(0, 3).map((h) => ({ s: h.slug, n: h.name, img: heroImg(h.slug) })),
     first: d.firstYear,
@@ -64,7 +64,7 @@ export function boardRow(d: Director, ledger: Ledger): DBRow {
     bb: d.blockbusters,
     score: scores.length ? scores.reduce((a, b) => a + b, 0) / scores.length : null,
     scoreN: scores.length,
-    latest: { d: last.date ?? `${last.year}-07-01`, t: last.title, s: ledger.byId.get(last.id)?.slug ?? null },
+    latest: { d: last.date ?? `${last.year}-07-01`, t: last.title, s: ledger.byId.get(last.id)?.slug || null },
     with: d.heroes.map((h) => [h.slug, h.films, h.hits]),
   };
 }

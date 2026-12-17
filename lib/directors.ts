@@ -1,12 +1,14 @@
 import "server-only";
 import { load } from "@/lib/repositories";
+import extraData from "@/lib/data/tolly/director-extra-films.json";
 
 /**
  * Directors: the same career analysis as heroes, built from the films the site already tracks.
  *
- * - Films: Telugu films (made in Telugu, including bilinguals) released from 2000 on, that star at least one
- *   hero we track as lead. Dubbed films of heroes from other industries are left out: they are not the
- *   director's Telugu work.
+ * - Films: Telugu films (made in Telugu, including bilinguals) released from 2000 on: those that star a hero
+ *   we track as lead, plus his other Telugu films (lib/data/tolly/director-extra-films.json, from Wikidata's
+ *   director records and each film's Wikipedia article), so the page shows his whole Telugu career. Dubbed
+ *   films of heroes from other industries are left out: they are not the director's Telugu work.
  * - A hit is a hit, super hit or blockbuster, the same rule as for heroes. Films too recent to judge, direct to
  *   OTT, or with no reported result do not count towards the hit rate.
  * - Ranking (editorial rule): hit rate first; on a tie, more films with a known result; then more hits; then
@@ -78,7 +80,33 @@ export interface DirectorFilm {
   grossText: string | null;
   heroes: { slug: string; name: string }[];
   wiki: string | null;
+  /** A film without one of our heroes in the lead: it has no film page, so it links to Wikipedia. */
+  extra?: boolean;
+  /** Straight to streaming (director-only films; tracked films carry it on the ledger atom). */
+  ott?: boolean;
+  /** Lead cast as credited (director-only films, where no tracked hero is in the lead). */
+  cast?: string[];
 }
+
+/** One of a director's other Telugu films, as stored in director-extra-films.json. */
+export interface ExtraFilm {
+  director: string;
+  title: string;
+  date: string | null;
+  year: number;
+  verdict: string | null;
+  sentence: string | null;
+  route: string;
+  recent: boolean;
+  gross: number | null;
+  grossText: string | null;
+  starring: string[];
+  wiki: string;
+  wikidata: string;
+}
+export const EXTRA_FILMS = (extraData as { films: ExtraFilm[] }).films;
+const HIT_VERDICTS = new Set(["blockbuster", "super_hit", "hit"]);
+const titleKey = (t: string) => t.toLowerCase().replace(/\(.*?\)/g, "").replace(/[^a-z0-9]+/g, "");
 
 export interface Director {
   slug: string;
@@ -166,6 +194,32 @@ export async function getDirectors(): Promise<Director[]> {
       continue;
     }
     byDirector.set(name, [...list, film]);
+  }
+
+  // His other Telugu films, without one of our heroes in the lead. Only for directors who already have a page.
+  for (const x of EXTRA_FILMS) {
+    const name = ALIASES[x.director] ?? x.director;
+    const list = byDirector.get(name);
+    if (!list) continue;
+    if (list.some((f) => f.year === x.year && titleKey(f.title) === titleKey(x.title))) continue;
+    const ott = x.route === "ott";
+    const result = x.recent || ott ? null : x.verdict;
+    list.push({
+      id: `x-${x.wikidata}`,
+      title: x.title,
+      date: x.date,
+      year: x.year,
+      result,
+      outcome: result ? (HIT_VERDICTS.has(result) ? "hit" : "miss") : "unknown",
+      recent: x.recent,
+      gross: x.gross,
+      grossText: x.grossText,
+      heroes: [],
+      wiki: x.wiki,
+      extra: true,
+      ott,
+      cast: x.starring,
+    });
   }
 
   const out: Director[] = [...byDirector].map(([name, list]) => {

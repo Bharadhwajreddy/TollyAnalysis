@@ -42,7 +42,7 @@ describe("generated sentences", () => {
 
   it("director blurb by rank and by distance from the table", () => {
     const base = { rankedCount: 60, minJudged: 4, films: 12, heroes: 1, blockbusters: 1 };
-    expect(directorBlurb({ ...base, ranked: true, rank: 1, hits: 9, judged: 12 })).toBe("The No. 1 director on our table, out of 60. More of his films hit than miss, by a distance. 12 Telugu films with 1 hero we track, 1 blockbuster among them.");
+    expect(directorBlurb({ ...base, ranked: true, rank: 1, hits: 9, judged: 12 })).toBe("The No. 1 director on our table, out of 60. More of his films hit than miss, by a distance. 12 Telugu films, 1 hero we track among the leads, 1 blockbuster among them.");
     expect(directorBlurb({ ...base, ranked: false, rank: null, hits: 1, judged: 3 })).toMatch(/^One more verdict and he makes the table: 3 of the 4/);
     expect(directorBlurb({ ...base, ranked: false, rank: null, hits: 0, judged: 0 })).toMatch(/none of his films has a verdict/);
   });
@@ -78,7 +78,7 @@ describe("generated sentences", () => {
     expect(raja).not.toMatch(/hit than miss/);
     expect(directorBlurb({ ...base, rank: 3, hits: 9, judged: 10 })).toContain("One miss in ten films with a result");
     expect(directorBlurb({ ...base, rank: 60, hits: 0, judged: 5 })).toContain("Not one hit yet");
-    expect(directorBlurb({ ...base, rank: 2, hits: 4, judged: 4, films: 1, heroes: 1, blockbusters: 1 })).toContain("1 Telugu film with 1 hero we track, 1 blockbuster among them.");
+    expect(directorBlurb({ ...base, rank: 2, hits: 4, judged: 4, films: 1, heroes: 1, blockbusters: 1 })).toContain("1 Telugu film, 1 hero we track among the leads, 1 blockbuster among them.");
   });
 
   it("a hero who directs himself is never 'X and X'", () => {

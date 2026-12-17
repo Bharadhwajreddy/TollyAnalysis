@@ -118,7 +118,7 @@ export function heroCostarsLine(costars: { name: string; films: unknown[] }[]): 
 
 /** The director page's opening line, under his name. */
 export function directorBlurb(d: { ranked: boolean; rank: number | null; rankedCount: number; hits: number; judged: number; minJudged: number; films: number; heroes: number; blockbusters: number }): string {
-  const body = `${plural(d.films, "Telugu film")} with ${plural(d.heroes, "hero", "heroes")} we track${d.blockbusters ? `, ${plural(d.blockbusters, "blockbuster")} among them` : ""}.`;
+  const body = `${plural(d.films, "Telugu film")}${d.heroes ? `, ${plural(d.heroes, "hero", "heroes")} we track among the leads` : ""}${d.blockbusters ? `, ${plural(d.blockbusters, "blockbuster")} among them` : ""}.`;
   if (!d.ranked || d.rank === null) {
     const need = d.minJudged - d.judged;
     if (!d.judged) return `Not on the table yet: none of his films has a verdict, and a director needs ${n(d.minJudged)}. ${body}`;

@@ -23,6 +23,12 @@ const EDITORIAL: ChangeEntry[] = [
   {
     date: "2026-12-17",
     kind: "data",
+    title: "Directors get their whole Telugu career",
+    body: "A director’s page used to count only his films with one of our heroes in the lead, so Sekhar Kammula’s Anand, Anaamika and Life Is Beautiful were missing. 204 such films are now on 101 directors’ pages and in their hit rates and rankings. They come from Wikidata’s director records and link to their Wikipedia article; a result is shown only where that article states one.",
+  },
+  {
+    date: "2026-12-17",
+    kind: "data",
     title: "Six more results put right",
     body: "Indian 2 was a disaster, not a hit, and Telusu Kada and Happy Wedding were flops. Dasavathaaram was a hit (the average result was its Hindi version’s). Colour Photo and Atrangi Re went straight to streaming, so they have no box-office verdict. Each now links to the report it comes from.",
   },
