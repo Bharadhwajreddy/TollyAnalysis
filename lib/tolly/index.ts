@@ -58,7 +58,7 @@ export const FAME_MAX_AGE_DAYS = 365;
  */
 export const HERO_FACTORS = [
   { key: "audience", group: "audience", label: "Audience score of his films", weight: 37, how: "Hero index from his films' rating, reach and staying power" },
-  { key: "success", group: "boxoffice", label: "Success ratio", weight: 9, how: "Hits ÷ films with a known result, pulled toward the typical hero" },
+  { key: "success", group: "boxoffice", label: "Success ratio", weight: 9, how: "Hits ÷ released films, pulled toward the typical hero" },
   { key: "hits", group: "boxoffice", label: "Hit films", weight: 6, how: "Number of hits and blockbusters, percentile" },
   { key: "blockbusters", group: "boxoffice", label: "Blockbusters", weight: 4, how: "Number of blockbusters, percentile" },
   { key: "bigFilms", group: "boxoffice", label: "₹100-crore films", weight: 3, how: "Films grossing ₹100 crore or more, percentile" },
@@ -381,7 +381,7 @@ export function applyHeroFactors(
   const bySlug = new Map(followers.map((f) => [f.slug, f]));
   const careerBy = new Map(career.map((c) => [c.slug, c]));
   const fresh = (date: string) => (new Date(asOf).getTime() - new Date(date).getTime()) / 86_400_000 <= FAME_MAX_AGE_DAYS;
-  // The typical hero: hits ÷ judged films pooled over everyone.
+  // The typical hero: hits ÷ released films pooled over everyone.
   const judgedAll = career.reduce((a, c) => a + c.judged, 0);
   const successPrior = judgedAll ? career.reduce((a, c) => a + c.hits, 0) / judgedAll : 0.5;
   for (const h of heroes) {

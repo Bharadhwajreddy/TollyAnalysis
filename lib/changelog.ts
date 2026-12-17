@@ -22,6 +22,12 @@ export interface ChangeEntry {
 const EDITORIAL: ChangeEntry[] = [
   {
     date: "2026-12-17",
+    kind: "method",
+    title: "Hit rate is now hits ÷ films",
+    body: "A hero’s hit rate used to leave out films with no reported result, so a page could say 19 films and still divide by 17. It is now hits ÷ every released film: a film nobody reported counts as a film that was not a hit, and so does one that went straight to OTT. Only a film still in theatres waits until its run is over. Nikhil Siddhartha: 10 hits from 19 films, 52.6%. The same rule now runs everywhere: hero and director pages, the leaderboards, Compare, the latest-five form, best runs and the Tolly Index’s success factors.",
+  },
+  {
+    date: "2026-12-17",
     kind: "data",
     title: "Hit rates checked hero by hero",
     body: "The Tolly Index now uses the same hit counts as the hero pages (it still showed 6 hits from 10 films for Sai Durgha Tej). Two films that share a title and year are no longer merged: Srikanth’s Telugu Lucky had taken the result of Yash’s Kannada Lucky. Four supporting roles stop counting as leads (Priyadarshi in Ghazi, Sunil in Gopi – Goda Meeda Pilli and Navvule Navvulu, Jagapathi Babu in Gopi – Goda Meeda Pilli). Seven results from a trade blog are cleared because the blog’s own figures contradict them: Itlu Maredumilli Prajaneekam, Gurthunda Seethakalam, Cheppalani Undhi, Anni Manchi Sakunamule, Thunivu, Raja Raja Chora and Hello.",

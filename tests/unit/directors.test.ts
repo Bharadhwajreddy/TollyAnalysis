@@ -4,7 +4,7 @@ import { compareDirectors, directorSlug, getDirectors, MIN_JUDGED, slugify, type
 const d = (name: string, hitRate: number | null, judged: number, hits: number, totalGross: number) => ({ name, hitRate, judged, hits, totalGross }) as Director;
 
 describe("director ranking", () => {
-  it("orders by hit rate, then films with a result, then hits, then box office", () => {
+  it("orders by hit rate, then films, then hits, then box office", () => {
     const list = [d("A", 0.8, 5, 4, 900), d("B", 1, 4, 4, 100), d("C", 1, 9, 9, 50), d("D", 1, 4, 4, 300), d("E", 0.8, 10, 8, 10)];
     expect(list.sort(compareDirectors).map((x) => x.name)).toEqual(["C", "D", "B", "E", "A"]);
   });

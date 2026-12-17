@@ -217,8 +217,8 @@ export function Scatter({ points }: { points: HPoint[] }) {
       <div className="pareto">
         <div className="legend" id="par-legend">
           <p className="lgd-note">
-            <span className="lgd-wide">The ring around each face is his current form: hits among his last five films with a result.</span>
-            <span className="lgd-narrow">Each dot&rsquo;s colour is his current form: hits among his last five films with a result. Tap a dot to see who it is.</span>
+            <span className="lgd-wide">The ring around each face is his current form: hits among his last five films.</span>
+            <span className="lgd-narrow">Each dot&rsquo;s colour is his current form: hits among his last five films. Tap a dot to see who it is.</span>
           </p>
           {FORMS.map((f) => (
             <span key={f.k}>

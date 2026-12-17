@@ -159,7 +159,18 @@ export async function getLedger(): Promise<Ledger> {
 }
 
 export const isHit = (f: FilmAtom) => f.outcome === "hit" || f.outcome === "blockbuster";
-export const isJudged = (f: FilmAtom) => f.outcome !== "unknown" && f.outcome !== "recent" && f.outcome !== "ott";
+/**
+ * Counts toward a hit rate: every released film whose theatrical run is over. A film with no reported
+ * result, or one that went straight to streaming, counts as a film that was not a hit. Hit rate = hits ÷ these.
+ */
+export const countsInRate = (f: FilmAtom) => f.outcome !== "recent";
+/** Has a reported box-office result (for data-coverage figures only, never for a hit rate). */
+export const hasResult = (f: FilmAtom) => f.outcome !== "unknown" && f.outcome !== "recent" && f.outcome !== "ott";
+/** Hits ÷ films counted in the rate, or null when none is counted yet. */
+export const hitRateOf = (films: FilmAtom[]) => {
+  const n = films.filter(countsInRate);
+  return n.length ? n.filter(isHit).length / n.length : null;
+};
 
 /** Compact film shape for client charts. */
 export const toDot = (f: FilmAtom): FilmDot => ({
@@ -176,13 +187,13 @@ export const toDot = (f: FilmAtom): FilmDot => ({
   h: f.heroes.map((h) => h.slug),
 });
 
-/** Longest run of consecutive hits among judged films (unjudged films are skipped, not breaking a run). */
+/** Longest run of consecutive hits among released films (a film that was not a hit, or has no result, ends a run). */
 export function longestStreak(films: FilmAtom[]): { length: number; from: FilmAtom | null; to: FilmAtom | null } {
   let best = { length: 0, from: null as FilmAtom | null, to: null as FilmAtom | null };
   let run = 0;
   let start: FilmAtom | null = null;
   for (const f of films) {
-    if (!isJudged(f)) continue;
+    if (!countsInRate(f)) continue;
     if (isHit(f)) {
       if (run === 0) start = f;
       run++;

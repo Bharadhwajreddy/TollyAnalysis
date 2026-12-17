@@ -4,7 +4,7 @@ import { groupFact, groupValue } from "@/components/tolly/tolly-parts";
 import { heroPhoto } from "@/lib/constants/photos";
 import { compactCount } from "@/lib/data/real/hero-facts";
 import { getHomeData } from "@/lib/home/data";
-import { getLedger, isHit, isJudged, longestStreak, type FilmAtom } from "@/lib/ledger";
+import { getLedger, isHit, countsInRate, longestStreak, type FilmAtom } from "@/lib/ledger";
 import { getHeroSummaries, type HeroSummary } from "@/lib/ledger-rows";
 import { getTollyHero, getTollyRanking } from "@/lib/tolly/view";
 import type { HFilm, PartKey } from "@/lib/home/types";
@@ -16,7 +16,7 @@ export const mark = (f: FilmAtom): HFilm => ({ s: f.slug, t: f.title, y: f.year,
 
 /** The career numbers the leaderboard shows, for any list of films. */
 export function statsOf(s: Pick<HeroSummary, "slug" | "name" | "industry" | "debut">, films: FilmAtom[]): HeroStats {
-  const judged = films.filter(isJudged);
+  const judged = films.filter(countsInRate);
   const withGross = films.filter((f) => f.gross !== null);
   const biggest = [...withGross].sort((a, b) => (b.gross ?? 0) - (a.gross ?? 0))[0];
   const last = judged.slice(-5);

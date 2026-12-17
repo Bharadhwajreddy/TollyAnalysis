@@ -78,8 +78,9 @@ describe("engine eligibility rules", () => {
     expect(out.films.get("recent")!.success.status).toBe("not_yet_final");
     const a = snap("a");
     expect(a.eligibleFilmCount).toBe(5);
-    // co, solo, third have verdicts; recent has one too but is not final yet; ott has none.
-    expect(a.metrics.overallSuccessRatio.coverage.numerator).toBe(3);
+    // co, solo, third have verdicts; ott has none (counts as not a hit); recent has one but is not final yet.
+    expect(a.metrics.overallSuccessRatio.coverage.numerator).toBe(4);
+    expect(a.metrics.overallSuccessRatio.value).toBe(75);
     expect(a.metrics.hits.value).toBe(3);
   });
 

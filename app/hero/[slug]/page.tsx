@@ -27,7 +27,7 @@ import { getFilmFacts } from "@/lib/film-facts";
 import { heroFilmRows } from "@/lib/heroes/film-rows";
 import { date } from "@/lib/format";
 import { INDUSTRY, groupOf, mark, plainReason, statsOf } from "@/lib/heroes/data";
-import { getLedger, isHit, isJudged, longestStreak } from "@/lib/ledger";
+import { getLedger, isHit, countsInRate, longestStreak } from "@/lib/ledger";
 import { getHeroSummaries, nextFilm } from "@/lib/ledger-rows";
 import { getPerson } from "@/lib/repositories";
 import { credit as photoCredit } from "@/lib/photo-credit";
@@ -179,7 +179,7 @@ export default async function HeroPage(props: PageProps<"/hero/[slug]">) {
           <Stat k="Films" v={String(st.films)} sub={`as lead since ${st.debut ?? "—"}`} />
           <Stat k="Hits" v={String(st.hits)} sub={`${st.bb} blockbuster${st.bb === 1 ? "" : "s"}`} />
           <Stat k="Flops" v={String(st.flops)} sub="flops and disasters" />
-          <Stat k="Hit %" v={st.judged ? pct(st.hits / st.judged) : "—"} sub={st.judged ? `of ${st.judged} with a result` : "no results yet"} />
+          <Stat k="Hit %" v={st.judged ? pct(st.hits / st.judged) : "—"} sub={st.judged ? `${st.hits} of ${st.judged} films` : "no release yet"} />
           <Stat k="Best run" v={String(streak.length)} sub={streak.length === 1 ? "hit in a row" : "hits in a row"} />
           <Stat k="Biggest film" v={st.biggest ? inr(st.biggest.g) : "—"} small>
             {st.biggest?.s ? <Link href={`/film/${st.biggest.s}`}>{st.biggest.t}</Link> : (st.biggest?.t ?? "no figures")}
@@ -391,7 +391,7 @@ function Stat({ k, v, sub, small, children }: { k: string; v: string; sub?: stri
 }
 
 function PartnerItem({ p, img, href, square = false }: { p: Partner; img: string | null; href: string | null; square?: boolean }) {
-  const j = p.films.filter(isJudged).length;
+  const j = p.films.filter(countsInRate).length;
   const h = p.films.filter(isHit).length;
   return (
     <li>

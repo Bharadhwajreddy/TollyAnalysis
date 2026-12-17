@@ -32,7 +32,7 @@ export interface HHero {
   big100: number;
   biggest: HFilm | null;
   last5: HFilm[];
-  /** Hits among his last five films with a result, and how many that is (≤ 5). */
+  /** Hits among his last five released films, and how many that is (≤ 5). */
   form: number;
   formN: number;
   streak: number;

@@ -12,7 +12,7 @@ import { heroImg, mark } from "@/lib/director-rows";
 import { getDirector, getDirectors, MIN_JUDGED } from "@/lib/directors";
 import { date, plural } from "@/lib/format";
 import { directorBlurb, directorHeroesLine } from "@/lib/voice";
-import { getLedger, isHit, isJudged, longestStreak, type FilmAtom } from "@/lib/ledger";
+import { getLedger, isHit, countsInRate, longestStreak, type FilmAtom } from "@/lib/ledger";
 import { releasesAsOf } from "@/lib/releases";
 import { directorHeroes, directorTeluguFilms } from "@/lib/sentences";
 
@@ -61,7 +61,7 @@ export default async function DirectorPage(props: PageProps<"/director/[slug]">)
 
   // His Telugu films since 2000, from the same ledger every page uses.
   const films = directorTeluguFilms(ledger, d.slug);
-  const judged = films.filter(isJudged);
+  const judged = films.filter(countsInRate);
   const hits = judged.filter(isHit).length;
   const streak = longestStreak(films);
   const withGross = films.filter((f) => f.gross !== null);
@@ -88,7 +88,7 @@ export default async function DirectorPage(props: PageProps<"/director/[slug]">)
         }
         aside={
           <>
-            <PhStat accent v={judged.length ? `${hits} of ${judged.length}` : "—"} l="hits, of films with a result" />
+            <PhStat accent v={judged.length ? `${hits} of ${judged.length}` : "—"} l="hits, of his films" />
             <PhStat v={d.ranked ? `No. ${d.rank}` : "—"} l={d.ranked ? `of ${rankedCount} directors` : "not ranked yet"} />
           </>
         }
@@ -111,7 +111,7 @@ export default async function DirectorPage(props: PageProps<"/director/[slug]">)
         <div className="st">
           <span className="lbl">Hit %</span>
           <strong>{judged.length ? pct(hits / judged.length) : "—"}</strong>
-          <span className="meta">{judged.length ? `${hits} of ${judged.length} with a result` : "no results yet"}</span>
+          <span className="meta">{judged.length ? `${hits} of ${judged.length} films` : "no release yet"}</span>
         </div>
         <div className="st">
           <span className="lbl">Box office</span>
@@ -181,7 +181,7 @@ export default async function DirectorPage(props: PageProps<"/director/[slug]">)
         </Sec>
       ) : null}
 
-      <Sec id="films" kicker="Every film" title="Films" intro={`Newest first.${judged.length < films.length ? " Films too fresh to judge, straight-to-OTT releases and anything without a reported verdict stay out of the hit rate." : ""}`}>
+      <Sec id="films" kicker="Every film" title="Films" intro={`Newest first.${judged.length < films.length ? " A film still in theatres stays out of the hit rate until its run is over." : ""}`}>
         <div className="tblwrap">
           <table className="sc fl">
             <thead>

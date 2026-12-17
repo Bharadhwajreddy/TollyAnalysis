@@ -26,7 +26,7 @@ export function DirectorsTable({ dirs }: { dirs: HDirector[] }) {
             Who makes the hits?
           </h2>
           <p>
-            Fans fight over heroes, but half the time the real mass is behind the camera. These directors deliver most often, counting their Telugu films since 2000. It takes 4 films with a known result to get
+            Fans fight over heroes, but half the time the real mass is behind the camera. These directors deliver most often, counting their Telugu films since 2000. It takes 4 released films to get
             on the table, so one lucky Sankranti hit won&rsquo;t do it.
           </p>
         </div>
@@ -78,7 +78,7 @@ export function DirectorsTable({ dirs }: { dirs: HDirector[] }) {
                 </td>
                 <td className="hide-m">
                   <span className="big">{d.hits}</span>
-                  <span className="sub">of {d.judged} with a result</span>
+                  <span className="sub">of {d.judged} films</span>
                 </td>
                 <td>
                   <span className="big">{pct(d.rate)}</span>

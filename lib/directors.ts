@@ -9,11 +9,12 @@ import extraData from "@/lib/data/tolly/director-extra-films.json";
  *   we track as lead, plus his other Telugu films (lib/data/tolly/director-extra-films.json, from Wikidata's
  *   director records and each film's Wikipedia article), so the page shows his whole Telugu career. Dubbed
  *   films of heroes from other industries are left out: they are not the director's Telugu work.
- * - A hit is a hit, super hit or blockbuster, the same rule as for heroes. Films too recent to judge, direct to
- *   OTT, or with no reported result do not count towards the hit rate.
- * - Ranking (editorial rule): hit rate first; on a tie, more films with a known result; then more hits; then
- *   the larger total reported worldwide gross. A director needs MIN_JUDGED films with a known result to be
- *   ranked, so one lucky film cannot top the table.
+ * - A hit is a hit, super hit or blockbuster, the same rule as for heroes. Hit rate = hits ÷ released films:
+ *   a film with no reported result, or one that went straight to OTT, counts as not a hit. Only a film still
+ *   in theatres is left out until its run is over.
+ * - Ranking (editorial rule): hit rate first; on a tie, more films; then more hits; then the larger total
+ *   reported worldwide gross. A director needs MIN_JUDGED released films to be ranked, so one lucky film
+ *   cannot top the table.
  */
 export const MIN_JUDGED = 4;
 
@@ -124,7 +125,7 @@ export interface Director {
   firstYear: number;
   lastYear: number;
   heroes: { slug: string; name: string; films: number; hits: number }[];
-  /** Hit rate of the latest (up to) 5 judged films. */
+  /** Hit rate of the latest (up to) 5 released films. */
   recentHitRate: number | null;
   /** Median months between releases. */
   gapMonths: number | null;
@@ -134,7 +135,7 @@ export interface Director {
 
 const HIT = new Set(["hit", "blockbuster"]);
 
-/** Ranking order used everywhere: hit rate, then films with a result, then hits, then total gross, then name. */
+/** Ranking order used everywhere: hit rate, then films, then hits, then total gross, then name. */
 export function compareDirectors(a: Director, b: Director) {
   return (
     (b.hitRate ?? -1) - (a.hitRate ?? -1) ||
@@ -226,7 +227,8 @@ export async function getDirectors(): Promise<Director[]> {
 
   const out: Director[] = [...byDirector].map(([name, list]) => {
     const films = list.sort((a, b) => (a.date ?? `${a.year}-07-01`).localeCompare(b.date ?? `${b.year}-07-01`));
-    const judgedFilms = films.filter((f) => f.outcome !== "unknown");
+    // Every released film whose run is over counts; no reported result means not a hit.
+    const judgedFilms = films.filter((f) => !f.recent);
     const hits = judgedFilms.filter((f) => f.outcome === "hit").length;
     const withGross = films.filter((f) => f.gross !== null);
     const heroMap = new Map<string, { slug: string; name: string; films: number; hits: number }>();

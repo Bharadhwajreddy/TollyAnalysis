@@ -19,13 +19,14 @@ describe("competition ranks (lib/rank)", () => {
     expect(rankWords(4, true)).toBe("4th, tied");
     expect(rankWords(22)).toBe("22nd");
   });
-  it("splits heroes level on the shown index by the unrounded index (Sree Vishnu 38th, Akhil Akkineni 39th)", () => {
+  it("splits heroes level on the shown index by the unrounded index", () => {
     const { ranked } = getTollyRanking();
-    const by = new Map(ranked.map((h) => [h.slug, h.rank]));
-    const shown = new Map(ranked.map((h) => [h.slug, h.index]));
-    expect(shown.get("sree-vishnu")).toBe(shown.get("akhil-akkineni"));
-    expect(by.get("sree-vishnu")).toBe(38);
-    expect(by.get("akhil-akkineni")).toBe(39);
+    const level = new Map<number, number[]>();
+    for (const h of ranked) level.set(h.index as number, [...(level.get(h.index as number) ?? []), h.rank as number]);
+    const ties = [...level.values()].filter((r) => r.length > 1);
+    expect(ties.length).toBeGreaterThan(0);
+    // Heroes level on the shown index still get their own consecutive places.
+    for (const r of ties) expect([...r].sort((x, y) => x - y)).toEqual(r.map((_, i) => Math.min(...r) + i));
     // A higher shown index always means a better rank; ranks never depend on more than the tie-break.
     for (const h of ranked) for (const o of ranked) if ((o.index as number) > (h.index as number)) expect(o.rank as number).toBeLessThan(h.rank as number);
   });

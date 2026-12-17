@@ -19,7 +19,7 @@ function problems(s: string): string[] {
     if (a === b && /hits? than miss|hit than miss|coin toss|fair few misses|one release in/i.test(s)) out.push(`perfect ${a} of ${b} with a mixed-record phrase`);
     if (a > b) out.push(`"${m[0]}" counts more than the whole`);
   }
-  if (/All \d+ of his films with a result were hits/.test(s) && /miss(es)? in between|than miss/.test(s)) out.push("contradiction on a perfect record");
+  if (/All \d+ of his films were hits/.test(s) && /miss(es)? in between|than miss/.test(s)) out.push("contradiction on a perfect record");
   for (const m of s.matchAll(/\b(\d[\d,]*) (film|hit|hero|director|verdict|blockbuster|time|part)(s?)\b/g)) {
     const one = m[1] === "1";
     if (one && m[3]) out.push(`plural at one: "${m[0]}"`);

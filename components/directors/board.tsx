@@ -111,7 +111,7 @@ export function DirectorBoard({ rows, heroes, init, thisYear, min }: { rows: DBR
     const v: Record<DSort, { h: string; n: (d: DBRow) => string; u: (d: DBRow) => string; w: (d: DBRow) => number; sub: (d: DBRow) => string }> = {
       rate,
       name: rate,
-      hits: { h: "Hits", n: (d) => String(d.hits), u: (d) => (d.hits === 1 ? " hit" : " hits"), w: (d) => (d.hits / mH) * 100, sub: (d) => `of ${d.judged} with a verdict` },
+      hits: { h: "Hits", n: (d) => String(d.hits), u: (d) => (d.hits === 1 ? " hit" : " hits"), w: (d) => (d.hits / mH) * 100, sub: (d) => `of ${d.judged} films` },
       films: { h: "Films", n: (d) => String(d.films), u: (d) => (d.films === 1 ? " film" : " films"), w: (d) => (d.films / mF) * 100, sub: (d) => `${d.first}–${d.last}` },
       bb: { h: "Blockbusters", n: (d) => String(d.bb), u: () => "", w: (d) => (d.bb / mB) * 100, sub: (d) => (d.bb ? `${plural(d.hits, "hit")} in all` : "none yet") },
       gross: {
@@ -193,7 +193,7 @@ export function DirectorBoard({ rows, heroes, init, thisYear, min }: { rows: DBR
           <b>Who makes the list:</b> directors with at least {min} Telugu films since 2000 that have a box-office verdict, each starring a hero we track.
           <span className="dfine">
             {" "}
-            Dubbed films sit out, and so does any film still running, gone straight to OTT or never reported. Level on hit rate? More verdicts wins, then more hits, then the bigger box office.
+            Hit rate is hits ÷ released films: a film never reported, or gone straight to OTT, counts as not a hit. Dubbed films sit out, and so does any film still running. Level on hit rate? More films wins, then more hits, then the bigger box office.
           </span>
         </p>
       </div>
@@ -374,7 +374,7 @@ export function DirectorBoard({ rows, heroes, init, thisYear, min }: { rows: DBR
                     </td>
                     <td className="hide-m">
                       <span className="big">{d.hits}</span>
-                      <span className="sub">of {d.judged} with a verdict</span>
+                      <span className="sub">of {d.judged} films</span>
                     </td>
                     <td className="hide-m hide-t">
                       <span className="big">{pct(d.rate)}</span>

@@ -3,7 +3,7 @@ import { heroThumb } from "@/components/hero/hero-avatar";
 import { heroPhoto } from "@/lib/constants/photos";
 import { directorPhoto } from "@/lib/director-photos";
 import { getDirectors, type Director } from "@/lib/directors";
-import { getLedger, isHit, isJudged, type FilmAtom } from "@/lib/ledger";
+import { getLedger, isHit, countsInRate, type FilmAtom } from "@/lib/ledger";
 import type { DBRow } from "@/lib/director-board";
 import type { HDirector, HFilm } from "@/lib/home/types";
 
@@ -85,7 +85,7 @@ export async function getDirectorBoard() {
     .filter((d) => !d.ranked)
     .map((d) => {
       const films = directorFilms(d, ledger);
-      const j = films.filter(isJudged);
+      const j = films.filter(countsInRate);
       return {
         s: d.slug,
         n: d.name,

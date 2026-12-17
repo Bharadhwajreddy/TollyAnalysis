@@ -176,7 +176,7 @@ export function IndexExplorer({ heroes, rows, end, partialFrom, initial, asOf }:
         sortValue: (h) => h.pillars[p.key],
         cell: (h, { sorted }) => <PillarCell v={h.pillars[p.key]} sorted={sorted} />,
       })),
-      { key: "hits", header: "Hits", unit: "of judged", width: 76, title: "Hits and blockbusters among his films with a known result", sortValue: (h) => h.hits, cell: (h, { sorted }) => <Num sorted={sorted}>{h.hits}<span className="text-muted"> / {h.judged}</span></Num> },
+      { key: "hits", header: "Hits", unit: "of films", width: 76, title: "Hits and blockbusters among all his released films", sortValue: (h) => h.hits, cell: (h, { sorted }) => <Num sorted={sorted}>{h.hits}<span className="text-muted"> / {h.judged}</span></Num> },
       { key: "gross", header: "Gross", unit: "₹ cr, reported", width: 90, title: "Reported worldwide gross of all his films since 2000", sortValue: (h) => h.gross, cell: (h, { sorted }) => <Num sorted={sorted}>{fmtCell(h.gross, "inr")}</Num> },
       {
         key: "best",
