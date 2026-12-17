@@ -3063,6 +3063,92 @@
    "teluguRelease": null,
    "checkedOn": "2026-12-17",
    "notes": "₹11.5 crore share on a ₹30 crore budget."
+  },
+  "Indian 2": {
+   "result": "disaster",
+   "gross": {
+    "low": 150.94,
+    "high": 150.94,
+    "text": "₹150.94 crore"
+   },
+   "budget": {
+    "low": 250,
+    "high": 250,
+    "text": "₹250 crore"
+   },
+   "urls": [
+    "https://www.pinkvilla.com/entertainment/box-office/indian-2-worldwide-closing-box-office-collections-kamal-haasan-shankar-film-is-a-colossal-disaster-1338607",
+    "https://www.koimoi.com/box-office/indian-2-at-the-worldwide-box-office-closing-collection-disastrous-journey-of-kamal-haasans-senapathy-comes-to-an-end-faces-a-deficit-of-over-65-against-250-crores-reported-budget/"
+   ],
+   "teluguRelease": "dubbed",
+   "checkedOn": "2026-12-17",
+   "notes": "Pinkvilla closing report: \"a colossal disaster\"; Koimoi: ₹150.94 crore worldwide gross on a reported ₹250 crore budget. Wikipedia also calls it a critical and commercial failure."
+  },
+  "Telusu Kada": {
+   "result": "flop",
+   "gross": {
+    "low": 11.2,
+    "high": 11.2,
+    "text": "₹11.2 crore"
+   },
+   "budget": {
+    "low": 45,
+    "high": 45,
+    "text": "₹45 crore"
+   },
+   "urls": [
+    "https://www.koimoi.com/box-office/telusu-kada-box-office-closing-collection-siddhu-jonnalagaddas-biggest-failure-post-covid-suffers-a-deficit-of-79/",
+    "https://www.123telugu.com/mnews/telusu-kada-ends-as-disappointment-clocks-dismal-numbers-avd.html"
+   ],
+   "teluguRelease": null,
+   "checkedOn": "2026-12-17",
+   "notes": "Koimoi: ₹9.35 crore India net on a ₹45 crore budget, a 79% deficit; Sacnilk ₹11.2 crore worldwide gross; 123telugu: ends as a disappointment. The earlier 'hit' was read from the film title HIT 3 in a sentence about the actress."
+  },
+  "Happy Wedding (2018 film)": {
+   "result": "flop",
+   "gross": null,
+   "budget": null,
+   "urls": [
+    "https://en.wikipedia.org/wiki/Happy_Wedding_(2018_film)"
+   ],
+   "teluguRelease": null,
+   "checkedOn": "2026-12-17",
+   "notes": "Wikipedia: \"It became a flop at the box office due to lack of interest in moviegoers.\""
+  },
+  "Dasavathaaram": {
+   "result": "hit",
+   "gross": null,
+   "budget": null,
+   "urls": [
+    "https://en.wikipedia.org/wiki/Dasavathaaram"
+   ],
+   "teluguRelease": "dubbed",
+   "checkedOn": "2026-12-17",
+   "notes": "Wikipedia: \"Though its Hindi version was an average success, the film was a massive success at the box-office.\" The earlier 'average' was the Hindi version's result."
+  },
+  "Colour Photo": {
+   "result": "none",
+   "gross": null,
+   "budget": null,
+   "urls": [
+    "https://en.wikipedia.org/wiki/Colour_Photo"
+   ],
+   "teluguRelease": null,
+   "route": "ott",
+   "checkedOn": "2026-12-17",
+   "notes": "Premiered on aha on 23 October 2020, straight to streaming, so there is no box-office verdict. The earlier 'below average' was read from the plot (the hero is a \"below-average guy\")."
+  },
+  "Atrangi Re": {
+   "result": "none",
+   "gross": null,
+   "budget": null,
+   "urls": [
+    "https://en.wikipedia.org/wiki/Atrangi_Re"
+   ],
+   "teluguRelease": "dubbed",
+   "route": "ott",
+   "checkedOn": "2026-12-17",
+   "notes": "Premiered on Disney+ Hotstar on 24 December 2021, bypassing theatres, so there is no box-office verdict. The earlier 'disaster' was a reviewer's phrase."
   }
  }
 }

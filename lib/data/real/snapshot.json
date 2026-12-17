@@ -32945,17 +32945,13 @@
    "qid": "Q100801386",
    "budget": null,
    "gross": null,
-   "verdict": {
-    "verdict": "below_average",
-    "sentence": "The film is set in Machilipatnam, Andhra Pradesh in the mid-1990s and is said to be the story of a \"below-average guy\".",
-    "source": "wikipedia-film",
-    "url": "https://en.wikipedia.org/wiki/Colour_Photo"
-   },
+   "verdict": null,
    "starring": [
     "Suhas Pagolu",
     "Chandini Chowdary",
     "Sunil (actor)"
-   ]
+   ],
+   "route": "ott"
   },
   {
    "key": "Kanabadutaledu",
@@ -46427,13 +46423,21 @@
    ],
    "imdbId": "tt27881494",
    "qid": "Q128474263",
-   "budget": null,
-   "gross": null,
+   "budget": {
+    "low": 45,
+    "high": 45,
+    "text": "₹45 crore"
+   },
+   "gross": {
+    "low": 11.2,
+    "high": 11.2,
+    "text": "₹11.2 crore"
+   },
    "verdict": {
-    "verdict": "hit",
-    "sentence": "ఈ నటి శ్రీనిధి శెట్టి కి రెండవ సినిమా ఆమె నటించిన మొదటి సినిమా , హిట్ 3 ఈ సినిమా ద్వారా ఆమె తెలుగు సినిమా రంగంలోకి ప్రవేశించింది.",
-    "source": "telugu-wikipedia",
-    "url": "https://te.wikipedia.org/wiki/%E0%B0%A4%E0%B1%86%E0%B0%B2%E0%B1%81%E0%B0%B8%E0%B1%81_%E0%B0%95%E0%B0%A6%E0%B0%BE"
+    "verdict": "flop",
+    "sentence": "Checked against trade reports on 2026-12-17: Koimoi: ₹9.35 crore India net on a ₹45 crore budget, a 79% deficit; Sacnilk ₹11.2 crore worldwide gross; 123telugu: ends as a disappointment. The earlier 'hit' was read from the film title HIT 3 in a sentence about the actress.",
+    "source": "editor-check",
+    "url": "https://www.koimoi.com/box-office/telusu-kada-box-office-closing-collection-siddhu-jonnalagaddas-biggest-failure-post-covid-suffers-a-deficit-of-79/"
    },
    "starring": [
     "Siddhu Jonnalagadda",
@@ -47931,9 +47935,9 @@
    "budget": null,
    "gross": null,
    "verdict": {
-    "verdict": "below_average",
-    "sentence": "Happy Wedding opened to a lukewarm response at the box office, but could not collect much money because of RX 100, which was running in theaters for a very long time.",
-    "source": "wikipedia-film",
+    "verdict": "flop",
+    "sentence": "Checked against trade reports on 2026-12-17: Wikipedia: \"It became a flop at the box office due to lack of interest in moviegoers.\"",
+    "source": "editor-check",
     "url": "https://en.wikipedia.org/wiki/Happy_Wedding_(2018_film)"
    },
    "starring": [
@@ -61743,17 +61747,14 @@
    "qid": "Q87196215",
    "budget": null,
    "gross": null,
-   "verdict": {
-    "verdict": "disaster",
-    "sentence": "The ambition is laudable but the result is a bit of a mess.\" Rahul Desai, writing for the same website, panned the film, saying, \"The film is the kind of bewildering disaster that nearly turns failure into an artform.\" Shubhra Gupta of The Indian Express stated, \"The film was mea",
-    "source": "wikipedia-film",
-    "url": "https://en.wikipedia.org/wiki/Atrangi_Re"
-   },
+   "verdict": null,
    "starring": [
     "Dhanush",
     "Sara Ali Khan",
     "Akshay Kumar"
-   ]
+   ],
+   "route": "ott",
+   "teluguRelease": "dubbed"
   },
   {
    "key": "Maaran (2022 film)",
@@ -64112,9 +64113,9 @@
     "text": "₹200 crore"
    },
    "verdict": {
-    "verdict": "average",
-    "sentence": "Dashavtar grossed in six weeks and was declared as an average success.",
-    "source": "wikipedia-film",
+    "verdict": "hit",
+    "sentence": "Checked against trade reports on 2026-12-17: Wikipedia: \"Though its Hindi version was an average success, the film was a massive success at the box-office.\" The earlier 'average' was the Hindi version's result.",
+    "source": "editor-check",
     "url": "https://en.wikipedia.org/wiki/Dasavathaaram"
    },
    "starring": [
@@ -64509,19 +64510,19 @@
    "qid": "Q60737510",
    "budget": {
     "low": 250,
-    "high": 300,
-    "text": "₹250–300 crore"
+    "high": 250,
+    "text": "₹250 crore"
    },
    "gross": {
-    "low": 150,
-    "high": 150,
-    "text": "₹150 crore"
+    "low": 150.94,
+    "high": 150.94,
+    "text": "₹150.94 crore"
    },
    "verdict": {
-    "verdict": "hit",
-    "sentence": "Despite under-performing commercially, the film grossed 150 crore worldwide and became the fifth highest-grossing Tamil film of 2024 by the end of its theatrical run.",
-    "source": "wikipedia-film",
-    "url": "https://en.wikipedia.org/wiki/Indian_2"
+    "verdict": "disaster",
+    "sentence": "Checked against trade reports on 2026-12-17: Pinkvilla closing report: \"a colossal disaster\"; Koimoi: ₹150.94 crore worldwide gross on a reported ₹250 crore budget. Wikipedia also calls it a critical and commercial failure.",
+    "source": "editor-check",
+    "url": "https://www.pinkvilla.com/entertainment/box-office/indian-2-worldwide-closing-box-office-collections-kamal-haasan-shankar-film-is-a-colossal-disaster-1338607"
    },
    "starring": [
     "Kamal Haasan",
