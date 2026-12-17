@@ -91,7 +91,10 @@ export async function getLedger(): Promise<Ledger> {
     };
     // The same film can sit under two keys (one per hero's filmography): keep one atom.
     const tk = `${norm(atom.title)}|${year}`;
-    const twin = twins.get(tk);
+    // Only when it really is the same film: same language, and no two different directors
+    // (Srikanth's Telugu "Lucky" and Yash's Kannada "Lucky" are both 2012 films).
+    const same = (x: FilmAtom) => x.language === atom.language && (!x.director || !atom.director || x.director.name === atom.director.name);
+    const twin = [twins.get(tk)].find((x) => x && same(x));
     if (twin) {
       for (const h of atom.heroes) if (!twin.heroes.some((x) => x.slug === h.slug)) twin.heroes.push(h);
       twin.heroes.sort((a, b) => a.name.localeCompare(b.name));
@@ -102,7 +105,7 @@ export async function getLedger(): Promise<Ledger> {
       byId.set(filmId, twin);
       continue;
     }
-    twins.set(tk, atom);
+    if (!twins.has(tk)) twins.set(tk, atom);
     byId.set(filmId, atom);
     films.push(atom);
   }

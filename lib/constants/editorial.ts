@@ -9,6 +9,12 @@
  */
 export const EXCLUDED_CREDITS: Record<string, { film: string; reason: string }[]> = {
   "sai-durgha-tej": [{ film: "unlinked:Soul of Satya|2023", reason: "a short film released on YouTube, not a feature film" }],
+  priyadarshi: [{ film: "Ghazi  (film)", reason: "supporting role (Lt. Nilesh Mishra) in a Rana Daggubati film" }],
+  "jagapathi-babu": [{ film: "Gopi&nbsp;– Goda Meedha Pilli", reason: "guest role in an Allari Naresh film" }],
+  sunil: [
+    { film: "Gopi - Goda Meeda Pilli", reason: "supporting role (resort manager) in an Allari Naresh film" },
+    { film: "unlinked:Navvule Navvulu|2007", reason: "supporting role (police officer)" },
+  ],
   sharwanand: [{ film: "unlinked:Kanam|2022", reason: "Tamil version of Oke Oka Jeevitham, which already counts" }],
   "rana-daggubati": [
     { film: "The Ghazi Attack", reason: "Hindi version of Ghazi, which already counts" },

@@ -11015,12 +11015,7 @@
     "high": 34,
     "text": "₹340 million"
    },
-   "verdict": {
-    "verdict": "hit",
-    "sentence": "Listed as \"Hit\" in the blog's 2017 Telugu hits-and-flops list.",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/2019/01/telugu-box-office-collection-2017-budget-verdict-hit-or-flop.html"
-   },
+   "verdict": null,
    "starring": [
     "Akhil Akkineni",
     "Kalyani Priyadarshan",
@@ -25856,12 +25851,7 @@
    "qid": "Q115806109",
    "budget": null,
    "gross": null,
-   "verdict": {
-    "verdict": "super_hit",
-    "sentence": "Listed as \"Super Hit\" in the blog's 2022 Telugu hits-and-flops list.",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/p/telugu-movies-hits-and-flops-2022.html"
-   },
+   "verdict": null,
    "starring": [
     "Allari Naresh",
     "Anandhi (actress)"
@@ -33314,12 +33304,7 @@
    "qid": null,
    "budget": null,
    "gross": null,
-   "verdict": {
-    "verdict": "super_hit",
-    "sentence": "Listed as \"Super Hit\" in the blog's 2022 Telugu hits-and-flops list.",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/p/telugu-movies-hits-and-flops-2022.html"
-   },
+   "verdict": null,
    "starring": []
   },
   {
@@ -47028,12 +47013,7 @@
    "qid": "Q104879214",
    "budget": null,
    "gross": null,
-   "verdict": {
-    "verdict": "super_hit",
-    "sentence": "Listed as \"Super Hit\" in the blog's 2022 Telugu hits-and-flops list.",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/p/telugu-movies-hits-and-flops-2022.html"
-   },
+   "verdict": null,
    "starring": [
     "Satyadev (actor)",
     "Tamannaah Bhatia"
@@ -48299,12 +48279,7 @@
     "high": 21.15,
     "text": "₹21.15 crore"
    },
-   "verdict": {
-    "verdict": "blockbuster",
-    "sentence": "Listed as \"Blockbuster\" in the blog's 2021 Telugu hits-and-flops list.",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/p/telugu-box-office-hit-or-flop-2021.html"
-   },
+   "verdict": null,
    "starring": [
     "Sree Vishnu",
     "Megha Akash",
@@ -52008,12 +51983,7 @@
    "qid": "Q118235991",
    "budget": null,
    "gross": null,
-   "verdict": {
-    "verdict": "hit",
-    "sentence": "Listed as \"Hit\" in the blog's 2023 Telugu hits-and-flops list.",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/p/telugu-movies-hits-and-flops-2023.html"
-   },
+   "verdict": null,
    "starring": [
     "Santosh Sobhan",
     "Malvika Nair"
@@ -66975,12 +66945,7 @@
     "high": 250,
     "text": "₹199–250 crore"
    },
-   "verdict": {
-    "verdict": "hit",
-    "sentence": "Listed as \"Hit\" in the blog's 2023 Telugu hits-and-flops list.",
-    "source": "trade-blog",
-    "url": "https://www.mtwikiblog.com/p/telugu-movies-hits-and-flops-2023.html"
-   },
+   "verdict": null,
    "starring": [
     "Ajith Kumar"
    ],
@@ -92460,9 +92425,9 @@
    "role": "Balavindar Cheda",
    "notes": "",
    "language": "",
-   "scope": "lead",
-   "include": true,
-   "excludeReason": null,
+   "scope": "supporting",
+   "include": false,
+   "excludeReason": "Editorial: guest role in an Allari Naresh film",
    "billing": "no starring list (kept, unverified)"
   },
   {
@@ -103971,9 +103936,9 @@
    "role": "Resort Manager Karunanidhi",
    "notes": "",
    "language": "",
-   "scope": "lead",
-   "include": true,
-   "excludeReason": null,
+   "scope": "supporting",
+   "include": false,
+   "excludeReason": "Editorial: supporting role (resort manager) in an Allari Naresh film",
    "billing": "no starring list (kept, unverified)"
   },
   {
@@ -104283,9 +104248,9 @@
    "role": "Police officer",
    "notes": "",
    "language": "",
-   "scope": "lead",
-   "include": true,
-   "excludeReason": null,
+   "scope": "supporting",
+   "include": false,
+   "excludeReason": "Editorial: supporting role (police officer)",
    "billing": "no starring list (kept, unverified)"
   },
   {
@@ -117339,9 +117304,9 @@
    "role": "Lt. Nilesh Mishra",
    "notes": "",
    "language": "",
-   "scope": "lead",
-   "include": true,
-   "excludeReason": null,
+   "scope": "supporting",
+   "include": false,
+   "excludeReason": "Editorial: supporting role (Lt. Nilesh Mishra) in a Rana Daggubati film",
    "billing": "no starring list (kept, unverified)"
   },
   {

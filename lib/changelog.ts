@@ -23,6 +23,12 @@ const EDITORIAL: ChangeEntry[] = [
   {
     date: "2026-12-17",
     kind: "data",
+    title: "Hit rates checked hero by hero",
+    body: "The Tolly Index now uses the same hit counts as the hero pages (it still showed 6 hits from 10 films for Sai Durgha Tej). Two films that share a title and year are no longer merged: Srikanth’s Telugu Lucky had taken the result of Yash’s Kannada Lucky. Four supporting roles stop counting as leads (Priyadarshi in Ghazi, Sunil in Gopi – Goda Meeda Pilli and Navvule Navvulu, Jagapathi Babu in Gopi – Goda Meeda Pilli). Seven results from a trade blog are cleared because the blog’s own figures contradict them: Itlu Maredumilli Prajaneekam, Gurthunda Seethakalam, Cheppalani Undhi, Anni Manchi Sakunamule, Thunivu, Raja Raja Chora and Hello.",
+  },
+  {
+    date: "2026-12-17",
+    kind: "data",
     title: "26 lead roles that were missing",
     body: "Some heroes are credited under another spelling on Wikipedia (Tottempudi Gopichand, Manoj Manchu, Manchu Vishnu, Sai Tej, Akkineni Naga Chaitanya), so their lead roles were read as not listed. 26 films now count, among them Republic and Solo Brathuke So Better for Sai Durgha Tej, Wanted, Souryam and Lakshyam for Gopichand, Josh for Naga Chaitanya and Suryam for Manchu Vishnu. Nijam stays out for Gopichand (he played the villain), and the short film Soul of Satya is off Sai Durgha Tej’s list. Republic, Winner, Jawaan and Tej I Love You were flops and Solo Brathuke So Better a hit, each with its source.",
   },
