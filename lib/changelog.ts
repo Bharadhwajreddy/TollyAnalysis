@@ -24,25 +24,25 @@ const EDITORIAL: ChangeEntry[] = [
     date: "2026-12-17",
     kind: "data",
     title: "Six more results put right",
-    body: "Indian 2 was a disaster, not a hit, and Telusu Kada and Happy Wedding were flops. Dasavathaaram was a hit (the average result was its Hindi version’s). Colour Photo and Atrangi Re went straight to streaming, so they have no box-office verdict. Each now links to the report it comes from.",
+    body: "Indian 2 is now a disaster, and Telusu Kada and Happy Wedding are flops. Dasavathaaram was a hit (the average result was its Hindi version’s). Colour Photo and Atrangi Re went straight to streaming, so they have no box-office verdict. Each now links to the report it comes from.",
   },
   {
     date: "2026-12-17",
     kind: "data",
     title: "78 box-office results checked again",
-    body: "An editor rechecked 78 results against trade reports. Andhrawala and Nela Ticket were never hits; Pushpa 2, Baahubali: The Beginning and Indra get the Blockbuster tag they earned; Narappa went straight to streaming, so it has no box-office verdict. 35 films lose a result that came from a blog page’s “Hit or Flop” heading rather than a real verdict, until a real one is checked. Hit rates and the rankings moved with them.",
+    body: "An editor rechecked 78 results against trade reports. Andhrawala and Nela Ticket were never hits. Pushpa 2, Baahubali: The Beginning and Indra get the Blockbuster tag they earned. Narappa went straight to streaming, so no box-office verdict. 35 films lose a result that came from a blog page’s “Hit or Flop” heading. They wait till a real verdict is checked. Hit rates and the rankings moved with them.",
   },
   {
     date: "2026-12-16",
     kind: "data",
     title: "Rajinikanth and Dulquer Salmaan step out",
-    body: "Rajinikanth and Dulquer Salmaan are no longer on the site, by an editorial decision. Their films are gone from the rankings and film lists; films they shared with another hero stay on his page.",
+    body: "Rajinikanth and Dulquer Salmaan are no longer on the site, by an editorial decision. Their films are gone from the rankings and film lists. Films they shared with another hero stay on his page.",
   },
   {
     date: "2026-12-08",
     kind: "method",
-    title: "How stars from next door get a rank, said right",
-    body: "A few pages claimed only Telugu heroes get ranked. Not true, and Thalaivar fans noticed. Everyone plays by the same rules on his films released in Telugu; stars from other industries also wait for a hand check of their Telugu box office. Rajinikanth, Dulquer Salmaan and Karthi have cleared it.",
+    title: "How stars from next door get a rank",
+    body: "A few pages claimed only Telugu heroes get ranked. Not true, and Thalaivar fans noticed. Everyone plays by the same rules on his films released in Telugu. Stars from other industries also wait for a hand check of their Telugu box office. Rajinikanth, Dulquer Salmaan and Karthi have cleared it.",
   },
   {
     date: "2026-12-08",
@@ -114,7 +114,7 @@ const EDITORIAL: ChangeEntry[] = [
     date: "2026-11-14",
     kind: "method",
     title: "Tolly Index, third edition",
-    body: "The hero index now reads the whole career in five parts: how audiences took his films, the box office, recent form, fame and the career itself.",
+    body: "The hero index now reads the whole career in five parts. How audiences took his films, the box office, recent form, fame and the career itself.",
   },
   {
     date: "2026-11-13",
@@ -162,7 +162,7 @@ export async function getWhatChanged(): Promise<ChangeEntry[]> {
     date: tollyMeta.asOf,
     kind: "data",
     title: "Film data refreshed",
-    body: `Films, release dates and box-office verdicts refreshed from Wikipedia and Wikidata: ${int(ledger.films.length)} films and ${int(leads)} lead roles, and every score worked out again from scratch.`,
+    body: `Films, release dates and box-office verdicts refreshed from Wikipedia and Wikidata. ${int(ledger.films.length)} films and ${int(leads)} lead roles, and every score worked out again from scratch.`,
   };
   return [...corrections, refresh, ...EDITORIAL].sort((a, b) => b.date.localeCompare(a.date));
 }

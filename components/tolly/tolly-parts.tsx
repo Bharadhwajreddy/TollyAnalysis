@@ -61,7 +61,7 @@ export function kpiFact(hero: Pick<TollyHeroView, "career" | "followers" | "comp
     case "fame":
       return hero.followers ? `${followers(hero.followers.total)} followers` : hero.followersPending ? "follower count being checked" : "no official account";
     case "consistency":
-      return hero.spread !== null ? `${hero.spread <= 8 ? "very steady" : hero.spread <= 12 ? "steady" : "up and down"}: most films land within ${Math.max(1, Math.round(hero.spread))} points of his average` : null;
+      return hero.spread !== null ? `${hero.spread <= 8 ? "very steady" : hero.spread <= 12 ? "steady" : "up and down"}, most films land within ${Math.max(1, Math.round(hero.spread))} points of his average` : null;
     case "films":
       return c ? plural(c.leadFilms, "film") + " as lead" : null;
     case "years":
@@ -86,7 +86,7 @@ export function groupFact(hero: Pick<TollyHeroView, "career" | "followers" | "co
     case "fame":
       return kpiFact(hero, "fame", followers);
     case "career":
-      return c ? `${plural(c.leadFilms, "film")} · ${c.yearsActive ?? "—"} years` : null;
+      return c ? `${plural(c.leadFilms, "film")} · ${c.yearsActive ?? "–"} years` : null;
   }
 }
 
@@ -148,14 +148,14 @@ export function PillarBar({ label, value, color, sub }: { label: string; value: 
         <span className="absolute inset-y-0 left-0 rounded-full" style={{ width: `${value === null ? 0 : Math.max(0, Math.min(100, value))}%`, background: color }} />
         <span aria-hidden className="absolute -top-1 h-5 w-px bg-ink/40" style={{ left: "50%" }} />
       </span>
-      <span className="tabular text-right text-[13px] font-semibold text-ink">{value === null ? "—" : value.toFixed(1)}</span>
+      <span className="tabular text-right text-[13px] font-semibold text-ink">{value === null ? "–" : value.toFixed(1)}</span>
     </div>
   );
 }
 
 /** "73.8 ± 3.5" as one unit. */
 export function IndexValue({ hero, size = "lg" }: { hero: Pick<TollyHeroView, "index" | "band">; size?: "lg" | "sm" }) {
-  if (hero.index === null) return <span className="text-muted">—</span>;
+  if (hero.index === null) return <span className="text-muted">–</span>;
   return (
     <span className="tabular whitespace-nowrap">
       <span className={size === "lg" ? "text-[44px] font-semibold leading-none tracking-tight text-wine" : "font-semibold text-ink"}>{hero.index.toFixed(1)}</span>
@@ -177,7 +177,7 @@ export function BandBar({ index, band, min = 40, max = 80, color = "var(--wine)"
   );
 }
 
-export const PROVISIONAL_TIP = "Provisional: box-office results for Tamil, Malayalam and Kannada films are less complete, so this score may be too high.";
+export const PROVISIONAL_TIP = "Provisional. Box-office results for Tamil, Malayalam and Kannada films are patchy, so this score may run high.";
 
 /** Small marker for a provisional score. */
 export function ProvisionalMark() {

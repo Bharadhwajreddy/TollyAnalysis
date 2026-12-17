@@ -8,7 +8,7 @@ describe("film facts", () => {
     expect(moneyText("₹1,042-1,100 crore", 1042)).toBe("₹1,042–1,100 cr");
     expect(moneyText("₹250 crore", 250)).toBe("₹250 cr");
     expect(moneyText("₹28 crore distributors' share", 28)).toBe("₹28 cr");
-    expect(moneyText(null, null)).toBe("—");
+    expect(moneyText(null, null)).toBe("–");
   });
 
   it("quotes only source sentences that speak to the result", () => {

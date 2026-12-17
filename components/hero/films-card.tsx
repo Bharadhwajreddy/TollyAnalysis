@@ -24,7 +24,7 @@ export interface FilmRow {
 }
 
 function Source({ src }: { src: FilmRow["src"] }) {
-  if (!src) return <span className="muted">—</span>;
+  if (!src) return <span className="muted">–</span>;
   return src.url ? (
     <a href={src.url} target="_blank" rel="noopener noreferrer nofollow">
       {src.label} ↗
@@ -124,7 +124,7 @@ export function FilmsCard({ rows, name, evidence = false }: { rows: FilmRow[]; n
                 Gross<small>reported</small>
               </th>
               <th className="hide-m fb-bud">Budget</th>
-              <th className="hide-m" title="Our 0–100 read on how audiences took the film; collections don’t count">
+              <th className="hide-m" title="Our 0–100 score for how audiences took the film. Collections don’t count">
                 Film score
               </th>
               <th className="l hide-m">{evidence ? "Result from" : "Director"}</th>
@@ -189,7 +189,7 @@ export function FilmsCard({ rows, name, evidence = false }: { rows: FilmRow[]; n
                 <td className="hide-m fb-bud">{r.budget}</td>
                 <td className="hide-m">
                   {r.sc == null ? (
-                    <span className="muted">—</span>
+                    <span className="muted">–</span>
                   ) : (
                     <span className="scbar">
                       <span className="track">
@@ -199,7 +199,7 @@ export function FilmsCard({ rows, name, evidence = false }: { rows: FilmRow[]; n
                     </span>
                   )}
                 </td>
-                <td className="l hide-m dcell">{evidence ? <Source src={r.src} /> : r.d ? r.ds ? <Link href={`/director/${r.ds}`}>{r.d}</Link> : r.d : "—"}</td>
+                <td className="l hide-m dcell">{evidence ? <Source src={r.src} /> : r.d ? r.ds ? <Link href={`/director/${r.ds}`}>{r.d}</Link> : r.d : "–"}</td>
               </tr>
             ))}
           </tbody>

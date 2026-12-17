@@ -26,8 +26,7 @@ export function DirectorsTable({ dirs }: { dirs: HDirector[] }) {
             Who makes the hits?
           </h2>
           <p>
-            Fans fight over heroes, but half the time the real mass is behind the camera. These directors deliver most often, counting their Telugu films since 2000. It takes 4 films with a known result to get
-            on the table, so one lucky Sankranti hit won&rsquo;t do it.
+            Fans fight over heroes, but half the time the real mass is behind the camera. One lucky Sankranti hit won&rsquo;t get you on this table.
           </p>
         </div>
         <Link href="/directors" className="cmp" style={{ margin: 0 }}>
@@ -84,7 +83,7 @@ export function DirectorsTable({ dirs }: { dirs: HDirector[] }) {
                   <span className="big">{pct(d.rate)}</span>
                 </td>
                 <td className="hide-m">
-                  <span className="big">{d.grossN >= 3 ? inr(d.gross) : "—"}</span>
+                  <span className="big">{d.grossN >= 3 ? inr(d.gross) : "–"}</span>
                   <span className="sub">{d.grossN >= 3 ? `from ${d.grossN} films` : "too few figures"}</span>
                 </td>
                 <td className="hide-m hide-t" style={{ whiteSpace: "normal", maxWidth: 180 }}>
@@ -103,7 +102,7 @@ export function DirectorsTable({ dirs }: { dirs: HDirector[] }) {
                       </span>
                     </>
                   ) : (
-                    "—"
+                    "–"
                   )}
                 </td>
                 <td className="l5col">
@@ -171,8 +170,8 @@ export function FilmsTable({ loved, biggest }: { loved: HTopFilm[]; biggest: HTo
           </h2>
           <p>
             {tab === "loved"
-              ? "Forget the collection posters for a minute. This list goes by love: how much people liked the film and how many found it, plus whether it still gets rewatched and quoted years later. Telugu-made films only."
-              : "Now the posters. Reported worldwide gross with every language added up, Telugu-made films only. Reported, mind you, not audited."}
+              ? "Forget collection posters for a minute. These are the films people still rewatch and quote."
+              : "Now the posters. Biggest reported worldwide grossers, Telugu-made films only."}
           </p>
         </div>
         <Seg options={TABS} value={tab} onChange={change} label="List" id="films-tab" />
@@ -241,7 +240,7 @@ export function FilmsTable({ loved, biggest }: { loved: HTopFilm[]; biggest: HTo
                       {f.dir}
                     </Link>
                   ) : (
-                    (f.dir ?? "—")
+                    (f.dir ?? "–")
                   )}
                 </td>
                 <td className="hide-t">
@@ -262,7 +261,7 @@ export function FilmsTable({ loved, biggest }: { loved: HTopFilm[]; biggest: HTo
                     <span className="track t-row">
                       <i style={{ "--w": `${f.sc ?? 0}%` } as React.CSSProperties} />
                     </span>
-                    <strong style={{ fontSize: 24 }}>{f.sc == null ? "—" : f.sc.toFixed(1)}</strong>
+                    <strong style={{ fontSize: 24 }}>{f.sc == null ? "–" : f.sc.toFixed(1)}</strong>
                   </div>
                 </td>
               </tr>

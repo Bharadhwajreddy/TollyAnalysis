@@ -30,17 +30,17 @@ interface Metric {
 }
 const rate = (h: CHero) => (h.judged ? h.hits / h.judged : null);
 const METRICS: Metric[] = [
-  { k: "idx", label: "Tolly Index", sub: "out of 100", get: (h) => h.idx, show: (h) => h.idx?.toFixed(1) ?? "—", note: (h) => (h.rank ? `No. ${h.rank} of ${h.of}` : "not ranked yet") },
+  { k: "idx", label: "Tolly Index", sub: "out of 100", get: (h) => h.idx, show: (h) => h.idx?.toFixed(1) ?? "–", note: (h) => (h.rank ? `No. ${h.rank} of ${h.of}` : "not ranked yet") },
   { k: "films", label: "Films", sub: "as lead", get: (h) => h.films, show: (h) => String(h.films), note: (h) => (h.debut ? `since ${h.debut}` : null) },
   { k: "hits", label: "Hits", get: (h) => h.hits, show: (h) => String(h.hits), note: (h) => `${h.bb} blockbuster${h.bb === 1 ? "" : "s"}` },
   { k: "flops", label: "Flops", sub: "and disasters", get: (h) => h.flops, show: (h) => String(h.flops), asc: true },
-  { k: "rate", label: "Hit %", get: rate, show: (h) => (h.judged ? pct(h.hits / h.judged) : "—"), note: (h) => (h.judged ? `${h.hits} of ${h.judged}` : null) },
-  { k: "gross", label: "Box office", sub: "reported, worldwide", get: (h) => (h.grossN ? h.gross : null), show: (h) => (h.grossN ? inr(h.gross) : "—"), note: (h) => (h.grossN ? `from ${h.grossN} films` : null) },
+  { k: "rate", label: "Hit %", get: rate, show: (h) => (h.judged ? pct(h.hits / h.judged) : "–"), note: (h) => (h.judged ? `${h.hits} of ${h.judged}` : null) },
+  { k: "gross", label: "Box office", sub: "reported, worldwide", get: (h) => (h.grossN ? h.gross : null), show: (h) => (h.grossN ? inr(h.gross) : "–"), note: (h) => (h.grossN ? `from ${h.grossN} films` : null) },
   { k: "big100", label: "₹100-cr films", get: (h) => h.big100, show: (h) => String(h.big100) },
-  { k: "biggest", label: "Biggest film", get: (h) => h.biggest?.g ?? null, show: (h) => (h.biggest ? inr(h.biggest.g) : "—"), note: (h) => h.biggest?.t ?? null },
+  { k: "biggest", label: "Biggest film", get: (h) => h.biggest?.g ?? null, show: (h) => (h.biggest ? inr(h.biggest.g) : "–"), note: (h) => h.biggest?.t ?? null },
   { k: "streak", label: "Best run", sub: "hits in a row", get: (h) => h.streak, show: (h) => String(h.streak) },
-  { k: "form", label: "Form", sub: "hits in his last 5", get: (h) => (h.formN ? h.form / h.formN : null), show: (h) => (h.formN ? `${h.form}/${h.formN}` : "—") },
-  ...PARTS.map(([k, label], i): Metric => ({ k, label, group: i === 0 ? "Tolly Index parts" : undefined, get: (h) => h.parts?.[k] ?? null, show: (h) => (h.parts?.[k] == null ? "—" : (h.parts[k] as number).toFixed(1)) })),
+  { k: "form", label: "Form", sub: "hits in his last 5", get: (h) => (h.formN ? h.form / h.formN : null), show: (h) => (h.formN ? `${h.form}/${h.formN}` : "–") },
+  ...PARTS.map(([k, label], i): Metric => ({ k, label, group: i === 0 ? "Tolly Index parts" : undefined, get: (h) => h.parts?.[k] ?? null, show: (h) => (h.parts?.[k] == null ? "–" : (h.parts[k] as number).toFixed(1)) })),
 ];
 
 type Before = { keys: Set<string>; rects: Map<string, DOMRect>; texts: Map<string, string> };
@@ -179,7 +179,7 @@ export function Compare({ pick, heroes: initial, slugs }: { pick: PickHero[]; he
             <h2 id="cp-h" className="disp">
               Who&rsquo;s in?
             </h2>
-            <p>Up to four heroes. Swap anyone with the menus, and the link changes with you, so you can drop it straight in the group chat.</p>
+            <p>Up to four heroes. Drop the link in the group chat.</p>
           </div>
           {ranked.length >= 2 ? (
             <ShareButton
@@ -289,7 +289,7 @@ export function Compare({ pick, heroes: initial, slugs }: { pick: PickHero[]; he
               Part by part
             </h2>
             <p>
-              Each part is out of 100, graded against every ranked hero. Longer bar takes the part.
+              Each part out of 100. Longer bar wins.
               {heroes.length > ranked.length ? ` ${heroes.filter((h) => !h.parts).map((h) => h.n).join(" and ")} ${heroes.length - ranked.length === 1 ? "isn’t" : "aren’t"} ranked yet, so there are no parts to show for ${heroes.length - ranked.length === 1 ? "him" : "them"}.` : ""}
             </p>
           </div>
@@ -301,7 +301,7 @@ export function Compare({ pick, heroes: initial, slugs }: { pick: PickHero[]; he
         ) : ranked.length > 2 ? (
           <Grouped hs={ranked} slotOf={(h) => col(h.s)} />
         ) : (
-          <p className="cempty">This needs two ranked heroes in the ring. Swap one in with the menus above.</p>
+          <p className="cempty">Need two ranked heroes in the ring for this.</p>
         )}
       </section>
 
@@ -312,7 +312,7 @@ export function Compare({ pick, heroes: initial, slugs }: { pick: PickHero[]; he
             <h2 id="num-h" className="disp">
               Every number
             </h2>
-            <p>Whoever leads a row gets the mark. Hits means hits, super hits and blockbusters; flops include the disasters nobody wants to bring up.</p>
+            <p>Whoever leads a row gets the mark. Flops include the disasters nobody wants to talk about.</p>
           </div>
         </div>
         {/* On phones with three or four heroes each number gets its own row: the label on top, one value per hero
@@ -388,7 +388,7 @@ export function Compare({ pick, heroes: initial, slugs }: { pick: PickHero[]; he
             <h2 id="reels-h" className="disp">
               Careers, film by film
             </h2>
-            <p>{mode === "film" ? "Lined up from each hero’s debut, so the 10th bar is everyone’s 10th film." : "On the calendar, so you can see who ruled which years."} Taller bar, bigger result.</p>
+            <p>{mode === "film" ? "From each hero’s debut, so bar 10 is everyone’s 10th film." : "By year. Who ruled which era?"} Taller bar, bigger result.</p>
           </div>
         </div>
         <div className="ix-bar">
@@ -440,15 +440,15 @@ function Butterfly({ a, b, ca, cb }: { a: CHero; b: CHero; ca: string; cb: strin
               {/* Each hero keeps his slot colour on every row (full strength); the winner is marked by weight and a crown. */}
               <div className="row1">
                 <span className={`va s-${ca}${lead > 0 ? " lead" : ""}`}>
-                  <span data-tw={`pa-${k}`} data-v={va == null ? "—" : va.toFixed(1)}>
-                    {va == null ? "—" : va.toFixed(1)}
+                  <span data-tw={`pa-${k}`} data-v={va == null ? "–" : va.toFixed(1)}>
+                    {va == null ? "–" : va.toFixed(1)}
                   </span>
                   {lead > 0 && <span className="sr"> ({a.n} wins)</span>}
                 </span>
                 <span className="lb">{l}</span>
                 <span className={`vb s-${cb}${lead < 0 ? " lead" : ""}`}>
-                  <span data-tw={`pb-${k}`} data-v={vb == null ? "—" : vb.toFixed(1)}>
-                    {vb == null ? "—" : vb.toFixed(1)}
+                  <span data-tw={`pb-${k}`} data-v={vb == null ? "–" : vb.toFixed(1)}>
+                    {vb == null ? "–" : vb.toFixed(1)}
                   </span>
                   {lead < 0 && <span className="sr"> ({b.n} wins)</span>}
                 </span>
@@ -489,8 +489,8 @@ function Grouped({ hs, slotOf }: { hs: CHero[]; slotOf: (h: CHero) => string }) 
                   <span className="gt">
                     <i style={{ "--w": `${v ?? 0}%` } as React.CSSProperties} />
                   </span>
-                  <em data-tw={`g-${k}-${h.s}`} data-v={v == null ? "—" : v.toFixed(1)}>
-                    {v == null ? "—" : v.toFixed(1)}
+                  <em data-tw={`g-${k}-${h.s}`} data-v={v == null ? "–" : v.toFixed(1)}>
+                    {v == null ? "–" : v.toFixed(1)}
                   </em>
                 </div>
               );
@@ -562,7 +562,7 @@ function Together({ hs, col }: { hs: CHero[]; col: (s: string) => string }) {
           <h2 id="tg-h" className="disp">
             Films together
           </h2>
-          <p>{both.length ? (both.length === 1 ? "One film with two of them sharing the lead." : `${both.length} films with two of them sharing the lead.`) : "Never shared a poster as leads. Somebody please book that multistarrer."}</p>
+          <p>{both.length ? (both.length === 1 ? "One film with two of them sharing the lead." : `${both.length} films with two of them sharing the lead.`) : "Never shared a poster as leads. Someone book that multistarrer please."}</p>
         </div>
       </div>
       {both.length > 0 && (
@@ -609,7 +609,7 @@ function Directors({ hs, col }: { hs: CHero[]; col: (s: string) => string }) {
           <h2 id="dc-h" className="disp">
             Directors in common
           </h2>
-          <p>{common.length ? (common.length === 1 ? "One director has worked with more than one of them." : `${common.length} directors have worked with more than one of them.`) : "No director has worked with more than one of them. Separate camps."}</p>
+          <p>{common.length ? (common.length === 1 ? "One director has worked with more than one of them." : `${common.length} directors have worked with more than one of them.`) : "No director in common. Separate camps."}</p>
         </div>
       </div>
       {common.length > 0 && (

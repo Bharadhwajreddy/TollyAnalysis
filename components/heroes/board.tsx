@@ -7,7 +7,6 @@ import { Tickets } from "@/components/home2/tickets";
 import { EASE, inr, motionOK, pct } from "@/components/home2/util";
 import { growMarks } from "@/components/scorecard/grow";
 import { Innings } from "@/components/scorecard/innings";
-import { ByPointer } from "@/components/ui/by-pointer";
 import type { HHero } from "@/lib/home/types";
 import type { OtherHero } from "@/lib/heroes/types";
 import { andList } from "@/lib/voice";
@@ -43,8 +42,7 @@ export function HeroesBoard({ ranked, unranked, outside, asOf, initialQuery }: {
         title="The ranking"
         intro={
           <>
-            All {ranked.length} ranked heroes, no favourites. Pick how to rank them and the last column follows.{" "}
-            <ByPointer touch="Tap a row for every film he has done; his page is one more tap away inside it." mouse="Click a row for every film he has done, or his name for his page." />
+            All {ranked.length} heroes. Who&rsquo;s the real boss?
           </>
         }
         tools={
@@ -65,7 +63,7 @@ export function HeroesBoard({ ranked, unranked, outside, asOf, initialQuery }: {
       />
       {q && (
         <p className="hcount" role="status">
-          {total ? `${total} ${total === 1 ? "hero matches" : "heroes match"} “${q}”.` : `No hero matches “${q}”. Try a piece of the name, like “NTR” or “Babu”.`}
+          {total ? `${total} ${total === 1 ? "hero matches" : "heroes match"} “${q}”.` : `No hero called “${q}”. Try part of the name, like NTR or Babu.`}
         </p>
       )}
       {(!q || un.length > 0) && (
@@ -73,7 +71,7 @@ export function HeroesBoard({ ranked, unranked, outside, asOf, initialQuery }: {
           id="not-ranked"
           kicker={`Telugu heroes · ${unranked.length}`}
           title="Not ranked yet"
-          intro="Telugu heroes we track who are still in the waiting room: not enough of their films have a full score yet. Each one walks into the ranking the day enough of them do."
+          intro="Still in the waiting room. A few more scored films and they walk in."
           heroes={un}
         />
       )}
@@ -82,7 +80,7 @@ export function HeroesBoard({ ranked, unranked, outside, asOf, initialQuery }: {
           id="outside"
           kicker={`Tamil, Malayalam and Kannada · ${outside.length}`}
           title="Waiting on a hand check"
-          intro={`Stars from next door whose films release in Telugu. Same rules as any Telugu hero, plus one extra step: we check their Telugu box-office verdicts by hand before they get a rank.${guests.length ? ` ${andList(guests.map((h) => h.n))} ${guests.length === 1 ? "has" : "have"} cleared it and ${guests.length === 1 ? "sits" : "sit"} in the ranking above; these are still in the queue.` : ""}`}
+          intro={`Stars from next door with Telugu releases. Same rules, plus a hand check of their Telugu verdicts.${guests.length ? ` ${andList(guests.map((h) => h.n))} already made it into the ranking. These ones are still in the queue.` : ""}`}
           heroes={out}
         />
       )}
@@ -174,7 +172,7 @@ function OtherGroup({ id, kicker, title, intro, heroes }: { id: string; kicker: 
                       <span className="big">{h.flops}</span>
                     </td>
                     <td className="hide-m">
-                      <span className="big">{h.grossN ? inr(h.gross) : "—"}</span>
+                      <span className="big">{h.grossN ? inr(h.gross) : "–"}</span>
                       <span className="sub">{h.grossN ? `from ${h.grossN} film${h.grossN === 1 ? "" : "s"}` : "no figures"}</span>
                     </td>
                     <td className="l5col">
@@ -182,7 +180,7 @@ function OtherGroup({ id, kicker, title, intro, heroes }: { id: string; kicker: 
                     </td>
                     <td className="score valcol">
                       <div className="scorev">
-                        <strong>{h.judged ? pct(h.hits / h.judged) : "—"}</strong>
+                        <strong>{h.judged ? pct(h.hits / h.judged) : "–"}</strong>
                       </div>
                       <span className="vsub">{h.judged ? `${h.hits} of ${h.judged}` : "no results"}</span>
                     </td>
@@ -193,8 +191,8 @@ function OtherGroup({ id, kicker, title, intro, heroes }: { id: string; kicker: 
                         <div className="det-wrap">
                           <div className="det">
                             <div>
-                              <h4>{h.n}: every film, one bar each</h4>
-                              <p className="hint">Debut on the left, latest on the right. The taller the bar, the bigger the result. A hollow bar means the verdict isn&rsquo;t in yet.</p>
+                              <h4>{h.n}, film by film</h4>
+                              <p className="hint">Debut to latest. Taller the bar, bigger the hit. Hollow bar means verdict pending.</p>
                               <Innings films={h.career} name={h.n} levels={false} />
                             </div>
                             <div>

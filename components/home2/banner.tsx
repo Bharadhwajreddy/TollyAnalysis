@@ -64,13 +64,12 @@ export function Banner({ top, heroes, films }: { top: HHero[]; heroes: number; f
           Who is Tollywood&rsquo;s <em>biggest hero?</em>
         </h1>
         <p>
-          Every fan club has an answer, usually shouted from under a cut-out. Ours comes from {films.toLocaleString("en-IN")} films since 2000: how audiences took them, what they collected, how many fans follow the hero and how his last few Fridays went. {heroes} heroes,
-          one number each.
+          Every fan club shouts its own answer from under the cut-out. Ours comes from {films.toLocaleString("en-IN")} films since 2000. {heroes} heroes, one number each. Let the fan wars begin.
         </p>
         <button className="bsearch" type="button" onClick={() => open()} onMouseEnter={prefetchSearch} onFocus={prefetchSearch}>
           <SearchIcon />
-          <span className="t-l">Type your hero, a film or a director…</span>
-          <span className="t-s">Find a hero, director or film</span>
+          <span className="t-l">Search your hero, a film or a director</span>
+          <span className="t-s">Search hero, film, director</span>
           <KbdK />
         </button>
       </div>

@@ -118,7 +118,7 @@ export function calculateFilmSuccessScore(input: {
       status: "not_yet_final",
       coveragePercent,
       components,
-      explanation: `Released within ${input.methodology.recentReleaseDays} days; run not yet reconciled.`,
+      explanation: `Released within ${input.methodology.recentReleaseDays} days. Run still going.`,
     };
   }
 
@@ -132,6 +132,6 @@ export function calculateFilmSuccessScore(input: {
     explanation:
       status === "scored"
         ? "All core components available."
-        : `Provisional: ${audience === null ? "audience" : "commercial/platform"} evidence missing; weight redistributed.`,
+        : `Provisional: ${audience === null ? "audience" : "commercial/platform"} evidence missing, so it’s provisional.`,
   };
 }

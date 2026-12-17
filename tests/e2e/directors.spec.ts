@@ -23,7 +23,7 @@ test.describe("Directors board", () => {
   test("states who is on the list, counts them, and filters by career with the URL following", async ({ page }) => {
     await open(page, "/directors");
     const board = page.locator("#ranked");
-    await expect(board.locator(".dcrit")).toContainText(/Who makes the list: directors with at least 4 Telugu films since 2000 that have a box-office verdict/);
+    await expect(board.locator(".dcrit")).toContainText(/To get in a director needs 4 Telugu films with a verdict since 2000/);
     await expect(count(page)).toHaveText(/^Showing (\d+) of \1 directors/);
     const total = Number((await count(page).innerText()).match(/of (\d+)/)![1]);
     expect(total).toBeGreaterThan(30);
@@ -37,7 +37,7 @@ test.describe("Directors board", () => {
     const f = await filters(page);
     await f.getByRole("radio", { name: /^Working now/ }).click();
     await expect(page).toHaveURL(/\/directors\?era=now$/);
-    await expect(count(page)).toContainText(new RegExp(`^Showing \\d+ of ${total} directors · numbers are places in the full table`));
+    await expect(count(page)).toContainText(new RegExp(`^Showing \\d+ of ${total} directors · places from the full table`));
     const shown = Number((await count(page).innerText()).match(/Showing (\d+)/)![1]);
     expect(shown).toBeLessThan(total);
     await expect(rowsOf(page)).toHaveCount(shown);
@@ -117,7 +117,7 @@ test.describe("Directors board", () => {
 
     await open(page, "/directors?q=zzzz&rate=75");
     await expect(count(page)).toHaveText(/^Showing 0 of \d+ directors/);
-    await expect(page.locator("#dir-table td.empty")).toContainText("No director ticks every one of those boxes.");
+    await expect(page.locator("#dir-table td.empty")).toContainText("Nobody fits all of that, mama.");
     await expect(page.getByRole("button", { name: "Clear all" })).toBeVisible();
   });
 

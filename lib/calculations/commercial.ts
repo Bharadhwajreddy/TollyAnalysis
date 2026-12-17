@@ -138,7 +138,7 @@ function baseCommercialScore(film: Film, evidence: CommercialEvidence[], multipl
       confidence: synthetic.confidence,
       disputed: synthetic.confidence === "disputed",
       ignoredAllLanguageOnly,
-      reason: "Synthetic demo outcome — not a real-world figure.",
+      reason: "Demo outcome. Not a real figure.",
     };
   }
 
@@ -153,7 +153,7 @@ function baseCommercialScore(film: Film, evidence: CommercialEvidence[], multipl
       confidence: band.confidence,
       disputed: band.confidence === "disputed",
       ignoredAllLanguageOnly,
-      reason: "Editorial platform-outcome band from official platform evidence.",
+      reason: "OTT result from the platform’s own numbers.",
     };
   }
 
@@ -169,7 +169,7 @@ function baseCommercialScore(film: Film, evidence: CommercialEvidence[], multipl
       confidence: verdict.confidence,
       disputed: false,
       ignoredAllLanguageOnly,
-      reason: "Box-office verdict as reported by the source (not audited).",
+      reason: "Verdict as the source reported it.",
     };
   }
 
@@ -199,7 +199,7 @@ function baseCommercialScore(film: Film, evidence: CommercialEvidence[], multipl
         confidence: disputed ? "low" : lowerConfidence(share.confidence, business.confidence),
         disputed,
         ignoredAllLanguageOnly,
-        reason: `Telugu distributor share recovered ${round(ratio * 100, 0)}% of theatrical business${disputed ? " (claims disputed — conservative value used)" : ""}.`,
+        reason: `Telugu distributor share recovered ${round(ratio * 100, 0)}% of theatrical business${disputed ? " (claims disputed, so the lower figure is used)" : ""}.`,
       };
     }
   }

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   description: "How many films have a score, a verdict and a reported gross, and the gaps we are still filling. Missing numbers never count as zero.",
 };
 
-const share = (n: number, of: number) => (of ? `${Math.round((n / of) * 100)}%` : "—");
+const share = (n: number, of: number) => (of ? `${Math.round((n / of) * 100)}%` : "–");
 
 interface Part {
   key: string;
@@ -69,7 +69,7 @@ export default async function CoveragePage() {
 
   const scoreParts: Part[] = [
     { key: "complete", label: "Scored", note: "Enough data for a full film score.", n: ix.complete, color: "var(--accent)" },
-    { key: "provisional", label: "Provisional", note: "Out in the last two years, so the box office and the audience are still making up their minds.", n: ix.provisional, color: "color-mix(in oklab, var(--accent) 45%, var(--surface))" },
+    { key: "provisional", label: "Provisional", note: "Out in the last two years, so box office and audience are still deciding.", n: ix.provisional, color: "color-mix(in oklab, var(--accent) 45%, var(--surface))" },
     { key: "incomplete", label: "Waiting for data", note: "Shown without a score until the missing piece turns up. We never guess the gap.", n: ix.incomplete, color: "var(--muted)" },
     { key: "excluded", label: "Not a Telugu film", note: "Turned out to be made in another language, so it sits out of the scores.", n: ix.excluded, color: "var(--rule)" },
   ];
@@ -95,7 +95,7 @@ export default async function CoveragePage() {
         lite
         kicker={`Annexure · data as of ${date(c.asOf)}`}
         title={<>Data coverage</>}
-        sub={<>What we know about every film, and what we are still chasing. A missing number never sneaks in as a zero: the film waits, or sits out that one part.</>}
+        sub={<>What we know about every film, and what we are still chasing. A missing number never sneaks in as a zero. The film waits, or sits out that one part.</>}
         aside={
           <>
             <PhStat accent v={int(c.films)} l="films we track" />
@@ -144,7 +144,7 @@ export default async function CoveragePage() {
             <span>with both a budget and a gross</span>
           </div>
         </div>
-        <p className="cov-foot">Hit rates on hero and director pages count only films with a verdict. A gross we cannot confirm stays blank; it never counts as zero.</p>
+        <p className="cov-foot">Hit rates on hero and director pages count only films with a verdict. A gross we can’t confirm stays blank. Never counted as zero.</p>
       </Sec>
 
       <Sec id="ranks" kicker="Films and Telugu films" title="Which films get a rank">

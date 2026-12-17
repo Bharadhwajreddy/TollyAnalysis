@@ -111,7 +111,7 @@ export function Duel({ heroes }: { heroes: HHero[] }) {
         <h2 id="duel-h" className="disp">
           Settle it, once and for all
         </h2>
-        <p>Every group chat has this fight once a week. Pick any two heroes, see who takes each part of the Tolly Index, then forward it to the friend who won&rsquo;t stop arguing.</p>
+        <p>Every group chat has this fight once a week. Pick two heroes and send it to that one friend who never stops arguing.</p>
         <div className="picks">
           <span className="pick a">
             <span className="pdt" />
@@ -160,8 +160,8 @@ export function Duel({ heroes }: { heroes: HHero[] }) {
         <ul className="facs" aria-label={`${A.n} against ${B.n}, factor by factor`}>
           {rows.map((r) => {
             const lead = r.a != null && r.b != null ? Math.sign(r.a - r.b) : 0;
-            const va = r.a?.toFixed(1) ?? "—";
-            const vb = r.b?.toFixed(1) ?? "—";
+            const va = r.a?.toFixed(1) ?? "–";
+            const vb = r.b?.toFixed(1) ?? "–";
             return (
               <li className="fac" key={r.k}>
                 {/* Each hero keeps his own colour on every row; the row's winner is marked by weight and a crown. */}

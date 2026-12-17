@@ -3,7 +3,7 @@ import { PageHead, Sec } from "@/components/scorecard/page-head";
 import { JobForm } from "@/components/site/job-form";
 import { CONTACT_EMAIL } from "@/lib/constants/site";
 
-export const metadata: Metadata = { title: "Careers", description: "Film jobs posted free, the day we have any, and a small request from the two fans who run this site." };
+export const metadata: Metadata = { title: "Careers", description: "Film jobs posted free, the day we have any. And a small favour from the two fans who run this site." };
 
 export default function CareersPage() {
   return (

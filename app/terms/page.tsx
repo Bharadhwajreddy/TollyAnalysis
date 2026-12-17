@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHead } from "@/components/scorecard/page-head";
 
-export const metadata: Metadata = { title: "Terms of use", description: "The house rules for Tollywood Analysis in plain words: what the scores are, what they are not, and how you may use them." };
+export const metadata: Metadata = { title: "Terms of use", description: "The house rules for Tollywood Analysis in plain words. What the scores are and how you can use them." };
 
 const UPDATED = "7 November 2026";
 
@@ -24,7 +24,7 @@ export default function TermsPage() {
         </Section>
         <Section title="3. Accuracy">
           We check every input and show what is missing rather than guessing, but public data can be wrong or out of date, and scores change when data or the
-          method changes (each method version is recorded). Use the site as one view among many, not the final word in a fan fight. If something is wrong,{" "}
+          method changes (each method version is recorded). Use the site as one view among many in a fan fight. If something is wrong,{" "}
           <Link href="/annexure/corrections">tell us</Link>.
         </Section>
         <Section title="4. Names and trademarks">
@@ -49,7 +49,7 @@ export default function TermsPage() {
           relying on its scores.
         </Section>
         <Section title="9. Changes and law">
-          We may update these terms; the date above shows the latest version. These terms are governed by the laws of India.
+          We may update these terms. The date above shows the latest version. These terms are governed by the laws of India.
         </Section>
       </div>
     </div>

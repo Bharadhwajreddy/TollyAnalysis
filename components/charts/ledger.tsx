@@ -19,7 +19,7 @@ export interface LedgerRow {
   img: string | null;
   kind: "hero" | "director";
   films: FilmDot[];
-  /** Metric values by key (null = no value: sorted last, shown as "—"). */
+  /** Metric values by key (null = no value: sorted last, shown as "–"). */
   values: Record<string, number | null>;
   /** ± uncertainty for metrics that have one. */
   bands?: Record<string, number | null>;
@@ -80,7 +80,7 @@ function Value({ v, band, metric }: { v: number | null; band: number | null | un
   const pos = (x: number) => `${Math.max(0, Math.min(100, ((x - lo) / (hi - lo)) * 100))}%`;
   return (
     <div className="flex items-center gap-3">
-      <span className="num w-[52px] shrink-0 text-right text-[17px] font-semibold text-ink">{v === null ? <span className="text-muted">—</span> : FMT[metric.fmt](t)}</span>
+      <span className="num w-[52px] shrink-0 text-right text-[17px] font-semibold text-ink">{v === null ? <span className="text-muted">–</span> : FMT[metric.fmt](t)}</span>
       <span className="relative hidden h-5 w-[110px] shrink-0 lg:block" aria-hidden>
         <span className="absolute inset-x-0 top-1/2 h-px bg-rule" />
         {v !== null && band ? <span className="absolute top-1/2 h-[6px] -translate-y-1/2 rounded-full bg-field transition-[left,width] duration-[var(--dur-4)] ease-[var(--ease-in-out)]" style={{ left: pos(v - band), width: `calc(${pos(v + band)} - ${pos(v - band)})` }} /> : null}

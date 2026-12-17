@@ -131,7 +131,7 @@ export const CAREER_COLS: WindowedCol[] = [
 const IN = new Intl.NumberFormat("en-IN");
 /** Cell formatting: units live in the column header, so cells are bare numbers. */
 export function fmtCell(v: number | null | undefined, f: Fmt): string {
-  if (v === null || v === undefined || !Number.isFinite(v)) return "—";
+  if (v === null || v === undefined || !Number.isFinite(v)) return "–";
   switch (f) {
     case "score":
       return v.toFixed(1);

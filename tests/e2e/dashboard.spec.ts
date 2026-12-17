@@ -64,7 +64,7 @@ test.describe("Other views", () => {
   test("heroes outside the ranking say why, with no rank", async ({ page }) => {
     await page.goto("/hero/suriya");
     // The true rule: same rules as any Telugu hero, plus a hand check of his Telugu box office (never "only Telugu heroes").
-    await expect(page.locator(".hband")).toContainText("Not ranked yet: hand check running");
+    await expect(page.locator(".hband")).toContainText("Not ranked yet, hand check running");
     await expect(page.locator("main")).not.toContainText(/only ranks Telugu heroes/);
     await expect(page.locator("main")).not.toContainText(/No\. \d+ of \d+ · Tolly Index/);
     await page.goto("/hero/sivaji");
@@ -263,7 +263,7 @@ test.describe("Home page", () => {
     // Tapping a row opens his career; the name itself is a link to his page.
     await index.getByRole("radio", { name: "Tolly Index" }).click();
     await rows.nth(1).locator("td.pos").click();
-    await expect(index.locator("tr.d")).toContainText("every film, one bar each");
+    await expect(index.locator("tr.d")).toContainText("Debut to latest. Taller the bar, bigger the hit.");
     await expect(page.locator("header")).not.toContainText(/Star Score|Tolly Index|Rankings|Trends/);
     await expect(page.locator("body")).not.toContainText(/IMDb|Letterboxd|Panja Vaisshnav Tej/);
     expect(errors).toEqual([]);
@@ -392,7 +392,7 @@ test.describe("Home page", () => {
     await expect(page.locator("#rising")).toContainText("Up and coming");
     await ledger.getByRole("link", { name: /S\. S\. Rajamouli/ }).first().click();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("S. S. Rajamouli");
-    await expect(page).toHaveTitle(/S\. S\. Rajamouli — 12 of 12 hits/);
+    await expect(page).toHaveTitle(/S\. S\. Rajamouli · 12 of 12 hits/);
     await expect(page.getByRole("list", { name: /S\. S\. Rajamouli: 12 films, film by film/ })).toBeVisible();
     await expect(page.locator("#heroes")).toContainText("Jr NTR");
     await expect(page.getByRole("link", { name: "Jr NTR" }).first()).toHaveAttribute("href", "/hero/jr-ntr");

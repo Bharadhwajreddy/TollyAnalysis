@@ -20,7 +20,7 @@ import type { Industry } from "@/lib/domain/types";
 
 export const metadata: Metadata = {
   title: "Tolly Index",
-  description: "Every Telugu hero scored from 0 to 100 on his films, his box-office record, his form, his fame and his career: as a ledger of careers, a table or a trade-off chart.",
+  description: "Every Telugu hero scored from 0 to 100 on his films, his box-office record, his form, his fame and his career. Where does your hero stand?",
 };
 
 const one = (v: string | string[] | undefined) => (typeof v === "string" ? v : undefined);
@@ -76,7 +76,7 @@ export default async function TollyIndexPage(props: PageProps<"/tolly-index">) {
         </span>
         <span className="col-span-2 flex items-center gap-3 text-[12.5px] leading-snug text-ink-2 md:col-span-1">
           {gate && (
-            <span aria-hidden className="relative h-[6px] w-16 shrink-0 rounded-full bg-surface-2" title="Fully scored share; the line marks the 90% needed">
+            <span aria-hidden className="relative h-[6px] w-16 shrink-0 rounded-full bg-surface-2" title="Fully scored share. The line marks the 90% needed">
               <span className="absolute inset-y-0 left-0 rounded-full bg-[var(--field-2)]" style={{ width: `${share * 100}%` }} />
               <span className="absolute -inset-y-[3px] w-px bg-ink" style={{ left: "90%" }} />
             </span>
@@ -111,7 +111,7 @@ export default async function TollyIndexPage(props: PageProps<"/tolly-index">) {
       </div>
 
       <section aria-labelledby="outside" className="mt-24">
-        <SectionTitle id="outside" title="Waiting on a hand check" finding={`${outside.length} Tamil, Malayalam and Kannada stars whose films also release in Telugu. Same rules as any Telugu hero, plus one extra step: their Telugu box-office verdicts are checked by hand before they get a rank.`} />
+        <SectionTitle id="outside" title="Waiting on a hand check" finding={`${outside.length} Tamil, Malayalam and Kannada stars whose films also release in Telugu. Same rules as any Telugu hero, plus a hand check of their Telugu verdicts before they get a rank.`} />
         <div className="grid gap-10">
           {industries.map((ind) => {
             const hs = outside.filter((h) => h.industry === ind);

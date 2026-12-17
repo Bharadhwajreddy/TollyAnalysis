@@ -1,7 +1,7 @@
 /**
  * Instagram follower counts as reported in the press. Instagram itself is never scraped;
  * counts come from one dated article so every hero is compared at the same moment.
- * Heroes the article does not name have no Instagram value (shown as "—", never zero).
+ * Heroes the article does not name have no Instagram value (shown as "–", never zero).
  * Replace with the Meta Graph API (FEATURE_INSTAGRAM) when credentials are available.
  */
 export const REPORTED_INSTAGRAM = {

@@ -234,7 +234,7 @@ export function YearLines({
                           <span className="h-0.5 w-3" style={{ background: s.color }} />
                           {s.label}
                         </span>
-                        {hoverRow[s.key] ?? "—"}
+                        {hoverRow[s.key] ?? "–"}
                       </p>
                     ))}
                   </div>

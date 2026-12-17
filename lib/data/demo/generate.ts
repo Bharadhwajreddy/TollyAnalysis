@@ -194,7 +194,7 @@ export function generateDemoDataset(): Dataset {
           rationale:
             status === "none"
               ? "Demo: reviewed, no distinct legacy signal."
-              : "Demo editorial note — placeholder, not a real assessment.",
+              : "Demo editorial note. Placeholder only.",
           approvalStatus: "approved",
         });
     }
@@ -269,7 +269,7 @@ export function generateDemoDataset(): Dataset {
         personId,
         roleScope: "principal_male_lead",
         eligibilityStatus: "approved",
-        evidenceNote: "Demo credit — fictional title.",
+        evidenceNote: "Demo credit, fictional title.",
         sourceId: "src-demo",
       });
       const q = Math.min(98, Math.max(5, gaussian(r, shape.quality + shape.trend * (year - 2013), shape.volatility)));
@@ -307,7 +307,7 @@ export function generateDemoDataset(): Dataset {
         personId: `p-${h.slug}`,
         roleScope: idx === 0 ? "principal_male_lead" : "co_principal_male_lead",
         eligibilityStatus: "approved",
-        evidenceNote: "Demo co-lead credit — both leads verified as principal.",
+        evidenceNote: "Demo co-lead credit, both leads verified as principal.",
         sourceId: "src-demo",
       });
     const sa = shapes.get(a.slug)!;
@@ -319,29 +319,29 @@ export function generateDemoDataset(): Dataset {
   const excludedRecords: { film: Film; credit: Omit<Credit, "filmId"> }[] = [
     {
       film: { ...makeFilm("f-x-cameo-01", "Demo Title (cameo appearance)", "2018-05-11", { dubbed: false, lang: "te", ott: false }) },
-      credit: { personId: "p-venkatesh", roleScope: "cameo", eligibilityStatus: "rejected", evidenceNote: "Cameo — excluded.", sourceId: "src-demo" },
+      credit: { personId: "p-venkatesh", roleScope: "cameo", eligibilityStatus: "rejected", evidenceNote: "Cameo, excluded.", sourceId: "src-demo" },
     },
     {
       film: { ...makeFilm("f-x-special-01", "Demo Title (special appearance)", "2021-02-19", { dubbed: false, lang: "te", ott: false }) },
-      credit: { personId: "p-ram-charan", roleScope: "special_appearance", eligibilityStatus: "rejected", evidenceNote: "Special appearance — excluded.", sourceId: "src-demo" },
+      credit: { personId: "p-ram-charan", roleScope: "special_appearance", eligibilityStatus: "rejected", evidenceNote: "Special appearance, excluded.", sourceId: "src-demo" },
     },
     {
       film: { ...makeFilm("f-x-support-01", "Demo Title (supporting role)", "2016-09-09", { dubbed: false, lang: "te", ott: false }) },
-      credit: { personId: "p-rana-daggubati", roleScope: "supporting", eligibilityStatus: "approved", evidenceNote: "Supporting role — not a principal lead.", sourceId: "src-demo" },
+      credit: { personId: "p-rana-daggubati", roleScope: "supporting", eligibilityStatus: "approved", evidenceNote: "Supporting role, so not a lead.", sourceId: "src-demo" },
     },
     {
       film: {
         ...makeFilm("f-x-series-01", "Demo Web Series (excluded format)", "2023-07-07", { dubbed: false, lang: "te", ott: true }),
         featureType: "excluded_series",
       },
-      credit: { personId: "p-nani", roleScope: "principal_male_lead", eligibilityStatus: "approved", evidenceNote: "Web series — format excluded.", sourceId: "src-demo" },
+      credit: { personId: "p-nani", roleScope: "principal_male_lead", eligibilityStatus: "approved", evidenceNote: "Web series, format excluded.", sourceId: "src-demo" },
     },
     {
       film: (() => {
         const f = makeFilm("f-x-rerelease-01", "Demo Title (re-release screening)", "2024-08-09", { dubbed: false, lang: "te", ott: false });
         return { ...f, teluguRelease: { ...f.teluguRelease, isReRelease: true } };
       })(),
-      credit: { personId: "p-mahesh-babu", roleScope: "principal_male_lead", eligibilityStatus: "approved", evidenceNote: "Re-release — not a new credit.", sourceId: "src-demo" },
+      credit: { personId: "p-mahesh-babu", roleScope: "principal_male_lead", eligibilityStatus: "approved", evidenceNote: "Re-release, so no new credit.", sourceId: "src-demo" },
     },
   ];
   for (const x of excludedRecords) {

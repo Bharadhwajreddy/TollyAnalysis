@@ -34,7 +34,7 @@ export async function generateMetadata(props: PageProps<"/film/[slug]">): Promis
   const who = f.heroes.map((h) => h.name).join(", ");
   return {
     title: `${f.title} (${f.year})`,
-    description: `${f.title} (${f.year})${who ? ` starring ${who}` : ""}${f.director ? `, directed by ${f.director.name}` : ""}. Hit or flop, what it collected against its budget, how audiences took it, and the form its hero and director walked in with.`,
+    description: `${f.title} (${f.year})${who ? ` starring ${who}` : ""}${f.director ? `, directed by ${f.director.name}` : ""}. Hit or flop? Collections, budget and talk.`,
   };
 }
 
@@ -177,7 +177,7 @@ export default async function FilmPage(props: PageProps<"/film/[slug]">) {
             <strong className={open ? "open" : `o-${f.outcome}`}>{f.outcome === "unknown" ? "Not reported" : verdictOf(m)}</strong>
           </div>
           {facts.why && facts.quoted ? (
-            <blockquote className="fwhy">&ldquo;{facts.why.replace(/^"|"$/g, "")}&rdquo;</blockquote>
+            <blockquote className="fwhy" data-quote>&ldquo;{facts.why.replace(/^"|"$/g, "")}&rdquo;</blockquote>
           ) : facts.reportedOnly && facts.source ? (
             // The source's sentence is a critic's line, not the result: say who reported the verdict instead.
             <p className="fwhy">
@@ -194,11 +194,11 @@ export default async function FilmPage(props: PageProps<"/film/[slug]">) {
           ) : facts.why ? (
             <p className="fwhy">{facts.why}</p>
           ) : (
-            <p className="fwhy muted">Nobody we trust has called this one at the box office yet, so it stays out of every hit rate until someone does.</p>
+            <p className="fwhy muted">No verdict yet from anyone we trust. Stays out of every hit rate till then.</p>
           )}
           {facts.source && !facts.reportedOnly ? (
             <p className="fsrc">
-              Source:{" "}
+              Source{" "}
               {facts.source.url ? (
                 <a href={facts.source.url} target="_blank" rel="noopener noreferrer nofollow">
                   {facts.source.label} ↗
@@ -216,15 +216,15 @@ export default async function FilmPage(props: PageProps<"/film/[slug]">) {
           </span>
           <div className="fnum">
             <div>
-              <strong>{g !== null ? facts.grossText : "—"}</strong>
+              <strong>{g !== null ? facts.grossText : "–"}</strong>
               <span>gross, reported worldwide</span>
             </div>
             <div>
-              <strong>{b !== null ? facts.budgetText : "—"}</strong>
+              <strong>{b !== null ? facts.budgetText : "–"}</strong>
               <span>budget</span>
             </div>
             <div>
-              <strong>{facts.multiple !== null ? multiple(facts.multiple) : "—"}</strong>
+              <strong>{facts.multiple !== null ? multiple(facts.multiple) : "–"}</strong>
               <span>{facts.multiple === null ? "no multiple" : facts.multiple >= 1 ? "its budget" : "of its budget"}</span>
             </div>
           </div>
@@ -237,7 +237,7 @@ export default async function FilmPage(props: PageProps<"/film/[slug]">) {
             </div>
           ) : null}
           {moneyLine(facts.multiple, f.outcome, verdictOf(m)) ? <p className="fsub">{moneyLine(facts.multiple, f.outcome, verdictOf(m))}</p> : null}
-          <p className="fsrc">All languages added up, as reported, not audited. When two reports disagree we go with the lower figure. No inflated posters here.</p>
+          <p className="fsrc">All languages added up, as reported. When reports fight, we take the lower one. No fake posters here.</p>
         </section>
 
         <section className="card fbox" aria-labelledby="score-h">
@@ -251,12 +251,12 @@ export default async function FilmPage(props: PageProps<"/film/[slug]">) {
                 <span>out of 100</span>
               </div>
               <p className="fsub">
-                {fr.rank === null ? `Not ranked: our film ranking covers ${FILM_SCOPE} only` : fr.rank <= 20 ? `No. ${fr.rank}${fr.tied ? " (tied)" : ""} of ${int(fr.of)} ${FILM_SCOPE}` : `Higher than ${Math.min(99, Math.floor(((fr.of - fr.rank) / Math.max(1, fr.of - 1)) * 100))}% of the ${int(fr.of)} ${FILM_SCOPE}`}
+                {fr.rank === null ? `Not ranked, our film ranking is ${FILM_SCOPE} only` : fr.rank <= 20 ? `No. ${fr.rank}${fr.tied ? " (tied)" : ""} of ${int(fr.of)} ${FILM_SCOPE}` : `Higher than ${Math.min(99, Math.floor(((fr.of - fr.rank) / Math.max(1, fr.of - 1)) * 100))}% of the ${int(fr.of)} ${FILM_SCOPE}`}
                 {yearRank ? (yearRank === 1 ? ` · the best of ${f.year}` : ` · No. ${yearRank} of ${yearScored.length} in ${f.year}`) : ""}
               </p>
             </>
           ) : (
-            <p className="fsub">{facts.scoreStatus === "provisional" ? "Not scored yet: still too fresh, the audience hasn’t made up its mind." : "Not scored: too little audience data on this one so far."}</p>
+            <p className="fsub">{facts.scoreStatus === "provisional" ? "Not scored yet. Too fresh, audience still deciding." : "Not scored. Too little audience data so far."}</p>
           )}
           {f.score !== null && pillars.length ? (
             <div className="parts fparts">
@@ -266,20 +266,20 @@ export default async function FilmPage(props: PageProps<"/film/[slug]">) {
                   <span className="track">
                     <i style={{ "--w": `${p.v === null ? 0 : Math.max(2, Math.min(100, p.v))}%` } as React.CSSProperties} />
                   </span>
-                  <em>{p.v === null ? "—" : Math.round(p.v)}</em>
+                  <em>{p.v === null ? "–" : Math.round(p.v)}</em>
                 </div>
               ))}
             </div>
           ) : null}
           <p className="fsrc">
-            {f.score !== null ? "Our own 0–100 score for the film, built from the bars above." : "Once the dust settles it gets our own 0–100 film score, from how audiences took it, how many watched and whether they keep talking about it."} Collections don&rsquo;t come into it.{" "}
+            {f.score !== null ? "Our own 0–100 score for the film." : "Once the dust settles it gets our own 0–100 film score."} Collections don&rsquo;t count here.{" "}
             <Link href="/methodology">How it works</Link>
           </p>
         </section>
       </div>
 
       {heroes.length || director ? (
-        <Sec id="team" kicker="Where they stood" title="The hero and the director" intro={`The form they walked into ${f.title} with: their films before it, their hit rate and the run they were on.`}>
+        <Sec id="team" kicker="Where they stood" title="The hero and the director" intro={`What form were they in before ${f.title}?`}>
           <div className="fri-card fteam">
             <div className="fc-grid" style={{ marginTop: 0 }}>
               {heroes.map((h) => (
@@ -349,7 +349,7 @@ export default async function FilmPage(props: PageProps<"/film/[slug]">) {
               <TicketKey present={yearMarks} />
             </div>
           ) : (
-            <p className="pad muted">No film from {f.year} has a score yet. Give the audience time.</p>
+            <p className="pad muted">No film from {f.year} has a score yet. Give it time.</p>
           )}
         </Sec>
 

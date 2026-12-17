@@ -208,8 +208,8 @@ export function Scatter({ points }: { points: HPoint[] }) {
           </h2>
           <p>
             {sf
-              ? "Some heroes sign three films a year, some vanish for three years chasing one script. Further right, more films. Higher up, more of them hit. Top right is where every fan wants his hero standing."
-              : "Biggest fan army, best-loved films? Not always. Further right means more followers on his official accounts, higher means audiences love his films more. The gap between the two is where fan wars begin."}
+              ? "Some heroes sign three films a year. Some vanish for three years chasing one script. Top right is where every fan wants his hero."
+              : "Biggest fan army doesn’t always mean the most loved films. That gap is where fan wars begin."}
           </p>
         </div>
         <Seg options={MODES} value={mode} onChange={change} label="Chart" id="par-tab" />
@@ -217,8 +217,8 @@ export function Scatter({ points }: { points: HPoint[] }) {
       <div className="pareto">
         <div className="legend" id="par-legend">
           <p className="lgd-note">
-            <span className="lgd-wide">The ring around each face is his current form: hits among his last five films with a result.</span>
-            <span className="lgd-narrow">Each dot&rsquo;s colour is his current form: hits among his last five films with a result. Tap a dot to see who it is.</span>
+            <span className="lgd-wide">Ring colour is his current form, hits in his last five.</span>
+            <span className="lgd-narrow">Dot colour is his current form, hits in his last five.</span>
           </p>
           {FORMS.map((f) => (
             <span key={f.k}>
@@ -231,7 +231,7 @@ export function Scatter({ points }: { points: HPoint[] }) {
         <label className="pfind">
           <span>Spot your hero</span>
           <select value={pts.some((p) => p.s === pin) ? pin : ""} onChange={(e) => setPin(e.target.value)}>
-            <option value="">Pick a hero…</option>
+            <option value="">Pick a hero</option>
             {[...pts]
               .sort((a, b) => a.n.localeCompare(b.n))
               .map((p) => (

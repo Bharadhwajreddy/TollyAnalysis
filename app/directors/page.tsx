@@ -1,7 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- small local portraits */
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ByPointer } from "@/components/ui/by-pointer";
 import { DirectorBoard } from "@/components/directors/board";
 import { TicketKey, Tickets } from "@/components/home2/tickets";
 import { initials } from "@/components/home2/util";
@@ -19,7 +18,7 @@ import { releasesAsOf } from "@/lib/releases";
 
 export const metadata: Metadata = {
   title: "Directors",
-  description: "Which Telugu directors actually deliver? Every director since 2000 ranked by hit rate, the heroes they keep coming back to, and the combinations that never miss.",
+  description: "Which Telugu directors deliver hits? Every director since 2000, ranked by hit rate, plus the combos that never miss.",
 };
 
 function UpCard({ d }: { d: UpDirector }) {
@@ -88,8 +87,7 @@ export default async function DirectorsPage(props: PageProps<"/directors">) {
         }
         sub={
           <>
-            Heroes get the whistles, but somebody has to make the film work. {int(board.total)} directors made {int(board.films)} Telugu films with a hero we track, and {ranked.length} of them have the {MIN_JUDGED}{" "}
-            verdicts it takes to make the table. Below: who delivers, which heroes they deliver with, and the new names knocking on the door.
+            Heroes get the whistles. These guys make the film work. {int(board.total)} directors, {int(board.films)} Telugu films, and only {ranked.length} made the table.
           </>
         }
         aside={
@@ -112,9 +110,8 @@ export default async function DirectorsPage(props: PageProps<"/directors">) {
         intro={
           most ? (
             <>
-              The busiest combination: {nm(most)}, {pairLine(most)}.
-              {perfect ? ` ${nm(perfect)}: ${perfect.hits} for ${perfect.n}, not one miss.` : ""} The grid holds the {pairs.directors.length} directors and {pairs.heroes.length} heroes who
-              keep coming back to each other. <ByPointer touch="Tap a pair to see their films." mouse="Point at a pair to see their films." />
+              Busiest combo is {nm(most)}, {pairLine(most)}.
+              {perfect ? ` ${nm(perfect)} went ${perfect.hits} for ${perfect.n}. Not one miss.` : ""}
             </>
           ) : undefined
         }
@@ -131,7 +128,7 @@ export default async function DirectorsPage(props: PageProps<"/directors">) {
         id="rising"
         kicker="Not ranked yet"
         title="Up and coming"
-        intro={`New names to watch: directors with 2 or more films since ${thisYear - 4} who are still short of ${MIN_JUDGED} verdicts. One or two more Fridays and they are on the table.`}
+        intro={`Fresh names since ${thisYear - 4}. One or two more Fridays and they are on the table.`}
       >
         {rising.length ? (
           <>
@@ -158,14 +155,14 @@ export default async function DirectorsPage(props: PageProps<"/directors">) {
             ) : null}
           </>
         ) : (
-          <p className="pad muted">No new names knocking right now. Check back after a few Fridays.</p>
+          <p className="pad muted">No new names right now. Check back after a few Fridays.</p>
         )}
         <TicketKey />
         {rest.length ? (
           <details className="everyone">
             <summary>
               <span className="chev2" aria-hidden />
-              Everyone else: {rest.length} directors with 1 or 2 films, or none lately
+              Everyone else ({rest.length} directors)
             </summary>
             <ul className="evlist">
               {rest.map((d) => (
@@ -183,7 +180,7 @@ export default async function DirectorsPage(props: PageProps<"/directors">) {
       </Sec>
 
       <p className="fine2">
-        Counted: Telugu films since 2000, bilinguals included, with a tracked hero in the lead. Dubbed films sit this one out. Hits, super hits and blockbusters all count as hits. Data as of {date(releasesAsOf)}.{" "}
+        Telugu films since 2000 with our heroes, bilinguals in, dubbed films out. Data as of {date(releasesAsOf)}.{" "}
         <Link href="/methodology">How we count →</Link>
       </p>
     </div>

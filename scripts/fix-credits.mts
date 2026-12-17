@@ -51,6 +51,12 @@ type Override = {
 };
 const overrides: Record<string, Override> =
   existsSync(overridesPath) ? JSON.parse(readFileSync(overridesPath, "utf8")).films : {};
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+/** "2026-12-17" → "17 Dec 2026", as the site prints dates. */
+const dmy = (iso: string) => {
+  const [y, m, d] = iso.split("-").map(Number);
+  return `${d} ${MON[m - 1]} ${y}`;
+};
 let overridden = 0;
 let cleared = 0;
 for (const f of snap.films as { key: string; verdict: unknown; gross: unknown; budget: unknown; teluguRelease?: string; route?: string; languages: string[] }[]) {
@@ -62,7 +68,7 @@ for (const f of snap.films as { key: string; verdict: unknown; gross: unknown; b
     if (f.verdict) cleared++;
     f.verdict = null;
   } else if (o.result) {
-    f.verdict = { verdict: o.result, sentence: `Checked against trade reports${o.checkedOn ? ` on ${o.checkedOn}` : ""}${o.notes ? `: ${o.notes}` : "."}`, source: "editor-check", url: o.urls[0] ?? null };
+    f.verdict = { verdict: o.result, sentence: `Our editor checked the trade reports${o.checkedOn ? ` on ${dmy(o.checkedOn)}` : ""}.${o.notes ? ` ${o.notes}` : ""}`, source: "editor-check", url: o.urls[0] ?? null };
     overridden++;
   }
   if (o.gross) f.gross = o.gross;

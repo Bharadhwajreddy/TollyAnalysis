@@ -20,8 +20,8 @@ const daysTo = (iso: string, today: string) => Math.round((toDate(iso).getTime()
 
 function countdown(date: string, today: string): string {
   const d = daysTo(date, today);
-  if (d <= 0) return "Opens today";
-  if (d === 1) return "Opens tomorrow";
+  if (d <= 0) return "Releasing today";
+  if (d === 1) return "Releasing tomorrow";
   return `${d} days to go`;
 }
 
@@ -41,13 +41,13 @@ function GameCard({ p, today, onVoted }: { p: GamePoll; today: string; onVoted: 
     try {
       const r = await fetch(`/api/poll/${p.slug}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ kind: "predict", value: k }) });
       const j = await r.json().catch(() => null);
-      if (!r.ok || !j) throw new Error(j?.error ?? "Your call didn’t go through. Try once more?");
+      if (!r.ok || !j) throw new Error(j?.error ?? "Call didn’t go through. Try again?");
       setMine(j.mine.predict ?? k);
       setCounts(j.predict.counts);
       setTotal(j.predict.total);
       onVoted();
     } catch (e) {
-      setErr(e instanceof Error ? e.message : "Your call didn’t go through. Try once more?");
+      setErr(e instanceof Error ? e.message : "Call didn’t go through. Try again?");
     } finally {
       setBusy(false);
     }
@@ -58,10 +58,10 @@ function GameCard({ p, today, onVoted }: { p: GamePoll; today: string; onVoted: 
       ? mine === p.verdict
         ? "You called it. Points on the board."
         : `Missed this one. It went ${CALL_LABEL[p.verdict]}.`
-      : `The verdict: ${CALL_LABEL[p.verdict]}.`
+      : `Verdict is out. ${CALL_LABEL[p.verdict]}.`
     : p.open
       ? countdown(p.date, today)
-      : "Out in theatres. Waiting on the verdict.";
+      : "In theatres now. Verdict loading.";
 
   return (
     <article className={`cg-card${p.big ? " big" : ""}`} id={`poll-${p.slug}`} aria-labelledby={`h-${p.slug}`}>
@@ -107,7 +107,7 @@ function GameCard({ p, today, onVoted }: { p: GamePoll; today: string; onVoted: 
       </div>
       <div className="cg-foot">
         <span aria-live="polite">{total ? `${total.toLocaleString("en-IN")} ${total === 1 ? "call" : "calls"}${p.open ? " so far" : ""}` : p.open ? "No calls yet. Go first." : "Nobody called this one."}</span>
-        {total && (mine || !p.open) ? <ShareButton kind="poll" params={{ f: p.slug }} label="Share the split" align="end" title={`${p.title}: hit or flop?`} text={`How fans are calling ${p.title}. What’s your call?`} /> : null}
+        {total && (mine || !p.open) ? <ShareButton kind="poll" params={{ f: p.slug }} label="Share the split" align="end" title={`${p.title}. Hit or flop?`} text={`How fans are calling ${p.title}. What’s your call?`} /> : null}
       </div>
       {err ? (
         <p className="poll-err" role="alert">
@@ -152,7 +152,7 @@ function Nickname({ current, onSaved }: { current: string | null; onSaved: (n: s
         </button>
       </div>
       <small id="cg-nick-hint" role={msg && !msg.ok ? "alert" : "status"} className={msg ? (msg.ok ? "ok" : "bad") : undefined}>
-        {msg?.t ?? `A screen name, ${NICK_MAX} characters max. No real names or numbers needed; leave it empty to stay anonymous.`}
+        {msg?.t ?? `A screen name, ${NICK_MAX} characters max. Leave it empty to stay anonymous.`}
       </small>
     </form>
   );
@@ -185,7 +185,7 @@ export function Calls() {
   if (!s)
     return (
       <section className="card sec" aria-busy="true">
-        <p className="pad muted">{failed ? "Couldn’t load the polls. Refresh and try again?" : "Loading the polls…"}</p>
+        <p className="pad muted">{failed ? "Couldn’t load the polls. Refresh once?" : "Loading polls"}</p>
       </section>
     );
 
@@ -228,7 +228,7 @@ export function Calls() {
             {r.settled ? ` · ${r.points} points · best streak ${r.best}` : ""}
             {r.settled && r.pending ? ` · ${r.pending} still waiting on the verdict` : ""}
           </p>
-          {!r.settled && !r.pending ? <p className="cg-sub">Pick a film below. When its verdict lands, a right call scores.</p> : null}
+          {!r.settled && !r.pending ? <p className="cg-sub">Pick a film below. Right call, points on the board.</p> : null}
           {s.me.publicId && r.settled ? (
             <ShareButton kind="called" params={{ id: s.me.publicId }} label="Share my record" title="I called it" text={`${callsLine(r)} on the Tollywood Analysis callers’ table. Beat that.`} />
           ) : null}
@@ -236,7 +236,7 @@ export function Calls() {
         <Nickname current={s.me.nickname} onSaved={load} />
         {!s.persistent ? (
           <p className="cg-temp" role="note">
-            Practice round: this server keeps calls in memory, so calls, scores and names reset when it restarts. The real table needs the database switched on.
+            Practice round. Calls, scores and names reset when the server restarts.
           </p>
         ) : null}
       </section>
@@ -248,7 +248,7 @@ export function Calls() {
             <h2 id="cg-open-h" className="disp">
               Hit or flop? Call it before Friday
             </h2>
-            <p>Every big release of the next few Fridays. Calls close the day the film opens, so no peeking at the first-day talk.</p>
+            <p>Calls close the day the film opens. No peeking at first day talk.</p>
           </div>
         </div>
         {open.length ? (
@@ -267,7 +267,7 @@ export function Calls() {
             </div>
           ))
         ) : (
-          <p className="pad muted">No release dates locked for the next few Fridays. Producers are still playing the date game; check back soon.</p>
+          <p className="pad muted">No release dates locked yet. Producers still playing the date game.</p>
         )}
       </section>
 
@@ -279,7 +279,7 @@ export function Calls() {
               <h2 id="cg-closed-h" className="disp">
                 Waiting on the verdict
               </h2>
-              <p>These are out. Once our editors check the verdict, every right call scores.</p>
+              <p>These are out. Verdict comes, points come.</p>
             </div>
           </div>
           <div className="cg-grid">
@@ -340,7 +340,7 @@ export function Calls() {
             </table>
           </div>
         ) : (
-          <p className="pad muted">Nobody on the board yet. The first verdict that lands after your call puts you there, so get calling.</p>
+          <p className="pad muted">Nobody on the board yet. Get calling ra.</p>
         )}
       </section>
     </div>

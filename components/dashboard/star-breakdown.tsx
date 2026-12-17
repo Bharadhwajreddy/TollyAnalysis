@@ -49,7 +49,7 @@ export function HeroStarBreakdown({ parts, raw }: { parts: StarPart[]; raw: (p: 
               <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-sm" style={{ background: PART_COLOR[p.key] }} />
               {p.label}
             </span>
-            <span className="tabular text-right text-[13px] font-semibold text-ink sm:order-last">{p.score === null ? "—" : Math.round(p.score)}</span>
+            <span className="tabular text-right text-[13px] font-semibold text-ink sm:order-last">{p.score === null ? "–" : Math.round(p.score)}</span>
             <span className="relative col-span-2 h-2 rounded-full bg-surface-2 sm:col-span-1" title={def.how}>
               {p.score !== null && <span className="absolute inset-y-0 left-0 rounded-full" style={{ width: `${p.score}%`, background: PART_COLOR[p.key] }} />}
             </span>

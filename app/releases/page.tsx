@@ -5,7 +5,6 @@ import { PageHead, PhStat, Sec } from "@/components/scorecard/page-head";
 import { TypeLinks, YearPicker } from "@/components/scorecard/release-controls";
 import { ThisWeek } from "@/components/scorecard/this-week";
 import { YearChart } from "@/components/scorecard/year-chart";
-import { ByPointer } from "@/components/ui/by-pointer";
 import { mark } from "@/lib/director-rows";
 import { directorSlug, getDirectors } from "@/lib/directors";
 import { DATA_MODE } from "@/lib/env";
@@ -18,7 +17,7 @@ import { KIND_LABEL, releaseCounts, releasesAsOf, releasesOf, type Release, type
 
 export const metadata: Metadata = {
   title: "Releases",
-  description: "Every Telugu release since 2000, year by year and month by month: theatre releases, straight-to-OTT films and dubbed ones, with this Friday’s films on top.",
+  description: "Every Telugu release since 2000. Theatre, OTT and dubbed, year by year.",
 };
 
 const MONTH = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -57,7 +56,7 @@ function ReleaseRow({ row }: { row: Row }) {
             {MONTH[Number(r.date.slice(5, 7)) - 1].slice(0, 3)}
           </>
         ) : (
-          "—"
+          "–"
         )}
       </span>
       <span className="rl-m">
@@ -217,8 +216,8 @@ export default async function ReleasesPage(props: PageProps<"/releases">) {
         }
         sub={
           <>
-            Every Telugu film that hit theatres or went straight to OTT since {first}, plus the dubbed ones: {int(all)} in all. The quietest year had {low.total} ({low.year}), the busiest had {peak.total} ({peak.year}). New
-            films get added every week as they open. Want this week&rsquo;s collections and OTT dates instead? That&rsquo;s the <Link href="/friday">Friday hub</Link>.
+            {int(all)} films since {first}, theatre, OTT and dubbed. {peak.year} was the busiest with {peak.total}, {low.year} the quietest with {low.total}. Collections are on the{" "}
+            <Link href="/friday">Friday hub</Link>.
           </>
         }
         aside={
@@ -238,8 +237,7 @@ export default async function ReleasesPage(props: PageProps<"/releases">) {
         title="Releases per year"
         intro={
           <>
-            {thisYear} has had {counts[counts.length - 1].total} releases up to {asOfShort}, and the year isn’t done yet.{" "}
-            <ByPointer touch="Tap a year to name it, and again to open its films below." mouse="Click any year to open its films below." />
+            {thisYear} has had {counts[counts.length - 1].total} releases till {asOfShort}, and the year isn&rsquo;t done yet.
           </>
         }
       >
@@ -254,14 +252,14 @@ export default async function ReleasesPage(props: PageProps<"/releases">) {
             <span className="kicker">The films of</span>
             <YearPicker year={year} years={[...counts].reverse().map((c) => ({ y: c.year, n: c.total, partial: c.partial }))} hrefs={hrefs} />
             <p>
-              <b>{cur.total}</b> releases{cur.partial ? ` up to ${asOfShort}` : ""}:{" "}
+              <b>{cur.total}</b> releases{cur.partial ? ` up to ${asOfShort}` : ""}.{" "}
               {[cur.theatrical ? `${cur.theatrical} in theatres` : null, cur.ott ? `${cur.ott} direct to OTT` : null, cur.dubbed ? `${cur.dubbed} dubbed into Telugu` : null].filter(Boolean).join(" · ")}.
               {tracked.length
                 ? ` ${plural(tracked.length, "film")} with a hero we track${
                     trackedJudged.length === 1
-                      ? `; the one with a verdict ${trackedHits ? "was a hit" : "wasn’t a hit"}`
+                      ? `. The one with a verdict ${trackedHits ? "was a hit" : "wasn’t a hit"}`
                       : trackedJudged.length
-                        ? `; ${trackedHits} of the ${trackedJudged.length} with a verdict ${trackedHits === 1 ? "was a hit" : "were hits"}`
+                        ? `. ${trackedHits} of the ${trackedJudged.length} with a verdict ${trackedHits === 1 ? "was a hit" : "were hits"}`
                         : ""
                   }.`
                 : ""}
@@ -323,8 +321,8 @@ export default async function ReleasesPage(props: PageProps<"/releases">) {
         title="How the total adds up"
         intro={
           <>
-            We start with Wikipedia&rsquo;s list of Telugu films for each year (CC BY-SA 4.0), add the Telugu films it misses from our own film data and by hand, then add the films dubbed into Telugu. Older years and dubbed
-            films are patchier, because some small releases never got written down anywhere. Know a film we missed? <Link href="/contact">Tell us</Link>.
+            Wikipedia&rsquo;s list of Telugu films for each year (CC BY-SA 4.0), plus the ones it missed, plus the dubbed films. Old years are patchy, some small films never got written down anywhere. Know a film we
+            missed? <Link href="/contact">Tell us</Link>.
           </>
         }
       >
@@ -354,8 +352,8 @@ export default async function ReleasesPage(props: PageProps<"/releases">) {
                     {c.partial ? <span className="sub" style={{ display: "inline" }}> so far</span> : null}
                   </td>
                   <td className="rc-d">{c.wikipedia}</td>
-                  <td className="rc-d">{c.extra ? `+${c.extra}` : "—"}</td>
-                  <td className="rc-d">{c.dubbed ? `+${c.dubbed}` : "—"}</td>
+                  <td className="rc-d">{c.extra ? `+${c.extra}` : "–"}</td>
+                  <td className="rc-d">{c.dubbed ? `+${c.dubbed}` : "–"}</td>
                   <td className="rc-m">
                     {c.wikipedia} + {c.extra} + {c.dubbed}
                   </td>
@@ -379,7 +377,7 @@ export default async function ReleasesPage(props: PageProps<"/releases">) {
             </tbody>
           </table>
         </div>
-        <p className="pad fsrc">A film listed twice on one year&rsquo;s Wikipedia page is counted once here.</p>
+        <p className="pad fsrc">A film listed twice on Wikipedia counts once here.</p>
       </Sec>
     </div>
   );

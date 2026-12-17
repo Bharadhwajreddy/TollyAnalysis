@@ -68,7 +68,7 @@ function IndexAxis() {
 }
 
 function IndexCell({ h, sorted }: { h: ExplorerHero; sorted: boolean }) {
-  if (h.index === null) return <span className="text-muted">—</span>;
+  if (h.index === null) return <span className="text-muted">–</span>;
   const lo = h.index - (h.band ?? 0);
   const hi = h.index + (h.band ?? 0);
   return (
@@ -90,7 +90,7 @@ function IndexCell({ h, sorted }: { h: ExplorerHero; sorted: boolean }) {
 }
 
 function PillarCell({ v, sorted }: { v: number | null; sorted: boolean }) {
-  if (v === null) return <span className="text-muted">—</span>;
+  if (v === null) return <span className="text-muted">–</span>;
   return (
     <span className="inline-flex items-center justify-end gap-2">
       <span aria-hidden className="relative h-[6px] w-8 overflow-hidden rounded-full bg-surface-2">
@@ -184,7 +184,7 @@ export function IndexExplorer({ heroes, rows, end, partialFrom, initial, asOf }:
         unit: "by film score",
         align: "left",
         width: 180,
-        cell: (h) => (h.best ? <FilmToken slug={h.best.slug} title={h.best.title} year={h.best.year} o={h.best.o} className="max-w-full text-[13px] [&>span:first-of-type]:min-w-0 [&>span:first-of-type]:truncate" /> : <span className="text-muted">—</span>),
+        cell: (h) => (h.best ? <FilmToken slug={h.best.slug} title={h.best.title} year={h.best.year} o={h.best.o} className="max-w-full text-[13px] [&>span:first-of-type]:min-w-0 [&>span:first-of-type]:truncate" /> : <span className="text-muted">–</span>),
       },
     ];
   }, [s.set, s.win, heroW, ranked]);
@@ -242,7 +242,7 @@ export function IndexExplorer({ heroes, rows, end, partialFrom, initial, asOf }:
         . No other hero beats them on both.
       </>
     ) : (
-      `${yA.label} against ${xA.label.toLowerCase()} for every ranked hero; dashed lines mark the median.`
+      `${yA.label} against ${xA.label.toLowerCase()} for every ranked hero. Dashed lines mark the middle.`
     );
 
   const windowed = s.view === "table" && s.set !== "index";
@@ -333,7 +333,7 @@ export function IndexExplorer({ heroes, rows, end, partialFrom, initial, asOf }:
             )}
           </span>
         ) : (
-          <span>{s.set === "index" ? "Click a column to sort. Parts are 0–100; ± is the likely range of the index." : `${WINDOWS.find((w) => w.value === s.win)?.label}: — means too few films with data in this period, never zero.`}</span>
+          <span>{s.set === "index" ? "Parts are 0–100. ± is the likely range of the index." : `${WINDOWS.find((w) => w.value === s.win)?.label}. “–” means too few films with data in this period, never zero.`}</span>
         )
       }
       source={<Source>Data as of {asOf}</Source>}

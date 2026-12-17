@@ -1,7 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- local portraits */
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ByPointer } from "@/components/ui/by-pointer";
 import { notFound } from "next/navigation";
 import { ViewTransition, type ReactNode } from "react";
 import { Clamp } from "@/components/hero/clamp";
@@ -47,14 +46,14 @@ export async function generateMetadata(props: PageProps<"/hero/[slug]">): Promis
   if (!p) return { title: "Hero not found" };
   const t = real() ? getTollyHero(slug) : null;
   const films = (await getLedger()).byHero.get(slug) ?? [];
-  const title = t?.index != null && t.rank ? `${p.displayName} — Tolly Index ${t.index.toFixed(1)} (#${t.rank})` : p.displayName;
+  const title = t?.index != null && t.rank ? `${p.displayName} · Tolly Index ${t.index.toFixed(1)} (#${t.rank})` : p.displayName;
   const first = films[0]?.year;
-  const description = `${p.displayName}: ${films.length === 1 ? "his one film" : `all ${films.length} films`} as lead${first ? ` since ${first}` : ""}, hit or flop, with reported grosses and where he really stands on the Tolly Index.`;
+  const description = `${p.displayName}, ${films.length === 1 ? "his one film" : `all ${films.length} films`} as lead${first ? ` since ${first}` : ""}, hits and flops. Where does he really stand?`;
   return {
     title: { absolute: `${title} · Tollywood Analysis` },
     description,
     // Shared links unfurl with his last five Fridays as tickets.
-    ...cardMetadata("hero", { h: slug }, { title: `${p.displayName}: the last five Fridays`, description, alt: `${p.displayName}'s last five films as tickets, with their verdicts`, url: `/hero/${slug}` }),
+    ...cardMetadata("hero", { h: slug }, { title: `${p.displayName}, the last five Fridays`, description, alt: `${p.displayName}'s last five films as tickets, with their verdicts`, url: `/hero/${slug}` }),
   };
 }
 
@@ -153,7 +152,7 @@ export default async function HeroPage(props: PageProps<"/hero/[slug]">) {
               <span className="kicker">{ind} hero{group === "outside" ? " · films in Telugu" : ""}</span>
               <h1 className="disp">{name}</h1>
               <p>
-                Lead since {st.debut ?? "—"} · {st.films} film{st.films === 1 ? "" : "s"}
+                Lead since {st.debut ?? "–"} · {st.films} film{st.films === 1 ? "" : "s"}
                 {upcoming ? ` · next: ${upcoming.title}` : ""}
               </p>
             </div>
@@ -168,7 +167,7 @@ export default async function HeroPage(props: PageProps<"/hero/[slug]">) {
               </div>
             ) : (
               <div className="hb-score out">
-                <b>{group === "outside" && me.heldBack ? "Not ranked yet: hand check running" : "Not ranked yet"}</b>
+                <b>{group === "outside" && me.heldBack ? "Not ranked yet, hand check running" : "Not ranked yet"}</b>
                 <span>{reason}</span>
               </div>
             )}
@@ -176,20 +175,20 @@ export default async function HeroPage(props: PageProps<"/hero/[slug]">) {
         </header>
 
         <section className="card hstats" aria-label={`${name} in numbers`}>
-          <Stat k="Films" v={String(st.films)} sub={`as lead since ${st.debut ?? "—"}`} />
+          <Stat k="Films" v={String(st.films)} sub={`as lead since ${st.debut ?? "–"}`} />
           <Stat k="Hits" v={String(st.hits)} sub={`${st.bb} blockbuster${st.bb === 1 ? "" : "s"}`} />
           <Stat k="Flops" v={String(st.flops)} sub="flops and disasters" />
-          <Stat k="Hit %" v={st.judged ? pct(st.hits / st.judged) : "—"} sub={st.judged ? `of ${st.judged} with a result` : "no results yet"} />
+          <Stat k="Hit %" v={st.judged ? pct(st.hits / st.judged) : "–"} sub={st.judged ? `of ${st.judged} with a result` : "no results yet"} />
           <Stat k="Best run" v={String(streak.length)} sub={streak.length === 1 ? "hit in a row" : "hits in a row"} />
-          <Stat k="Biggest film" v={st.biggest ? inr(st.biggest.g) : "—"} small>
+          <Stat k="Biggest film" v={st.biggest ? inr(st.biggest.g) : "–"} small>
             {st.biggest?.s ? <Link href={`/film/${st.biggest.s}`}>{st.biggest.t}</Link> : (st.biggest?.t ?? "no figures")}
           </Stat>
-          <Stat k="Box office" v={st.grossN ? inr(st.gross) : "—"} sub={st.grossN ? `from ${st.grossN} film${st.grossN === 1 ? "" : "s"}` : "no figures"} small />
+          <Stat k="Box office" v={st.grossN ? inr(st.gross) : "–"} sub={st.grossN ? `from ${st.grossN} film${st.grossN === 1 ? "" : "s"}` : "no figures"} small />
           <div className="stat l5">
             <span className="k">Last 5</span>
             <Tickets list={st.last5} label="Last 5 films" />
             <span className="sub">newest on the right</span>
-            <ShareButton kind="hero" params={{ h: slug }} label="Share his last 5" title={`${name}: the last five Fridays`} text={`${name}’s last five Fridays, ticket by ticket.`} />
+            <ShareButton kind="hero" params={{ h: slug }} label="Share his last 5" title={`${name}, the last five Fridays`} text={`${name}’s last five Fridays, ticket by ticket.`} />
           </div>
         </section>
 
@@ -201,7 +200,7 @@ export default async function HeroPage(props: PageProps<"/hero/[slug]">) {
                 The career
               </h2>
               <p>
-                {heroCareerLine({ hits: st.hits, judged: st.judged, streak })} One bar per film, debut on the left. <ByPointer touch="Tap a bar to name its film, and again to open it." mouse="Point at a bar to name its film, and click to open it." />
+                {heroCareerLine({ hits: st.hits, judged: st.judged, streak })}
               </p>
             </div>
           </div>
@@ -212,12 +211,12 @@ export default async function HeroPage(props: PageProps<"/hero/[slug]">) {
             <p className="cnote">
               {firstHit && (
                 <>
-                  First hit: <Link href={`/film/${firstHit.slug}`}>{firstHit.title}</Link> ({firstHit.year}){firstHit === films[0] ? ", his debut" : `, film ${films.indexOf(firstHit) + 1}`}.{" "}
+                  First hit was <Link href={`/film/${firstHit.slug}`}>{firstHit.title}</Link> ({firstHit.year}){firstHit === films[0] ? ", his debut itself" : `, film no. ${films.indexOf(firstHit) + 1}`}.{" "}
                 </>
               )}
               {upcoming && (
                 <>
-                  Coming next: <b>{upcoming.title}</b> ({upcoming.year}).
+                  Next up, <b>{upcoming.title}</b> ({upcoming.year}). Waiting ra.
                 </>
               )}
             </p>
@@ -253,7 +252,7 @@ export default async function HeroPage(props: PageProps<"/hero/[slug]">) {
                 <h2 id="why-h" className="disp">
                   Why he has no rank
                 </h2>
-                <p>{reason} Rank or no rank, every film on this page is counted exactly the way it is for the No. 1.</p>
+                <p>{reason} Rank or no rank, every film here counts the same as for the No. 1.</p>
               </div>
               <Link className="cmp" href={group === "outside" ? "/heroes#outside" : "/heroes#not-ranked"}>
                 {group === "outside" ? "Other stars from next door →" : "Others waiting for a rank →"}
@@ -269,7 +268,7 @@ export default async function HeroPage(props: PageProps<"/hero/[slug]">) {
               <h2 id="films-h" className="disp">
                 Every film
               </h2>
-              <p>Newest first. Grosses are the reported worldwide figures and nobody audits them, so take poster numbers with a pinch of salt. Film score is our 0 to 100 read on how audiences took the film.</p>
+              <p>Newest first. Grosses are reported worldwide figures, so take poster numbers with a pinch of salt.</p>
             </div>
           </div>
           <FilmsCard rows={rows} name={name} />
@@ -324,7 +323,7 @@ export default async function HeroPage(props: PageProps<"/hero/[slug]">) {
                     Compare with
                   </h2>
                   <p>
-                    {isRanked ? "The heroes breathing down his neck, and the ones he is chasing" : "No rank yet, so line him up against the top two"}
+                    {isRanked ? "Who’s chasing him, and who he’s chasing" : "No rank yet, so line him up against the top two"}
                     {coRanked ? ", plus the co-star he has shared the most posters with." : "."}
                   </p>
                 </div>
@@ -359,7 +358,7 @@ export default async function HeroPage(props: PageProps<"/hero/[slug]">) {
                 <h2 id="about-h" className="disp">
                   About {name}
                 </h2>
-                <p>The off-screen bits, from public profiles. A famous surname earns no points here; none of this touches the score.</p>
+                <p>From public profiles. A famous surname earns zero points here.</p>
               </div>
             </div>
             <dl className="about2">
@@ -373,7 +372,7 @@ export default async function HeroPage(props: PageProps<"/hero/[slug]">) {
           </section>
         )}
         <p className="fine2">
-          Film data updated {date(tollyMeta.asOf)}.{isRanked ? null : <> <Link href="/methodology">What goes into the score →</Link></>}
+          Film data updated {date(tollyMeta.asOf)}.{isRanked ? null : <> <Link href="/methodology">How the score works →</Link></>}
         </p>
       </div>
     </ViewTransition>
@@ -446,7 +445,7 @@ function aboutRows(slug: string, wikiArticle: string | null): { k: string; v: Re
   if (awards.length) rows.push({ k: "Awards", v: awards.join(", ") });
   if (f?.education?.length) rows.push({ k: "Studied at", v: andList(f.education) });
   const offices = (f?.offices ?? []).filter((o, _, all) => !all.some((x) => x !== o && x.length > o.length && x.replace(/\bthe \d+\w* /i, "the ") === o)).map((o) => o.replace(/^Member of/, "member of"));
-  if (f?.party?.length || offices.length) rows.push({ k: "Politics", v: [...(f?.party ?? []), ...offices].join("; ").replace(/^./, (c) => c.toUpperCase()) });
+  if (f?.party?.length || offices.length) rows.push({ k: "Politics", v: [...(f?.party ?? []), ...offices].join(", ").replace(/^./, (c) => c.toUpperCase()) });
   if (followers.length)
     rows.push({
       k: "Followers",
@@ -511,7 +510,7 @@ const KIN: Record<string, Record<string, string>> = {
   "ravi-teja": { "Maadhav Bhupathiraju": "uncle of" },
 };
 
-/** Family as a sentence or two: "Son of Uppalapati Surya Narayana Raju; nephew of Krishnam Raju." */
+/** Family as a sentence or two: "Son of Uppalapati Surya Narayana Raju. Nephew of Krishnam Raju." */
 function familyLine(slug: string, f: NonNullable<ReturnType<typeof heroFacts>>): string | null {
   const parents = [f.father, f.mother].filter(Boolean) as string[];
   const kin = new Map<string, string[]>();
@@ -526,7 +525,7 @@ function familyLine(slug: string, f: NonNullable<ReturnType<typeof heroFacts>>):
   ].filter(Boolean) as string[];
   const own = [f.spouse?.length ? `married to ${andList(f.spouse)}` : null, f.children?.length ? `father of ${andList(f.children)}` : null].filter(Boolean) as string[];
   const cap = (s: string) => s.replace(/^./, (c) => c.toUpperCase());
-  const out = [bits.length ? `${cap(bits.join("; "))}.` : null, own.length ? `${cap(own.join("; "))}.` : null].filter(Boolean);
+  const out = [bits.length ? `${bits.map(cap).join(". ")}.` : null, own.length ? `${own.map(cap).join(". ")}.` : null].filter(Boolean);
   return out.length ? out.join(" ") : null;
 }
 

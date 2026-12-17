@@ -3,7 +3,7 @@ import { PageHead } from "@/components/scorecard/page-head";
 import { DATA_SOURCES, IMDB_ATTRIBUTION, TMDB_NOTICE } from "@/lib/legal/data-licences";
 import { getSources } from "@/lib/repositories";
 
-export const metadata: Metadata = { title: "Data credits", description: "Where every number on the site comes from, what each source’s licence lets us do with it, and how many film verdicts lean on each one." };
+export const metadata: Metadata = { title: "Data credits", description: "Where every number on the site comes from, and the credit we owe each source." };
 
 /** How we get at each source, in plain words. */
 const TYPE_LABEL: Record<string, string> = {
@@ -26,7 +26,7 @@ export default async function SourcesPage() {
         lite
         kicker="Annexure"
         title={<>Data credits</>}
-        sub={<>Credit where it&rsquo;s due. Where our numbers come from, what each licence lets us do with them, and how many film verdicts lean on each source.</>}
+        sub={<>Credit where it&rsquo;s due. Where our numbers come from and how many verdicts lean on each source.</>}
       />
       {/* On phones each row becomes a small card (labels from data-l), so nothing scrolls sideways. */}
       <div className="card tblwrap stackwrap" style={{ marginTop: 14 }}>
@@ -55,7 +55,7 @@ export default async function SourcesPage() {
                 </th>
                 <td data-l="How we use it">{TYPE_LABEL[s.type] ?? s.type}</td>
                 <td data-l="Results from it" className="num">
-                  {s.claimCount ? s.claimCount.toLocaleString("en-IN") : <span className="muted">None: facts only</span>}
+                  {s.claimCount ? s.claimCount.toLocaleString("en-IN") : <span className="muted">None, facts only</span>}
                 </td>
                 <td data-l="What we take" className="note">
                   {s.licensingNote}
@@ -68,8 +68,8 @@ export default async function SourcesPage() {
 
       <h2 className="disp anx-h2">Licences, and what we owe each source</h2>
       <p className="anx-p">
-        Every number here comes with a licence, and every licence comes with conditions. Raw IMDb and TMDB numbers are never shown or published anywhere on the
-        site: they go into the Tolly Index and stay there.
+        Every number here comes with a licence, and every licence comes with conditions. Raw IMDb and TMDB numbers are never shown anywhere on the
+        site. They go into the Tolly Index and stay there.
       </p>
       <div className="card tblwrap stackwrap" style={{ marginTop: 14 }}>
         <table className="sc plain stack">

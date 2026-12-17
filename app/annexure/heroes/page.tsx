@@ -11,7 +11,7 @@ import { getTollyHero } from "@/lib/tolly/view";
 
 export const metadata: Metadata = {
   title: "Annexure · Film-by-film evidence",
-  description: "Every ranked hero’s score, opened up: each part and the plain numbers behind it, film by film. No weights, just the receipts.",
+  description: "Every ranked hero’s score, opened up part by part, film by film. Receipts ready.",
 };
 
 export default async function HeroIndexPage() {

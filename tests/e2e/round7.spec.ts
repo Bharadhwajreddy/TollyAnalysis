@@ -6,7 +6,7 @@ test.describe("Banner and podium", () => {
   test("the banner has search and no duplicate buttons; the podium shows the top five in rank order", async ({ page }) => {
     await page.goto("/");
     const banner = page.locator(".banner");
-    await expect(banner.getByRole("button", { name: /Type your hero|Find a hero/ })).toBeVisible();
+    await expect(banner.getByRole("button", { name: /Search your hero|Search hero/ })).toBeVisible();
     await expect(banner.getByRole("link", { name: /full ranking/i })).toHaveCount(0);
     await expect(banner.getByRole("link", { name: /Compare heroes/i })).toHaveCount(0);
     const podium = banner.getByRole("list", { name: "Top five heroes" });
@@ -183,7 +183,7 @@ test.describe("Copy truth", () => {
 
   test("a perfect record reads as one, and How it works states the true ranking rule", async ({ page }) => {
     await page.goto("/director/s-s-rajamouli");
-    await expect(page.locator(".ph-sub")).toContainText("Not one miss on the record");
+    await expect(page.locator(".ph-sub")).toContainText("Twelve films with a result, twelve hits. Not one miss.");
     await expect(page.locator(".ph-sub")).not.toContainText("hit than miss");
     await page.goto("/methodology");
     await expect(page.locator(".rules")).toContainText("Karthi");

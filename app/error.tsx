@@ -11,7 +11,7 @@ export default function Error({ retry }: { error: Error & { digest?: string }; r
           Projector trouble. Our fault.
         </h1>
         <p className="muted" style={{ maxWidth: "56ch", fontSize: 16, margin: "14px 0 0" }}>
-          The page didn&rsquo;t load. Give it another go, and if the reel keeps snapping, tell us and we&rsquo;ll fix it.
+          Page didn&rsquo;t load. Try once more. Reel keeps snapping? Tell us and we&rsquo;ll fix it.
         </p>
         <div className="btnrow" style={{ padding: 0, marginTop: 22 }}>
           <button type="button" onClick={() => retry()} className="pbtn pri">

@@ -9,7 +9,7 @@ import { getHeroSummaries } from "@/lib/ledger-rows";
 
 export const metadata: Metadata = {
   title: "Films",
-  description: "Every Telugu film with a hero we track since 2000, budget against reported gross. The most loved, the biggest, the best value for money and the costliest misses.",
+  description: "Every Telugu film since 2000 with our heroes. The most loved, the biggest and the ones that hurt.",
 };
 
 export default async function FilmsPage() {
@@ -41,7 +41,7 @@ export default async function FilmsPage() {
             Every film, <em>by the numbers</em>
           </>
         }
-        sub={`${int(telugu)} Telugu films with a Telugu hero we track, plus ${int(films.length - telugu)} more that released in Telugu: dubbed films, and films led by stars from next door. Here is what each one cost, what it collected, and whether anyone still rewatches it.`}
+        sub={`${int(telugu)} Telugu films with our heroes, plus ${int(films.length - telugu)} dubbed ones and films from stars next door. What they cost, what they made, and which ones we still rewatch.`}
         aside={
           <>
             <PhStat accent v={int(films.length)} l="films we track" />

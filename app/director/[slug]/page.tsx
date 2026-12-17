@@ -1,7 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- small local portraits */
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ByPointer } from "@/components/ui/by-pointer";
 import { notFound } from "next/navigation";
 import { TicketKey, Tickets } from "@/components/home2/tickets";
 import { initials, inr, pct, verdictOf } from "@/components/home2/util";
@@ -24,8 +23,8 @@ export async function generateMetadata(props: PageProps<"/director/[slug]">): Pr
   const d = await getDirector(slug);
   if (!d) return { title: "Director not found" };
   return {
-    title: d.judged ? `${d.name} — ${d.hits} of ${d.judged} hits` : `${d.name}, director`,
-    description: `${d.name}: ${plural(d.films.length, "Telugu film")} with a hero we track, ${d.firstYear === d.lastYear ? d.firstYear : `${d.firstYear}–${d.lastYear}`}. Every hit and miss, the reported grosses and the heroes he keeps going back to.`,
+    title: d.judged ? `${d.name} · ${d.hits} of ${d.judged} hits` : `${d.name}, director`,
+    description: `${d.name}, ${plural(d.films.length, "Telugu film")} with our heroes, ${d.firstYear === d.lastYear ? d.firstYear : `${d.firstYear}–${d.lastYear}`}. Every hit, every miss, and his favourite heroes.`,
   };
 }
 
@@ -64,8 +63,8 @@ export default async function DirectorPage(props: PageProps<"/director/[slug]">)
         }
         aside={
           <>
-            <PhStat accent v={judged.length ? `${hits} of ${judged.length}` : "—"} l="hits, of films with a result" />
-            <PhStat v={d.ranked ? `No. ${d.rank}` : "—"} l={d.ranked ? `of ${rankedCount} directors` : "not ranked yet"} />
+            <PhStat accent v={judged.length ? `${hits} of ${judged.length}` : "–"} l="hits, of films with a result" />
+            <PhStat v={d.ranked ? `No. ${d.rank}` : "–"} l={d.ranked ? `of ${rankedCount} directors` : "not ranked yet"} />
           </>
         }
       />
@@ -86,12 +85,12 @@ export default async function DirectorPage(props: PageProps<"/director/[slug]">)
         </div>
         <div className="st">
           <span className="lbl">Hit %</span>
-          <strong>{judged.length ? pct(hits / judged.length) : "—"}</strong>
+          <strong>{judged.length ? pct(hits / judged.length) : "–"}</strong>
           <span className="meta">{judged.length ? `${hits} of ${judged.length} with a result` : "no results yet"}</span>
         </div>
         <div className="st">
           <span className="lbl">Box office</span>
-          <strong>{withGross.length ? inr(gross) : "—"}</strong>
+          <strong>{withGross.length ? inr(gross) : "–"}</strong>
           <span className="meta">{withGross.length ? `reported, from ${plural(withGross.length, "film")}` : "none reported"}</span>
         </div>
         <div className="st wide">
@@ -106,7 +105,7 @@ export default async function DirectorPage(props: PageProps<"/director/[slug]">)
               </span>
             </>
           ) : (
-            <strong>—</strong>
+            <strong>–</strong>
           )}
         </div>
         <div className="st">
@@ -121,7 +120,7 @@ export default async function DirectorPage(props: PageProps<"/director/[slug]">)
         </div>
       </section>
 
-      <Sec id="career" kicker="Film by film" title="The career" intro={<>One bar per film, debut on the left. The taller the bar, the bigger the result. A hollow bar is too new to call, or nobody reported a verdict. <ByPointer touch="Tap a bar to name its film, and again to open it." mouse="Point at a bar to name its film, and click to open it." /></>}>
+      <Sec id="career" kicker="Film by film" title="The career" intro={<>Debut to latest. Taller the bar, bigger the hit. Hollow bar means no verdict yet.</>}>
         <div className="pad">
           <CareerBars films={career} label={`${d.name}: ${plural(films.length, "film")}, film by film`} />
         </div>
@@ -150,14 +149,14 @@ export default async function DirectorPage(props: PageProps<"/director/[slug]">)
                   </span>
                   <Tickets list={h.films.slice(-8).map(mark)} label={`Films with ${h.n}`} />
                 </div>
-                <strong className="wk-n">{h.judged ? pct(h.hits / h.judged) : "—"}</strong>
+                <strong className="wk-n">{h.judged ? pct(h.hits / h.judged) : "–"}</strong>
               </li>
             ))}
           </ul>
         </Sec>
       ) : null}
 
-      <Sec id="films" kicker="Every film" title="Films" intro={`Newest first.${judged.length < films.length ? " Films too fresh to judge, straight-to-OTT releases and anything without a reported verdict stay out of the hit rate." : ""}`}>
+      <Sec id="films" kicker="Every film" title="Films" intro={`Newest first.${judged.length < films.length ? " Fresh releases, OTT films and films with no verdict stay out of the hit rate." : ""}`}>
         <div className="tblwrap">
           <table className="sc fl">
             <thead>
@@ -230,7 +229,7 @@ export default async function DirectorPage(props: PageProps<"/director/[slug]">)
                     </span>
                   </td>
                   <td>
-                    <span className="big">{f.gross !== null ? inr(f.gross) : "—"}</span>
+                    <span className="big">{f.gross !== null ? inr(f.gross) : "–"}</span>
                   </td>
                 </tr>
               ))}
@@ -240,8 +239,8 @@ export default async function DirectorPage(props: PageProps<"/director/[slug]">)
       </Sec>
 
       <p className="fine2">
-        Counted: Telugu films since 2000, bilinguals included, with one of our tracked heroes in the lead. Dubbed films sit this one out. Hits, super hits and blockbusters all count as hits. Grosses are worldwide as
-        reported, and when reports disagree we take the lower one. Data as of {date(releasesAsOf)}. <Link href="/annexure/corrections">Spotted a mistake? →</Link>
+        Telugu films since 2000 with our heroes, bilinguals in, dubbed films out. Grosses are worldwide as reported, lower one when reports fight. Data as of {date(releasesAsOf)}.{" "}
+        <Link href="/annexure/corrections">Spotted a mistake? →</Link>
       </p>
     </div>
   );

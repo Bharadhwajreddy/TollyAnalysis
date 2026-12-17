@@ -26,7 +26,7 @@ export function Ticket({ o, tip }: { o: Outcome; tip?: string }) {
 
 /** A hero's (or director's) last films as tickets, newest on the right. */
 export function Tickets({ list, label = "Last films", tips = true }: { list: HFilm[]; label?: string; tips?: boolean }) {
-  if (!list.length) return <span style={{ color: "var(--muted)" }}>—</span>;
+  if (!list.length) return <span style={{ color: "var(--muted)" }}>–</span>;
   return (
     <span className="tix" role="img" aria-label={`${label}: ${list.map((f) => `${f.t} ${verdictOf(f)}`).join(", ")}`}>
       {list.map((f, i) => (

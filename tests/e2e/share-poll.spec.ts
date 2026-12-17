@@ -105,10 +105,10 @@ test.describe("Poll as a game", () => {
     await expect(card.locator(".cg-foot")).toContainText(/\d+ calls? so far/);
     await expect(card.getByRole("button", { name: "Share the split" })).toBeVisible();
     // Score display: the record follows the vote.
-    await expect(page.getByTestId("calls-line")).toHaveText(/^Your calls: (\d+ waiting on the verdict|\d+\/\d+ right)/);
+    await expect(page.getByTestId("calls-line")).toHaveText(/^(\d+ calls? waiting for the verdict|\d+\/\d+ calls right)/);
     await expect(page.getByRole("heading", { name: /waiting|right/ })).toBeVisible();
     // Results reset honestly in memory mode.
-    await expect(page.getByRole("note")).toContainText(/reset when it restarts/);
+    await expect(page.getByRole("note")).toContainText(/reset when the server restarts/);
   });
 
   test("one vote per poll per browser: calling again switches it, it does not add one", async ({ page }) => {
@@ -154,7 +154,7 @@ test.describe("Poll as a game", () => {
         await hit.click();
         await expect(hit).toHaveAttribute("aria-pressed", "true");
         await expect(hit.locator(".pc")).toHaveText(/^\d+%$/);
-        await expect(sec.locator(".layer:not(.leaving) .cg-line")).toContainText(/Your calls:/);
+        await expect(sec.locator(".layer:not(.leaving) .cg-line")).toContainText(/calls right|waiting for the verdict|No calls yet/);
         return;
       }
       if (!(await next.isEnabled())) break;

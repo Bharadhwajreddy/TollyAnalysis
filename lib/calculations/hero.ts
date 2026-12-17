@@ -286,7 +286,7 @@ export function calculateHeroPerformanceIndex(
     missing.length ? "low_sample" : "ok",
     m,
     missing.length
-      ? `Weights redistributed; unavailable: ${missing.join(", ")}.`
+      ? `Missing for now, ${missing.join(", ")}.`
       : "All five components available.",
   );
 }

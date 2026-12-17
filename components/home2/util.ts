@@ -25,8 +25,8 @@ export const VERD: Record<string, string> = {
 /** Bar height level for a result (taller = better). */
 export const LV: Partial<Record<Outcome, number>> = { blockbuster: 5, hit: 4, average: 3, flop: 2, disaster: 1 };
 
-export const inr = (g: number | null | undefined) => (g == null ? "—" : `₹${Math.round(g).toLocaleString("en-IN")} cr`);
-export const num = (g: number | null | undefined) => (g == null ? "—" : Math.round(g).toLocaleString("en-IN"));
+export const inr = (g: number | null | undefined) => (g == null ? "–" : `₹${Math.round(g).toLocaleString("en-IN")} cr`);
+export const num = (g: number | null | undefined) => (g == null ? "–" : Math.round(g).toLocaleString("en-IN"));
 export const pct = (x: number) => `${Math.round(x * 100)}%`;
 /** First and last initial ("S. S. Rajamouli" → "SR", "Murali Kanth Devasoth" → "MD"); one-word names give two letters. */
 export const initials = (n: string) => {

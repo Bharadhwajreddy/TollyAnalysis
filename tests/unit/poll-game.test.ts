@@ -99,7 +99,7 @@ describe("scoring: you called it", () => {
     expect(r.best).toBe(3);
     expect(r.streak).toBe(0);
     expect(r.points).toBe(3 * POINTS_RIGHT + 2 * POINTS_STREAK);
-    expect(callsLine(r)).toBe("Your calls: 3/4 right");
+    expect(callsLine(r)).toBe("3/4 calls right");
   });
   it("orders calls by release date, whatever order they come in", () => {
     const r = scoreCalls(
@@ -115,10 +115,10 @@ describe("scoring: you called it", () => {
     expect(r.points).toBe(2 * POINTS_RIGHT + POINTS_STREAK);
   });
   it("reads right with no calls, only pending calls, and zero right", () => {
-    expect(callsLine(scoreCalls([], v))).toBe("Your calls: none yet");
-    expect(callsLine(scoreCalls([{ slug: "zz", date: null, value: "hit" }], v))).toBe("Your calls: 1 waiting on the verdict");
+    expect(callsLine(scoreCalls([], v))).toBe("No calls yet");
+    expect(callsLine(scoreCalls([{ slug: "zz", date: null, value: "hit" }], v))).toBe("1 call waiting for the verdict");
     const zero = scoreCalls([{ slug: "a", date: "2026-01-01", value: "flop" }], v);
-    expect(callsLine(zero)).toBe("Your calls: 0/1 right");
+    expect(callsLine(zero)).toBe("0/1 calls right");
     expect(zero.points).toBe(0);
   });
 });

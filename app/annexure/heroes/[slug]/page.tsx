@@ -23,7 +23,7 @@ export async function generateMetadata(props: PageProps<"/annexure/heroes/[slug]
   const { slug } = await props.params;
   const p = await getPerson(slug);
   return p
-    ? { title: `${p.displayName} · Film-by-film evidence`, description: `${p.displayName}’s Tolly Index taken apart: each part, what it was worked out from and every film behind it, verdict by verdict.` }
+    ? { title: `${p.displayName} · Proof, film by film`, description: `${p.displayName}’s Tolly Index taken apart. Every part and every film behind it, verdict by verdict.` }
     : { title: "Hero not found" };
 }
 

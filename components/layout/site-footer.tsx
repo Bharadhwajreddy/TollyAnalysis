@@ -7,16 +7,16 @@ import { tollyMeta } from "@/lib/tolly/view";
 /** Each link: [href, label, shorter label for phones]. */
 const COLS: { title: string; links: [string, string, string?][] }[] = [
   {
-    title: "Around the site",
+    title: "Jump to",
     links: [
       ["/heroes", "All heroes"],
       ["/directors", "Directors"],
-      ["/compare", "Compare heroes side by side", "Compare heroes"],
+      ["/compare", "Hero vs hero"],
       ["/films", "Films"],
-      ["/releases", "Every release, year by year", "Releases by year"],
+      ["/releases", "Every release since 2000", "Releases"],
     ],
   },
-  { title: "About the data", links: [["/methodology", "How it works"], ["/annexure", "Film-by-film evidence"], ["/annexure/sources", "Data credits"], ["/annexure/photo-credits", "Photo credits"], ["/annexure/corrections", "Suggest a correction"]] },
+  { title: "About the data", links: [["/methodology", "How it works"], ["/annexure", "Proof, film by film"], ["/annexure/sources", "Data credits"], ["/annexure/photo-credits", "Photo credits"], ["/annexure/corrections", "Suggest a correction"]] },
   { title: "About us", links: [["/contact", "Contact"], ["/careers", "Careers"], ["/terms", "Terms of use"], ["/privacy", "Privacy"]] },
 ];
 
@@ -27,7 +27,7 @@ export function SiteFooter() {
         <div>
           <span className="kicker">Fan-made · number-checked</span>
           <h2 className="disp">Next fan fight, bring receipts.</h2>
-          <p style={{ opacity: 0.75 }}>Every Telugu hero&rsquo;s career since 2000, one Friday at a time.</p>
+          <p style={{ opacity: 0.75 }}>Every hero, every Friday since 2000.</p>
           <div className="ft-theme">
             <span>Theme</span>
             <ThemeToggle />
@@ -60,7 +60,7 @@ export function SiteFooter() {
           </div>
         ))}
         <p className="fine">
-          The scores are our opinion, worked out with our own research and our own formula. We are independent and non-commercial, and no studio, actor or fan club is behind us. Film data as of {date(tollyMeta.asOf)}. Sources are listed on the{" "}
+          These scores are our opinion, from our own research and our own formula. We are independent and non-commercial. No studio, hero or fan club is behind us. Film data as of {date(tollyMeta.asOf)}. Sources on the{" "}
           <Link href="/annexure/sources">data credits</Link> page.
         </p>
       </div>

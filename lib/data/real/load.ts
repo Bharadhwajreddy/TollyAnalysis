@@ -96,7 +96,7 @@ const SOURCES: Source[] = [
     name: "Editor check against trade reports",
     type: "manual_editorial",
     baseUrl: "/annexure/sources",
-    licensingNote: "Box-office results checked by an editor against at least one trade report or news article; the link is shown on every film.",
+    licensingNote: "Box-office results checked by an editor against at least one trade report or news article. Linked on every film.",
     reliabilityTier: 2,
   },
   {
@@ -104,7 +104,7 @@ const SOURCES: Source[] = [
     name: "MT Wiki Blog (Telugu hits and flops lists)",
     type: "manual_editorial",
     baseUrl: "https://www.mtwikiblog.com",
-    licensingNote: "Last-resort film verdicts from yearly and per-hero hits-and-flops lists. Used only when Wikipedia gives no result; low confidence, linked on every film.",
+    licensingNote: "Last-resort film verdicts from yearly and per-hero hits-and-flops lists. Used only when Wikipedia gives no result. Low confidence, linked on every film.",
     reliabilityTier: 3,
   },
   {
@@ -112,7 +112,7 @@ const SOURCES: Source[] = [
     name: "Wikimedia Commons",
     type: "licensed_dataset",
     baseUrl: "https://commons.wikimedia.org",
-    licensingNote: "Hero portraits under free licences; see photo credits.",
+    licensingNote: "Hero portraits under free licences, credited on the photo credits page.",
     reliabilityTier: 2,
   },
 ];
@@ -247,7 +247,7 @@ export function buildRealDataset(): Dataset {
       roleScope: c.include ? (c.billing && /#[23]/.test(c.billing) ? "co_principal_male_lead" : "principal_male_lead") : c.scope === "cameo" ? "cameo" : "supporting",
       eligibilityStatus: c.include ? "approved" : "rejected",
       evidenceNote: c.include
-        ? `Wikipedia filmography${c.role ? `, role "${c.role}"` : ""}; ${c.billing ?? "billing unknown"}. Auto-classified — pending editorial check.`
+        ? `Wikipedia filmography${c.role ? `, role "${c.role}"` : ""}, ${c.billing ?? "billing unknown"}. Auto-classified, editor check pending.`
         : `Excluded: ${c.excludeReason}${c.notes ? ` (notes: ${c.notes})` : ""}`,
       sourceId: "src-wikipedia",
     }));

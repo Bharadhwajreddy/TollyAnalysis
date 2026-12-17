@@ -239,7 +239,7 @@ export function computeHeroSnapshot(args: {
       coverage: coverage(1, 1),
       status: "ok",
       methodVersion: m.id,
-      explanation: "Synthetic demo index — no follower counts are stored or shown in demo mode.",
+      explanation: "Synthetic demo index, no follower counts are stored or shown in demo mode.",
     };
     socialSnapshotAt = synthetic.snapshotAt;
   } else {

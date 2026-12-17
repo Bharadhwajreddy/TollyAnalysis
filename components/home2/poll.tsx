@@ -32,7 +32,7 @@ export interface MeSummary {
   persistent: boolean;
   me: { publicId: string | null; nickname: string | null; record: { settled: number; right: number; pending: number; points: number; streak: number; best: number } };
 }
-/** This browser's record ("Your calls: 3/4 right"), shared by every poll on the page. */
+/** This browser's record ("3/4 calls right"), shared by every poll on the page. */
 let meP: Promise<MeSummary | null> | null = null;
 export const loadMe = (fresh = false) => {
   if (!meP || fresh)
@@ -71,7 +71,7 @@ const Star = () => (
   </svg>
 );
 
-/** "Your calls: 3/4 right · 2 in a row", with the honest note when votes live only in this server's memory. */
+/** "3/4 calls right · 2 in a row", with the note when votes live only in this server's memory. */
 export function CallsLine({ me, compact = false }: { me: MeSummary | null; compact?: boolean }) {
   if (!me) return null;
   const r = me.me.record;
@@ -86,7 +86,7 @@ export function CallsLine({ me, compact = false }: { me: MeSummary | null; compa
           <Link href="/calls">Callers&rsquo; table →</Link>
         </>
       ) : null}
-      {!me.persistent ? <span className="cg-temp"> Practice round: this server keeps calls in memory, so they reset when it restarts.</span> : null}
+      {!me.persistent ? <span className="cg-temp"> Practice round. Calls reset when the server restarts.</span> : null}
     </p>
   );
 }
@@ -121,14 +121,14 @@ export function Poll({ slug, released, title }: { slug: string; released: boolea
     try {
       const r = await fetch(`/api/poll/${slug}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ kind, value: kind === "rate" ? Number(value) : value }) });
       const j = await r.json().catch(() => null);
-      if (!r.ok || !j) throw new Error(j?.error ?? "Your vote didn’t go through. Try once more?");
+      if (!r.ok || !j) throw new Error(j?.error ?? "Vote didn’t go through. Try again?");
       cache.set(slug, j as PollResults);
       setData(j as PollResults);
       if (kind === "predict") loadMe(true).then(setMe);
     } catch (e) {
       cache.set(slug, before);
       setData(before);
-      setErr(e instanceof Error ? e.message : "Your vote didn’t go through. Try once more?");
+      setErr(e instanceof Error ? e.message : "Vote didn’t go through. Try again?");
     }
   };
 
@@ -165,7 +165,7 @@ export function Poll({ slug, released, title }: { slug: string; released: boolea
   const lit = hover || myRate;
   const shareBtn =
     p && p.total && (data?.mine.predict || released) ? (
-      <ShareButton kind="poll" params={{ f: slug }} label="Share the split" title={`${title}: hit or flop?`} text={`How fans are calling ${title}. What’s your call?`} />
+      <ShareButton kind="poll" params={{ f: slug }} label="Share the split" title={`${title}. Hit or flop?`} text={`How fans are calling ${title}. What’s your call?`} />
     ) : null;
 
   return (
@@ -176,7 +176,7 @@ export function Poll({ slug, released, title }: { slug: string; released: boolea
           <p className="q">Hit or flop? Call {title} before it opens. Get it right and it counts on the callers&rsquo; table once the verdict lands. Changed your mind? Switch any time before release.</p>
           {predBars}
           <div className="poll-foot" aria-live="polite">
-            <span>{data ? (p!.total ? `${count(p!.total, "call")} so far.` : "No calls yet. Go first, and be the one who called it.") : "Loading the votes…"}</span>
+            <span>{data ? (p!.total ? `${count(p!.total, "call")} so far.` : "No calls yet. Be the first one ra.") : "Loading votes"}</span>
             {data?.mine.predict ? <span>Your call: {CALL_LABEL[data.mine.predict]}. Locked in till Friday, unless you switch.</span> : null}
           </div>
         </>
@@ -207,12 +207,12 @@ export function Poll({ slug, released, title }: { slug: string; released: boolea
             </div>
           ) : null}
           <div className="poll-foot" aria-live="polite">
-            <span>{data ? (r!.total ? `${count(r!.total, "rating")}${r!.avg != null ? `, averaging ${r!.avg.toFixed(1)} out of 5` : ""}` : "No ratings yet. Seen it? Start us off.") : "Loading the votes…"}</span>
+            <span>{data ? (r!.total ? `${count(r!.total, "rating")}${r!.avg != null ? `, averaging ${r!.avg.toFixed(1)} out of 5` : ""}` : "No ratings yet. Watched it? Rate first.") : "Loading votes"}</span>
             {myRate ? <span>You gave it {myRate} out of 5</span> : null}
           </div>
           {p && p.total ? (
             <>
-              <p className="poll-sub">How people called it before it opened</p>
+              <p className="poll-sub">What fans called before release</p>
               {predBars}
               <div className="poll-foot">
                 <span>{count(p.total, "call")}</span>

@@ -82,7 +82,7 @@ export function FanRanking({ heroes }: { heroes: HeroLite[] }) {
     <ChartCard
       id="fan-ranking"
       title="Fans' ranking"
-      subtitle="Pick your top three heroes. 1st place gets 3 points, 2nd gets 2, 3rd gets 1. One vote per device; you can change it later."
+      subtitle="Pick your top three heroes. 1st place gets 3 points, 2nd gets 2, 3rd gets 1. One vote per phone, change it any time."
       count={data ? `${data.voters} ${data.voters === 1 ? "vote" : "votes"}` : undefined}
     >
       <div className="grid gap-6 lg:grid-cols-[320px_1fr]">

@@ -559,7 +559,7 @@ function KpiHero({
   accent: string;
   note?: string;
 }) {
-  if (!hero) return <Kpi label={label} value="—" note="not enough data" accent={accent} />;
+  if (!hero) return <Kpi label={label} value="–" note="not enough data" accent={accent} />;
   return (
     <button
       type="button"

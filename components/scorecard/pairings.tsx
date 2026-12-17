@@ -275,13 +275,13 @@ export function PairingsGrid({ dirs, heroes, cells, max }: { dirs: PMPerson[]; h
           <i className="pm-c demo" style={{ "--p": 0.75, "--s": "26px" } as React.CSSProperties} aria-hidden>
             4
           </i>
-          Number: films together. Ring: the share that were hits.
+          Number is films together, ring is hit share
         </span>
         <span>
           <i className="pm-c demo none" style={{ "--p": 0, "--s": "26px" } as React.CSSProperties} aria-hidden>
             1
           </i>
-          Dashed: no result yet
+          Dashed means no result yet
         </span>
       </div>
       {cur && sel ? (

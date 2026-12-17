@@ -154,7 +154,7 @@ export function HeroTable({
         )}
       </div>
       <p className="mt-2 text-xs text-muted">
-        <sup className="text-warn">*</sup> based on only a few films · “—” not enough data
+        <sup className="text-warn">*</sup> based on only a few films · “–” not enough data
       </p>
     </div>
   );

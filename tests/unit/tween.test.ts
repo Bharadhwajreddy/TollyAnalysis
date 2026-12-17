@@ -38,9 +38,9 @@ describe("count-up under rapid switching (head to head)", () => {
     const n = el();
     tweenText(n, "74.4", "65.1"); // first pick starts counting up to 74.4
     tick(50);
-    tweenText(n, "—", "74.4"); // second pick has no number: shown at once
+    tweenText(n, "–", "74.4"); // second pick has no number: shown at once
     settle();
-    expect(n.textContent).toBe("—");
+    expect(n.textContent).toBe("–");
   });
 
   it("a later call to the same number cancels the old count too", () => {

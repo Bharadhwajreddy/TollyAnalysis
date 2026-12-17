@@ -143,11 +143,11 @@ export function scoreCalls(calls: Call[], verdicts: ReadonlyMap<string, Predicti
   return { settled, right, pending: ordered.length - settled, points, streak: run, best, calls: out };
 }
 
-/** "Your calls: 3/4 right", or what to say before the first verdict lands. */
+/** "3/4 calls right", or what to say before the first verdict lands. */
 export function callsLine(r: Pick<CallRecord, "settled" | "right" | "pending">): string {
-  if (r.settled) return `Your calls: ${r.right}/${r.settled} right`;
-  if (r.pending) return `Your calls: ${r.pending} waiting on the verdict`;
-  return "Your calls: none yet";
+  if (r.settled) return `${r.right}/${r.settled} calls right`;
+  if (r.pending) return `${r.pending} ${r.pending === 1 ? "call" : "calls"} waiting for the verdict`;
+  return "No calls yet";
 }
 
 export interface Standing {

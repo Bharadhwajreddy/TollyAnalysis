@@ -40,8 +40,8 @@ export function TollyHeroCard({ hero, rankedCount, meta, provisional = false }: 
                 {hero.reason === "box-office record being checked"
                   ? "His box-office results for Tamil, Malayalam and Kannada films are being checked against trade reports. He joins the ranking once that is done."
                   : hero.complete >= 5 && hero.judged > 0
-                    ? `Only ${share}% of his films have audience ratings so far; he needs 90%.`
-                    : `He needs at least 5 rated films; he has ${hero.complete}.`}
+                    ? `Only ${share}% of his films have audience ratings so far. He needs 90%.`
+                    : `He needs 5 rated films and has ${hero.complete}.`}
               </p>
             </>
           )}
@@ -155,7 +155,7 @@ function GroupRows({ hero, group }: { hero: TollyHeroView; group: (typeof GROUPS
           <tr key={f.key} className="border-t border-line">
             <td className="py-1.5 pr-2 font-medium text-ink">{f.label}</td>
             <td className="py-1.5 pr-2 text-ink-2">{kpiFact(hero, f.key, compactCount) ?? "no data"}</td>
-            <td className="tabular py-1.5 pr-2 text-right">{part?.value?.toFixed(1) ?? "—"}</td>
+            <td className="tabular py-1.5 pr-2 text-right">{part?.value?.toFixed(1) ?? "–"}</td>
             <td className="tabular py-1.5 text-right text-ink-2">{part && part.value !== null ? `${part.share.toFixed(1)}%` : "left out"}</td>
           </tr>
         );

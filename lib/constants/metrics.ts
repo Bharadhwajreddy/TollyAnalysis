@@ -34,7 +34,7 @@ export const METRICS: Record<HeroMetricKey, MetricMeta> = {
     higherIsBetter: true,
     domainMax: 100,
     definition:
-      "One number out of 100 that combines his hits, success ratio, box office, recent results, social reach and film count. Missing parts are left out, never counted as zero; box-office parts need at least 3 films with a reported gross.",
+      "One number out of 100 that combines his hits, success ratio, box office, recent results, social reach and film count. Missing parts are left out, never counted as zero. Box-office parts need at least 3 films with a reported gross.",
   },
   overallSuccessRatio: {
     key: "overallSuccessRatio",
@@ -140,7 +140,7 @@ export const METRICS: Record<HeroMetricKey, MetricMeta> = {
     unit: " cr",
     decimals: 0,
     higherIsBetter: true,
-    definition: "Worldwide gross of all his films added together, in ₹ crore (as reported; all languages).",
+    definition: "Worldwide gross of all his films added together, in ₹ crore (as reported, all languages).",
   },
   topGross: {
     key: "topGross",
@@ -302,7 +302,7 @@ export const AXIS_METRICS: HeroMetricKey[] = [
 ];
 
 export function formatMetric(key: HeroMetricKey, value: number | null | undefined, withUnit = true): string {
-  if (value === null || value === undefined || Number.isNaN(value)) return "—";
+  if (value === null || value === undefined || Number.isNaN(value)) return "–";
   const m = METRICS[key];
   const n = value.toLocaleString("en-IN", { minimumFractionDigits: m.decimals, maximumFractionDigits: m.decimals });
   return withUnit ? `${m.prefix ?? ""}${n}${m.unit}` : `${m.prefix ?? ""}${n}`;

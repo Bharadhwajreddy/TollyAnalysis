@@ -62,7 +62,7 @@ export default async function RegistryPage() {
         lite
         kicker="Annexure"
         title={<>Hero registry</>}
-        sub={<>The full roster. For every hero we track: how many of his films count as a lead role, and which ones we left out and why. Open a hero for his film-by-film evidence.</>}
+        sub={<>The full roster. How many films count as a lead role for each hero, and the ones we left out with the reason.</>}
         aside={
           <>
             <PhStat accent v={int(rows.length)} l="heroes" />

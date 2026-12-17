@@ -145,7 +145,7 @@ export function HeroCard({ h, size }: { h: CardHero; size: CardSize }) {
             </div>
           ))}
         </div>
-        <span style={body(22, { color: C.faint, marginTop: "auto" })}>Oldest at the top, newest at the bottom. Verdicts are checked by our editors.</span>
+        <span style={body(22, { color: C.faint, marginTop: "auto" })}>Oldest on top, newest at the bottom.</span>
       </Frame>
     );
   return (
@@ -235,12 +235,12 @@ export function PollCard({ p, size }: { p: PollCardData; size: CardSize }) {
     </div>
   );
   const sub = p.verdict
-    ? `The verdict is in: ${CALL_LABEL[p.verdict]}.`
+    ? `Verdict is out. ${CALL_LABEL[p.verdict]}.`
     : p.total
       ? `${p.total.toLocaleString("en-IN")} ${p.total === 1 ? "call" : "calls"} so far. Verdict pending.`
-      : "No calls yet. Be the first to call it.";
+      : "No calls yet. Be the first one ra.";
   return (
-    <Frame size={size} kicker="Hit or flop? Fans call it" foot="Make your call before Friday. Right calls score points on the callers’ table.">
+    <Frame size={size} kicker="Hit or flop? Fans call it" foot="Call it before Friday. Right call, points on the board.">
       <div style={{ display: "flex", flexDirection: story ? "column" : "row", gap: story ? 0 : 36, flex: 1 }}>
         <div style={{ display: "flex", flexDirection: "column", width: story ? "100%" : 460 }}>
           <span style={disp(story ? 110 : 64)}>{p.title}</span>
@@ -268,7 +268,7 @@ export function CalledCard({ d, size }: { d: CalledCardData; size: CardSize }) {
   const story = size === "story";
   const who = d.nickname ?? "A sharp caller";
   return (
-    <Frame size={size} kicker="You called it" foot="Call every big Friday release before it opens. Right calls score points.">
+    <Frame size={size} kicker="You called it" foot="Call every big Friday before it opens. Beat that.">
       <div style={{ display: "flex", flexDirection: story ? "column" : "row", gap: story ? 0 : 40, flex: 1 }}>
         <div style={{ display: "flex", flexDirection: "column", width: story ? "100%" : 520 }}>
           <span style={disp(story ? 64 : 44, { color: C.soft })}>{who}</span>
@@ -304,7 +304,7 @@ export function MissingCard({ size }: { size: CardSize }) {
     <Frame size={size} kicker="Tollywood Analysis">
       <div style={{ display: "flex", flexDirection: "column", flex: 1, justifyContent: "center" }}>
         <span style={disp(size === "story" ? 110 : 70)}>This show got cancelled.</span>
-        <span style={body(size === "story" ? 32 : 22, { color: C.soft, marginTop: 20 })}>No card lives at this address. The rankings, the head to head and the Friday polls are one tap away.</span>
+        <span style={body(size === "story" ? 32 : 22, { color: C.soft, marginTop: 20 })}>No card at this address. Rankings and Friday polls are still running though.</span>
       </div>
     </Frame>
   );

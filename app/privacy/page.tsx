@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHead } from "@/components/scorecard/page-head";
 
-export const metadata: Metadata = { title: "Privacy policy", description: "No visitor accounts, no ads, no tracking scripts. What little we keep, why we keep it, and how to get it deleted." };
+export const metadata: Metadata = { title: "Privacy policy", description: "No accounts, no ads, no tracking. What little we keep and how to get it deleted." };
 
 const UPDATED = "8 December 2026";
 
@@ -18,26 +18,26 @@ export default function PrivacyPage() {
         <Section title="What we collect">
           <ul>
             <li>
-              <b>Corrections you submit:</b> the text you write and, only if you give it, your email address, so we can follow up. Neither is ever shown
+              <b>Corrections you submit.</b> The text you write and, only if you give it, your email address, so we can follow up. Neither is ever shown
               publicly.
             </li>
             <li>
-              <b>Your Friday call and your stars:</b> your box-office prediction for a film before it releases (blockbuster, hit, average or flop) and, once
+              <b>Your Friday call and your stars.</b> Your box-office prediction for a film before it releases (blockbuster, hit, average or flop) and, once
               it is out, your star rating out of five. With them we keep a random device ID in a cookie (it lasts about 13 months), so each device counts once
               and you can change your mind. The ID is not linked to your name, email or anything else about you.
             </li>
             <li>
-              <b>Editors:</b> a sign-in cookie for the small team that reviews corrections.
+              <b>Editors.</b> A sign-in cookie for the small team that reviews corrections.
             </li>
             <li>
-              <b>Server logs:</b> our host (Vercel) keeps standard request logs, such as IP address and browser type, for security and reliability.
+              <b>Server logs.</b> Our host (Vercel) keeps standard request logs, such as IP address and browser type, for security and reliability.
             </li>
           </ul>
         </Section>
         <Section title="Why, and for how long">
           Corrections are used only to check and fix the data, and an email address only to reply about that correction. We keep them while the correction is
           being handled and delete the email address when it is closed, or earlier if you ask. Predictions and ratings are kept as part of each film&rsquo;s
-          tally; they carry only the device ID, never who you are.
+          tally. They carry only the device ID, never who you are.
         </Section>
         <Section title="People featured on this site">
           Heroes&rsquo; career facts and profile details (such as birth date, family members in films, awards and public follower counts) come from public
@@ -46,7 +46,7 @@ export default function PrivacyPage() {
         </Section>
         <Section title="Your rights">
           Under India&rsquo;s Digital Personal Data Protection Act, 2023, you can ask to see, correct or delete the personal data you gave us, and raise a grievance.
-          Send any such request through the <Link href="/annexure/corrections">corrections form</Link>; we aim to respond within 7
+          Send any such request through the <Link href="/annexure/corrections">corrections form</Link>. We aim to respond within 7
           days.
         </Section>
         <Section title="Children">This site is not directed at children and does not knowingly collect their data.</Section>

@@ -11,7 +11,7 @@ import "./friday.css";
 
 export const metadata: Metadata = {
   title: "Friday hub",
-  description: "This week’s Telugu releases and last week’s collections, day by day, with budget recovery, verdicts and OTT dates. Every number links to the report it came from.",
+  description: "This week’s Telugu releases, collections so far, verdicts and OTT dates. Monday’s fan fights start here.",
 };
 
 // The page is built from lib/data/friday/weeks.json; rebuilding a few times a day moves "this Friday" along on its own.
@@ -109,7 +109,7 @@ function Who({ f }: { f: HubFilm }) {
         ))}
       </span>,
     );
-  if (!parts.length) return <p className="fh-who muted">Cast and crew not listed yet.</p>;
+  if (!parts.length) return <p className="fh-who muted">Cast and crew not out yet.</p>;
   return (
     <p className="fh-who">
       {parts.map((p, i) => (
@@ -131,19 +131,19 @@ function Recovery({ f }: { f: HubFilm }) {
   if (r.status === "unknown" || r.ratio === null || r.targetCr === null || r.grossCr === null) {
     return (
       <div className="fh-rec is-empty">
-        <p className="fh-rec-s">{f.budget || f.breakEven ? "Budget’s known, the collections aren’t. The bar fills when a report lands." : "No budget reported, so no recovery bar. We won’t guess one."}</p>
+        <p className="fh-rec-s">{f.budget || f.breakEven ? "Budget is out, collections not yet." : "Budget still a secret"}</p>
       </div>
     );
   }
   const left = Math.max(0, r.targetCr - r.grossCr);
   const line =
     r.status === "recovered"
-      ? `Past ${against}: ${multiple(r.ratio)} so far. Gross isn’t profit, so this alone doesn’t make it a hit.`
+      ? `Past ${against}, ${multiple(r.ratio)} so far. Gross isn’t profit though.`
       : r.status === "close"
-        ? `Almost there. ${cr(Math.round(left * 100) / 100)} more to match ${against}.`
+        ? `Almost there ra. ${cr(Math.round(left * 100) / 100)} more to match ${against}.`
         : r.status === "halfway"
-          ? `Halfway home. ${cr(Math.round(left * 100) / 100)} still to go to match ${against}.`
-          : `Long road ahead: ${cr(Math.round(left * 100) / 100)} to go to match ${against}.`;
+          ? `Halfway there. ${cr(Math.round(left * 100) / 100)} more to match ${against}.`
+          : `Long way to go. ${cr(Math.round(left * 100) / 100)} more to match ${against}.`;
   const pctText = `${Math.round(r.ratio * 100)}%`;
   const label = r.basis === "break_even" ? "Gross vs break-even" : "Gross vs budget";
   return (
@@ -156,8 +156,7 @@ function Recovery({ f }: { f: HubFilm }) {
         <span style={{ width: `${r.fill}%` }} />
       </div>
       <p className="fh-rec-s">
-        {line}{" "}
-        {r.basis === "budget" ? <span className="fh-fine">The trade judges on distributor share against pre-release business, which nobody has published for this one; the budget is the closest honest yardstick.</span> : null}
+        {line}
       </p>
     </div>
   );
@@ -250,7 +249,7 @@ function DayWise({ f }: { f: HubFilm }) {
                   {cr(p.grossCr)}
                   {p.scope === "unstated" ? <small>region not stated</small> : null}
                 </td>
-                <td>{p.added === null ? "—" : `${p.added >= 0 ? "+" : ""}${cr(p.added)}`}</td>
+                <td>{p.added === null ? "–" : `${p.added >= 0 ? "+" : ""}${cr(p.added)}`}</td>
                 <td>
                   <Src s={p.source} />
                   {p.editor ? <small>editor-checked</small> : null}
@@ -260,7 +259,6 @@ function DayWise({ f }: { f: HubFilm }) {
           </tbody>
         </table>
       </div>
-      <p className="fh-fine">Each row is a running total as one outlet reported it, not that day’s takings. Outlets count differently, so a total can dip between reports.</p>
     </details>
   );
 }
@@ -269,7 +267,7 @@ function OttLine({ f, today }: { f: HubFilm; today: string }) {
   const o = f.ott;
   if (!o) {
     if (!f.released) return null;
-    return <p className="fh-ott muted">{f.kind === "ott" ? "Streaming platform not confirmed in our sources yet." : "No OTT date yet. Theatre it is."}</p>;
+    return <p className="fh-ott muted">{f.kind === "ott" ? "Platform not confirmed yet." : "No OTT date yet. Go watch in theatre"}</p>;
   }
   return (
     <p className="fh-ott">
@@ -286,7 +284,7 @@ function OttLine({ f, today }: { f: HubFilm; today: string }) {
         )
       ) : (
         <>
-          Streaming rights with <b>{o.platform}</b>; date not announced yet.{" "}
+          Streaming rights with <b>{o.platform}</b>. Date not out yet.{" "}
         </>
       )}
       <Src s={o.source} />
@@ -341,11 +339,11 @@ function FilmCard({ f, today }: { f: HubFilm; today: string }) {
         </>
       ) : (
         <p className="fh-soon">
-          {until === 0 ? "Opens today." : until === 1 ? "Opens tomorrow." : `Opens ${dow(f.date)}, in ${until} days.`} Numbers come after the first show, not before.
+          {until === 0 ? "Releasing today ra. Tickets booked?" : until === 1 ? "Releasing tomorrow ra. Tickets booked?" : `Releasing ${dow(f.date)}, in ${until} days.`}
           {f.budget ? (
             <>
               {" "}
-              Budget: <b>{crRange(f.budget.lowCr, f.budget.highCr)}</b> <Src s={f.budget.source} />
+              Budget <b>{crRange(f.budget.lowCr, f.budget.highCr)}</b> <Src s={f.budget.source} />
             </>
           ) : null}
         </p>
@@ -385,14 +383,13 @@ export default async function FridayPage() {
         }
         sub={
           <>
-            Monday’s collection fights start here. This week’s Telugu releases, last week’s running totals with the report each one came from, and when they land on OTT. No report, no number: we don’t do
-            &ldquo;sources say&rdquo;.
+            Monday&rsquo;s collection fights start here ra.
           </>
         }
         aside={
           <>
             <PhStat accent v={thisWeek.films.length} l={`${thisWeek.films.length === 1 ? "film opens" : "films open"} Friday ${dm(thisWeek.friday)}`} />
-            <PhStat v={`${tracked(lastWeek)}/${lastWeek.films.length}`} l="of last week’s films with a reported total" />
+            <PhStat v={`${tracked(lastWeek)}/${lastWeek.films.length}`} l="last week’s films with numbers" />
             <PhStat v={upcomingCount} l="films in the next four Fridays" />
           </>
         }
@@ -400,7 +397,7 @@ export default async function FridayPage() {
 
       {stale ? (
         <p className="card fh-stale" role="status">
-          Heads up: these numbers were last checked on {date(hub.checkedAt)}, over a week ago. Collections have moved since; take them as of that day.
+          Heads up. Numbers last checked on {date(hub.checkedAt)}, over a week ago. Collections have moved since.
         </p>
       ) : null}
 
@@ -410,10 +407,10 @@ export default async function FridayPage() {
         title="Opening this week"
         intro={
           thisStarted ? (
-            <>The week’s films are out. First reports usually land by Saturday; we add them as they come.</>
+            <>Films are out. First numbers usually land by Saturday.</>
           ) : (
             <>
-              First shows on {dow(thisWeek.friday)} {dm(thisWeek.friday)}. Book the FDFS, the numbers come after.
+              First shows on {dow(thisWeek.friday)} {dm(thisWeek.friday)}. FDFS booked?
             </>
           )
         }
@@ -423,20 +420,20 @@ export default async function FridayPage() {
           </Link>
         }
       >
-        <Films week={thisWeek} today={today} empty="No Telugu release is listed for this Friday. A quiet week, so last week’s films get one more weekend." />
+        <Films week={thisWeek} today={today} empty="No Telugu release this Friday. Last week’s films get one more weekend." />
       </Sec>
 
       <Sec
         id="last-friday"
         kicker={`Last Friday · ${dm(lastWeek.friday)}`}
         title="How last week’s films are doing"
-        intro={<>Running totals as the trade reported them. A total is the gross so far, worldwide unless we say otherwise, and every figure links to the report.</>}
+        intro={<>Collections so far</>}
       >
-        <Films week={lastWeek} today={today} empty="Nothing released last Friday, so there’s nothing to count." />
+        <Films week={lastWeek} today={today} empty="Nothing released last Friday." />
       </Sec>
 
       {earlier.some((w) => w.films.length) ? (
-        <Sec id="earlier" kicker="Still running" title="The Fridays before" intro={<>Older releases, still collecting. Open a week to see where its films stand.</>}>
+        <Sec id="earlier" kicker="Still running" title="The Fridays before" intro={<>Older ones, still collecting.</>}>
           <div className="fh-earlier">
             {earlier
               .filter((w) => w.films.length)
@@ -458,7 +455,7 @@ export default async function FridayPage() {
         </Sec>
       ) : null}
 
-      <Sec id="upcoming" kicker="Coming up" title="The next four Fridays" intro={<>Dates as announced. Telugu release dates move a lot, so we re-check them every week.</>}>
+      <Sec id="upcoming" kicker="Coming up" title="The next four Fridays" intro={<>Dates as announced. In TFI they shift a lot, so don’t lock your leave yet.</>}>
         <ol className="fh-up">
           {upcoming.map((w) => (
             <li key={w.friday} className="fh-upw">
@@ -492,7 +489,7 @@ export default async function FridayPage() {
                   ))}
                 </ul>
               ) : (
-                <p className="fh-none">No Telugu release locked yet. Producers are still playing the date game.</p>
+                <p className="fh-none">No Telugu release locked yet. Producers still playing the date game.</p>
               )}
             </li>
           ))}
@@ -502,12 +499,12 @@ export default async function FridayPage() {
       <Sec id="sources" kicker="Receipts" title="Where these numbers come from">
         <div className="pad fh-how">
           <p>
-            Release dates come from Wikipedia&rsquo;s list of Telugu films. Budgets, totals and OTT dates come from each film&rsquo;s Wikipedia article, and we link the trade report that article cites (Zoom TV, Cinema
-            Express, T2BLive and the like). Our editors add what Wikipedia hasn&rsquo;t caught yet, always with a link. If nobody has reported a number, the card says so. We never fill a gap with a guess.
+            Release dates from Wikipedia&rsquo;s list of Telugu films. Budgets, totals and OTT dates from each film&rsquo;s Wikipedia article and the trade report it cites (Zoom TV, Cinema Express, T2BLive
+            and more). Our editors add what Wikipedia missed, always with a link. No report, no number.
           </p>
           <p>
-            Verdicts appear only once someone we trust has called them, and the recovery bar measures gross against the budget unless the trade&rsquo;s own break-even figure is on record. Spot a wrong number?{" "}
-            <Link href="/contact">Tell us</Link>, with the link.
+            Verdicts only once someone we trust calls it. The bar is gross against budget, or against break-even when the trade puts one out. Wrong number?{" "}
+            <Link href="/contact">Tell us</Link> with the link.
           </p>
           <p className="fh-stamp" data-testid="friday-stamp">
             Last updated <b>{date(hub.updatedAt)}</b> · sources last checked <b>{date(hub.checkedAt)}</b>

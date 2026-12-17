@@ -4,7 +4,7 @@ import { SearchField } from "@/components/search/search-field";
 
 export const metadata: Metadata = {
   title: { absolute: "Show cancelled · Tollywood Analysis" },
-  description: "This show got cancelled: no film, hero or director lives at this address. Search for the one you came for.",
+  description: "This show got cancelled. No film, hero or director lives at this address.",
 };
 
 export default function NotFound() {
@@ -21,7 +21,7 @@ export default function NotFound() {
           This show got cancelled.
         </h1>
         <p className="muted" style={{ maxWidth: "56ch", fontSize: 16, margin: "14px 0 0" }}>
-          No film, hero or director lives at this address. The link may be old, or the page moved to another screen. Search for what you came for:
+          No film, hero or director at this address. Old link maybe, or the page moved to another screen. Search for your one below.
         </p>
         <div style={{ marginTop: 18, maxWidth: 520 }}>
           <SearchField />

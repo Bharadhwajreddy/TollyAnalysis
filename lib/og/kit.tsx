@@ -131,12 +131,12 @@ export function Frame({ size, kicker, children, foot }: { size: CardSize; kicker
       </div>
       <div style={{ display: "flex", flexDirection: "column", flex: 1, marginTop: story ? 40 : 18 }}>{children}</div>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", borderTop: `1px solid ${C.rule}`, paddingTop: story ? 22 : 12, marginTop: story ? 24 : 12 }}>
-        <span style={body(story ? 22 : 16, { color: C.faint, maxWidth: story ? 720 : 860 })}>{foot ?? "Tolly Index: box office, audience, form, fame and career, cooked into one score."}</span>
+        <span style={body(story ? 22 : 16, { color: C.faint, maxWidth: story ? 720 : 860 })}>{foot ?? "Tolly Index. Box office, audience, form, fame and career, cooked into one score."}</span>
         <span style={{ ...body(story ? 24 : 18, { color: C.soft, fontWeight: 600 }) }}>{SITE_HOST}</span>
       </div>
     </div>
   );
 }
 
-export const fmt1 = (n: number | null | undefined) => (n == null ? "—" : n.toFixed(1));
-export const pctOf = (n: number, d: number) => (d ? `${Math.round((n / d) * 100)}%` : "—");
+export const fmt1 = (n: number | null | undefined) => (n == null ? "–" : n.toFixed(1));
+export const pctOf = (n: number, d: number) => (d ? `${Math.round((n / d) * 100)}%` : "–");

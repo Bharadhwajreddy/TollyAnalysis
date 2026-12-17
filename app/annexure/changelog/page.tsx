@@ -6,7 +6,7 @@ import { date } from "@/lib/format";
 
 export const metadata: Metadata = {
   title: "Annexure · What changed",
-  description: "What changed on Tollywood Analysis and when: data refreshes, new heroes, method changes and corrections.",
+  description: "What changed on Tollywood Analysis and when. New heroes, fresh data, fixes.",
 };
 // Approved reader corrections appear as soon as an editor approves them.
 export const dynamic = "force-dynamic";
@@ -28,7 +28,7 @@ export default async function ChangeLogPage() {
         title={<>What changed</>}
         sub={
           <>
-            Every update to the site, newest on top: heroes who joined, fresh data, tweaks to the formula and corrections readers sent in. Spotted something off? <Link href="/annexure/corrections">Tell us</Link>.
+            Every update to the site, newest on top. Spotted something off? <Link href="/annexure/corrections">Tell us</Link>.
           </>
         }
       />

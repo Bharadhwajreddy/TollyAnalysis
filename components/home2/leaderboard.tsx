@@ -7,7 +7,6 @@ import { MoreButton, useShowMore } from "@/components/home2/show-more";
 import { Seg } from "@/components/home2/seg";
 import { TicketKey, Tickets } from "@/components/home2/tickets";
 import { DUR, EASE, LV, coarse, fadeSwap, filmTip, initials, inr, motionOK, pct } from "@/components/home2/util";
-import { ByPointer } from "@/components/ui/by-pointer";
 import type { HHero, PartKey } from "@/lib/home/types";
 import type { Outcome } from "@/lib/ledger-types";
 import { competitionRank, rankWords } from "@/lib/rank";
@@ -53,7 +52,7 @@ export function Leaderboard({
   title = "The leaderboard",
   intro = (
     <>
-      Your hero not on top? Change the sort and fight it out. Pick Box office, Hit % or Form and the last column follows you. <ByPointer touch="Tap a row" mouse="Click a row" /> for his whole filmography.
+      Your hero not on top? Change the sort and fight it out.
     </>
   ),
   tools,
@@ -87,7 +86,7 @@ export function Leaderboard({
       idx: { h: "Score", n: (h) => h.idx.toFixed(1), u: () => "", w: (h) => h.idx, sub: () => "Tolly Index", rank: (h) => h.idx },
       gross: {
         h: "Box office",
-        n: (h) => (h.grossN >= 3 ? `₹${Math.round(h.gross).toLocaleString("en-IN")}` : "—"),
+        n: (h) => (h.grossN >= 3 ? `₹${Math.round(h.gross).toLocaleString("en-IN")}` : "–"),
         u: (h) => (h.grossN >= 3 ? " cr" : ""),
         w: (h) => (h.grossN >= 3 ? (h.gross / maxGross) * 100 : 0),
         sub: (h) => (h.grossN >= 3 ? `${h.grossN} films with a figure` : "too few figures"),
@@ -254,8 +253,8 @@ export function Leaderboard({
         <div className="det-wrap">
           <div className="det">
             <div>
-              <h4>{h.n}: every film, one bar each</h4>
-              <p className="hint">Debut on the left, latest on the right. The taller the bar, the bigger the result. A hollow bar means the verdict isn&rsquo;t in yet.</p>
+              <h4>{h.n}, film by film</h4>
+              <p className="hint">Debut to latest. Taller the bar, bigger the hit. Hollow bar means verdict pending.</p>
               <div className="inn">
                 {h.career.map((f, i) => (
                   <i key={i} className={`o-${f.o}`} style={{ height: `${LV[f.o] ? 14 + (LV[f.o] as number) * 17 : 24}%` }} data-tip={filmTip(f)} />
@@ -269,7 +268,7 @@ export function Leaderboard({
             </div>
             <div>
               <h4>What makes his {h.idx.toFixed(1)}</h4>
-              <p className="hint">Every part is out of 100, graded against the other ranked heroes, not on some fixed scale.</p>
+              <p className="hint">Each part is out of 100, against the other ranked heroes.</p>
               <div className="parts">
                 {P5.map(([k, l]) => (
                   <div className="part" key={k}>
@@ -277,7 +276,7 @@ export function Leaderboard({
                     <span className="track">
                       <i style={{ "--w": `${h.parts[k] ?? 0}%` } as React.CSSProperties} />
                     </span>
-                    <em>{h.parts[k] == null ? "—" : Math.round(h.parts[k] as number)}</em>
+                    <em>{h.parts[k] == null ? "–" : Math.round(h.parts[k] as number)}</em>
                   </div>
                 ))}
               </div>
@@ -321,7 +320,7 @@ export function Leaderboard({
               <th className="hide-m hide-t" title="Flops and disasters, the ones fans skip in arguments">
                 Flops
               </th>
-              <th className="hide-m" title="Share of hits, counting only films whose result is known">
+              <th className="hide-m" title="Hit share, only films with a verdict">
                 Hit %
               </th>
               <th className="hide-m">
@@ -399,7 +398,7 @@ export function Leaderboard({
                       <span className="big">{pct(rate(h))}</span>
                     </td>
                     <td className="hide-m">
-                      <span className="big">{h.grossN >= 3 ? inr(h.gross) : "—"}</span>
+                      <span className="big">{h.grossN >= 3 ? inr(h.gross) : "–"}</span>
                       <span className="sub">{h.grossN >= 3 ? `${h.big100} ${h.big100 === 1 ? "film" : "films"} over ₹100 cr` : "too few figures"}</span>
                     </td>
                     <td className="hide-m hide-t" style={{ whiteSpace: "normal", maxWidth: 170 }}>
@@ -411,7 +410,7 @@ export function Leaderboard({
                           </span>
                         </>
                       ) : (
-                        "—"
+                        "–"
                       )}
                     </td>
                     <td className="l5col">

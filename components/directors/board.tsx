@@ -116,14 +116,14 @@ export function DirectorBoard({ rows, heroes, init, thisYear, min }: { rows: DBR
       bb: { h: "Blockbusters", n: (d) => String(d.bb), u: () => "", w: (d) => (d.bb / mB) * 100, sub: (d) => (d.bb ? `${plural(d.hits, "hit")} in all` : "none yet") },
       gross: {
         h: "Box office",
-        n: (d) => (d.grossN >= 3 ? `₹${Math.round(d.gross).toLocaleString("en-IN")}` : "—"),
+        n: (d) => (d.grossN >= 3 ? `₹${Math.round(d.gross).toLocaleString("en-IN")}` : "–"),
         u: (d) => (d.grossN >= 3 ? " cr" : ""),
         w: (d) => (d.grossN >= 3 ? (d.gross / mG) * 100 : 0),
         sub: (d) => (d.grossN >= 3 ? `${d.grossN} films with a figure` : "too few figures"),
       },
       score: {
         h: "Film score",
-        n: (d) => (d.score !== null && d.scoreN >= 3 ? String(Math.round(d.score)) : "—"),
+        n: (d) => (d.score !== null && d.scoreN >= 3 ? String(Math.round(d.score)) : "–"),
         u: () => "",
         w: (d) => (d.score !== null && d.scoreN >= 3 ? d.score : 0),
         sub: (d) => (d.score !== null && d.scoreN >= 3 ? `average of ${d.scoreN} films` : "too few scores"),
@@ -180,7 +180,7 @@ export function DirectorBoard({ rows, heroes, init, thisYear, min }: { rows: DBR
             {s.sort === "name" ? "A to Z" : `Ranked by ${sortLabel.toLowerCase()}`}
           </h2>
           <p>
-            Pick how to rank them and the last column follows. Only want the men making films right now, or the ones behind your hero&rsquo;s hits? The filters are right under the buttons.
+            Who&rsquo;s the real hit machine? Find the ones behind your hero&rsquo;s hits.
           </p>
         </div>
       </div>
@@ -190,10 +190,10 @@ export function DirectorBoard({ rows, heroes, init, thisYear, min }: { rows: DBR
           <path d="M4 5h12M4 10h12M4 15h7" />
         </svg>
         <p>
-          <b>Who makes the list:</b> directors with at least {min} Telugu films since 2000 that have a box-office verdict, each starring a hero we track.
+          <b>To get in</b> a director needs {min} Telugu films with a verdict since 2000, each with a hero we track.
           <span className="dfine">
             {" "}
-            Dubbed films sit out, and so does any film still running, gone straight to OTT or never reported. Level on hit rate? More verdicts wins, then more hits, then the bigger box office.
+            Dubbed, OTT and still-running films don&rsquo;t count.
           </span>
         </p>
       </div>
@@ -281,7 +281,7 @@ export function DirectorBoard({ rows, heroes, init, thisYear, min }: { rows: DBR
       <div className="dstat">
         <p role="status" aria-live="polite" aria-atomic="true">
           Showing <b>{shownAll.length}</b> of {rows.length} directors
-          {narrowed && shownAll.length ? <span className="dnote"> · numbers are places in the full table</span> : null}
+          {narrowed && shownAll.length ? <span className="dnote"> · places from the full table</span> : null}
           {s.sort === "name" ? <span className="dnote"> · # is his place by hit rate</span> : null}
         </p>
         {chips.length > 0 && (
@@ -333,8 +333,8 @@ export function DirectorBoard({ rows, heroes, init, thisYear, min }: { rows: DBR
             {!list.length && (
               <tr>
                 <td colSpan={10} className="l empty">
-                  <b>No director ticks every one of those boxes.</b> Loosen a filter or two{chips.length > 1 ? ", or clear them all and start again" : ""}.
-                  {s.q.trim() ? " For a name, a piece of it is enough: “Puri” finds Puri Jagannadh." : ""}
+                  <b>Nobody fits all of that, mama.</b> Drop a filter or two.
+                  {s.q.trim() ? " Searching a name? “Puri” finds Puri Jagannadh." : ""}
                 </td>
               </tr>
             )}
@@ -380,7 +380,7 @@ export function DirectorBoard({ rows, heroes, init, thisYear, min }: { rows: DBR
                       <span className="big">{pct(d.rate)}</span>
                     </td>
                     <td className="hide-m">
-                      <span className="big">{d.grossN >= 3 ? inr(d.gross) : "—"}</span>
+                      <span className="big">{d.grossN >= 3 ? inr(d.gross) : "–"}</span>
                       <span className="sub">{d.grossN >= 3 ? `from ${d.grossN} films` : "too few figures"}</span>
                     </td>
                     <td className="hide-m hide-t" style={{ whiteSpace: "normal", maxWidth: 180 }}>
@@ -399,7 +399,7 @@ export function DirectorBoard({ rows, heroes, init, thisYear, min }: { rows: DBR
                           </span>
                         </>
                       ) : (
-                        "—"
+                        "–"
                       )}
                     </td>
                     <td className="l5col">

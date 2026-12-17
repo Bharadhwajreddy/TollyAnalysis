@@ -59,12 +59,12 @@ export function plainReason(s: Pick<HeroSummary, "industry" | "reason" | "name">
   const why = checking ? "" : scoreReason(r);
   if (s.industry !== "telugu") {
     const ind = INDUSTRY[s.industry];
-    const home = `${ind ? `${ind} cinema is his home ground.` : "He comes from another industry."} We count his films that release in Telugu, hits and flops alike, and rank him on the same rules as any Telugu hero, plus one extra step: a hand check of his Telugu box-office verdicts, film by film.`;
-    if (checking) return `${home} His check isn’t finished yet, so for now he watches from the stands.`;
-    if (s.heldBack) return `${home} ${why} His hand check is still running too.`;
+    const home = `${ind ? `${ind} cinema is his home ground.` : "He comes from another industry."} His Telugu releases count, hits and flops both. Same rules as any Telugu hero, plus a hand check of every Telugu verdict.`;
+    if (checking) return `${home} Check still running, so he watches from the stands for now.`;
+    if (s.heldBack) return `${home} ${why} Hand check still running too.`;
     return `${home} His check is done. ${why}`;
   }
-  if (checking) return "We are still going through his box-office record verdict by verdict. He joins the ranking once that check is done.";
+  if (checking) return "Still checking his box-office record, verdict by verdict. He joins the ranking once it’s done.";
   return why;
 }
 
@@ -74,19 +74,19 @@ function scoreReason(r: string): string {
   if (m) {
     const [have, of, share, need] = [m[1], m[2], m[3], m[4]].map(Number);
     const films = `${have} of his ${of} films ${have === 1 ? "has" : "have"} a full film score so far`;
-    if (need - share <= 10) return `So close. ${films}, that is ${share}%, and we rank a hero at ${need}%. One or two more scored films and he is in.`;
-    return `${films}, only ${share}%. We rank a hero once ${need}% of his films are fully scored, so for now he waits outside the gate.`;
+    if (need - share <= 10) return `So close. ${films}, that’s ${share}% and the cut is ${need}%. One or two more and he is in.`;
+    return `${films}, only ${share}%. The cut is ${need}%, so he waits outside the gate for now.`;
   }
   const n = /^only (\d+) complete films? \(needs (\d+)\)$/.exec(r);
   if (n) {
     const [have, need] = [Number(n[1]), Number(n[2])];
-    if (have === 0) return `None of his films has a full film score yet, and we start ranking at ${need}. Give him a few releases.`;
-    return `Only ${have} of his films ${have === 1 ? "has" : "have"} a full film score so far, and we start ranking at ${need}. ${need - have === 1 ? "One more and he is in." : `${need - have} more to go.`}`;
+    if (have === 0) return `None of his films has a full film score yet and the cut is ${need}. Give him a few releases.`;
+    return `Only ${have} of his films ${have === 1 ? "has" : "have"} a full film score so far and the cut is ${need}. ${need - have === 1 ? "One more and he is in." : `${need - have} more to go.`}`;
   }
   const z = /^no complete films \(needs (\d+)\)$/.exec(r);
-  if (z) return `None of his films has a full film score yet, and we start ranking at ${z[1]}. Give him a few releases.`;
-  if (/no Telugu lead films/i.test(r)) return "No Telugu film with him as the lead since 2000 in our list, so there is nothing to score yet.";
-  return r ? `Not ranked yet: ${r}.` : "Not enough of his films have a full score yet.";
+  if (z) return `None of his films has a full film score yet and the cut is ${z[1]}. Give him a few releases.`;
+  if (/no Telugu lead films/i.test(r)) return "No Telugu film with him as lead since 2000 on our list. Nothing to score yet.";
+  return r ? `Not ranked yet (${r}).` : "Not enough of his films have a full score yet.";
 }
 
 /** Everyone the heroes page lists: the ranked heroes (home shapes) and the two groups outside the ranking. */

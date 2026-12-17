@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent, type TouchEvent } from "react";
 import { Poll } from "@/components/home2/poll";
 import { Swap } from "@/components/home2/swap";
-import { ByPointer } from "@/components/ui/by-pointer";
 import { TicketKey, Tickets } from "@/components/home2/tickets";
 import { DUR, initials, motionOK, pct } from "@/components/home2/util";
 import type { Outcome } from "@/lib/ledger-types";
@@ -74,7 +73,7 @@ export function HeroBlock({ h, many, l5Label = "Walks in with" }: { h: FriHero; 
       </div>
       <div className="fc-stats">
         <div>
-          <strong>{h.judged ? pct(h.hits / h.judged) : "—"}</strong>
+          <strong>{h.judged ? pct(h.hits / h.judged) : "–"}</strong>
           <span>hit rate</span>
           <em>{h.judged ? `${h.hits} of ${h.judged}` : "no results yet"}</em>
         </div>
@@ -107,7 +106,7 @@ export function DirectorBlock({ d, l5Label = "His last films" }: { d: FriDirecto
         <div style={{ minWidth: 0 }}>
           <span className="role">The director</span>
           <b>{d.s ? <Link href={`/director/${d.s}`}>{d.n}</Link> : d.n}</b>
-          <span className="rk">{d.rank ? `No. ${d.rank} of the directors we rank` : d.films ? "Not ranked yet: needs 4 judged films" : "No earlier film with our heroes on record"}</span>
+          <span className="rk">{d.rank ? `No. ${d.rank} of the directors we rank` : d.films ? "Not ranked yet, needs 4 verdicts" : "First film with our heroes"}</span>
         </div>
       </div>
       {d.films ? (
@@ -136,7 +135,7 @@ export function DirectorBlock({ d, l5Label = "His last films" }: { d: FriDirecto
             </div>
           ) : (
             <p className="fc-one">
-              {d.films === 1 ? "One earlier film with a hero we track, and the verdict on it is still pending." : `${d.films} earlier films with heroes we track, and not one verdict in yet.`}
+              {d.films === 1 ? "One earlier film with our heroes, verdict still pending." : `${d.films} earlier films with our heroes, no verdict on any yet.`}
             </p>
           )}
           <div className="fc-l5">
@@ -179,7 +178,7 @@ function FilmCard({ f, ctx, sizer = false }: { f: FriFilm; ctx: Ctx; sizer?: boo
         </div>
         {f.page ? (
           <Link className="fc-open" href={`/film/${f.page}`}>
-            Open the film page →
+            Film page →
           </Link>
         ) : null}
       </div>
@@ -191,7 +190,7 @@ function FilmCard({ f, ctx, sizer = false }: { f: FriFilm; ctx: Ctx; sizer?: boo
           {dir ? <DirectorBlock d={dir} /> : null}
         </div>
       ) : null}
-      {!heroes.length ? <p className="fc-none">No hero we track in the lead, so there&rsquo;s no past record to lean on. Pure gut feeling then. Make your call anyway.</p> : null}
+      {!heroes.length ? <p className="fc-none">No hero we track in the lead, so no past record. Pure gut feeling. Make your call anyway.</p> : null}
       {dir?.s && heroes.length
         ? heroes.map((h) => {
             const p = f.pairs.find((x) => x.hero === h.s);
@@ -488,10 +487,10 @@ export function Friday({ films, heroes, directors, announced, builtOn }: { films
           <h2 id="com-h" className="disp">
             This Friday at the movies
           </h2>
-          <p>Here&rsquo;s what opens this week and the weeks after. <ByPointer touch="Tap a film" mouse="Point at a film" /> to see the form its hero and director walk in with and whether they&rsquo;ve teamed up before, then put down your prediction before the first show.</p>
+          <p>Who&rsquo;s coming this Friday? Make your call before the first show.</p>
         </div>
         <Link href="/friday" className="cmp" style={{ margin: 0 }}>
-          Friday hub: collections and OTT →
+          Collections and OTT on the Friday hub →
         </Link>
       </div>
       {week ? (
@@ -532,7 +531,7 @@ export function Friday({ films, heroes, directors, announced, builtOn }: { films
           </p>
         </div>
       ) : (
-        <p className="fri-empty">No release dates locked yet. Producers are still playing the date game; check back on Friday.</p>
+        <p className="fri-empty">No release dates locked yet. Producers still playing the date game. Check back Friday.</p>
       )}
       {announced.length ? (
         <div className="later">

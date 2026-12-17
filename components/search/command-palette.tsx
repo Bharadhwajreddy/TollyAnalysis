@@ -258,7 +258,7 @@ function Palette({ initial, onClose }: { initial: string; onClose: () => void })
           </button>
         </div>
         <div ref={list} className="pal-list" id={`${id}-list`} role="listbox" aria-label="Results">
-          {q.trim() && index && !flat.length ? <p className="empty">Nothing called &ldquo;{q}&rdquo; in our books. Telugu spellings wander a lot; try fewer letters?</p> : null}
+          {q.trim() && index && !flat.length ? <p className="empty">Nothing called &ldquo;{q}&rdquo; in our books. Telugu spellings wander a lot. Try fewer letters?</p> : null}
           {!index && !failed && q.trim() ? <p className="empty">Loading…</p> : null}
           {failed ? <p className="empty">Search didn&rsquo;t load. Check your connection and try again.</p> : null}
           {groups.map((g) => (

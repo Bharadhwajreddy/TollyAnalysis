@@ -6,7 +6,7 @@ import { getHomeData } from "@/lib/home/data";
 import { cardMetadata, requestOrigin } from "@/lib/og/meta";
 import { getHeroSummaries } from "@/lib/ledger-rows";
 
-const DESCRIPTION = "Put your hero next to his rival, or line up four. The Tolly Index part by part, every number, the last five Fridays, careers bar by bar, and the films and directors they share.";
+const DESCRIPTION = "Your hero vs his rival, or line up four. Settle the fan war with numbers.";
 
 /** A shared compare link unfurls with the head-to-head card of its first two ranked heroes. */
 export async function generateMetadata(props: PageProps<"/compare">): Promise<Metadata> {
@@ -21,7 +21,7 @@ export async function generateMetadata(props: PageProps<"/compare">): Promise<Me
   if (!a || !b) return base;
   return {
     ...base,
-    ...cardMetadata("duel", { a: a.s, b: b.s }, { title: `${a.n} vs ${b.n}: who takes it?`, description: DESCRIPTION, alt: `${a.n} against ${b.n}, head to head on the Tolly Index`, origin: await requestOrigin() }),
+    ...cardMetadata("duel", { a: a.s, b: b.s }, { title: `${a.n} vs ${b.n}. Who takes it?`, description: DESCRIPTION, alt: `${a.n} against ${b.n}, head to head on the Tolly Index`, origin: await requestOrigin() }),
   };
 }
 
@@ -52,7 +52,7 @@ export default async function ComparePage(props: PageProps<"/compare">) {
           </>
         }
       >
-        <p>The fan-club argument, minus the shouting. Pick two, three or four heroes and see where they really differ: the parts of the score, every number, how their last five went and how their careers ran, film by film.</p>
+        <p>The fan-club fight, minus the shouting. Who wins, mama?</p>
       </PageBand>
       <Compare pick={pick} heroes={heroes} slugs={heroes.map((h) => h.s)} />
     </div>

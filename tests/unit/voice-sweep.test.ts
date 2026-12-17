@@ -3,11 +3,12 @@ import { getDirectors } from "@/lib/directors";
 import { getLedger } from "@/lib/ledger";
 import { getHeroSummaries } from "@/lib/ledger-rows";
 import { directorSentences, filmSentences, fridaySentences, heroSentences } from "@/lib/sentences";
+import { stripNames, voiceProblems } from "../voice-rules";
 
 /**
  * Every generated sentence on the site, for every hero, director and film in the data: the things a fan would
  * screenshot. Names never doubled ("X and X"), no "more hits than misses" on a clean sweep, plurals right at one,
- * curly apostrophes, no false "only ranks Telugu heroes".
+ * curly apostrophes, no false "only ranks Telugu heroes", and the owner's copy rule (no ; or em dash, no AI ticks).
  */
 function problems(s: string): string[] {
   const out: string[] = [];
@@ -32,6 +33,7 @@ function problems(s: string): string[] {
   // Film titles keep their own spelling ('96); the templates themselves use ’ only.
   if (/'/.test(s.replace(/(^|\s)'\d\d\b/g, "$1"))) out.push("straight apostrophe");
   if (/only ranks Telugu heroes/i.test(s)) out.push("false Telugu-only claim");
+  out.push(...voiceProblems(stripNames(s)));
   return out;
 }
 

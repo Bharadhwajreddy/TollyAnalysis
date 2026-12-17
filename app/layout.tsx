@@ -44,8 +44,8 @@ const barlow = localFont({
 const playfair = Playfair_Display({ variable: "--font-playfair", subsets: ["latin"], weight: ["700"], display: "swap" });
 
 export const metadata: Metadata = {
-  title: { default: "Tollywood Analysis — Who is Tollywood’s biggest hero?", template: "%s · Tollywood Analysis" },
-  description: "Which Telugu hero is really No. 1? Every film since 2000, hit or flop, adds up to one score per hero. Made by fans, checked like a trade analyst would.",
+  title: { default: "Tollywood Analysis · Who is Tollywood’s biggest hero?", template: "%s · Tollywood Analysis" },
+  description: "Who is the real No. 1 hero of Tollywood? Every film since 2000, hits and flops, in one score. Made by fans, for fans.",
 };
 
 export const viewport: Viewport = {

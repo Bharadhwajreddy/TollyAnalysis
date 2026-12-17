@@ -40,7 +40,7 @@ export function ReviewForm({ id }: { id: string }) {
       <label className="text-xs text-muted">
         Data action {status === "approved" && <span className="text-bad">*</span>}
         <select value={dataAction} onChange={(e) => setDataAction(e.target.value)} className="mt-1 w-full rounded-md border border-line bg-surface px-2 py-1.5 text-[13px] text-ink">
-          <option value="">—</option>
+          <option value="">–</option>
           {DATA_ACTIONS.map((a) => <option key={a} value={a}>{a.replaceAll("_", " ")}</option>)}
         </select>
       </label>

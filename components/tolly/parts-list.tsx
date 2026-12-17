@@ -22,7 +22,7 @@ export function PartsList({ parts, basis }: { parts: HeroPart[]; basis?: Partial
               <small>{PART_QUESTION[p.k]}</small>
             </span>
             <span className="pp-v">
-              <strong>{p.v == null ? "—" : p.v.toFixed(1)}</strong>
+              <strong>{p.v == null ? "–" : p.v.toFixed(1)}</strong>
               {p.rank && (
                 <small>
                   {ord(p.rank)} of {p.of}
