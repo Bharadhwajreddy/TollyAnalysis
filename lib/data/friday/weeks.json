@@ -1,0 +1,991 @@
+{
+ "version": 1,
+ "checkedAt": "2026-12-17",
+ "updatedAt": "2026-12-17",
+ "sources": [
+  "Wikipedia: List of Telugu films of each year (CC BY-SA 4.0)",
+  "Wikipedia film articles (CC BY-SA 4.0): infobox budget and gross, Box office and Home media sections, with the trade reports they cite",
+  "Editor entries (lib/data/friday/manual.csv), each with a source link"
+ ],
+ "weeks": [
+  {
+   "friday": "2026-11-13",
+   "films": [
+    {
+     "id": "g-o-a-t-2026",
+     "title": "G.O.A.T",
+     "date": "2026-11-12",
+     "kind": "theatrical",
+     "language": null,
+     "director": "Vedavyas",
+     "cast": [
+      "Sudigali Sudheer",
+      "Divyabharathi"
+     ],
+     "wiki": null,
+     "listedBy": {
+      "name": "Wikipedia: List of Telugu films of 2026",
+      "url": "https://en.wikipedia.org/wiki/List_of_Telugu_films_of_2026",
+      "via": null
+     },
+     "budget": null,
+     "breakEven": null,
+     "dayWise": [],
+     "ott": null,
+     "verdict": null,
+     "editor": [],
+     "updatedAt": "2026-12-17"
+    },
+    {
+     "id": "chandrayan-2026",
+     "title": "Chandrayan",
+     "date": "2026-11-13",
+     "kind": "theatrical",
+     "language": null,
+     "director": "Srinath Chandrashekar",
+     "cast": [
+      "Shiva Kumar",
+      "Swapna Priyadarahini",
+      "Ravi Siva Teja"
+     ],
+     "wiki": null,
+     "listedBy": {
+      "name": "Wikipedia: List of Telugu films of 2026",
+      "url": "https://en.wikipedia.org/wiki/List_of_Telugu_films_of_2026",
+      "via": null
+     },
+     "budget": null,
+     "breakEven": null,
+     "dayWise": [],
+     "ott": null,
+     "verdict": null,
+     "editor": [],
+     "updatedAt": "2026-12-17"
+    },
+    {
+     "id": "dark-chocolate-2026",
+     "title": "Dark Chocolate",
+     "date": "2026-11-13",
+     "kind": "theatrical",
+     "language": null,
+     "director": "Shashank Srivatsavaya",
+     "cast": [
+      "Vishwadev Rachakonda",
+      "Bindu Madhavi",
+      "Rakesh Rachakonda"
+     ],
+     "wiki": null,
+     "listedBy": {
+      "name": "Wikipedia: List of Telugu films of 2026",
+      "url": "https://en.wikipedia.org/wiki/List_of_Telugu_films_of_2026",
+      "via": null
+     },
+     "budget": null,
+     "breakEven": null,
+     "dayWise": [],
+     "ott": null,
+     "verdict": null,
+     "editor": [],
+     "updatedAt": "2026-12-17"
+    },
+    {
+     "id": "dnk-donga-naa-koduku-2026",
+     "title": "DNK: Donga Naa Koduku",
+     "date": "2026-11-13",
+     "kind": "theatrical",
+     "language": null,
+     "director": "Sreenu Kambala",
+     "cast": [
+      "Mouli Tanuj Prasanth",
+      "Sushmitha Shetty"
+     ],
+     "wiki": null,
+     "listedBy": {
+      "name": "Wikipedia: List of Telugu films of 2026",
+      "url": "https://en.wikipedia.org/wiki/List_of_Telugu_films_of_2026",
+      "via": null
+     },
+     "budget": null,
+     "breakEven": null,
+     "dayWise": [],
+     "ott": null,
+     "verdict": null,
+     "editor": [],
+     "updatedAt": "2026-12-17"
+    },
+    {
+     "id": "itllu-arjuna-2026",
+     "title": "Itllu Arjuna",
+     "date": "2026-11-13",
+     "kind": "theatrical",
+     "language": null,
+     "director": "Mahesh Uppala",
+     "cast": [
+      "Aniesh Reddy",
+      "Anaswara Rajan"
+     ],
+     "wiki": "Itllu Arjuna",
+     "listedBy": {
+      "name": "Wikipedia: List of Telugu films of 2026",
+      "url": "https://en.wikipedia.org/wiki/List_of_Telugu_films_of_2026",
+      "via": null
+     },
+     "budget": null,
+     "breakEven": null,
+     "dayWise": [],
+     "ott": {
+      "date": "2026-12-11",
+      "platform": "JioHotstar",
+      "source": {
+       "name": "Telugucinema",
+       "url": "https://telugucinema.com/ott/jiohotstar-confirms-ott-premiere-date-for-itlu-arjuna",
+       "via": "https://en.wikipedia.org/wiki/Itllu_Arjuna"
+      }
+     },
+     "verdict": null,
+     "editor": [],
+     "updatedAt": "2026-12-17"
+    },
+    {
+     "id": "maya-lady-2026",
+     "title": "Maya Lady",
+     "date": "2026-11-13",
+     "kind": "theatrical",
+     "language": null,
+     "director": "Prasankar",
+     "cast": [
+      "Rakesh Varre",
+      "Madhumita Sarcar"
+     ],
+     "wiki": null,
+     "listedBy": {
+      "name": "Wikipedia: List of Telugu films of 2026",
+      "url": "https://en.wikipedia.org/wiki/List_of_Telugu_films_of_2026",
+      "via": null
+     },
+     "budget": null,
+     "breakEven": null,
+     "dayWise": [],
+     "ott": null,
+     "verdict": null,
+     "editor": [],
+     "updatedAt": "2026-12-17"
+    },
+    {
+     "id": "jayannth-and-the-jingo-pen-2026",
+     "title": "Jayannth & the Jingo Pen",
+     "date": "2026-11-14",
+     "kind": "theatrical",
+     "language": null,
+     "director": "Naveen Deshaboina",
+     "cast": [
+      "Jayannth",
+      "Uha Reddy",
+      "Satyam Rajesh",
+      "Tanikella Bharani"
+     ],
+     "wiki": "Jayannth & the Jingo Pen",
+     "listedBy": {
+      "name": "Wikipedia: List of Telugu films of 2026",
+      "url": "https://en.wikipedia.org/wiki/List_of_Telugu_films_of_2026",
+      "via": null
+     },
+     "budget": null,
+     "breakEven": null,
+     "dayWise": [],
+     "ott": null,
+     "verdict": null,
+     "editor": [],
+     "updatedAt": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "friday": "2026-11-20",
+   "films": [
+    {
+     "id": "ene-repeat-2026",
+     "title": "ENE Repeat",
+     "date": "2026-11-19",
+     "kind": "theatrical",
+     "language": null,
+     "director": "Tharun Bhascker",
+     "cast": [
+      "Vishwak Sen",
+      "Abhinav Gomatam",
+      "Srinath Maganti",
+      "Venkatesh"
+     ],
+     "wiki": "ENE Repeat",
+     "listedBy": {
+      "name": "Wikipedia: List of Telugu films of 2026",
+      "url": "https://en.wikipedia.org/wiki/List_of_Telugu_films_of_2026",
+      "via": null
+     },
+     "budget": null,
+     "breakEven": null,
+     "dayWise": [
+      {
+       "date": "2026-12-01",
+       "day": 13,
+       "grossCr": 56.06,
+       "scope": "worldwide",
+       "source": {
+        "name": "T2BLive.com",
+        "url": "https://t2blive.com/13days-enerepeat-ww-collections/",
+        "via": "https://en.wikipedia.org/wiki/ENE_Repeat"
+       }
+      }
+     ],
+     "ott": null,
+     "verdict": null,
+     "editor": [],
+     "updatedAt": "2026-12-17"
+    },
+    {
+     "id": "aakasamlo-oka-tara-2026",
+     "title": "Aakasamlo Oka Tara",
+     "date": "2026-11-20",
+     "kind": "theatrical",
+     "language": null,
+     "director": "Pavan Sadineni",
+     "cast": [
+      "Dulquer Salmaan",
+      "Satvika Veeravalli",
+      "Shruti Haasan"
+     ],
+     "wiki": "Aakasamlo Oka Tara",
+     "listedBy": {
+      "name": "Wikipedia: List of Telugu films of 2026",
+      "url": "https://en.wikipedia.org/wiki/List_of_Telugu_films_of_2026",
+      "via": null
+     },
+     "budget": {
+      "lowCr": 60,
+      "highCr": 60,
+      "source": {
+       "name": "V6 News",
+       "url": "https://www.v6velugu.com/dulquer-salmaan-aakasamlo-oka-tara-locks-big-deal-before-release",
+       "via": "https://en.wikipedia.org/wiki/Aakasamlo_Oka_Tara"
+      }
+     },
+     "breakEven": null,
+     "dayWise": [
+      {
+       "date": "2026-12-16",
+       "day": null,
+       "grossCr": 88.66,
+       "scope": "worldwide",
+       "source": {
+        "name": "Zoom TV",
+        "url": "https://www.zoomtventertainment.com/south/dulquer-salmaan-aakasamlo-oka-tara-box-office-update-article-156678458",
+        "via": "https://en.wikipedia.org/wiki/Aakasamlo_Oka_Tara"
+       }
+      }
+     ],
+     "ott": null,
+     "verdict": null,
+     "editor": [],
+     "updatedAt": "2026-12-17"
+    },
+    {
+     "id": "mana-doctor-babe-2026",
+     "title": "Mana Doctor Babe",
+     "date": "2026-11-20",
+     "kind": "theatrical",
+     "language": null,
+     "director": "Chalapathy Puvvala",
+     "cast": [
+      "Sri Skanda",
+      "Mohana Siddhi",
+      "Rajeev Kanakala",
+      "Ali"
+     ],
+     "wiki": null,
+     "listedBy": {
+      "name": "Wikipedia: List of Telugu films of 2026",
+      "url": "https://en.wikipedia.org/wiki/List_of_Telugu_films_of_2026",
+      "via": null
+     },
+     "budget": null,
+     "breakEven": null,
+     "dayWise": [],
+     "ott": null,
+     "verdict": null,
+     "editor": [],
+     "updatedAt": "2026-12-17"
+    },
+    {
+     "id": "om-chapter-1-rudhiram-2026",
+     "title": "OM: Chapter 1 – Rudhiram",
+     "date": "2026-11-20",
+     "kind": "dubbed",
+     "language": "Tamil",
+     "director": "Rajkumar Periasamy",
+     "cast": [
+      "Dhanush",
+      "Mammootty",
+      "Sai Pallavi",
+      "Sreeleela"
+     ],
+     "wiki": null,
+     "listedBy": {
+      "name": "Editor addition (releases/manual.csv)",
+      "url": null,
+      "via": null
+     },
+     "budget": null,
+     "breakEven": null,
+     "dayWise": [],
+     "ott": null,
+     "verdict": null,
+     "editor": [],
+     "updatedAt": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "friday": "2026-11-27",
+   "films": [
+    {
+     "id": "bhogi-2026",
+     "title": "Bhogi",
+     "date": "2026-11-27",
+     "kind": "theatrical",
+     "language": null,
+     "director": "Sampath Nandi",
+     "cast": [
+      "Sharwanand",
+      "Anupama Parameshwaran",
+      "Dimple Hayathi"
+     ],
+     "wiki": "Bhogi (film)",
+     "listedBy": {
+      "name": "Wikipedia: List of Telugu films of 2026",
+      "url": "https://en.wikipedia.org/wiki/List_of_Telugu_films_of_2026",
+      "via": null
+     },
+     "budget": {
+      "lowCr": 55,
+      "highCr": 60,
+      "source": {
+       "name": "Telugu360",
+       "url": "https://www.telugu360.com/bhogi-a-costly-mistake-of-2026/",
+       "via": "https://en.wikipedia.org/wiki/Bhogi_(film)"
+      }
+     },
+     "breakEven": null,
+     "dayWise": [],
+     "ott": null,
+     "verdict": null,
+     "editor": [],
+     "updatedAt": "2026-12-17"
+    },
+    {
+     "id": "dad-s-little-friend-2026",
+     "title": "Dad's Little Friend",
+     "date": "2026-11-27",
+     "kind": "theatrical",
+     "language": null,
+     "director": "Sharath",
+     "cast": [
+      "Rajath Raghav",
+      "Kajal Choudhary",
+      "Baby Parinitha"
+     ],
+     "wiki": null,
+     "listedBy": {
+      "name": "Wikipedia: List of Telugu films of 2026",
+      "url": "https://en.wikipedia.org/wiki/List_of_Telugu_films_of_2026",
+      "via": null
+     },
+     "budget": null,
+     "breakEven": null,
+     "dayWise": [],
+     "ott": null,
+     "verdict": null,
+     "editor": [],
+     "updatedAt": "2026-12-17"
+    },
+    {
+     "id": "hey-kannamma-2026",
+     "title": "Hey Kannamma",
+     "date": "2026-11-27",
+     "kind": "theatrical",
+     "language": null,
+     "director": "Sasi Kumar Muthuluri",
+     "cast": [
+      "Yashwanth Master",
+      "Dhanashree Verma",
+      "Karthika Muralidharan",
+      "Venkatesh Kakumanu",
+      "Brahmaji",
+      "Vennela Kishore"
+     ],
+     "wiki": null,
+     "listedBy": {
+      "name": "Wikipedia: List of Telugu films of 2026",
+      "url": "https://en.wikipedia.org/wiki/List_of_Telugu_films_of_2026",
+      "via": null
+     },
+     "budget": null,
+     "breakEven": null,
+     "dayWise": [],
+     "ott": null,
+     "verdict": null,
+     "editor": [],
+     "updatedAt": "2026-12-17"
+    },
+    {
+     "id": "high-2026",
+     "title": "High",
+     "date": "2026-11-27",
+     "kind": "theatrical",
+     "language": null,
+     "director": "S. Krishna",
+     "cast": [
+      "Ananya Sharma",
+      "S. Krishna",
+      "Pallavi Dora",
+      "Krishna Kamal"
+     ],
+     "wiki": null,
+     "listedBy": {
+      "name": "Wikipedia: List of Telugu films of 2026",
+      "url": "https://en.wikipedia.org/wiki/List_of_Telugu_films_of_2026",
+      "via": null
+     },
+     "budget": null,
+     "breakEven": null,
+     "dayWise": [],
+     "ott": null,
+     "verdict": null,
+     "editor": [],
+     "updatedAt": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "friday": "2026-12-04",
+   "films": [
+    {
+     "id": "alias-rukmini-2026",
+     "title": "Alias Rukmini",
+     "date": "2026-12-04",
+     "kind": "theatrical",
+     "language": null,
+     "director": "Murali Kanth Devasoth",
+     "cast": [
+      "Nithiin",
+      "Aafiya Sayed",
+      "P. Sai Kumar"
+     ],
+     "wiki": "Alias Rukmini",
+     "listedBy": {
+      "name": "Wikipedia: List of Telugu films of 2026",
+      "url": "https://en.wikipedia.org/wiki/List_of_Telugu_films_of_2026",
+      "via": null
+     },
+     "budget": {
+      "lowCr": 50,
+      "highCr": 50,
+      "source": {
+       "name": "Zoom TV",
+       "url": "https://www.zoomtventertainment.com/bollywood/nithiin-alias-rukmini-box-office-performance-report-article-156622976",
+       "via": "https://en.wikipedia.org/wiki/Alias_Rukmini"
+      }
+     },
+     "breakEven": null,
+     "dayWise": [
+      {
+       "date": "2026-12-04",
+       "day": 1,
+       "grossCr": 6.41,
+       "scope": "worldwide",
+       "source": {
+        "name": "Zoom TV",
+        "url": "https://www.zoomtventertainment.com/bollywood/nithiin-alias-rukmini-box-office-opening-report-article-156618247",
+        "via": "https://en.wikipedia.org/wiki/Alias_Rukmini"
+       }
+      },
+      {
+       "date": "2026-12-06",
+       "day": 3,
+       "grossCr": 13.8,
+       "scope": "worldwide",
+       "source": {
+        "name": "T2BLive.com",
+        "url": "https://t2blive.com/3days-aliasrukmini-ww-collections-report/",
+        "via": "https://en.wikipedia.org/wiki/Alias_Rukmini"
+       }
+      },
+      {
+       "date": "2026-12-13",
+       "day": null,
+       "grossCr": 19.81,
+       "scope": "worldwide",
+       "source": {
+        "name": "Zoom TV",
+        "url": "https://www.zoomtventertainment.com/bollywood/nithiin-alias-rukmini-box-office-performance-report-article-156665772",
+        "via": "https://en.wikipedia.org/wiki/Alias_Rukmini"
+       }
+      }
+     ],
+     "ott": null,
+     "verdict": null,
+     "editor": [],
+     "updatedAt": "2026-12-17"
+    },
+    {
+     "id": "srimathi-2026",
+     "title": "Srimathi",
+     "date": "2026-12-04",
+     "kind": "theatrical",
+     "language": null,
+     "director": "Vishvak Khanderao",
+     "cast": [
+      "Nivetha Thomas",
+      "Thiruveer",
+      "Goparaju Ramana"
+     ],
+     "wiki": null,
+     "listedBy": {
+      "name": "Wikipedia: List of Telugu films of 2026",
+      "url": "https://en.wikipedia.org/wiki/List_of_Telugu_films_of_2026",
+      "via": null
+     },
+     "budget": null,
+     "breakEven": null,
+     "dayWise": [],
+     "ott": null,
+     "verdict": null,
+     "editor": [],
+     "updatedAt": "2026-12-17"
+    },
+    {
+     "id": "vrushakarma-2026",
+     "title": "Vrushakarma",
+     "date": "2026-12-04",
+     "kind": "theatrical",
+     "language": null,
+     "director": "Karthik Varma Dandu",
+     "cast": [
+      "Naga Chaitanya",
+      "Meenakshi Chaudhary",
+      "Jayaram",
+      "Sparsh Shrivastava"
+     ],
+     "wiki": "Vrushakarma",
+     "listedBy": {
+      "name": "Wikipedia: List of Telugu films of 2026",
+      "url": "https://en.wikipedia.org/wiki/List_of_Telugu_films_of_2026",
+      "via": null
+     },
+     "budget": {
+      "lowCr": 80,
+      "highCr": 80,
+      "source": {
+       "name": "Deccan Chronicle",
+       "url": "https://www.deccanchronicle.com/tabloid/hyderabad-chronicle/chay-eyes-north-market-with-vrushakarma-1952925",
+       "via": "https://en.wikipedia.org/wiki/Vrushakarma"
+      }
+     },
+     "breakEven": null,
+     "dayWise": [
+      {
+       "date": "2026-12-04",
+       "day": 1,
+       "grossCr": 18.27,
+       "scope": "worldwide",
+       "source": {
+        "name": "Zoom TV",
+        "url": "https://www.zoomtventertainment.com/bollywood/naga-chaitanya-vrushakarma-box-office-opening-day-analysis-article-156617463",
+        "via": "https://en.wikipedia.org/wiki/Vrushakarma"
+       }
+      },
+      {
+       "date": "2026-12-15",
+       "day": null,
+       "grossCr": 69.05,
+       "scope": "worldwide",
+       "source": {
+        "name": "Zoom TV",
+        "url": "https://www.zoomtventertainment.com/south/naga-chaitanya-vrushakarma-box-office-collection-update-article-156675842",
+        "via": "https://en.wikipedia.org/wiki/Vrushakarma"
+       }
+      }
+     ],
+     "ott": {
+      "date": null,
+      "platform": "ZEE5",
+      "source": {
+       "name": "Cinema Express",
+       "url": "https://www.cinemaexpress.com/telugu/news/2026/Jul/16/naga-chaitanyas-vrushakarma-lands-a-massive-non-theatrical-deal-with-zee",
+       "via": "https://en.wikipedia.org/wiki/Vrushakarma"
+      }
+     },
+     "verdict": null,
+     "editor": [],
+     "updatedAt": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "friday": "2026-12-11",
+   "films": [
+    {
+     "id": "idupu-kayitham-2026",
+     "title": "Idupu Kayitham",
+     "date": "2026-12-11",
+     "kind": "theatrical",
+     "language": null,
+     "director": "Vamsi Reddy Dondapati",
+     "cast": [
+      "Priyadarshi Pulikonda",
+      "Naga Durga"
+     ],
+     "wiki": "Idupu Kayitham",
+     "listedBy": {
+      "name": "Wikipedia: List of Telugu films of 2026",
+      "url": "https://en.wikipedia.org/wiki/List_of_Telugu_films_of_2026",
+      "via": null
+     },
+     "budget": null,
+     "breakEven": null,
+     "dayWise": [
+      {
+       "date": "2026-12-13",
+       "day": 3,
+       "grossCr": 14.86,
+       "scope": "unstated",
+       "source": {
+        "name": "Cinema Express",
+        "url": "https://www.cinemaexpress.com/telugu/news/2026/Dec/14/idupu-kayitham-box-office-the-film-witnesses-big-numbers-over-the-weekend",
+        "via": "https://en.wikipedia.org/wiki/Idupu_Kayitham"
+       }
+      }
+     ],
+     "ott": null,
+     "verdict": null,
+     "editor": [],
+     "updatedAt": "2026-12-17"
+    },
+    {
+     "id": "rayavalasa-2026",
+     "title": "Rayavalasa",
+     "date": "2026-12-11",
+     "kind": "theatrical",
+     "language": null,
+     "director": "Radhika Jayanthi",
+     "cast": [
+      "Karthik Jayanthi",
+      "Sreesha Nulu"
+     ],
+     "wiki": null,
+     "listedBy": {
+      "name": "Wikipedia: List of Telugu films of 2026",
+      "url": "https://en.wikipedia.org/wiki/List_of_Telugu_films_of_2026",
+      "via": null
+     },
+     "budget": null,
+     "breakEven": null,
+     "dayWise": [],
+     "ott": null,
+     "verdict": null,
+     "editor": [],
+     "updatedAt": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "friday": "2026-12-18",
+   "films": [
+    {
+     "id": "alcohol-2026",
+     "title": "Alcohol",
+     "date": "2026-12-18",
+     "kind": "theatrical",
+     "language": null,
+     "director": "Meher Tej",
+     "cast": [
+      "Allari Naresh",
+      "Ruhani Sharma",
+      "Niharika NM"
+     ],
+     "wiki": null,
+     "listedBy": {
+      "name": "Wikipedia: List of Telugu films of 2026",
+      "url": "https://en.wikipedia.org/wiki/List_of_Telugu_films_of_2026",
+      "via": null
+     },
+     "budget": null,
+     "breakEven": null,
+     "dayWise": [],
+     "ott": null,
+     "verdict": null,
+     "editor": [],
+     "updatedAt": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "friday": "2026-12-25",
+   "films": [
+    {
+     "id": "dada-2026",
+     "title": "Dada",
+     "date": "2026-12-24",
+     "kind": "theatrical",
+     "language": null,
+     "director": "Gopichand Malineni",
+     "cast": [
+      "Nandamuri Balakrishna",
+      "Kajal Aggarwal",
+      "Manchu Manoj"
+     ],
+     "wiki": null,
+     "listedBy": {
+      "name": "Wikipedia: List of Telugu films of 2026",
+      "url": "https://en.wikipedia.org/wiki/List_of_Telugu_films_of_2026",
+      "via": null
+     },
+     "budget": null,
+     "breakEven": null,
+     "dayWise": [],
+     "ott": null,
+     "verdict": null,
+     "editor": [],
+     "updatedAt": "2026-12-17"
+    },
+    {
+     "id": "king-100-2026",
+     "title": "King 100",
+     "date": "2026-12-24",
+     "kind": "theatrical",
+     "language": null,
+     "director": "Ra. Karthik",
+     "cast": [
+      "Nagarjuna",
+      "Ashok Selvan",
+      "Aishwarya Rajesh",
+      "Tabu"
+     ],
+     "wiki": null,
+     "listedBy": {
+      "name": "Wikipedia: List of Telugu films of 2026",
+      "url": "https://en.wikipedia.org/wiki/List_of_Telugu_films_of_2026",
+      "via": null
+     },
+     "budget": null,
+     "breakEven": null,
+     "dayWise": [],
+     "ott": null,
+     "verdict": null,
+     "editor": [],
+     "updatedAt": "2026-12-17"
+    },
+    {
+     "id": "reality-2026",
+     "title": "Reality",
+     "date": "2026-12-25",
+     "kind": "theatrical",
+     "language": null,
+     "director": "Kiran Abbavaram",
+     "cast": [
+      "Kiran Abbavaram",
+      "Devika Bhat",
+      "P. Sai Kumar"
+     ],
+     "wiki": null,
+     "listedBy": {
+      "name": "Wikipedia: List of Telugu films of 2026",
+      "url": "https://en.wikipedia.org/wiki/List_of_Telugu_films_of_2026",
+      "via": null
+     },
+     "budget": null,
+     "breakEven": null,
+     "dayWise": [],
+     "ott": null,
+     "verdict": null,
+     "editor": [],
+     "updatedAt": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "friday": "2027-01-01",
+   "films": [
+    {
+     "id": "mysaa-2027",
+     "title": "Mysaa",
+     "date": "2027-01-01",
+     "kind": "theatrical",
+     "language": null,
+     "director": "Rawindra Pulle",
+     "cast": [
+      "Rashmika Mandanna",
+      "Samuthirakani",
+      "Easwari Rao",
+      "Rahul Ravindran",
+      "Tarak Ponnappa"
+     ],
+     "wiki": null,
+     "listedBy": {
+      "name": "Wikipedia: List of Telugu films of 2027",
+      "url": "https://en.wikipedia.org/wiki/List_of_Telugu_films_of_2027",
+      "via": null
+     },
+     "budget": null,
+     "breakEven": null,
+     "dayWise": [],
+     "ott": null,
+     "verdict": null,
+     "editor": [],
+     "updatedAt": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "friday": "2027-01-08",
+   "films": [
+    {
+     "id": "mahakali-2027",
+     "title": "Mahakāli",
+     "date": "2027-01-08",
+     "kind": "theatrical",
+     "language": null,
+     "director": "Puja Aparna Kolluru",
+     "cast": [
+      "Akshaye Khanna",
+      "Sriya Reddy",
+      "Bhoomi Shetty",
+      "Rohit Saraf"
+     ],
+     "wiki": null,
+     "listedBy": {
+      "name": "Wikipedia: List of Telugu films of 2027",
+      "url": "https://en.wikipedia.org/wiki/List_of_Telugu_films_of_2027",
+      "via": null
+     },
+     "budget": null,
+     "breakEven": null,
+     "dayWise": [],
+     "ott": null,
+     "verdict": null,
+     "editor": [],
+     "updatedAt": "2026-12-17"
+    },
+    {
+     "id": "pocket-rockkets-2027",
+     "title": "Pocket Rockkets",
+     "date": "2027-01-08",
+     "kind": "theatrical",
+     "language": null,
+     "director": "Rudra Atri",
+     "cast": [
+      "Trinadh Varma",
+      "Nirmal",
+      "Shriya Kontham",
+      "J. D. Chakravarthy"
+     ],
+     "wiki": null,
+     "listedBy": {
+      "name": "Wikipedia: List of Telugu films of 2027",
+      "url": "https://en.wikipedia.org/wiki/List_of_Telugu_films_of_2027",
+      "via": null
+     },
+     "budget": null,
+     "breakEven": null,
+     "dayWise": [],
+     "ott": null,
+     "verdict": null,
+     "editor": [],
+     "updatedAt": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "friday": "2027-01-15",
+   "films": [
+    {
+     "id": "january-12-vidudala-2027",
+     "title": "January 12 Vidudala",
+     "date": "2027-01-12",
+     "kind": "theatrical",
+     "language": null,
+     "director": "Anil Ravipudi",
+     "cast": [
+      "Venkatesh",
+      "Kalyan Ram Keerthy Suresh",
+      "Krithi Shetty"
+     ],
+     "wiki": null,
+     "listedBy": {
+      "name": "Wikipedia: List of Telugu films of 2027",
+      "url": "https://en.wikipedia.org/wiki/List_of_Telugu_films_of_2027",
+      "via": null
+     },
+     "budget": null,
+     "breakEven": null,
+     "dayWise": [],
+     "ott": null,
+     "verdict": null,
+     "editor": [],
+     "updatedAt": "2026-12-17"
+    },
+    {
+     "id": "kaaka-2027",
+     "title": "Kaaka",
+     "date": "2027-01-13",
+     "kind": "theatrical",
+     "language": null,
+     "director": "Bobby Kolli",
+     "cast": [
+      "Chiranjeevi",
+      "Anaswara Rajan",
+      "Nivetha Pethuraj",
+      "Priyamani"
+     ],
+     "wiki": null,
+     "listedBy": {
+      "name": "Wikipedia: List of Telugu films of 2027",
+      "url": "https://en.wikipedia.org/wiki/List_of_Telugu_films_of_2027",
+      "via": null
+     },
+     "budget": null,
+     "breakEven": null,
+     "dayWise": [],
+     "ott": null,
+     "verdict": null,
+     "editor": [],
+     "updatedAt": "2026-12-17"
+    },
+    {
+     "id": "family-pack-2027",
+     "title": "Family Pack",
+     "date": "2027-01-14",
+     "kind": "theatrical",
+     "language": null,
+     "director": "Ram Abbaraju",
+     "cast": [
+      "Sree Vishnu",
+      "Sakshi Mhadolkar"
+     ],
+     "wiki": null,
+     "listedBy": {
+      "name": "Wikipedia: List of Telugu films of 2027",
+      "url": "https://en.wikipedia.org/wiki/List_of_Telugu_films_of_2027",
+      "via": null
+     },
+     "budget": null,
+     "breakEven": null,
+     "dayWise": [],
+     "ott": null,
+     "verdict": null,
+     "editor": [],
+     "updatedAt": "2026-12-17"
+    }
+   ]
+  }
+ ]
+}

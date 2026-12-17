@@ -41,7 +41,8 @@
     "tolly:import": "tsx scripts/tolly/import-manual.mts",
     "photos:thumbs": "tsx scripts/hero-thumbs.mts",
     "tolly:update": "bash scripts/tolly/update.sh",
-    "releases:update": "tsx scripts/releases.mts"
+    "releases:update": "tsx scripts/releases.mts",
+    "friday:update": "tsx scripts/releases.mts && tsx scripts/friday.mts"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.9.1",

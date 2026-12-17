@@ -1,5 +1,5 @@
 {
- "asOf": "2026-11-25",
+ "asOf": "2026-12-17",
  "sources": [
   "Wikipedia: List of Telugu films of each year (CC BY-SA 4.0)",
   "Tollywood Analysis film data (dubbed releases of the heroes we track)",
@@ -3473,20 +3473,6 @@
    ],
    "wiki": "Vachina Vaadu Suryudu",
    "source": "wikipedia-list"
-  },
-  {
-   "title": "Baba",
-   "date": "2002-08-15",
-   "year": 2002,
-   "kind": "dubbed",
-   "language": "Tamil",
-   "director": "Suresh Krissna",
-   "cast": [
-    "Rajinikanth",
-    "Manisha Koirala"
-   ],
-   "wiki": "Baba (2002 film)",
-   "source": "film-data"
   },
   {
    "title": "Idiot",
@@ -7540,21 +7526,6 @@
    "source": "wikipedia-list"
   },
   {
-   "title": "Chandramukhi",
-   "date": "2005-04-14",
-   "year": 2005,
-   "kind": "dubbed",
-   "language": "Tamil",
-   "director": "P. Vasu",
-   "cast": [
-    "Rajinikanth",
-    "Prabhu",
-    "Jyothika"
-   ],
-   "wiki": "Chandramukhi",
-   "source": "film-data"
-  },
-  {
    "title": "Muddula Mogudu Allari Pellam",
    "date": "2005-04-15",
    "year": 2005,
@@ -10373,22 +10344,6 @@
    ],
    "wiki": "Dubai Seenu",
    "source": "wikipedia-list"
-  },
-  {
-   "title": "Sivaji: The Boss",
-   "date": "2007-06-14",
-   "year": 2007,
-   "kind": "dubbed",
-   "language": "Tamil",
-   "director": "Shankar",
-   "cast": [
-    "Rajinikanth",
-    "Shriya Saran",
-    "Vivek",
-    "Suman"
-   ],
-   "wiki": "Sivaji: The Boss",
-   "source": "film-data"
   },
   {
    "title": "Chandrahas",
@@ -14693,21 +14648,6 @@
    "source": "wikipedia-list"
   },
   {
-   "title": "Enthiran",
-   "date": "2010-10-01",
-   "year": 2010,
-   "kind": "dubbed",
-   "language": "Tamil",
-   "director": "Shankar",
-   "cast": [
-    "Rajinikanth",
-    "Aishwarya Rai Bachchan",
-    "Danny Denzongpa"
-   ],
-   "wiki": "Enthiran",
-   "source": "film-data"
-  },
-  {
    "title": "Khaleja",
    "date": "2010-10-08",
    "year": 2010,
@@ -17195,21 +17135,6 @@
    ],
    "wiki": "All the Best (film)",
    "source": "wikipedia-list"
-  },
-  {
-   "title": "Ustad Hotel",
-   "date": "2012-06-29",
-   "year": 2012,
-   "kind": "dubbed",
-   "language": "Malayalam",
-   "director": "Anwar Rasheed",
-   "cast": [
-    "Dulquer Salmaan",
-    "Thilakan",
-    "Nithya Menen"
-   ],
-   "wiki": "Ustad Hotel",
-   "source": "film-data"
   },
   {
    "title": "Eega",
@@ -20747,20 +20672,6 @@
    "source": "wikipedia-list"
   },
   {
-   "title": "Kochadaiiyaan",
-   "date": "2014-05-23",
-   "year": 2014,
-   "kind": "dubbed",
-   "language": "Tamil",
-   "director": "Soundarya Rajinikanth",
-   "cast": [
-    "Rajinikanth",
-    "Deepika Padukone"
-   ],
-   "wiki": "Kochadaiiyaan",
-   "source": "film-data"
-  },
-  {
    "title": "Manam",
    "date": "2014-05-23",
    "year": 2014,
@@ -21876,22 +21787,6 @@
    "source": "wikipedia-list"
   },
   {
-   "title": "Lingaa",
-   "date": "2014-12-12",
-   "year": 2014,
-   "kind": "dubbed",
-   "language": "Tamil",
-   "director": "K. S. Ravikumar",
-   "cast": [
-    "Rajinikanth",
-    "Anushka Shetty",
-    "Sonakshi Sinha",
-    "Jagapathi Babu"
-   ],
-   "wiki": "Lingaa",
-   "source": "film-data"
-  },
-  {
    "title": "Ee Varsham Sakshiga",
    "date": "2014-12-13",
    "year": 2014,
@@ -22483,22 +22378,6 @@
    "source": "wikipedia-list"
   },
   {
-   "title": "100 Days of Love",
-   "date": "2015-03-20",
-   "year": 2015,
-   "kind": "dubbed",
-   "language": "Malayalam",
-   "director": "Jenuse Mohamed",
-   "cast": [
-    "Dulquer Salmaan",
-    "Nithya Menen",
-    "Sekhar Menon",
-    "Aju Varghese"
-   ],
-   "wiki": "100 Days of Love",
-   "source": "film-data"
-  },
-  {
    "title": "Calling Bell",
    "date": "2015-03-20",
    "year": 2015,
@@ -22660,20 +22539,6 @@
    ],
    "wiki": "Noothi Lo Kappalu",
    "source": "wikipedia-list"
-  },
-  {
-   "title": "OK Bangaram",
-   "date": "2015-04-17",
-   "year": 2015,
-   "kind": "dubbed",
-   "language": "Tamil",
-   "director": "Mani Ratnam",
-   "cast": [
-    "Dulquer Salman",
-    "Nithya Menen"
-   ],
-   "wiki": "O Kadhal Kanmani",
-   "source": "film-data"
   },
   {
    "title": "Varadhi",
@@ -24421,22 +24286,6 @@
    "source": "wikipedia-list"
   },
   {
-   "title": "Kali",
-   "date": "2016-03-26",
-   "year": 2016,
-   "kind": "dubbed",
-   "language": "Malayalam",
-   "director": "Sameer Thahir",
-   "cast": [
-    "Dulquer Salmaan",
-    "Sai Pallavi",
-    "Chemban Vinod Jose",
-    "Vinayakan"
-   ],
-   "wiki": "Kali (2016 film)",
-   "source": "film-data"
-  },
-  {
    "title": "7 To 4",
    "date": "2016-04-01",
    "year": 2016,
@@ -24907,22 +24756,6 @@
    ],
    "wiki": "Selfie Raja",
    "source": "wikipedia-list"
-  },
-  {
-   "title": "Kabali",
-   "date": "2016-07-21",
-   "year": 2016,
-   "kind": "dubbed",
-   "language": "Tamil",
-   "director": "Pa. Ranjith",
-   "cast": [
-    "Rajinikanth",
-    "Radhika Apte",
-    "Winston Chao",
-    "Sai Dhanshika"
-   ],
-   "wiki": "Kabali",
-   "source": "film-data"
   },
   {
    "title": "Jakkanna",
@@ -26004,19 +25837,6 @@
    ],
    "wiki": "Shatamanam Bhavati",
    "source": "wikipedia-list"
-  },
-  {
-   "title": "Jomonte Suvisheshangal",
-   "date": "2017-01-19",
-   "year": 2017,
-   "kind": "dubbed",
-   "language": "Malayalam",
-   "director": "Sathyan Anthikad",
-   "cast": [
-    "Dulquer Salmaan"
-   ],
-   "wiki": "Jomonte Suvisheshangal",
-   "source": "film-data"
   },
   {
    "title": "Luckunnodu",
@@ -27689,22 +27509,6 @@
    ],
    "wiki": "Mahanubhavudu",
    "source": "wikipedia-list"
-  },
-  {
-   "title": "Solo",
-   "date": "2017-10-05",
-   "year": 2017,
-   "kind": "dubbed",
-   "language": "Malayalam",
-   "director": "Bejoy Nambiar",
-   "cast": [
-    "Dulquer Salmaan",
-    "Sai Dhanshika",
-    "Neha Sharma",
-    "Deepti Sati"
-   ],
-   "wiki": "Solo (2017 film)",
-   "source": "film-data"
   },
   {
    "title": "Bava Maradallu",
@@ -29539,22 +29343,6 @@
    "source": "wikipedia-list"
   },
   {
-   "title": "Kaala",
-   "date": "2018-06-06",
-   "year": 2018,
-   "kind": "dubbed",
-   "language": "Tamil",
-   "director": "Pa. Ranjith",
-   "cast": [
-    "Rajinikanth",
-    "Nana Patekar",
-    "Samuthirakani",
-    "Easwari Rao"
-   ],
-   "wiki": "Kaala (2018 film)",
-   "source": "film-data"
-  },
-  {
    "title": "Best Lovers",
    "date": "2018-06-08",
    "year": 2018,
@@ -30764,21 +30552,6 @@
    "source": "wikipedia-list"
   },
   {
-   "title": "2.0",
-   "date": "2018-11-29",
-   "year": 2018,
-   "kind": "dubbed",
-   "language": "Tamil",
-   "director": "Shankar",
-   "cast": [
-    "Rajinikanth",
-    "Akshay Kumar",
-    "Amy Jackson"
-   ],
-   "wiki": "2.0 (film)",
-   "source": "film-data"
-  },
-  {
    "title": "Student Power",
    "date": "2018-11-29",
    "year": 2018,
@@ -31136,22 +30909,6 @@
    ],
    "wiki": "N.T.R: Kathanayakudu",
    "source": "wikipedia-list"
-  },
-  {
-   "title": "Petta",
-   "date": "2019-01-10",
-   "year": 2019,
-   "kind": "dubbed",
-   "language": "Tamil",
-   "director": "Karthik Subbaraj",
-   "cast": [
-    "Rajinikanth",
-    "Vijay Sethupathi",
-    "Nawazuddin Siddiqui",
-    "M. Sasikumar"
-   ],
-   "wiki": "Petta (film)",
-   "source": "film-data"
   },
   {
    "title": "Viswasam",
@@ -33821,22 +33578,6 @@
    "source": "wikipedia-list"
   },
   {
-   "title": "Darbar",
-   "date": "2020-01-09",
-   "year": 2020,
-   "kind": "dubbed",
-   "language": "Tamil",
-   "director": "AR Murugadoss",
-   "cast": [
-    "Rajinikanth",
-    "Suniel Shetty",
-    "Nayanthara",
-    "Nivetha Thomas"
-   ],
-   "wiki": "Darbar (film)",
-   "source": "film-data"
-  },
-  {
    "title": "Sarileru Neekevvaru",
    "date": "2020-01-11",
    "year": 2020,
@@ -34240,22 +33981,6 @@
    ],
    "wiki": "HIT: The First Case",
    "source": "wikipedia-list"
-  },
-  {
-   "title": "Kannum Kannum Kollaiyadithaal",
-   "date": "2020-02-28",
-   "year": 2020,
-   "kind": "dubbed",
-   "language": "Tamil",
-   "director": "Desingh Periyasamy",
-   "cast": [
-    "Dulquer Salmaan",
-    "Ritu Varma",
-    "Rakshan",
-    "Niranjani Ahathian"
-   ],
-   "wiki": "Kannum Kannum Kollaiyadithaal",
-   "source": "film-data"
   },
   {
    "title": "Raahu",
@@ -36779,22 +36504,6 @@
    "source": "film-data"
   },
   {
-   "title": "Annaatthe",
-   "date": "2021-11-04",
-   "year": 2021,
-   "kind": "dubbed",
-   "language": "Tamil",
-   "director": "Siva",
-   "cast": [
-    "Rajinikanth",
-    "Khushbu",
-    "Meena",
-    "Nayanthara"
-   ],
-   "wiki": "Annaatthe",
-   "source": "film-data"
-  },
-  {
    "title": "Enemy",
    "date": "2021-11-04",
    "year": 2021,
@@ -36827,22 +36536,6 @@
    ],
    "wiki": "Manchi Rojulochaie",
    "source": "wikipedia-list"
-  },
-  {
-   "title": "Kurup",
-   "date": "2021-11-12",
-   "year": 2021,
-   "kind": "dubbed",
-   "language": "Malayalam",
-   "director": "Srinath Rajendran",
-   "cast": [
-    "Dulquer Salmaan",
-    "Indrajith Sukumaran",
-    "Sobhita Dhulipala",
-    "Shine Tom Chacko"
-   ],
-   "wiki": "Kurup (film)",
-   "source": "film-data"
   },
   {
    "title": "Pushpaka Vimanam",
@@ -40966,22 +40659,6 @@
    "source": "wikipedia-list"
   },
   {
-   "title": "Jailer",
-   "date": "2023-08-10",
-   "year": 2023,
-   "kind": "dubbed",
-   "language": "Tamil",
-   "director": "Nelson Dilipkumar",
-   "cast": [
-    "Rajinikanth",
-    "Ramya Krishnan",
-    "Vinayakan",
-    "Tamannaah Bhatia"
-   ],
-   "wiki": "Jailer (2023 Tamil film)",
-   "source": "film-data"
-  },
-  {
    "title": "Bhola Shankar",
    "date": "2023-08-11",
    "year": 2023,
@@ -41083,22 +40760,6 @@
    ],
    "wiki": "Prem Kumar (film)",
    "source": "wikipedia-list"
-  },
-  {
-   "title": "King of Kotha",
-   "date": "2023-08-24",
-   "year": 2023,
-   "kind": "dubbed",
-   "language": "Malayalam",
-   "director": "Abhilash Joshiy",
-   "cast": [
-    "Dulquer Salmaan",
-    "Shabeer Kallarakkal",
-    "Aishwarya Lakshmi",
-    "Prasanna"
-   ],
-   "wiki": "King of Kotha",
-   "source": "film-data"
   },
   {
    "title": "Bedurulanka 2012",
@@ -46151,22 +45812,6 @@
    "source": "wikipedia-list"
   },
   {
-   "title": "Vettaiyan",
-   "date": "2024-10-10",
-   "year": 2024,
-   "kind": "dubbed",
-   "language": "Tamil",
-   "director": "T. J. Gnanavel",
-   "cast": [
-    "Rajinikanth",
-    "Amitabh Bachchan",
-    "Fahadh Faasil",
-    "Rana Daggubati"
-   ],
-   "wiki": "Vettaiyan",
-   "source": "film-data"
-  },
-  {
    "title": "Maa Nanna Superhero",
    "date": "2024-10-11",
    "year": 2024,
@@ -48937,22 +48582,6 @@
    "source": "wikipedia-list"
   },
   {
-   "title": "Coolie",
-   "date": "2025-08-14",
-   "year": 2025,
-   "kind": "dubbed",
-   "language": "Tamil",
-   "director": "Lokesh Kanagaraj",
-   "cast": [
-    "Rajinikanth",
-    "Nagarjuna Akkineni",
-    "Soubin Shahir",
-    "Upendra"
-   ],
-   "wiki": "Coolie (2025 film)",
-   "source": "film-data"
-  },
-  {
    "title": "Meghalu Cheppina Prema Katha",
    "date": "2025-08-22",
    "year": 2025,
@@ -49559,22 +49188,6 @@
    ],
    "wiki": "Jigris",
    "source": "wikipedia-list"
-  },
-  {
-   "title": "Kaantha",
-   "date": "2025-11-14",
-   "year": 2025,
-   "kind": "dubbed",
-   "language": "Tamil",
-   "director": "Selvamani Selvaraj",
-   "cast": [
-    "Dulquer Salman",
-    "P. Samuthirakani",
-    "Rana Daggubati",
-    "Bhagyashri Borse"
-   ],
-   "wiki": "Kaantha",
-   "source": "film-data"
   },
   {
    "title": "Love OTP",
@@ -51200,9 +50813,11 @@
    "cast": [
     "Venkat",
     "Hebah Patel",
-    "Saloni Aswani"
+    "Saloni Aswani",
+    "Natasha Singh",
+    "Srihari Palla"
    ],
-   "wiki": null,
+   "wiki": "Harudu",
    "source": "wikipedia-list"
   },
   {
@@ -51652,7 +51267,8 @@
    "director": "Akella V Krishna",
    "cast": [
     "Jagapathi Babu",
-    "Laya and Hrithika Srinivas"
+    "Laya",
+    "Hrithika Srinivas"
    ],
    "wiki": null,
    "source": "wikipedia-list"
@@ -51931,22 +51547,6 @@
    "source": "wikipedia-list"
   },
   {
-   "title": "I'm Game",
-   "date": "2026-09-03",
-   "year": 2026,
-   "kind": "dubbed",
-   "language": "Malayalam",
-   "director": "Nahas Hidhayath",
-   "cast": [
-    "Dulquer Salmaan",
-    "Antony Varghese",
-    "Mysskin",
-    "Kayadu Lohar"
-   ],
-   "wiki": "I'm Game (film)",
-   "source": "film-data"
-  },
-  {
    "title": "Romanchakam",
    "date": "2026-09-03",
    "year": 2026,
@@ -52063,7 +51663,7 @@
     "Anand Deverakonda",
     "Vaishnavi Chaitanya"
    ],
-   "wiki": null,
+   "wiki": "Epic (2026 film)",
    "source": "wikipedia-list"
   },
   {
@@ -52358,22 +51958,6 @@
    "source": "wikipedia-list"
   },
   {
-   "title": "Jailer 2",
-   "date": "2026-10-15",
-   "year": 2026,
-   "kind": "dubbed",
-   "language": "Tamil",
-   "director": "Nelson Dilipkumar",
-   "cast": [
-    "Rajinikanth",
-    "S. J. Suryah",
-    "Mithun Chakraborty",
-    "Suraj Venjaramoodu"
-   ],
-   "wiki": "Jailer 2",
-   "source": "film-data"
-  },
-  {
    "title": "Ranabaali",
    "date": "2026-10-16",
    "year": 2026,
@@ -52483,7 +52067,7 @@
    "source": "wikipedia-list"
   },
   {
-   "title": "Aadarsha Kutumbam House No: 47 - AK47",
+   "title": "Aadarsha Kutumbam House No: 47",
    "date": "2026-10-30",
    "year": 2026,
    "kind": "theatrical",
@@ -52494,7 +52078,7 @@
     "Srinidhi Shetty",
     "Nara Rohith"
    ],
-   "wiki": "Aadarsha Kutumbam House No: 47 - AK47",
+   "wiki": "Aadarsha Kutumbam House No: 47",
    "source": "wikipedia-list"
   },
   {
@@ -52613,7 +52197,7 @@
     "Aniesh Reddy",
     "Anaswara Rajan"
    ],
-   "wiki": null,
+   "wiki": "Itllu Arjuna",
    "source": "wikipedia-list"
   },
   {
@@ -52721,7 +52305,7 @@
     "Anupama Parameshwaran",
     "Dimple Hayathi"
    ],
-   "wiki": null,
+   "wiki": "Bhogi (film)",
    "source": "wikipedia-list"
   },
   {
@@ -52735,6 +52319,24 @@
     "Rajath Raghav",
     "Kajal Choudhary",
     "Baby Parinitha"
+   ],
+   "wiki": null,
+   "source": "wikipedia-list"
+  },
+  {
+   "title": "Hey Kannamma",
+   "date": "2026-11-27",
+   "year": 2026,
+   "kind": "theatrical",
+   "language": null,
+   "director": "Sasi Kumar Muthuluri",
+   "cast": [
+    "Yashwanth Master",
+    "Dhanashree Verma",
+    "Karthika Muralidharan",
+    "Venkatesh Kakumanu",
+    "Brahmaji",
+    "Vennela Kishore"
    ],
    "wiki": null,
    "source": "wikipedia-list"
@@ -52764,25 +52366,10 @@
    "director": "Murali Kanth Devasoth",
    "cast": [
     "Nithiin",
-    "Aafiya Sayed"
+    "Aafiya Sayed",
+    "P. Sai Kumar"
    ],
-   "wiki": null,
-   "source": "wikipedia-list"
-  },
-  {
-   "title": "Legacy",
-   "date": "2026-12-04",
-   "year": 2026,
-   "kind": "theatrical",
-   "language": null,
-   "director": "Saikiran Reddy Daida",
-   "cast": [
-    "Vishwak Sen",
-    "Ekta Rathod",
-    "Kushee Ravi",
-    "Kay Kay Menon"
-   ],
-   "wiki": null,
+   "wiki": "Alias Rukmini",
    "source": "wikipedia-list"
   },
   {
@@ -52797,7 +52384,7 @@
     "Thiruveer",
     "Goparaju Ramana"
    ],
-   "wiki": "Srimathi (2026 film)",
+   "wiki": null,
    "source": "wikipedia-list"
   },
   {
@@ -52810,23 +52397,36 @@
    "cast": [
     "Naga Chaitanya",
     "Meenakshi Chaudhary",
+    "Jayaram",
     "Sparsh Shrivastava"
    ],
-   "wiki": null,
+   "wiki": "Vrushakarma",
    "source": "wikipedia-list"
   },
   {
-   "title": "Pocket Rockkets",
+   "title": "Idupu Kayitham",
    "date": "2026-12-11",
    "year": 2026,
    "kind": "theatrical",
    "language": null,
-   "director": "Rudra Atri",
+   "director": "Vamsi Reddy Dondapati",
    "cast": [
-    "Trinadh Varma",
-    "Nirmal",
-    "Shriya Kontham",
-    "J. D. Chakravarthy"
+    "Priyadarshi Pulikonda",
+    "Naga Durga"
+   ],
+   "wiki": "Idupu Kayitham",
+   "source": "wikipedia-list"
+  },
+  {
+   "title": "Rayavalasa",
+   "date": "2026-12-11",
+   "year": 2026,
+   "kind": "theatrical",
+   "language": null,
+   "director": "Radhika Jayanthi",
+   "cast": [
+    "Karthik Jayanthi",
+    "Sreesha Nulu"
    ],
    "wiki": null,
    "source": "wikipedia-list"
