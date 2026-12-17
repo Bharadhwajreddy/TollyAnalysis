@@ -68,18 +68,52 @@ test.describe("Directors board", () => {
     await page.getByRole("button", { name: /Show all/ }).click();
     await expect(rowsOf(page).last().locator("td.pos .pn")).toHaveText("–");
 
-    await sorts.getByRole("radio", { name: "Film score" }).click();
+    const more = page.getByLabel("More sorts");
+    await more.selectOption("score");
+    await expect(page).toHaveURL(/sort=score/);
     const ranks = await rowsOf(page).locator("td.pos .pn").allInnerTexts();
     const nums = ranks.filter((r) => r !== "–").map(Number);
     // Competition ranking: never decreasing, and a tie skips the places it shares.
     nums.forEach((n, i) => i && expect(n).toBeGreaterThanOrEqual(nums[i - 1]));
     nums.forEach((n, i) => i && n !== nums[i - 1] && expect(n).toBe(i + 1));
 
-    await sorts.getByRole("radio", { name: "Name" }).click();
+    await more.selectOption("name");
     await expect(page.locator("#dir-h")).toHaveText("A to Z");
-    await expect(count(page)).toContainText("# is his place by hit rate");
+    await expect(count(page)).toContainText("# is his place on the Director Index");
     const all = await rowsOf(page).evaluateAll((trs) => trs.map((tr) => tr.querySelector(".who .nmlink")?.textContent ?? ""));
     expect(all).toEqual([...all].sort((a, b) => a.localeCompare(b)));
+  });
+
+  test("the Director Index is the default, with a podium, a films filter and a way back to the top", async ({ page }) => {
+    await open(page, "/directors");
+    await expect(page.locator("#dir-h")).toHaveText("Ranked by Director Index");
+    await expect(page.locator("#dir-table thead th").last()).toHaveText("Score");
+    // No duplicate hit rate column when it is not the sort.
+    await expect(page.locator("#dir-table thead th.c-rate")).toHaveCount(1);
+    await page.getByRole("radiogroup", { name: "Rank by" }).getByRole("radio", { name: "Hit %" }).click();
+    await expect(page.locator("#dir-table thead th.c-rate")).toBeHidden();
+    await expect(page.locator("#dir-table thead th").last()).toHaveText(/Hit/);
+
+    const podium = page.getByRole("list", { name: "Top three directors" });
+    await expect(podium.getByRole("listitem")).toHaveCount(3);
+    await expect(podium.getByRole("link").first()).toHaveAttribute("aria-label", /^(Joint )?No\. \d: .+, Director Index \d+\.\d$/);
+
+    await open(page, "/directors");
+    const films = page.getByRole("radiogroup", { name: "Films directed" });
+    const total = Number((await count(page).innerText()).match(/of (\d+)/)![1]);
+    await films.getByRole("radio", { name: /^10\+/ }).click();
+    await expect(page).toHaveURL(/films=10/);
+    const shown = Number((await count(page).innerText()).match(/Showing (\d+)/)![1]);
+    expect(shown).toBeLessThan(total);
+    expect(shown).toBeGreaterThan(0);
+
+    await open(page, "/directors");
+    await page.getByRole("button", { name: /Show all/ }).click();
+    const back = page.getByRole("button", { name: "Back to top 20" });
+    await expect(back).toBeVisible();
+    await back.click();
+    await expect(rowsOf(page)).toHaveCount(20);
+    await expect(page.locator("#dir-h")).toBeInViewport();
   });
 
   test("a shared link opens the same view; chips remove one filter, Clear all removes them all", async ({ page }) => {
