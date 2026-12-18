@@ -139,28 +139,19 @@
   transform-origin: 50% 100%;
   animation: pod-step var(--t-slow) var(--ease) backwards;
 }
-:is(.pb-pod, .ph-aside) .pod :is(img, .pmono) {
-  animation: pod-face var(--t-slow) var(--ease) backwards;
-}
-:is(.pb-pod, .ph-aside) .pod.p1 :is(.blk, img, .pmono) {
+:is(.pb-pod, .ph-aside) .pod.p1 .blk {
   animation-delay: 120ms;
 }
-:is(.pb-pod, .ph-aside) .pod.p2 :is(.blk, img, .pmono) {
+:is(.pb-pod, .ph-aside) .pod.p2 .blk {
   animation-delay: 160ms;
 }
-:is(.pb-pod, .ph-aside) .pod.p3 :is(.blk, img, .pmono) {
+:is(.pb-pod, .ph-aside) .pod.p3 .blk {
   animation-delay: 200ms;
 }
 @keyframes pod-step {
   from {
     transform: scaleY(0.2);
     opacity: 0.4;
-  }
-}
-@keyframes pod-face {
-  from {
-    transform: translateY(14px) scale(0.92);
-    opacity: 0;
   }
 }
 
@@ -289,4 +280,26 @@ details {
   .skel {
     animation: none;
   }
+}
+
+/* ── Hover: the few controls that still snapped between states now ease (colour, border, background) ── */
+:is(.wall a, .hb-nav a, .hb-pn a, .moredet > summary, .fh-title a, .ft-mail a) {
+  transition:
+    color var(--t-fast) var(--ease),
+    background-color var(--t-fast) var(--ease),
+    border-color var(--t-fast) var(--ease),
+    text-decoration-color var(--t-fast) var(--ease),
+    transform var(--t-fast) var(--ease);
+}
+
+/* ── Press: header links, crumbs and the hero page's rank arrows give under the finger like the buttons do ── */
+:is(.nav a, .how, .logo, .crumb, .hb-nav a, .hb-pn a) {
+  transition:
+    color var(--t-fast) var(--ease),
+    background-color var(--t-fast) var(--ease),
+    border-color var(--t-fast) var(--ease),
+    transform var(--t-instant) var(--ease-press);
+}
+:is(.nav a, .how, .logo, .crumb, .hb-nav a, .hb-pn a):active {
+  transform: scale(0.97);
 }
