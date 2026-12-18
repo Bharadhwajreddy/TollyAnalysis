@@ -15,6 +15,7 @@ import { heroPhoto } from "@/lib/constants/photos";
 import { DATA_MODE } from "@/lib/env";
 import { tollyIndexEnabled } from "@/lib/features";
 import { INTRO_GUARD } from "@/lib/intro";
+import { SITE_DESCRIPTION, SITE_KEYWORDS, SITE_LOCALE, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/seo";
 import { THEME_GUARD } from "@/lib/theme";
 import { getTollyRanking } from "@/lib/tolly/view";
 import "./fonts/inter.css";
@@ -47,9 +48,33 @@ const barlow = localFont({
 // The logo: swaps in on next/font's metric-matched Times fallback.
 const playfair = Playfair_Display({ variable: "--font-playfair", subsets: ["latin"], weight: ["700"], display: "swap" });
 
+/**
+ * Site-wide defaults. Deliberately no `alternates.canonical` and no `openGraph.url` here: metadata merges shallowly,
+ * so a root canonical of "/" would be inherited by every page that sets none and tell search engines each of them is
+ * a duplicate of the home page. Every indexable page sets its own canonical and OpenGraph block through `withSeo()`
+ * (lib/seo.ts).
+ */
 export const metadata: Metadata = {
-  title: { default: "Tollywood Analysis · Who is Tollywood’s biggest hero?", template: "%s · Tollywood Analysis" },
-  description: "Who is the real No. 1 hero of Tollywood? Every film since 2000, hits and flops, in one score. Made by fans, for fans.",
+  metadataBase: new URL(SITE_URL),
+  applicationName: SITE_NAME,
+  title: { default: SITE_TITLE, template: `%s · ${SITE_NAME}` },
+  description: SITE_DESCRIPTION,
+  keywords: SITE_KEYWORDS,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  category: "entertainment",
+  // Box-office figures such as "1,042" must not turn into phone links on iOS.
+  formatDetection: { telephone: false, email: false, address: false },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  },
+  // Bing Webmaster Tools (the IndexNow key file sits in public/).
+  verification: { other: { "msvalidate.01": "67320882F622547CD076E83EED0C41E2" } },
+  openGraph: { title: SITE_TITLE, description: SITE_DESCRIPTION, siteName: SITE_NAME, locale: SITE_LOCALE, type: "website" },
+  twitter: { card: "summary", title: SITE_TITLE, description: SITE_DESCRIPTION },
 };
 
 export const viewport: Viewport = {

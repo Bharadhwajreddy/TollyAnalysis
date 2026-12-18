@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { Ticket } from "@/components/home2/tickets";
@@ -8,10 +9,10 @@ import { date, int } from "@/lib/format";
 import { FILM_SCOPE } from "@/lib/film-rank";
 import { OUTCOME_VAR, type Outcome } from "@/lib/ledger-types";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo({
   title: "Annexure · Data coverage",
   description: "How many films have a score, a verdict and a reported gross, and the gaps we are still filling. Missing numbers never count as zero.",
-};
+}, "/annexure/coverage");
 
 const share = (n: number, of: number) => (of ? `${Math.round((n / of) * 100)}%` : "–");
 

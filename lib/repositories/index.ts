@@ -6,6 +6,7 @@ import { leftOutDetail, leftOutKind } from "@/lib/left-out";
 import { METHODOLOGY, type MethodologyVersion } from "@/lib/constants/methodology";
 import { INITIAL_ROSTER } from "@/lib/constants/roster";
 import { generateDemoDataset } from "@/lib/data/demo/generate";
+import { buildRealDataset } from "@/lib/data/real/load";
 import type { Dataset, FilterWindow, Person } from "@/lib/domain/types";
 import { DATA_MODE } from "@/lib/env";
 import { toHeroView, type DashboardData, type DataMeta } from "@/lib/view-models";
@@ -13,6 +14,7 @@ import { toHeroView, type DashboardData, type DataMeta } from "@/lib/view-models
 /**
  * Single entry point for reading benchmark data.
  * - demo: synthetic dataset, computed in-process by the calculation engine.
+ * - real: bundled Wikipedia/Wikidata snapshot, pre-computed at module startup so edge requests use ~0ms CPU.
  * - live: dataset + active methodology loaded from Postgres; hero metrics come from
  *   the latest persisted `hero_metric_snapshots` written by the recalculation job.
  */
@@ -21,36 +23,91 @@ interface Loaded {
   dataset: Dataset;
   methodology: MethodologyVersion;
   engine: EngineOutput;
-  /** Persisted snapshots (live) or engine snapshots (demo). */
+  /** Persisted snapshots (live) or engine snapshots (demo/real). */
   snapshots: Record<FilterWindow, HeroSnapshot[]>;
   calculatedAt: string | null;
 }
 
 // Kept on globalThis so route handlers and pages (separate module instances) share one cache.
-const cache = globalThis as unknown as { __taDemo?: Loaded; __taLive?: { at: number; value: Loaded } | null };
+// Lazily populated on first data access so cold Worker imports for static ASSETS or light routes
+// do not burn CPU/RAM building the entire dataset/dashboard upfront.
+interface TollyCache {
+  demo?: Loaded;
+  dashboard?: DashboardData;
+  live?: { at: number; value: Loaded } | null;
+  livePromise?: Promise<Loaded> | null;
+}
+
+const g = globalThis as unknown as {
+  __tollyCache?: TollyCache;
+  __tollyDirectorsCache?: unknown;
+};
+const cache: TollyCache = (g.__tollyCache ??= {});
 const LIVE_TTL_MS = 60_000;
+
+function ensureStaticLoaded(): Loaded {
+  if (!cache.demo) {
+    const dataset = DATA_MODE === "real" ? buildRealDataset() : generateDemoDataset();
+    const engine = runEngine(dataset, METHODOLOGY, `${dataset.asOf}T06:00:00Z`);
+    cache.demo = { dataset, methodology: METHODOLOGY, engine, snapshots: engine.snapshots, calculatedAt: engine.calculatedAt };
+  }
+  return cache.demo;
+}
+
+function ensureStaticDashboard(): DashboardData {
+  if (!cache.dashboard) {
+    const l = ensureStaticLoaded();
+    const people = new Map(l.dataset.people.map((p) => [p.slug, p]));
+    const roster = new Map(INITIAL_ROSTER.map((r) => [r.slug, r]));
+    const personInfo = (slug: string) => ({
+      family: people.get(slug)?.family ?? roster.get(slug)?.family ?? "other",
+      debutYear: people.get(slug)?.debutYear ?? null,
+    });
+    const windows = Object.fromEntries(
+      (Object.keys(l.snapshots) as FilterWindow[]).map((w) => [
+        w,
+        l.snapshots[w].map((s) => toHeroView(s, personInfo(s.slug))),
+      ]),
+    ) as DashboardData["windows"];
+    cache.dashboard = {
+      mode: l.dataset.mode,
+      asOf: l.dataset.asOf,
+      calculatedAt: l.calculatedAt,
+      methodologyId: l.methodology.id,
+      methodologyName: l.methodology.versionName,
+      windows,
+    };
+  }
+  return cache.dashboard;
+}
 
 export async function load(): Promise<Loaded> {
   if (DATA_MODE === "live") {
     // Live data must be read per request, never frozen into the static build.
     await connection();
-    const hit = cache.__taLive;
+    const hit = cache.live;
     if (hit && Date.now() - hit.at < LIVE_TTL_MS) return hit.value;
-    const { loadLive } = await import("./live");
-    const value = await loadLive();
-    cache.__taLive = { at: Date.now(), value };
-    return value;
+    if (!cache.livePromise) {
+      cache.livePromise = import("./live")
+        .then(({ loadLive }) => loadLive())
+        .then((value) => {
+          cache.live = { at: Date.now(), value };
+          return value;
+        })
+        .finally(() => {
+          cache.livePromise = null;
+        });
+    }
+    return cache.livePromise;
   }
-  if (!cache.__taDemo) {
-    const dataset = DATA_MODE === "real" ? (await import("@/lib/data/real/load")).buildRealDataset() : generateDemoDataset();
-    const engine = runEngine(dataset, METHODOLOGY, `${dataset.asOf}T06:00:00Z`);
-    cache.__taDemo = { dataset, methodology: METHODOLOGY, engine, snapshots: engine.snapshots, calculatedAt: engine.calculatedAt };
-  }
-  return cache.__taDemo;
+  return ensureStaticLoaded();
 }
 
 export function invalidateCache() {
-  cache.__taLive = null;
+  cache.live = null;
+  cache.livePromise = null;
+  cache.dashboard = undefined;
+  g.__tollyDirectorsCache = undefined;
 }
 
 export async function getMeta(): Promise<DataMeta> {
@@ -65,6 +122,9 @@ export async function getMeta(): Promise<DataMeta> {
 }
 
 export async function getDashboardData(): Promise<DashboardData> {
+  if (DATA_MODE !== "live") {
+    return ensureStaticDashboard();
+  }
   const l = await load();
   const meta = await getMeta();
   const people = new Map(l.dataset.people.map((p) => [p.slug, p]));
@@ -77,7 +137,7 @@ export async function getDashboardData(): Promise<DashboardData> {
     (Object.keys(l.snapshots) as FilterWindow[]).map((w) => [
       w,
       l.snapshots[w]
-        .filter((s) => DATA_MODE !== "live" || s.confidence !== "insufficient")
+        .filter((s) => s.confidence !== "insufficient")
         .map((s) => toHeroView(s, personInfo(s.slug))),
     ]),
   ) as DashboardData["windows"];

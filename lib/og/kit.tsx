@@ -1,9 +1,8 @@
 import "server-only";
 /* eslint-disable @next/next/no-img-element -- Satori draws <img>, not next/image */
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import type { CSSProperties, ReactNode } from "react";
 import type { Outcome } from "@/lib/ledger-types";
+import { publicFile } from "@/lib/og/public-file";
 import { SITE_HOST, SITE_NAME, type CardSize } from "@/lib/og/site";
 
 /*
@@ -12,7 +11,9 @@ import { SITE_HOST, SITE_NAME, type CardSize } from "@/lib/og/site";
  * Satori lays out with flexbox only, so every box with more than one child says display: flex.
  */
 
-const FONT_DIR = join(process.cwd(), "lib/og/fonts");
+// In public/ so every host can reach them: read from disk where the files sit beside the server (node, Vercel, which
+// traces them into the card route), read through the static-assets binding where they do not (Cloudflare Workers).
+const FONT_PATH = "/og-fonts";
 // Barlow Condensed and Inter: SIL Open Font License 1.1. Static TTF cuts of the faces the site already ships.
 const fontFiles = [
   { name: "Barlow Condensed", file: "barlow-condensed-600.ttf", weight: 600 },
@@ -22,10 +23,21 @@ const fontFiles = [
   { name: "Inter", file: "inter-800.ttf", weight: 800 },
 ] as const;
 
-type FontDef = { name: string; data: Buffer; weight: 400 | 600 | 700 | 800; style: "normal" };
+type FontDef = { name: string; data: ArrayBuffer; weight: 400 | 600 | 700 | 800; style: "normal" };
+
+async function fontData(file: string, origin?: string): Promise<ArrayBuffer> {
+  const data = await publicFile(`${FONT_PATH}/${file}`, origin);
+  if (!data) throw new Error(`Card font ${file} not found`);
+  return data;
+}
+
 let fontsP: Promise<FontDef[]> | null = null;
-export function cardFonts(): Promise<FontDef[]> {
-  fontsP ??= Promise.all(fontFiles.map(async (f) => ({ name: f.name, data: await readFile(join(FONT_DIR, f.file)), weight: f.weight, style: "normal" as const })));
+/** The card fonts, loaded once per server instance. `origin` is the fallback when they are not on disk. */
+export function cardFonts(origin?: string): Promise<FontDef[]> {
+  fontsP ??= Promise.all(fontFiles.map(async (f) => ({ name: f.name, data: await fontData(f.file, origin), weight: f.weight, style: "normal" as const }))).catch((err) => {
+    fontsP = null;
+    throw err;
+  });
   return fontsP;
 }
 

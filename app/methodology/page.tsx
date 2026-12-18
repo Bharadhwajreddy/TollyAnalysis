@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { JsonLd, listingJsonLd, withSeo } from "@/lib/seo";
 import Link from "next/link";
 import { Ticket } from "@/components/home2/tickets";
 import { DirectorFormula, TollyFormula } from "@/components/methodology/formula";
@@ -11,7 +12,7 @@ import { getHeroSummaries } from "@/lib/ledger-rows";
 import { tollyMeta } from "@/lib/tolly/view";
 import { andList } from "@/lib/voice";
 
-export const metadata: Metadata = { title: "How it works", description: "How the Tolly Index gets cooked. Every ingredient and every quantity, all on the table." };
+export const metadata: Metadata = withSeo({ title: "How it works", description: "How the Tolly Index gets cooked. Every ingredient and every quantity, all on the table." }, "/methodology");
 
 /** The five ingredients of the Tolly Index (the quantities are in #formula). */
 const INGREDIENTS = [
@@ -49,6 +50,7 @@ export default async function MethodologyPage() {
   const showTolly = DATA_MODE === "real" && tollyIndexEnabled();
   return (
     <div className="wrap pg">
+      <JsonLd data={listingJsonLd({ path: "/methodology", name: "How it works", description: String(metadata.description), type: "WebPage" })} />
       <PageHead
         kicker={showTolly ? `How it works · data as of ${date(tollyMeta.asOf)}` : "How it works"}
         title="How it works"

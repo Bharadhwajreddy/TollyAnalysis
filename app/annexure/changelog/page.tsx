@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import Link from "next/link";
 import { PageHead } from "@/components/scorecard/page-head";
 import { getWhatChanged, type ChangeEntry } from "@/lib/changelog";
 import { date } from "@/lib/format";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo({
   title: "Annexure · What changed",
   description: "What changed on Tollywood Analysis and when. New heroes, fresh data, fixes.",
-};
+}, "/annexure/changelog");
 // Approved reader corrections appear as soon as an editor approves them.
 export const dynamic = "force-dynamic";
 

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import Link from "next/link";
 import { PageHead } from "@/components/scorecard/page-head";
 
-export const metadata: Metadata = { title: "Privacy policy", description: "No accounts, no ads, no tracking. What little we keep and how to get it deleted." };
+export const metadata: Metadata = withSeo({ title: "Privacy policy", description: "No accounts, no ads, no tracking. What little we keep and how to get it deleted." }, "/privacy");
 
 const UPDATED = "8 December 2026";
 

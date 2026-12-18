@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { JsonLd, listingJsonLd, withSeo } from "@/lib/seo";
 import Link from "next/link";
 import { PageHead } from "@/components/scorecard/page-head";
 import { CONTACT_EMAIL } from "@/lib/constants/site";
 
-export const metadata: Metadata = { title: "Contact us", description: "Wrong number, missing film or a better idea? Mail us. Two fans read every mail." };
+export const metadata: Metadata = withSeo({ title: "Contact us", description: "Wrong number, missing film or a better idea? Mail us. Two fans read every mail." }, "/contact");
 
 export default function ContactPage() {
   return (
     <div className="wrap pg read">
+      <JsonLd data={listingJsonLd({ path: "/contact", name: "Contact us", description: String(metadata.description), type: "ContactPage" })} />
       <PageHead lite kicker="Write to us" title="Contact us" sub="Saw something off? Tell us ra, we’ll fix it." />
       <section className="card sec prose" aria-label="How to reach us" style={{ paddingTop: 22 }}>
         <p>

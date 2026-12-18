@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- small local portraits */
 import type { Metadata } from "next";
+import { directorsJsonLd, JsonLd, withSeo } from "@/lib/seo";
 import Link from "next/link";
 import { DirectorBoard } from "@/components/directors/board";
 import { Podium } from "@/components/home2/podium";
@@ -10,17 +11,17 @@ import { PairingsGrid } from "@/components/scorecard/pairings";
 import { pairLine } from "@/lib/pair-line";
 import { pairName } from "@/lib/voice";
 import { directorPhoto } from "@/lib/director-photos";
-import { parseState } from "@/lib/director-board";
+import { DEFAULT_STATE } from "@/lib/director-board";
 import { getDirectorBoard, heroImg, type UpDirector } from "@/lib/director-rows";
 import { MIN_JUDGED } from "@/lib/directors";
 import { date, int } from "@/lib/format";
 import { getPairings } from "@/lib/pairings";
 import { releasesAsOf } from "@/lib/releases";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo({
   title: "Directors",
   description: "Which Telugu directors deliver hits? Every director since 2000, ranked by hit rate, plus the combos that never miss.",
-};
+}, "/directors");
 
 function UpCard({ d }: { d: UpDirector }) {
   const need = MIN_JUDGED - d.judged;
@@ -62,8 +63,8 @@ function UpCard({ d }: { d: UpDirector }) {
   );
 }
 
-export default async function DirectorsPage(props: PageProps<"/directors">) {
-  const [board, pairs, sp] = await Promise.all([getDirectorBoard(), getPairings(14), props.searchParams]);
+export default async function DirectorsPage() {
+  const [board, pairs] = await Promise.all([getDirectorBoard(), getPairings(14)]);
   const { ranked, up } = board;
   const top = ranked[0];
   const thisYear = Number(releasesAsOf.slice(0, 4));
@@ -79,6 +80,7 @@ export default async function DirectorsPage(props: PageProps<"/directors">) {
 
   return (
     <div className="wrap pg">
+      <JsonLd data={await directorsJsonLd(String(metadata.description))} />
       <PageHead
         kicker="Directors · Telugu films since 2000"
         title={
@@ -109,7 +111,7 @@ export default async function DirectorsPage(props: PageProps<"/directors">) {
         </div>
       </PageHead>
 
-      <DirectorBoard rows={ranked} heroes={board.heroes} init={parseState(sp)} thisYear={thisYear} min={MIN_JUDGED} />
+      <DirectorBoard rows={ranked} heroes={board.heroes} init={DEFAULT_STATE} thisYear={thisYear} min={MIN_JUDGED} />
 
       <Sec
         id="pairs"

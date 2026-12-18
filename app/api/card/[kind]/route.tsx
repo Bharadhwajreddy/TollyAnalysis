@@ -54,7 +54,7 @@ export async function GET(req: NextRequest, ctx: RouteContext<"/api/card/[kind]"
   const missing = !el;
   return new ImageResponse(el ?? <MissingCard size={size} />, {
     ...CARD_SIZE[size],
-    fonts: await cardFonts(),
+    fonts: await cardFonts(origin),
     status: missing ? 404 : 200,
     headers: { "cache-control": missing ? "no-store" : `public, max-age=${maxAge}, s-maxage=${maxAge}, stale-while-revalidate=86400` },
   });

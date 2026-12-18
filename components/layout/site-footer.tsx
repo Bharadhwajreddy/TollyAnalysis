@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
-import { CONTACT_EMAIL } from "@/lib/constants/site";
+import { CONTACT_EMAIL, YOUTUBE_URL } from "@/lib/constants/site";
 import { date } from "@/lib/format";
 import { tollyMeta } from "@/lib/tolly/view";
 
@@ -52,9 +52,16 @@ export function SiteFooter() {
                 </li>
               ))}
               {c.title === "About us" && (
-                <li className="ft-mail">
-                  <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-                </li>
+                <>
+                  <li>
+                    <a href={YOUTUBE_URL} rel="me noopener noreferrer" target="_blank">
+                      YouTube
+                    </a>
+                  </li>
+                  <li className="ft-mail">
+                    <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+                  </li>
+                </>
               )}
             </ul>
           </div>

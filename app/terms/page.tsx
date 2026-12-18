@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import Link from "next/link";
 import { PageHead } from "@/components/scorecard/page-head";
 
-export const metadata: Metadata = { title: "Terms of use", description: "The house rules for Tollywood Analysis in plain words. What the scores are and how you can use them." };
+export const metadata: Metadata = withSeo({ title: "Terms of use", description: "The house rules for Tollywood Analysis in plain words. What the scores are and how you can use them." }, "/terms");
 
 const UPDATED = "7 November 2026";
 

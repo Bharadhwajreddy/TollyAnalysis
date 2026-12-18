@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import Link from "next/link";
 import { PageHead } from "@/components/scorecard/page-head";
 
-export const metadata: Metadata = { title: "Annexure & Sources", description: "The receipts behind every rank. Film-by-film proof, data credits, and where to shout if we got one wrong." };
+export const metadata: Metadata = withSeo({ title: "Annexure & Sources", description: "The receipts behind every rank. Film-by-film proof, data credits, and where to shout if we got one wrong." }, "/annexure");
 
 const CARDS = [
   { href: "/annexure/heroes", title: "Proof, film by film", body: "Pick your hero and check our working. Every film he led and where each verdict came from." },

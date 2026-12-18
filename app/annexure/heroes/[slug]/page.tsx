@@ -15,6 +15,7 @@ import { heroFilmRows } from "@/lib/heroes/film-rows";
 import { getLedger } from "@/lib/ledger";
 import { getHeroSummaries } from "@/lib/ledger-rows";
 import { getPerson } from "@/lib/repositories";
+import { NOT_INDEXED, withSeo } from "@/lib/seo";
 import { getTollyHero, getTollyRanking, tollyMeta, type TollyHeroView } from "@/lib/tolly/view";
 
 const real = () => DATA_MODE === "real" && tollyIndexEnabled();
@@ -23,8 +24,13 @@ export async function generateMetadata(props: PageProps<"/annexure/heroes/[slug]
   const { slug } = await props.params;
   const p = await getPerson(slug);
   return p
-    ? { title: `${p.displayName} · Proof, film by film`, description: `${p.displayName}’s Tolly Index taken apart. Every part and every film behind it, verdict by verdict.` }
-    : { title: "Hero not found" };
+    ? withSeo({ title: `${p.displayName} · Proof, film by film`, description: `${p.displayName}’s Tolly Index taken apart. Every part and every film behind it, verdict by verdict.` }, `/annexure/heroes/${slug}`)
+    : { title: "Hero not found", robots: NOT_INDEXED };
+}
+
+/** Every hero with a film gets his evidence page built ahead of time. */
+export async function generateStaticParams() {
+  return (await getHeroSummaries()).filter((h) => h.films > 0).map((h) => ({ slug: h.slug }));
 }
 
 /** What each part was worked out from, in plain numbers (never a weight). */

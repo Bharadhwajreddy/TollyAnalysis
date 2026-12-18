@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- small local portraits */
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import Link from "next/link";
 import { initials } from "@/components/home2/util";
 import { PageHead } from "@/components/scorecard/page-head";
@@ -9,10 +10,10 @@ import { plural } from "@/lib/format";
 import { getHeroSummaries } from "@/lib/ledger-rows";
 import { getTollyHero } from "@/lib/tolly/view";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo({
   title: "Annexure · Film-by-film evidence",
   description: "Every ranked hero’s score, opened up part by part, film by film. Receipts ready.",
-};
+}, "/annexure/heroes");
 
 export default async function HeroIndexPage() {
   const real = DATA_MODE === "real" && tollyIndexEnabled();

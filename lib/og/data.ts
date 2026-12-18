@@ -1,9 +1,8 @@
 import "server-only";
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { OUT, VERD } from "@/components/home2/util";
 import { verdictOf, recordOf } from "@/lib/calls";
 import { HERO_PHOTOS } from "@/lib/constants/photos";
+import { publicFile } from "@/lib/og/public-file";
 import { getHomeData } from "@/lib/home/data";
 import type { HHero, PartKey } from "@/lib/home/types";
 import { getLedger, isHit, countsInRate } from "@/lib/ledger";
@@ -30,25 +29,15 @@ const photoCache = new Map<string, string | null>();
 
 /**
  * A hero's free-licensed portrait (the same Wikimedia Commons file the site shows) as a data URI. Read from
- * public/ on disk; on a host where public/ is not beside the server, fetched from the site's own origin.
+ * public/ on disk, or through the static-assets binding on Cloudflare Workers (see publicFile).
  */
 export async function heroPhotoData(slug: string, origin?: string): Promise<string | null> {
   if (photoCache.has(slug)) return photoCache.get(slug)!;
   const file = HERO_PHOTOS[slug]?.file;
   let out: string | null = null;
   if (file && /^\/heroes\/[a-z0-9-]+\.(jpg|jpeg|png|webp)$/.test(file)) {
-    let buf: Buffer | null = null;
-    try {
-      buf = await readFile(join(process.cwd(), "public", file));
-    } catch {
-      if (origin)
-        try {
-          const r = await fetch(new URL(file, origin));
-          if (r.ok) buf = Buffer.from(await r.arrayBuffer());
-        } catch {
-          buf = null;
-        }
-    }
+    const data = await publicFile(file, origin);
+    const buf = data ? Buffer.from(data) : null;
     const type = buf ? sniff(buf) : null;
     // Some portraits are PNGs saved as .jpg: the type comes from the bytes, not the name.
     if (buf && type) out = `data:${type};base64,${buf.toString("base64")}`;

@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { JsonLd, listingJsonLd, withSeo } from "@/lib/seo";
 import { PageHead, Sec } from "@/components/scorecard/page-head";
 import { JobForm } from "@/components/site/job-form";
 import { CONTACT_EMAIL } from "@/lib/constants/site";
 
-export const metadata: Metadata = { title: "Careers", description: "Film jobs posted free, the day we have any. And a small favour from the two fans who run this site." };
+export const metadata: Metadata = withSeo({ title: "Careers", description: "Film jobs posted free, the day we have any. And a small favour from the two fans who run this site." }, "/careers");
 
 export default function CareersPage() {
   return (
     <div className="wrap pg read">
+      <JsonLd data={listingJsonLd({ path: "/careers", name: "Careers", description: String(metadata.description), type: "WebPage" })} />
       <PageHead lite kicker="Work in films" title="Careers" sub="Film jobs, posted free. And one small favour to ask." />
 
       <Sec id="openings" kicker="Right now" title="Openings">

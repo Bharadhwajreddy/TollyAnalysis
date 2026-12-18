@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Poll } from "@/components/home2/poll";
@@ -13,10 +14,10 @@ import { VERDICT_LABEL } from "@/lib/ledger-types";
 import { pollFilms } from "@/lib/polls";
 import "./friday.css";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo({
   title: "Friday hub",
   description: "This week’s Telugu releases, collections so far, verdicts and OTT dates. Monday’s fan fights start here.",
-};
+}, "/friday");
 
 // The page is built from lib/data/friday/weeks.json; rebuilding a few times a day moves "this Friday" along on its own.
 export const revalidate = 21600;

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import { PageHead } from "@/components/scorecard/page-head";
 import { DATA_SOURCES, IMDB_ATTRIBUTION, TMDB_NOTICE } from "@/lib/legal/data-licences";
 import { getSources } from "@/lib/repositories";
 
-export const metadata: Metadata = { title: "Data credits", description: "Where every number on the site comes from, and the credit we owe each source." };
+export const metadata: Metadata = withSeo({ title: "Data credits", description: "Where every number on the site comes from, and the credit we owe each source." }, "/annexure/sources");
 
 /** How we get at each source, in plain words. */
 const TYPE_LABEL: Record<string, string> = {

@@ -16,6 +16,7 @@ import { date } from "@/lib/format";
 import { getHomeData } from "@/lib/home/data";
 import { getDashboardData } from "@/lib/repositories";
 import { cardMetadata } from "@/lib/og/meta";
+import { homeJsonLd, JsonLd, withSeo } from "@/lib/seo";
 import { ShareButton } from "@/components/share/share-button";
 
 /** The end of the page: where to go next, one verb each (the heroes list is "Pick your hero", just above). */
@@ -27,12 +28,12 @@ const DIG = [
 ];
 
 /** The home page unfurls with the top-five podium card. */
-export const metadata: Metadata = cardMetadata("top5", {}, {
+export const metadata: Metadata = withSeo(cardMetadata("top5", {}, {
   title: "Who is Tollywood’s biggest hero?",
   description: "Who is the real No. 1 hero of Tollywood? Every film since 2000, hits and flops, in one score. Made by fans, for fans.",
   alt: "The Tolly Index top five on a podium",
   url: "/",
-});
+}), "/");
 
 /** Today in India, at render time (the Friday section re-checks the date in the browser). */
 const todayIST = () => new Date(Date.now() + 5.5 * 3600_000).toISOString().slice(0, 10);
@@ -46,6 +47,7 @@ export default async function HomePage() {
 
   return (
     <div className="wrap home" id="top">
+      <JsonLd data={await homeJsonLd()} />
       <Banner top={d.heroes.slice(0, 5)} heroes={d.totals.heroes} films={d.totals.films} />
       <Leaderboard
         heroes={d.heroes}

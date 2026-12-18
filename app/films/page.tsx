@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { JsonLd, listingJsonLd, withSeo } from "@/lib/seo";
 import { Suspense } from "react";
 import { PageHead, PhStat } from "@/components/scorecard/page-head";
 import { FilmsBoard, type BoardFilm } from "@/components/scorecard/films-board";
@@ -7,10 +8,10 @@ import { int } from "@/lib/format";
 import { getLedger } from "@/lib/ledger";
 import { getHeroSummaries } from "@/lib/ledger-rows";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo({
   title: "Films",
   description: "Every Telugu film since 2000 with our heroes. The most loved, the biggest and the ones that hurt.",
-};
+}, "/films");
 
 export default async function FilmsPage() {
   const [ledger, summaries] = await Promise.all([getLedger(), getHeroSummaries()]);
@@ -34,6 +35,7 @@ export default async function FilmsPage() {
   const money = films.filter((f) => f.g !== null && f.b !== null).length;
   return (
     <div className="wrap pg">
+      <JsonLd data={listingJsonLd({ path: "/films", name: "Films", description: String(metadata.description) })} />
       <PageHead
         kicker="Films · since 2000"
         title={

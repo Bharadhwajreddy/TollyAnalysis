@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import { PageHead } from "@/components/scorecard/page-head";
 import { CorrectionForm } from "@/components/annexure/correction-form";
 
-export const metadata: Metadata = { title: "Annexure · Suggest a Correction", description: "Found a wrong verdict, gross or date? Send it with a source link and an editor checks it before anything changes." };
+export const metadata: Metadata = withSeo({ title: "Annexure · Suggest a Correction", description: "Found a wrong verdict, gross or date? Send it with a source link and an editor checks it before anything changes." }, "/annexure/corrections");
 
 export default async function CorrectionsPage(props: PageProps<"/annexure/corrections">) {
   const sp = await props.searchParams;

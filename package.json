@@ -44,14 +44,19 @@
     "photos:directors": "tsx --conditions=react-server scripts/fetch-director-photos.mts",
     "tolly:update": "bash scripts/tolly/update.sh",
     "releases:update": "tsx scripts/releases.mts",
-    "friday:update": "tsx scripts/releases.mts && tsx scripts/friday.mts"
+    "friday:update": "tsx scripts/releases.mts && tsx scripts/friday.mts",
+    "cf:build": "opennextjs-cloudflare build && node scripts/build-static-cache-manifest.mjs",
+    "edge:manifest": "node scripts/build-static-cache-manifest.mjs",
+    "preview": "npm run cf:build && opennextjs-cloudflare preview",
+    "deploy": "npm run cf:build && opennextjs-cloudflare deploy",
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.9.1",
     "@tanstack/react-table": "^8.21.3",
     "d3-force": "^3.0.0",
     "drizzle-orm": "^0.45.3",
-    "next": "16.3.6",
+    "next": "^16.4.6",
     "postgres": "^3.4.9",
     "react": "19.2.8",
     "react-dom": "19.2.8",
@@ -61,6 +66,7 @@
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.5.8",
+    "@opennextjs/cloudflare": "^1.20.17",
     "@playwright/test": "^1.63.0",
     "@tailwindcss/postcss": "^4",
     "@types/d3-force": "^3.0.10",
@@ -70,11 +76,12 @@
     "cheerio": "^1.2.0",
     "drizzle-kit": "^0.31.11",
     "eslint": "^9",
-    "eslint-config-next": "16.3.6",
+    "eslint-config-next": "^16.4.6",
     "tailwindcss": "^4",
     "tsx": "^4.23.15",
     "typescript": "^5",
-    "vitest": "^5.0.2"
+    "vitest": "^5.0.2",
+    "wrangler": "^4.164.0"
   },
   "engines": {
     "node": ">=20.9"

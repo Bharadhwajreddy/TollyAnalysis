@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import Link from "next/link";
 import { PageHead, PhStat } from "@/components/scorecard/page-head";
 import { EDITORIALLY_EXCLUDED_NAMES } from "@/lib/constants/roster";
@@ -7,10 +8,10 @@ import { INDUSTRY } from "@/lib/heroes/data";
 import { LEFT_OUT_LABEL, LEFT_OUT_ORDER, type LeftOutKind } from "@/lib/left-out";
 import { getRegistry } from "@/lib/repositories";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo({
   title: "Annexure · Hero registry",
-  description: "Every hero we track, how many of his films count as a lead role, and the films we left out, with the reason.",
-};
+  description: "Every hero, his lead films, and the films we left out with the reason.",
+}, "/annexure/registry");
 
 type Row = Awaited<ReturnType<typeof getRegistry>>[number];
 const INDUSTRY_ORDER = ["telugu", "tamil", "malayalam", "kannada", "hindi"];

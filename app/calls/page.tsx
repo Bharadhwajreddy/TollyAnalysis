@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import { Calls } from "@/components/game/calls";
 import { PageBand } from "@/components/scorecard/page-band";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo({
   title: "Hit or flop? Call it",
   description: "Call every big Telugu release before it opens. Flop, average, hit or blockbuster? Sharpest callers top the table.",
-};
+}, "/calls");
 
 export default function CallsPage() {
   return (

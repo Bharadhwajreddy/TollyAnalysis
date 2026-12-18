@@ -46,9 +46,9 @@ const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? o
  * whole-page transition. Ranks are always places in the full table.
  */
 export function DirectorBoard({ rows, heroes, init, thisYear, min }: { rows: DBRow[]; heroes: { s: string; n: string; dirs: number }[]; init: DBState; thisYear: number; min: number }) {
-  // The URL wins: a page restored from the router's cache (back from a director's page) can carry an older view
-  // than its address. On the first (hydrating) render the two are the same, as the server read the same URL.
-  const [s, setS] = useState(() => (typeof window === "undefined" ? init : parseState(new URLSearchParams(location.search))));
+  // The page is prerendered with the default view, so the URL's view is applied once hydrated. The URL also wins
+  // when a page is restored from the router's cache (back from a director's page) with an older view than its address.
+  const [s, setS] = useState(init);
   const [all, setAll] = useState(false);
   const [open, setOpen] = useState(false);
   const body = useRef<HTMLTableSectionElement>(null);
@@ -57,6 +57,9 @@ export function DirectorBoard({ rows, heroes, init, thisYear, min }: { rows: DBR
 
   // Back / forward: the URL is the view.
   useEffect(() => {
+    const fromUrl = parseState(new URLSearchParams(location.search));
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the URL is outside React; read it once on mount
+    if (stateQuery(fromUrl) !== stateQuery(init)) setS(fromUrl);
     const on = () => {
       if (location.pathname !== "/directors") return;
       snapshot();
@@ -67,6 +70,8 @@ export function DirectorBoard({ rows, heroes, init, thisYear, min }: { rows: DBR
     // Marks the controls as live (the e2e tests wait for it before clicking).
     body.current?.closest("section")?.setAttribute("data-live", "");
     return () => removeEventListener("popstate", on);
+    // Once, on mount: `init` is the prerendered default view.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   function snapshot() {
@@ -83,8 +88,10 @@ export function DirectorBoard({ rows, heroes, init, thisYear, min }: { rows: DBR
     setS(next);
     setVer((v) => v + 1);
     const url = `${location.pathname}${stateQuery(next)}${location.hash}`;
-    if (how === "push") history.pushState(null, "", url);
-    else history.replaceState(null, "", url);
+    // Carry the router's own history state, so Next does not treat the new address as a navigation (on the
+    // prerendered page that would re-render the page in a transition and play the whole-page view transition).
+    if (how === "push") history.pushState(history.state, "", url);
+    else history.replaceState(history.state, "", url);
   };
   const clearAll = () => commit({ ...DEFAULT_STATE, sort: s.sort });
 

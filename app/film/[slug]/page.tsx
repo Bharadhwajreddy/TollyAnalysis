@@ -20,6 +20,7 @@ import { getLedger, isHit, countsInRate, longestStreak, type FilmAtom } from "@/
 import { getHeroSummaries } from "@/lib/ledger-rows";
 import { isReleased } from "@/lib/polls";
 import { getTollyHero } from "@/lib/tolly/view";
+import { getFilmSeo, JsonLd, NOT_INDEXED, withSeo } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -30,12 +31,14 @@ export async function generateStaticParams() {
 export async function generateMetadata(props: PageProps<"/film/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
   const f = (await getLedger()).bySlug.get(slug);
-  if (!f) return { title: "Film not found" };
+  if (!f) return { title: "Film not found", robots: NOT_INDEXED };
+  return withSeo({ title: `${f.title} (${f.year})`, description: filmDescription(f) }, `/film/${slug}`, { type: "article" });
+}
+
+/** The search snippet, and the description in its structured data. */
+function filmDescription(f: FilmAtom): string {
   const who = f.heroes.map((h) => h.name).join(", ");
-  return {
-    title: `${f.title} (${f.year})`,
-    description: `${f.title} (${f.year})${who ? ` starring ${who}` : ""}${f.director ? `, directed by ${f.director.name}` : ""}. Hit or flop? Collections, budget and talk.`,
-  };
+  return `${f.title} (${f.year})${who ? ` starring ${who}` : ""}${f.director ? `, directed by ${f.director.name}` : ""}. Hit or flop? Collections, budget and talk.`;
 }
 
 const LANG: Record<string, string> = { te: "Telugu", ta: "Tamil", ma: "Malayalam", ml: "Malayalam", ka: "Kannada", kn: "Kannada", hi: "Hindi", en: "English" };
@@ -53,7 +56,7 @@ export default async function FilmPage(props: PageProps<"/film/[slug]">) {
   const ledger = await getLedger();
   const f = ledger.bySlug.get(slug);
   if (!f) notFound();
-  const [facts, summaries, dir] = await Promise.all([getFilmFacts(f), getHeroSummaries(), f.director?.slug ? getDirector(f.director.slug) : Promise.resolve(null)]);
+  const [facts, summaries, dir, jsonLd] = await Promise.all([getFilmFacts(f), getHeroSummaries(), f.director?.slug ? getDirector(f.director.slug) : Promise.resolve(null), getFilmSeo(slug, filmDescription(f))]);
   const qualified = new Set(summaries.filter((s) => s.qualified).map((s) => s.slug));
   const m = mark(f);
   const open = f.outcome === "unknown" || f.outcome === "recent" || f.outcome === "ott";
@@ -116,6 +119,7 @@ export default async function FilmPage(props: PageProps<"/film/[slug]">) {
 
   return (
     <div className="wrap pg">
+      {jsonLd ? <JsonLd data={jsonLd} /> : null}
       <PageHead
         crumb={{ href: `/releases?year=${f.year}#list`, label: `Releases of ${f.year}` }}
         kicker={

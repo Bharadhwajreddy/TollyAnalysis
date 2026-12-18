@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import { credit } from "@/lib/photo-credit";
 import { PageHead } from "@/components/scorecard/page-head";
 import { HeroAvatar } from "@/components/hero/hero-avatar";
@@ -8,7 +9,7 @@ import { DIRECTOR_PHOTOS as DP } from "@/lib/director-photos";
 
 const DIRECTOR_PHOTOS = Object.entries(DP);
 
-export const metadata: Metadata = { title: "Photo credits", description: "Who took every hero and director photo on the site, and the free licence each one is used under." };
+export const metadata: Metadata = withSeo({ title: "Photo credits", description: "Who took every hero and director photo on the site, and the free licence each one is used under." }, "/annexure/photo-credits");
 
 export default function PhotoCreditsPage() {
   const withPhoto = INITIAL_ROSTER.filter((h) => HERO_PHOTOS[h.slug]);

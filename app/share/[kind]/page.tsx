@@ -104,10 +104,12 @@ async function resolve(kindRaw: string, sp: Record<string, string | string[] | u
 export async function generateMetadata(props: PageProps<"/share/[kind]">): Promise<Metadata> {
   const { kind } = await props.params;
   const r = await resolve(kind, await props.searchParams);
-  if (!r) return { title: "Card not found" };
+  if (!r) return { title: "Card not found", robots: { index: false, follow: false } };
   return {
     title: { absolute: `${r.title} · Tollywood Analysis` },
     description: r.description,
+    // A share link only bounces on to its page: unfurl it, never index it.
+    robots: { index: false, follow: true },
     ...cardMetadata(r.kind, r.params, { title: r.title, description: r.description, alt: r.alt, url: sharePath(r.kind, r.params), origin: await requestOrigin() }),
   };
 }

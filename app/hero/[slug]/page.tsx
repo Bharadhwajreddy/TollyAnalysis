@@ -11,6 +11,7 @@ import { initials, inr, pct } from "@/components/home2/util";
 import { Grow } from "@/components/scorecard/grow";
 import { ShareButton } from "@/components/share/share-button";
 import { cardMetadata } from "@/lib/og/meta";
+import { getHeroSeo, JsonLd, NOT_INDEXED, withSeo } from "@/lib/seo";
 import { Innings } from "@/components/scorecard/innings";
 import { CountUp } from "@/components/ui/count-up";
 import { PartsList } from "@/components/tolly/parts-list";
@@ -43,18 +44,27 @@ export async function generateStaticParams() {
 export async function generateMetadata(props: PageProps<"/hero/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
   const p = await getPerson(slug);
-  if (!p) return { title: "Hero not found" };
+  if (!p) return { title: "Hero not found", robots: NOT_INDEXED };
   const t = real() ? getTollyHero(slug) : null;
   const films = (await getLedger()).byHero.get(slug) ?? [];
   const title = t?.index != null && t.rank ? `${p.displayName} · Tolly Index ${t.index.toFixed(1)} (#${t.rank})` : p.displayName;
+  const description = heroDescription(p.displayName, films);
+  return withSeo(
+    {
+      title: { absolute: `${title} · Tollywood Analysis` },
+      description,
+      // Shared links unfurl with his last five Fridays as tickets.
+      ...cardMetadata("hero", { h: slug }, { title: `${p.displayName}, the last five Fridays`, description, alt: `${p.displayName}'s last five films as tickets, with their verdicts`, url: `/hero/${slug}` }),
+    },
+    `/hero/${slug}`,
+    { type: "profile" },
+  );
+}
+
+/** The search snippet, and the description in his structured data. */
+function heroDescription(name: string, films: { year: number }[]): string {
   const first = films[0]?.year;
-  const description = `${p.displayName}, ${films.length === 1 ? "his one film" : `all ${films.length} films`} as lead${first ? ` since ${first}` : ""}, hits and flops. Where does he really stand?`;
-  return {
-    title: { absolute: `${title} · Tollywood Analysis` },
-    description,
-    // Shared links unfurl with his last five Fridays as tickets.
-    ...cardMetadata("hero", { h: slug }, { title: `${p.displayName}, the last five Fridays`, description, alt: `${p.displayName}'s last five films as tickets, with their verdicts`, url: `/hero/${slug}` }),
-  };
+  return `${name}, ${films.length === 1 ? "his one film" : `all ${films.length} films`} as lead${first ? ` since ${first}` : ""}, hits and flops. Where does he really stand?`;
 }
 
 
@@ -68,6 +78,7 @@ export default async function HeroPage(props: PageProps<"/hero/[slug]">) {
   if (!me) notFound();
   const films = ledger.byHero.get(slug) ?? [];
   const facts = await Promise.all(films.map((f) => getFilmFacts(f)));
+  const jsonLd = await getHeroSeo(slug, heroDescription(person.displayName, films));
   const ranked = real() ? getTollyRanking().ranked : [];
   const tolly = real() ? getTollyHero(slug) : null;
   const group = real() ? groupOf(me) : "unranked";
@@ -115,6 +126,7 @@ export default async function HeroPage(props: PageProps<"/hero/[slug]">) {
   return (
     <ViewTransition key={slug} enter={{ "nav-forward": "nav-forward", "nav-back": "nav-back", default: "none" }} exit={{ "nav-forward": "nav-forward", "nav-back": "nav-back", default: "none" }} default="none">
       <div className="wrap pg hero2">
+        {jsonLd ? <JsonLd data={jsonLd} /> : null}
         <header className="hband">
           <nav className="hb-nav" aria-label="Heroes by rank">
             <Link href="/heroes" transitionTypes={["nav-back"]}>

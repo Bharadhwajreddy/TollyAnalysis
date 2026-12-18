@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Fragment, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
+import { Fragment, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 import { Face, Leaderboard, foldName } from "@/components/home2/leaderboard";
 import { Tickets } from "@/components/home2/tickets";
 import { EASE, inr, motionOK, pct } from "@/components/home2/util";
@@ -14,8 +14,14 @@ import { andList } from "@/lib/voice";
 const IND: Record<string, string> = { tamil: "Tamil", malayalam: "Malayalam", kannada: "Kannada", hindi: "Hindi" };
 
 /** The heroes page: one search box over the ranked leaderboard and the two groups outside the ranking. */
-export function HeroesBoard({ ranked, unranked, outside, asOf, initialQuery }: { ranked: HHero[]; unranked: OtherHero[]; outside: OtherHero[]; asOf: string; initialQuery: string }) {
-  const [q, setQ] = useState(initialQuery);
+export function HeroesBoard({ ranked, unranked, outside, asOf }: { ranked: HHero[]; unranked: OtherHero[]; outside: OtherHero[]; asOf: string }) {
+  // The page is prerendered (no per-request work on the server), so a shared ?q= search is picked up after hydration.
+  const [q, setQ] = useState("");
+  useEffect(() => {
+    const asked = new URLSearchParams(location.search).get("q");
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the URL is outside React; read it once on mount
+    if (asked) setQ(asked.slice(0, 60));
+  }, []);
   const onQ = (v: string) => {
     setQ(v);
     const u = new URL(location.href);

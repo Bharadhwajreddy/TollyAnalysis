@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { heroesJsonLd, JsonLd, withSeo } from "@/lib/seo";
 import { Dashboard } from "@/components/dashboard/dashboard";
 import { TopThree } from "@/components/fans/top-three";
 import { HeroesBoard } from "@/components/heroes/board";
@@ -9,14 +10,13 @@ import { tollyIndexEnabled, userRankingEnabled } from "@/lib/features";
 import { getHeroesPage } from "@/lib/heroes/data";
 import { getDashboardData } from "@/lib/repositories";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo({
   title: "Heroes",
   description: "The full Tolly Index leaderboard. Where does your hero stand?",
-};
+}, "/heroes");
 
-export default async function HeroesPage(props: PageProps<"/heroes">) {
+export default async function HeroesPage() {
   if (!tollyIndexEnabled() || DATA_MODE !== "real") return <Dashboard data={await getDashboardData()} />;
-  const sp = await props.searchParams;
   const d = await getHeroesPage();
   const all = d.ranked.length + d.unranked.length + d.outside.length;
   const top = d.ranked[0];
@@ -24,6 +24,7 @@ export default async function HeroesPage(props: PageProps<"/heroes">) {
 
   return (
     <div className="wrap pg" id="top">
+      <JsonLd data={await heroesJsonLd(String(metadata.description))} />
       <PageBand
         kicker={`Tolly Index · ${all} heroes`}
         title={
@@ -67,7 +68,7 @@ export default async function HeroesPage(props: PageProps<"/heroes">) {
           {top ? `${top.n} is No. 1 right now. ` : ""}Your hero next?
         </p>
       </PageBand>
-      <HeroesBoard ranked={d.ranked} unranked={d.unranked} outside={d.outside} asOf={d.asOf} initialQuery={typeof sp.q === "string" ? sp.q : ""} />
+      <HeroesBoard ranked={d.ranked} unranked={d.unranked} outside={d.outside} asOf={d.asOf} />
       {userRankingEnabled() ? <TopThree heroes={d.ranked.map((h) => ({ s: h.s, n: h.n, img: h.img }))} /> : null}
     </div>
   );

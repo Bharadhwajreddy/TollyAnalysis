@@ -8,7 +8,8 @@ import { CareerBars } from "@/components/scorecard/career";
 import { PageHead, PhStat, Sec } from "@/components/scorecard/page-head";
 import { directorPhoto } from "@/lib/director-photos";
 import { heroImg, mark } from "@/lib/director-rows";
-import { getDirector, getDirectors, MIN_JUDGED } from "@/lib/directors";
+import { getDirector, getDirectors, MIN_JUDGED, type Director } from "@/lib/directors";
+import { getDirectorSeo, JsonLd, NOT_INDEXED, withSeo } from "@/lib/seo";
 import { date, plural } from "@/lib/format";
 import { directorBlurb, directorHeroesLine } from "@/lib/voice";
 import { getLedger, isHit, countsInRate, longestStreak, type FilmAtom } from "@/lib/ledger";
@@ -45,11 +46,18 @@ const hitsOf = (hits: number, judged: number) => (judged === 1 ? (hits ? "a hit"
 export async function generateMetadata(props: PageProps<"/director/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
   const d = await getDirector(slug);
-  if (!d) return { title: "Director not found" };
-  return {
-    title: d.judged ? `${d.name} · ${d.hits} of ${d.judged} hits` : `${d.name}, director`,
-    description: `${d.name}, ${plural(d.films.length, "Telugu film")} as director, ${d.firstYear === d.lastYear ? d.firstYear : `${d.firstYear}–${d.lastYear}`}. Every hit, every miss, the grosses and his favourite heroes.`,
-  };
+  if (!d) return { title: "Director not found", robots: NOT_INDEXED };
+  return withSeo({ title: d.judged ? `${d.name} · ${d.hits} of ${d.judged} hits` : `${d.name}, director`, description: directorDescription(d) }, `/director/${slug}`, { type: "profile" });
+}
+
+/** Every director page is built ahead of time. */
+export async function generateStaticParams() {
+  return (await getDirectors()).map((d) => ({ slug: d.slug }));
+}
+
+/** The search snippet, and the description in his structured data. */
+function directorDescription(d: Director): string {
+  return `${d.name}, ${plural(d.films.length, "Telugu film")} as director, ${d.firstYear === d.lastYear ? d.firstYear : `${d.firstYear}–${d.lastYear}`}. Every hit, every miss, the grosses and his favourite heroes.`;
 }
 
 export default async function DirectorPage(props: PageProps<"/director/[slug]">) {
@@ -57,6 +65,7 @@ export default async function DirectorPage(props: PageProps<"/director/[slug]">)
   const [d, all, ledger] = await Promise.all([getDirector(slug), getDirectors(), getLedger()]);
   if (!d) notFound();
   const rankedCount = all.filter((x) => x.ranked).length;
+  const jsonLd = await getDirectorSeo(slug, directorDescription(d));
 
   // His Telugu films since 2000, from the same ledger every page uses.
   const films = directorTeluguFilms(ledger, d.slug);
@@ -77,6 +86,7 @@ export default async function DirectorPage(props: PageProps<"/director/[slug]">)
 
   return (
     <div className="wrap pg">
+      {jsonLd ? <JsonLd data={jsonLd} /> : null}
       <PageHead
         crumb={{ href: "/directors", label: "All directors" }}
         face={img ? <img className="ph-face sq" src={img} alt="" width={84} height={84} /> : <span className="ph-face mono">{initials(d.name)}</span>}
