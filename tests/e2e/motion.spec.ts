@@ -128,13 +128,17 @@ test.describe("Page to page", () => {
       const ul = document.querySelector<HTMLElement>("header.site nav.nav .ul")!;
       a.click();
       // Same task as the click: the next page cannot be here yet.
-      return { left: parseFloat(ul.style.left), want: a.offsetLeft + 12, going: a.hasAttribute("data-going"), path: location.pathname };
+      return { move: ul.style.transform, want: a.offsetLeft + 12, going: a.hasAttribute("data-going"), path: location.pathname };
     });
     expect(at.path).toBe("/heroes");
     expect(at.going).toBe(true);
-    expect(at.left).toBe(at.want);
+    // It moves by transform only, so the move stays on the compositor.
+    expect(at.move).toContain(`translateX(${at.want}px)`);
     await expect(page).toHaveURL(/\/directors$/);
     await expect(page.locator("header.site nav.nav a[data-going]")).toHaveCount(0);
+    // The tab was measured at its final weight, so the move does not get a second, small re-target once the page lands.
+    const after = await page.evaluate(() => document.querySelector<HTMLElement>("header.site nav.nav .ul")!.style.transform);
+    expect(after).toBe(at.move);
   });
 
   test("a slow page shows a bar under the header, and it goes once the page is there", async ({ page }) => {

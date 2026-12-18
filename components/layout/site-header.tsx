@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { placeUnderline } from "@/components/layout/motion-keeper";
 import { ThemeMenu } from "@/components/layout/theme-toggle";
 import { prefetchSearch, usePalette } from "@/components/search/command-palette";
 import { KbdK } from "@/components/search/kbd-k";
@@ -56,9 +57,7 @@ export function SiteHeader() {
       u.style.opacity = "0";
       return;
     }
-    u.style.opacity = "1";
-    u.style.left = `${on.offsetLeft + 12}px`;
-    u.style.width = `${on.offsetWidth - 24}px`;
+    placeUnderline(u, on);
   }, [current]);
   useLayoutEffect(placeUl, [placeUl]);
   useEffect(() => {

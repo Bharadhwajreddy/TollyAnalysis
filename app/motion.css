@@ -84,6 +84,22 @@
  */
 .nav a[data-going] {
   color: var(--ink);
+  font-weight: 600;
+}
+.nav:has(a[data-going]) a.on:not([data-going]) {
+  color: var(--ink-2);
+  font-weight: inherit;
+}
+/* The underline is a 100px bar moved by transform (components/layout/motion-keeper.tsx, placeUnderline): one
+   compositor move, not a left/width transition that stalls in steps while the next page is built. */
+.nav .ul {
+  left: 0;
+  width: 100px;
+  transform-origin: 0 50%;
+  border-radius: 0;
+  transition:
+    transform var(--t-slow) var(--ease),
+    opacity var(--t-fast);
 }
 .site::after {
   content: "";

@@ -72,10 +72,24 @@ function slideUnderline(path: string) {
   nav.querySelectorAll("a[data-going]").forEach((a) => a.removeAttribute("data-going"));
   const a = href ? nav.querySelector<HTMLElement>(`a[data-href="${href}"]`) : null;
   if (!a) return;
+  // The tab takes its current weight now (and the old one lets go of it), so it is measured at its final width.
   a.setAttribute("data-going", "");
+  placeUnderline(ul, a);
+  // The hover highlight under the pointer follows the tab's new width in the same move.
+  const hl = nav.querySelector<HTMLElement>(".hl");
+  if (hl && hl.style.opacity === "1" && a.matches(":hover")) {
+    hl.style.left = `${a.offsetLeft}px`;
+    hl.style.width = `${a.offsetWidth}px`;
+  }
+}
+
+/**
+ * Puts the nav underline under a tab. It moves by transform only (a 100px bar, shifted and scaled), so the move runs
+ * on the compositor in one piece even while the next page is being built.
+ */
+export function placeUnderline(ul: HTMLElement, a: HTMLElement) {
   ul.style.opacity = "1";
-  ul.style.left = `${a.offsetLeft + 12}px`;
-  ul.style.width = `${a.offsetWidth - 24}px`;
+  ul.style.transform = `translateX(${a.offsetLeft + 12}px) scaleX(${Math.max(0, a.offsetWidth - 24) / 100})`;
 }
 
 export function MotionKeeper() {
