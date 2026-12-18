@@ -2,9 +2,9 @@
 
 /* eslint-disable @next/next/no-img-element -- small local portraits */
 import Link from "next/link";
-import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useLayoutEffect, useMemo, useRef } from "react";
 import { mainValues } from "@/components/directors/values";
-import { MoreButton, useShowMore } from "@/components/home2/show-more";
+import { MoreButton, useRemembered, useShowMore } from "@/components/home2/show-more";
 import { Seg } from "@/components/home2/seg";
 import { Face, NameBar } from "@/components/home2/leaderboard";
 import { TicketKey, Tickets } from "@/components/home2/tickets";
@@ -18,7 +18,7 @@ export function DirFace({ d }: { d: { n: string; img: string | null } }) {
 
 /** The home page's directors scorecard: the same five sorts as the heroes' leaderboard (/directors has the full board). */
 export function DirectorsTable({ dirs }: { dirs: HDirector[] }) {
-  const [sort, setSort] = useState<DMainSort>("idx");
+  const [sort, setSort] = useRemembered<DMainSort>("dir-sort", "idx");
   const { n: shown, wrap, btn, toggle: toggleMore, label: moreLabel, expanded, show, collapse, initial, full } = useShowMore(dirs.length, 5, 10, "dirs");
   const VAL = useMemo(() => mainValues(dirs), [dirs]);
   const m = VAL[sort];
@@ -160,7 +160,7 @@ const TABS = [
 ] as const;
 
 export function FilmsTable({ loved, biggest }: { loved: HTopFilm[]; biggest: HTopFilm[] }) {
-  const [tab, setTab] = useState<"loved" | "biggest">("loved");
+  const [tab, setTab] = useRemembered<"loved" | "biggest">("films-tab", "loved");
   const { n: shown, wrap, btn, toggle: toggleMore, label: moreLabel, expanded, show } = useShowMore(10, 5, 10, "films");
   const body = useRef<HTMLTableSectionElement>(null);
   const swapped = useRef(false);

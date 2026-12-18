@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element -- small local portraits */
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useRemembered } from "@/components/home2/show-more";
 import { Seg } from "@/components/home2/seg";
 import { DUR, anim, initials, motionOK, pct } from "@/components/home2/util";
 import type { HPoint } from "@/lib/home/types";
@@ -24,7 +25,7 @@ export const formOf = (p: { form: number; formN: number }): Form => (p.formN < 3
 const LABEL = new Set(["Nani", "Venkatesh", "Nagarjuna", "Ravi Teja", "Allari Naresh", "Jr NTR", "Prabhas", "Mahesh Babu", "Allu Arjun", "Pawan Kalyan", "Vijay", "Chiranjeevi"]);
 
 export function Scatter({ points }: { points: HPoint[] }) {
-  const [mode, setMode] = useState<Mode>("sf");
+  const [mode, setMode] = useRemembered<Mode>("par-tab", "sf");
   /** Phones: the hero picked in "Spot your hero" stays a labelled face among the small dots. */
   const [pin, setPin] = useState("");
   const [leaving, setLeaving] = useState<{ p: HPoint; x: number; y: number }[]>([]);

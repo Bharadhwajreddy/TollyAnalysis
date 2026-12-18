@@ -2,8 +2,8 @@
 
 /* eslint-disable @next/next/no-img-element -- small local portraits */
 import Link from "next/link";
-import { Fragment, ViewTransition, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
-import { MoreButton, useShowMore } from "@/components/home2/show-more";
+import { Fragment, ViewTransition, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
+import { MoreButton, useRemembered, useShowMore } from "@/components/home2/show-more";
 import { Seg } from "@/components/home2/seg";
 import { TicketKey, Tickets } from "@/components/home2/tickets";
 import { DUR, EASE, LV, coarse, fadeSwap, filmTip, initials, inr, motionOK, pct } from "@/components/home2/util";
@@ -79,7 +79,24 @@ export function Leaderboard({
   intro?: ReactNode;
   tools?: ReactNode;
 }) {
-  const [sort, setSort] = useState<SortKey>("idx");
+  // Back from a hero's page finds the table sorted as it was left. On the heroes page the sort is also in the
+  // address (?sort=rate), like /directors, so a shared link opens the same view.
+  const [sort, setSortState] = useRemembered<SortKey>("ix-sort", "idx");
+  const setSort = (k: SortKey) => {
+    setSortState(k);
+    if (!all) return;
+    const u = new URL(location.href);
+    if (k === "idx") u.searchParams.delete("sort");
+    else u.searchParams.set("sort", k);
+    history.replaceState(history.state, "", u);
+  };
+  useEffect(() => {
+    if (!all) return;
+    const k = new URLSearchParams(location.search).get("sort");
+    if (k && k !== sort && SORTS.some((o) => o.k === k)) setSortState(k as SortKey);
+    // Once, on mount (the page is prerendered with the default sort).
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const [open, setOpen] = useState<string | null>(null);
   const [closing, setClosing] = useState<string | null>(null);
   const [focusRow, setFocusRow] = useState(0);
