@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ViewTransition } from "react";
 import { TicketKey, Tickets } from "@/components/home2/tickets";
 import { initials, inr, pct, verdictOf } from "@/components/home2/util";
 import { CareerBars } from "@/components/scorecard/career";
@@ -89,7 +90,12 @@ export default async function DirectorPage(props: PageProps<"/director/[slug]">)
       {jsonLd ? <JsonLd data={jsonLd} /> : null}
       <PageHead
         crumb={{ href: "/directors", label: "All directors" }}
-        face={img ? <img className="ph-face sq" src={img} alt="" width={84} height={84} /> : <span className="ph-face mono">{initials(d.name)}</span>}
+        face={
+          // The same name as the face on the directors' podium, so it travels here from there.
+          <ViewTransition name={`dface-${slug}`} share="morph" default="none">
+            {img ? <img className="ph-face sq" src={img} alt="" width={84} height={84} /> : <span className="ph-face mono">{initials(d.name)}</span>}
+          </ViewTransition>
+        }
         kicker={`Director · ${years}`}
         title={d.name}
         sub={

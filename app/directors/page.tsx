@@ -97,6 +97,7 @@ export default async function DirectorsPage() {
           top ? (
             <Podium
               label="Top three directors"
+              morph="dface"
               places={[...ranked]
                 .sort((a, b) => a.rank - b.rank)
                 .slice(0, 3)
