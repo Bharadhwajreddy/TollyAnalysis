@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef } from "react";
+import { motionOK } from "@/components/home2/util";
 
 /**
  * Page-to-page motion state (app/motion.css reads it from <html>).
@@ -111,6 +112,14 @@ export function MotionKeeper() {
       slideUnderline(u.pathname);
     };
     // Back and forward: only a step to another page (filters and sorts keep their own history on the same page).
+    // Portraits that load as you scroll fade in over 200ms instead of popping into place (only lazy ones: anything
+    // in the first screen is already there when the page is drawn).
+    const onLoad = (e: Event) => {
+      const img = e.target;
+      if (!(img instanceof HTMLImageElement) || img.loading !== "lazy" || !img.closest("main") || !motionOK()) return;
+      img.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: "ease-out" });
+    };
+    document.addEventListener("load", onLoad, true);
     const onPop = () => {
       if (location.pathname === shown) return;
       markNavigation();
@@ -120,6 +129,7 @@ export function MotionKeeper() {
     window.addEventListener("popstate", onPop);
     return () => {
       document.removeEventListener("click", onClick, true);
+      document.removeEventListener("load", onLoad, true);
       window.removeEventListener("popstate", onPop);
     };
   }, []);
