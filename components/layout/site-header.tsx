@@ -20,6 +20,7 @@ const MENU = [
   { href: "/compare", label: "Compare", note: "Your hero vs his rivals", icon: "M6 3v14M14 3v14M3 7h6M11 13h6" },
   { href: "/films", label: "Films", note: "Cult classics and collection kings", icon: "M4 3h12v14H4ZM4 7h12M4 13h12M7 3v4M7 13v4M13 3v4M13 13v4" },
   { href: "/friday", label: "Friday hub", note: "Collections and OTT dates", icon: "M4 5h12v11H4ZM4 8.5h12M7.5 3v3.5M12.5 3v3.5M7 11.5h2M11 11.5h2M7 14h2" },
+  { href: "/calls", label: "Calls", note: "Hit or flop? Call it before Friday", icon: "M10 17a7 7 0 1 0 0-14 7 7 0 0 0 0 14ZM7 10.2l2.1 2.1L13.2 8" },
   { href: "/releases", label: "Releases", note: "Every Friday since 2000", icon: "M4 5h12v11H4ZM4 8.5h12M7.5 3v3.5M12.5 3v3.5" },
   { href: "/methodology", label: "How it works", note: "What goes into the score", icon: "M10 17a7 7 0 1 0 0-14 7 7 0 0 0 0 14ZM8 8a2 2 0 1 1 2.8 1.8c-.5.3-.8.7-.8 1.2v.5M10 14v.2" },
 ];
