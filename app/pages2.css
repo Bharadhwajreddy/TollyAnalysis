@@ -1956,6 +1956,22 @@ a.yarr:active {
 .prose ul {
   padding-left: 20px;
 }
+/* Paragraphs, list items and the mail button had no space between them (the reset zeroes margins), so the owner's
+   Telugu line ran straight into the English one and the privacy list read as one block. */
+.prose p + p,
+.prose p + ul,
+.prose ul + p {
+  margin-top: 12px;
+}
+.prose li + li {
+  margin-top: 8px;
+}
+.prose > .pbtn {
+  margin-block: 14px;
+}
+.prose.legal h2 {
+  font-weight: 700;
+}
 .ingr {
   list-style: none;
   margin: 0;
