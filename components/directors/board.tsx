@@ -4,7 +4,7 @@
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { boardValues } from "@/components/directors/values";
-import { BackToTop } from "@/components/home2/show-more";
+import { BackToTop, foldBack } from "@/components/home2/show-more";
 import { NameBar } from "@/components/home2/leaderboard";
 import { Seg } from "@/components/home2/seg";
 import { DirFace } from "@/components/home2/tables";
@@ -474,16 +474,9 @@ export function DirectorBoard({ rows, heroes, init, thisYear, min }: { rows: DBR
           label={`Back to top ${FIRST}`}
           controls="dir-table"
           onClick={() => {
-            setAll(false);
             const sec = body.current?.closest("section");
-            requestAnimationFrame(() => {
-              sec?.scrollIntoView({ block: "start", behavior: motionOK() ? "smooth" : "instant" });
-              const h = sec?.querySelector<HTMLElement>("h2");
-              if (h) {
-                h.tabIndex = -1;
-                h.focus({ preventScroll: true });
-              }
-            });
+            if (sec) foldBack(sec, () => setAll(false));
+            else setAll(false);
           }}
         />
       )}

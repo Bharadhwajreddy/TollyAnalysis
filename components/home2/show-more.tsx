@@ -9,6 +9,24 @@ const remembered = new Map<string, number>();
 const memKey = (id: string) => `${typeof location === "undefined" ? "" : location.pathname}#${id}`;
 
 /**
+ * The docked "Back to top" pill: the long list folds and the reader lands on the list's top in one step, and the list
+ * settles down into place. (Folding first and then scrolling smoothly showed the footer for a frame and raced up
+ * through every section below the list; scrolling smoothly first would cross hundreds of rows.)
+ * Keyboard users land on the list's heading.
+ */
+export function foldBack(sec: HTMLElement, fold: () => void) {
+  flushSync(fold);
+  sec.scrollIntoView({ block: "start", behavior: "instant" });
+  const h = sec.querySelector<HTMLElement>("h2");
+  if (h) {
+    h.tabIndex = -1;
+    h.focus({ preventScroll: true });
+  }
+  if (!motionOK()) return;
+  sec.animate([{ transform: "translateY(-24px)", opacity: 0.5 }, { transform: "none", opacity: 1 }], { duration: DUR.base, easing: EASE });
+}
+
+/**
  * Show 5 → 10 → all → 5 (or initial → step → all).
  * Growing: the table height animates and the new rows come in staggered.
  * Shrinking: the rows go at once and the page moves by the same amount in one step, so the button stays under the
@@ -44,19 +62,9 @@ export function useShowMore(total: number, initial = 5, step = 10, id?: string) 
 
   /** Folds the list back to the first few and brings its top into view (the docked "Back to top" pill). */
   const collapse = () => {
-    const w = wrap.current;
-    setN(initial);
-    const sec = w?.closest("section");
-    if (!sec) return;
-    requestAnimationFrame(() => {
-      sec.scrollIntoView({ block: "start", behavior: motionOK() ? "smooth" : "instant" });
-      // Keyboard users land on the list's heading, not at the bottom of the page.
-      const h = sec.querySelector<HTMLElement>("h2");
-      if (h) {
-        h.tabIndex = -1;
-        h.focus({ preventScroll: true });
-      }
-    });
+    const sec = wrap.current?.closest("section");
+    if (!sec) return setN(initial);
+    foldBack(sec, () => setN(initial));
   };
 
   const toggle = () => {
