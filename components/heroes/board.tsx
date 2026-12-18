@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 import { Face, Leaderboard, foldName } from "@/components/home2/leaderboard";
 import { Tickets } from "@/components/home2/tickets";
-import { EASE, inr, motionOK, pct } from "@/components/home2/util";
+import { DUR, EASE, inr, motionOK, pct } from "@/components/home2/util";
 import { growMarks } from "@/components/scorecard/grow";
 import { Innings } from "@/components/scorecard/innings";
 import type { HHero } from "@/lib/home/types";
@@ -96,6 +96,8 @@ export function HeroesBoard({ ranked, unranked, outside, asOf }: { ranked: HHero
 
 function OtherGroup({ id, kicker, title, intro, heroes }: { id: string; kicker: string; title: string; intro: string; heroes: OtherHero[] }) {
   const [open, setOpen] = useState<string | null>(null);
+  // The panel that is folding away (it stays in the table until its fold has played).
+  const [closing, setClosing] = useState<string | null>(null);
   const body = useRef<HTMLTableSectionElement>(null);
   useLayoutEffect(() => {
     if (!open || !body.current || !motionOK()) return;
@@ -104,7 +106,22 @@ function OtherGroup({ id, kicker, title, intro, heroes }: { id: string; kicker: 
     w.animate([{ height: "0px", opacity: 0 }, { height: `${w.offsetHeight}px`, opacity: 1 }], { duration: 320, easing: EASE });
     growMarks(w, 60);
   }, [open]);
-  const toggle = (s: string) => setOpen((o) => (o === s ? null : s));
+  useLayoutEffect(() => {
+    if (!closing || !body.current) return;
+    const w = body.current.querySelector<HTMLElement>(`tr.d[data-closing="${closing}"] .det-wrap`);
+    if (!w || !motionOK()) {
+      setClosing(null);
+      return;
+    }
+    w.firstElementChild?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: DUR.fast, easing: EASE, fill: "forwards" });
+    const a = w.animate([{ height: `${w.offsetHeight}px` }, { height: "0px" }], { duration: DUR.base, easing: EASE, fill: "forwards" });
+    a.onfinish = () => setClosing(null);
+    return () => a.cancel();
+  }, [closing]);
+  const toggle = (s: string) => {
+    if (open) setClosing(open);
+    setOpen(open === s ? null : s);
+  };
   const onRow = (e: MouseEvent, s: string) => !(e.target as HTMLElement).closest("a") && toggle(s);
   const onKey = (e: KeyboardEvent, s: string) => {
     if ((e.key === "Enter" || e.key === " ") && e.target === e.currentTarget) {
@@ -191,8 +208,8 @@ function OtherGroup({ id, kicker, title, intro, heroes }: { id: string; kicker: 
                       <span className="vsub">{h.judged ? `${h.hits} of ${h.judged}` : "no results"}</span>
                     </td>
                   </tr>
-                  {open === h.s && (
-                    <tr className="d" data-for={h.s}>
+                  {(open === h.s || closing === h.s) && (
+                    <tr className="d" data-for={open === h.s ? h.s : undefined} data-closing={open === h.s ? undefined : h.s}>
                       <td colSpan={7}>
                         <div className="det-wrap">
                           <div className="det">
