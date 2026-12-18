@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element -- tiny local thumbnails */
 import { useRouter } from "next/navigation";
+import { markNavigation } from "@/components/layout/motion-keeper";
 import { createContext, useCallback, useContext, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Ticket } from "@/components/home2/tickets";
@@ -191,6 +192,7 @@ function Palette({ initial, onClose }: { initial: string; onClose: () => void })
     pushRecent(h);
     restore.current = null;
     onClose();
+    markNavigation(href(h));
     router.push(href(h));
   };
 

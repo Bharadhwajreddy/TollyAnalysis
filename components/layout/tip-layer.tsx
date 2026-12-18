@@ -3,6 +3,7 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { ticketsHTML } from "@/components/home2/tickets";
+import { markNavigation } from "@/components/layout/motion-keeper";
 import type { Outcome } from "@/lib/ledger-types";
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c] as string);
@@ -85,12 +86,16 @@ export function TipLayer() {
         e.preventDefault();
         const href = go.getAttribute("href")!;
         hide();
+        markNavigation(href);
         router.push(href);
         return;
       }
       if (lastPointer === "mouse") {
         const m = (e.target as Element).closest?.<HTMLElement>("[data-tip-href]");
-        if (m?.dataset.tipHref) router.push(m.dataset.tipHref);
+        if (m?.dataset.tipHref) {
+          markNavigation(m.dataset.tipHref);
+          router.push(m.dataset.tipHref);
+        }
         return;
       }
       const raw = (e.target as Element).closest?.<HTMLElement>("[data-tip]") ?? null;
@@ -106,6 +111,7 @@ export function TipLayer() {
         e.stopPropagation();
         const href = t.dataset.tipHref;
         hide();
+        markNavigation(href);
         router.push(href);
         return;
       }

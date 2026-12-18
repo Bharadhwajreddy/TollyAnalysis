@@ -1,0 +1,135 @@
+/*
+ * Motion layer (on top of globals.css; the design tokens there stay the source of the three speeds and the easing).
+ * Spec: what persists between pages reshapes or travels, what is new fades in after what is gone has left, a click
+ * answers inside 100ms, nothing moves for a reader who asked for reduced motion.
+ */
+:root {
+  /* Things travelling or reshaping on screen (the band, a morph): eases in and out, so the move reads as one piece. */
+  --ease-move: cubic-bezier(0.65, 0, 0.35, 1);
+  /* Press and release: quick in, soft out. */
+  --ease-press: cubic-bezier(0.3, 0, 0.2, 1);
+  --t-instant: 100ms;
+  --stagger: 40ms;
+}
+
+/* ── Page to page, from the top of a page (data-vt="top", components/layout/motion-keeper.tsx) ──
+ * The wine head band is the stage: it stays and reshapes to the next page's band while its words change (old out,
+ * then new in, never both at once). The page body below fades out and the next one rises in.
+ * Directional slides (hero prev/next) and same-page swaps keep their own motion, so the band is not lifted out there.
+ */
+:root[data-vt="top"]:not(:active-view-transition-type(nav-forward, nav-back, same-page)) :is(.banner, .pband, .phead:not(.lite), .hband) {
+  view-transition-name: band;
+  view-transition-class: band;
+}
+@supports (view-transition-name: match-element) {
+  :root[data-vt="top"]:not(:active-view-transition-type(nav-forward, nav-back, same-page)) :is(.banner, .pband, .phead:not(.lite), .hband) > * {
+    view-transition-name: match-element;
+    view-transition-class: band-in;
+  }
+}
+::view-transition-group(band) {
+  z-index: 40;
+  animation-duration: var(--t-slow);
+  animation-timing-function: var(--ease-move);
+}
+/* The band's picture is only its background (its words travel on their own), so stretching it costs nothing. */
+::view-transition-old(band),
+::view-transition-new(band) {
+  height: 100%;
+  animation-duration: var(--t-slow);
+  animation-timing-function: var(--ease-move);
+}
+::view-transition-old(band):only-child {
+  animation: var(--t-fast) var(--ease) both vt-fade-out;
+}
+::view-transition-new(band):only-child {
+  animation: var(--t) var(--ease) 90ms both vt-page-in;
+}
+::view-transition-group(.band-in) {
+  z-index: 41;
+  animation-duration: var(--t-slow);
+  animation-timing-function: var(--ease-move);
+}
+::view-transition-old(.band-in) {
+  animation: 120ms var(--ease) both vt-fade-out;
+}
+::view-transition-new(.band-in) {
+  animation: var(--t) var(--ease) 100ms both vt-band-in;
+}
+:root[data-vt="top"]::view-transition-old(.page) {
+  display: block;
+  animation: 120ms var(--ease) both vt-fade-out;
+}
+:root[data-vt="top"]::view-transition-new(.page) {
+  animation: var(--t) var(--ease) 90ms both vt-page-in;
+}
+@keyframes vt-band-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes vt-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* ── The click answers at once ──
+ * The tab you clicked takes the current colour straight away (the underline is already on its way to it), and a thin
+ * accent bar grows under the header if the next page takes longer than 150ms.
+ */
+.nav a[data-going] {
+  color: var(--ink);
+}
+.site::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+:root[data-pending=""] .site::after {
+  animation: nav-pending 6s cubic-bezier(0.08, 0.7, 0.2, 1) 150ms forwards;
+}
+:root[data-pending="done"] .site::after {
+  animation: nav-done 300ms var(--ease) forwards;
+}
+@keyframes nav-pending {
+  from {
+    opacity: 1;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(0.92);
+  }
+}
+@keyframes nav-done {
+  from {
+    opacity: 1;
+    transform: scaleX(0.7);
+  }
+  60% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  to {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-vt] :is(.banner, .pband, .phead, .hband),
+  :root[data-vt] :is(.banner, .pband, .phead, .hband) > * {
+    view-transition-name: none !important;
+  }
+}

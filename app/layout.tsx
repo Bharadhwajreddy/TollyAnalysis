@@ -5,6 +5,7 @@ import { ViewTransition } from "react";
 import { ChartDefs } from "@/components/charts/film-strip";
 import { heroThumb } from "@/components/hero/hero-avatar";
 import { Intro } from "@/components/home2/intro";
+import { MotionKeeper } from "@/components/layout/motion-keeper";
 import { Reveal } from "@/components/layout/reveal";
 import { ScrollKeeper } from "@/components/layout/scroll-keeper";
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -23,6 +24,7 @@ import { PAIRING_CLASSES } from "./fonts/alternates";
 import { FONT_PAIRING } from "./fonts/pairing";
 import "./globals.css";
 import "./pages2.css";
+import "./motion.css";
 
 // Fonts, self-hosted (SIL OFL 1.1, from Google Fonts), so a cold, slow first visit ends in the right faces with
 // almost nothing moving. Body text: Inter, inlined in ./fonts/inter.css so it is there at the first paint (a late
@@ -111,6 +113,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <PaletteProvider>
           {/* Before the page in the tree, so its layout effect runs before the page's own on each navigation. */}
           <ScrollKeeper />
+          <MotionKeeper />
           {/* The opening sits before the page in the DOM, so once it is gone the next Tab lands in the header. */}
           <Intro faces={faces} />
           {/* The stage: what the opening's camera films (a transform on this wrapper only while it plays). */}
