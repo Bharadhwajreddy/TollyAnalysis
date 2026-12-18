@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { GET } from "@/app/api/search/route";
-import { FILM_ALIASES, HERO_ALIASES, rankMatches, scoreItem } from "@/lib/search";
+import { FILM_ALIASES, HERO_ALIASES, heroNameMatches, rankMatches, scoreItem } from "@/lib/search";
 
 type Item = { k: string; s: string; n: string; a?: string[] };
 interface Index {
@@ -61,5 +61,18 @@ describe("search index with fan nicknames", async () => {
     expect(rankMatches(index.directors, "og").map((r) => r.item.n)).not.toContain("Yogi");
     const best = (l: Item[]) => rankMatches(l, "og")[0]?.score ?? 0;
     expect(best(index.films)).toBeGreaterThan(best(index.directors));
+  });
+});
+
+describe("heroes page filter box", () => {
+  it("finds heroes by fan nickname as well as by name", () => {
+    expect(heroNameMatches("Chiranjeevi", "chiranjeevi", "chiru")).toBe(true);
+    expect(heroNameMatches("Allu Arjun", "allu-arjun", "Bunny")).toBe(true);
+    expect(heroNameMatches("Jr NTR", "jr-ntr", "tarak")).toBe(true);
+    expect(heroNameMatches("Nandamuri Taraka Ratna", "taraka-ratna", "tarak")).toBe(true);
+    expect(heroNameMatches("Mahesh Babu", "mahesh-babu", "N.T.R")).toBe(false);
+    expect(heroNameMatches("Jr NTR", "jr-ntr", "N.T.R")).toBe(true);
+    expect(heroNameMatches("Nani", "nani", "")).toBe(true);
+    expect(heroNameMatches("Nani", "nani", "xyz")).toBe(false);
   });
 });

@@ -10,6 +10,7 @@ import { DUR, EASE, LV, coarse, fadeSwap, filmTip, initials, inr, motionOK, pct 
 import type { HHero, PartKey } from "@/lib/home/types";
 import type { Outcome } from "@/lib/ledger-types";
 import { competitionRank, rankWords } from "@/lib/rank";
+import { heroNameMatches } from "@/lib/search";
 
 type SortKey = "idx" | "gross" | "rate" | "hits" | "form";
 const SORTS = [
@@ -134,7 +135,7 @@ export function Leaderboard({
     return { sorted: [...ranked.map((r) => r.item), ...heroes.filter((h) => !seen.has(h.s))], rankOf: (h: HHero) => ranks.get(h.s) ?? null };
   }, [heroes, sort, VAL]);
   const q = foldName(query);
-  const list = sorted.map((h, i) => ({ h, i, r: rankOf(h) })).filter((x) => (q ? foldName(x.h.n).includes(q) : x.i < shown));
+  const list = sorted.map((h, i) => ({ h, i, r: rankOf(h) })).filter((x) => (q ? heroNameMatches(x.h.n, x.h.s, query) : x.i < shown));
   const present = useMemo(() => [...new Set(list.flatMap((x) => x.h.last5.map((f) => f.o)))] as Outcome[], [list]);
 
   /*
