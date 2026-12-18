@@ -16,7 +16,8 @@ import { motionOK } from "@/components/home2/util";
  * It also moves the header's underline to the tab you clicked straight away, so the click answers before the next
  * page is ready. Everything here is cleared once the new page has been committed and its transition has played.
  */
-const TOP = 160;
+/** How far down a page can be for the band to carry over: further down, its move to the top would read as a jump. */
+const TOP = 48;
 const NAV_OF: [RegExp, string][] = [
   [/^\/(heroes|hero\/)/, "/heroes"],
   [/^\/(directors|director\/)/, "/directors"],
@@ -45,6 +46,8 @@ export function markNavigation(to?: string) {
   clearTimeout(clearVt);
   clearTimeout(clearPending);
   root.dataset.vt = window.scrollY < TOP ? "top" : "deep";
+  // The old page's picture is pinned to the new page's top. This puts it back where it was on screen.
+  root.style.setProperty("--vt-y", `${Math.round(window.scrollY)}px`);
   root.dataset.pending = "";
   startedAt = performance.now();
   // If nothing arrives (a cancelled click, an offline tap), let go after a while.

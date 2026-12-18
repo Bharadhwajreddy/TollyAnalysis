@@ -58,6 +58,8 @@
 }
 :root[data-vt="top"]::view-transition-old(.page) {
   display: block;
+  /* The picture is pinned to the new page's top: lift it by how far the old page was scrolled, so it fades in place. */
+  translate: 0 calc(-1 * var(--vt-y, 0px));
   animation: 120ms var(--ease) both vt-fade-out;
 }
 :root[data-vt="top"]::view-transition-new(.page) {

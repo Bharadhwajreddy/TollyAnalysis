@@ -69,6 +69,46 @@ test.describe("Page to page", () => {
     expect(vts[0]).toMatchObject({ band: "none", vt: "deep" });
   });
 
+  test("from a little way down, the next page is at its top in its very first frame (no paint mid-page, then a jump)", async ({ page }) => {
+    await open(page, "/heroes");
+    await page.evaluate(() => window.scrollTo({ top: 180, behavior: "instant" }));
+    await page.evaluate(() => {
+      const w = window as unknown as { firstY: number[]; vtAt: string[] };
+      w.firstY = [];
+      w.vtAt = [];
+      const o = document.startViewTransition?.bind(document);
+      if (!o) return;
+      document.startViewTransition = ((a: never) => {
+        w.vtAt.push(`${document.documentElement.dataset.vt} ${window.scrollY}`);
+        const v = o(a);
+        // ready: the new page's picture has just been taken, and this is what shows first.
+        v.ready.then(() => w.firstY.push(window.scrollY)).catch(() => {});
+        return v;
+      }) as typeof document.startViewTransition;
+    });
+    // Pressed where they sit on screen: a locator click would first scroll the sticky header's spot into view.
+    const press = async (sel: string) => {
+      const bb = (await page.locator(sel).first().boundingBox())!;
+      if (isMobile()) await page.touchscreen.tap(bb.x + bb.width / 2, bb.y + bb.height / 2);
+      else await page.mouse.click(bb.x + bb.width / 2, bb.y + bb.height / 2);
+    };
+    if (isMobile()) {
+      await press("button.menu-btn");
+      await expect(page.locator("#msheet a[href='/directors']")).toBeVisible();
+      await page.waitForTimeout(400);
+      await press("#msheet a[href='/directors']");
+    } else await press("header.site nav.nav a[href='/directors']");
+    await expect(page).toHaveURL(/\/directors$/);
+    const { ys, vtAt } = await page.evaluate(() => {
+      const w = window as unknown as { firstY: number[]; vtAt: string[] };
+      return { ys: w.firstY, vtAt: w.vtAt };
+    });
+    test.skip(!ys.length, "this browser has no view transitions");
+    expect(ys[0]).toBeLessThan(1);
+    // Short of the top, the band does not carry over: its trip up would read as a jump.
+    expect(vtAt[0]).toBe("deep 180");
+  });
+
   test("back to the heroes page restores the band morph from the top and lands at the top", async ({ page }) => {
     await open(page, "/heroes");
     await toDirectors(page);
