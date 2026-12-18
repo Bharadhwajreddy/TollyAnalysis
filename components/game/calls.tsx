@@ -183,10 +183,25 @@ export function Calls() {
   }, []);
 
   if (!s)
-    return (
-      <section className="card sec" aria-busy="true">
-        <p className="pad muted">{failed ? "Couldn’t load the polls. Refresh once?" : "Loading polls"}</p>
+    return failed ? (
+      <section className="card sec">
+        <p className="pad muted">Couldn’t load the polls. Refresh once?</p>
       </section>
+    ) : (
+      // A placeholder in the shape of the first two cards, so the page does not jump when the polls arrive.
+      <div className="cg cg-skel" aria-busy="true">
+        <section className="card sec cg-me">
+          <p className="pad muted">Loading polls</p>
+          <span className="skel w40" />
+          <span className="skel w70" />
+        </section>
+        <section className="card sec">
+          <span className="skel w30" />
+          <span className="skel w90" />
+          <span className="skel w80" />
+          <span className="skel w60" />
+        </section>
+      </div>
     );
 
   const open = s.polls.filter((p) => p.open);
@@ -203,7 +218,7 @@ export function Calls() {
   };
 
   return (
-    <div className="cg">
+    <div className="cg cg-in">
       <section className="card sec cg-me" aria-labelledby="cg-me-h">
         <div className="cg-score">
           <span className="kicker">Your calls</span>

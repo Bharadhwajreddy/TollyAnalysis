@@ -233,3 +233,60 @@ details {
     }
   }
 }
+
+/* ── Loading: placeholders hold the shape of what is coming and shimmer gently; the real thing fades in over them ── */
+.skel {
+  display: block;
+  height: 14px;
+  margin: 0 var(--pad) 14px;
+  border-radius: 7px;
+  background: linear-gradient(90deg, var(--surface-2) 0%, color-mix(in oklab, var(--rule) 70%, var(--surface-2)) 40%, var(--surface-2) 80%) 0 0 / 300% 100%;
+  animation: skel 1.4s linear infinite;
+}
+.skel.w30 { width: 30%; height: 22px; margin-top: 22px; }
+.skel.w40 { width: 40%; height: 22px; }
+.skel.w60 { width: 60%; }
+.skel.w70 { width: 70%; }
+.skel.w80 { width: 80%; }
+.skel.w90 { width: 90%; }
+.cg-skel .cg-me {
+  display: block;
+  min-height: 242px;
+  padding-inline: 0;
+}
+.cg-skel .cg-me .pad {
+  padding-bottom: 14px;
+}
+.cg-skel > .card + .card {
+  min-height: 458px;
+}
+@media (max-width: 899px) {
+  .cg-skel .cg-me {
+    min-height: 379px;
+  }
+  .cg-skel > .card + .card {
+    min-height: 806px;
+  }
+}
+@keyframes skel {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+.cg-in > * {
+  animation: vt-band-in var(--t) var(--ease) backwards;
+}
+.cg-in > :nth-child(2) {
+  animation-delay: var(--stagger);
+}
+.cg-in > :nth-child(n + 3) {
+  animation-delay: calc(var(--stagger) * 2);
+}
+@media (prefers-reduced-motion: reduce) {
+  .skel {
+    animation: none;
+  }
+}
