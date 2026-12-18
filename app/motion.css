@@ -133,3 +133,103 @@
     view-transition-name: none !important;
   }
 }
+
+/* ── Podium: the steps rise into place when a page band arrives (the home banner runs its own, in banner.tsx) ── */
+:is(.pb-pod, .ph-aside) .pod .blk {
+  transform-origin: 50% 100%;
+  animation: pod-step var(--t-slow) var(--ease) backwards;
+}
+:is(.pb-pod, .ph-aside) .pod :is(img, .pmono) {
+  animation: pod-face var(--t-slow) var(--ease) backwards;
+}
+:is(.pb-pod, .ph-aside) .pod.p1 :is(.blk, img, .pmono) {
+  animation-delay: 120ms;
+}
+:is(.pb-pod, .ph-aside) .pod.p2 :is(.blk, img, .pmono) {
+  animation-delay: 160ms;
+}
+:is(.pb-pod, .ph-aside) .pod.p3 :is(.blk, img, .pmono) {
+  animation-delay: 200ms;
+}
+@keyframes pod-step {
+  from {
+    transform: scaleY(0.2);
+    opacity: 0.4;
+  }
+}
+@keyframes pod-face {
+  from {
+    transform: translateY(14px) scale(0.92);
+    opacity: 0;
+  }
+}
+
+/* ── Open and close: a <details> grows to its content and folds back, instead of jumping ── */
+details {
+  interpolate-size: allow-keywords;
+}
+@supports selector(::details-content) {
+  details::details-content {
+    block-size: 0;
+    overflow-y: clip;
+    opacity: 0;
+    transition:
+      block-size var(--t) var(--ease),
+      opacity var(--t-fast) var(--ease),
+      content-visibility var(--t) allow-discrete;
+  }
+  details[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+    transition:
+      block-size var(--t) var(--ease),
+      opacity var(--t) var(--ease) 60ms,
+      content-visibility var(--t) allow-discrete;
+  }
+}
+.moredet > summary .arr,
+.everyone > summary .arr {
+  transition: transform var(--t) var(--ease);
+}
+
+/* ── Focus: the ring draws in toward the control rather than blinking on ── */
+:where(a, button, summary, select, input, textarea, [role="radio"], [role="tab"]):focus-visible {
+  animation: focus-in var(--t-fast) var(--ease);
+}
+@keyframes focus-in {
+  from {
+    outline-offset: 6px;
+    outline-color: transparent;
+  }
+}
+
+/* ── Links in running text: the underline colour and offset ease on hover instead of snapping ── */
+:where(main) :where(p, li, dd, td, figcaption, small) a {
+  transition:
+    color var(--t-fast) var(--ease),
+    text-decoration-color var(--t-fast) var(--ease),
+    text-underline-offset var(--t-fast) var(--ease);
+}
+
+/* ── Phones: the directors' filter panel slides open and folds away instead of appearing in one frame ── */
+@media (max-width: 760px) {
+  .dfil-p {
+    transition:
+      opacity var(--t-fast) var(--ease),
+      translate var(--t-fast) var(--ease),
+      display var(--t-fast) allow-discrete;
+  }
+  .dfil-p:not([data-open]) {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+  .dfil-p[data-open] {
+    transition-duration: var(--t);
+  }
+  @starting-style {
+    .dfil-p[data-open] {
+      opacity: 0;
+      translate: 0 -6px;
+    }
+  }
+}
