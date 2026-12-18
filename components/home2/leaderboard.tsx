@@ -377,7 +377,7 @@ export function Leaderboard({
                     className={`r${r?.rank === 1 ? " top1" : ""}`}
                     tabIndex={li === roving ? 0 : -1}
                     data-s={h.s}
-                    aria-expanded={open === h.s}
+                    data-open={open === h.s ? "" : undefined}
                     aria-label={`${r ? rankWords(r.rank, r.tied) : "Not ranked on this"}: ${h.n}. Show every film`}
                     onClick={(e) => onRow(e, h.s)}
                     onKeyDown={(e) => onKey(e, h.s, li)}
@@ -401,7 +401,9 @@ export function Leaderboard({
                               {parts.length ? `${parts.join(" ")} ` : ""}
                               <span className="nw">{lastWord}</span>
                             </Link>
-                            <span className="chev" aria-hidden />
+                            {/* The row is the keyboard stop; this button carries the open/closed state for screen readers (a table row
+                                cannot), and a press on it bubbles to the row like any other tap. */}
+                            <button type="button" className="chev" tabIndex={-1} aria-expanded={open === h.s} aria-label={`${h.n}, every film`} />
                           </b>
                           <small>
                             {h.ind !== "telugu" ? `${h.ind[0].toUpperCase()}${h.ind.slice(1)} · ` : ""}lead since {h.debut}

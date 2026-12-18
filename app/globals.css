@@ -1542,7 +1542,7 @@ table.sc {
 .sc tbody tr.r[tabindex] {
   cursor: pointer;
 }
-.sc tbody tr.r[aria-expanded="true"],
+.sc tbody tr.r[data-open],
 .sc tbody tr.r[tabindex]:active {
   background: var(--surface-2);
 }
@@ -1593,7 +1593,7 @@ table.sc {
   transform: rotate(45deg);
   transition: transform var(--t) var(--ease);
 }
-.sc tbody tr.r[aria-expanded="true"] .chev::after {
+.sc tbody tr.r[data-open] .chev::after {
   transform: translateY(3px) rotate(-135deg);
 }
 .sc td.pos {
@@ -2013,7 +2013,7 @@ table.sc {
 .sc tr.flip.up td:not(.pos) {
   z-index: 3;
 }
-.sc tr.flip[aria-expanded="true"] td:not(.pos) {
+.sc tr.flip[data-open] td:not(.pos) {
   background: var(--surface-2);
 }
 .sc tr.flip td.pos {
@@ -2214,7 +2214,7 @@ table.sc {
   font: 700 11px/1 var(--num-t);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: color-mix(in srgb, var(--good) 80%, var(--ink));
+  color: color-mix(in srgb, var(--good) 66%, var(--ink));
 }
 @media (prefers-reduced-motion: reduce) {
   .pbox .sweet {
@@ -3108,7 +3108,7 @@ table.sc {
   padding-top: 16px;
   border-top: 1px dashed var(--rule);
 }
-.poll h4 {
+.poll :is(h3, h4) {
   margin: 0;
   font-size: 20px;
   line-height: 1;
@@ -6254,7 +6254,8 @@ html[data-intro="done"] .intro {
   background: color-mix(in oklab, var(--sc) 10%, transparent);
 }
 .cmpt td.lead .big {
-  color: var(--sc);
+  /* A touch of ink, so the leader's figure keeps 4.5:1 on its tinted cell in both themes. */
+  color: color-mix(in oklab, var(--sc) 82%, var(--ink));
 }
 .cmpt td.lead .big::before {
   content: "";

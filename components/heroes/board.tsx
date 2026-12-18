@@ -146,7 +146,7 @@ function OtherGroup({ id, kicker, title, intro, heroes }: { id: string; kicker: 
               const lastWord = words.pop();
               return (
                 <Fragment key={h.s}>
-                  <tr className="r" tabIndex={0} data-s={h.s} aria-expanded={open === h.s} aria-label={`${h.n}: show every film and why he is not ranked`} onClick={(e) => onRow(e, h.s)} onKeyDown={(e) => onKey(e, h.s)}>
+                  <tr className="r" tabIndex={0} data-s={h.s} data-open={open === h.s ? "" : undefined} aria-label={`${h.n}: show every film and why he is not ranked`} onClick={(e) => onRow(e, h.s)} onKeyDown={(e) => onKey(e, h.s)}>
                     <td className="l">
                       <div className="who">
                         <Face h={h} />
@@ -156,7 +156,7 @@ function OtherGroup({ id, kicker, title, intro, heroes }: { id: string; kicker: 
                               {words.length ? `${words.join(" ")} ` : ""}
                               <span className="nw">{lastWord}</span>
                             </Link>
-                            <span className="chev" aria-hidden />
+                            <button type="button" className="chev" tabIndex={-1} aria-expanded={open === h.s} aria-label={`${h.n}, every film and why he is not ranked`} />
                           </b>
                           <small>
                             {IND[h.ind] ? `${IND[h.ind]} · ` : ""}

@@ -96,7 +96,8 @@ export function CallsLine({ me, compact = false }: { me: MeSummary | null; compa
  * out of five (the calls stay visible). One vote per browser; the split shows the moment you vote, from the very
  * first vote, with your own pick marked. Once the verdict lands, a right call scores on the callers' table.
  */
-export function Poll({ slug, released, title }: { slug: string; released: boolean; title: string }) {
+export function Poll({ slug, released, title, level = 4 }: { slug: string; released: boolean; title: string; /** Heading level in the page outline (3 on the film page, under its h2s). */ level?: 3 | 4 }) {
+  const H = level === 3 ? "h3" : "h4";
   const [data, setData] = useState<PollResults | null>(() => cache.get(slug) ?? null);
   const [err, setErr] = useState<string | null>(null);
   const [hover, setHover] = useState(0);
@@ -170,7 +171,7 @@ export function Poll({ slug, released, title }: { slug: string; released: boolea
 
   return (
     <div className="poll" aria-busy={!data}>
-      <h4 className="disp">What&rsquo;s your call?</h4>
+      <H className="disp">What&rsquo;s your call?</H>
       {!released ? (
         <>
           <p className="q">Hit or flop? Call {title} before it opens. Get it right and it counts on the callers&rsquo; table once the verdict lands. Changed your mind? Switch any time before release.</p>

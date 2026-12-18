@@ -1273,7 +1273,7 @@ p.fwhy {
   padding-top: 0;
   border-top: 0;
 }
-.fpoll .poll h4 {
+.fpoll .poll :is(h3, h4) {
   font-size: clamp(28px, 3.2vw, 36px);
 }
 .fc-open {
@@ -1668,6 +1668,8 @@ a.yarr:active {
   font-style: normal;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
+}
+.tlinks .tl-off em {
   opacity: 0.75;
 }
 .tlinks .tl-s {
@@ -1798,9 +1800,12 @@ a.yarr:active {
   color: var(--muted);
   line-height: 1.35;
 }
+/* A soft underline: same colour as the text around it, so without one the director's name did not look tappable. */
 .rl-c a {
   color: var(--ink-2);
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+  text-underline-offset: 3px;
 }
 .rl-c a.hero {
   color: var(--ink);
@@ -3871,6 +3876,12 @@ p.ev-foot:last-child {
 }
 .dcrit .dfine {
   color: var(--muted);
+}
+.dcrit .dfine a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+  text-underline-offset: 3px;
 }
 .dboard .ix-bar {
   padding-bottom: 12px;
