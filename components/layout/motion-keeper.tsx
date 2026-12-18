@@ -126,6 +126,8 @@ export function MotionKeeper() {
       slideUnderline(location.pathname);
     };
     document.addEventListener("click", onClick, true);
+    // Says the page's clicks are now answered (tests wait for it).
+    document.documentElement.dataset.motion = "on";
     window.addEventListener("popstate", onPop);
     return () => {
       document.removeEventListener("click", onClick, true);
