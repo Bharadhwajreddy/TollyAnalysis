@@ -2254,15 +2254,15 @@
    "notes": "The earlier result came from the blog page's template heading \"Verdict Hit or Flop\", not a verdict. None until a real result is checked."
   },
   "Gam Gam Ganesha": {
-   "result": "none",
+   "result": "flop",
    "gross": null,
    "budget": null,
    "urls": [
-    "https://www.mtwikiblog.com/2024/05/Gam-Gam-Ganesha-Telugu-Movie-Box-Office-Hit-or-Flop.html"
+    "https://koimoi.com/box-office/hits-flops/tollywood-telugu-box-office-collection-verdicts"
    ],
    "teluguRelease": null,
-   "checkedOn": "2026-12-17",
-   "notes": "The earlier result came from the blog page's template heading \"Verdict Hit or Flop\", not a verdict. None until a real result is checked."
+   "checkedOn": "2026-12-18",
+   "notes": "Koimoi closing table says Flop. ₹6.08 crore worldwide."
   },
   "Bhalevadivi Basu": {
    "result": "flop",
@@ -2298,15 +2298,15 @@
    "notes": "The earlier result came from the blog page's template heading \"Verdict Hit or Flop\", not a verdict. None until a real result is checked."
   },
   "Viswam (film)": {
-   "result": "none",
+   "result": "below_average",
    "gross": null,
    "budget": null,
    "urls": [
-    "https://www.mtwikiblog.com/2024/04/Viswam-Telugu-Movie-Box-Office-Hit-or-Flop.html"
+    "https://koimoi.com/box-office/hits-flops/tollywood-telugu-box-office-collection-verdicts"
    ],
    "teluguRelease": null,
-   "checkedOn": "2026-12-17",
-   "notes": "The earlier result came from the blog page's template heading \"Verdict Hit or Flop\", not a verdict. None until a real result is checked."
+   "checkedOn": "2026-12-18",
+   "notes": "Koimoi closing table says Losing. ₹18.96 crore worldwide."
   },
   "Andhrawala": {
    "result": "flop",
@@ -2388,15 +2388,19 @@
    "notes": "First Telugu film to gross ₹100 crore. Highest-grossing Telugu film of 2011."
   },
   "Yatra 2": {
-   "result": "none",
-   "gross": null,
+   "result": "flop",
+   "gross": {
+    "low": 8.11,
+    "high": 8.11,
+    "text": "₹8.11 crore worldwide (Koimoi)"
+   },
    "budget": null,
    "urls": [
-    "https://www.mtwikiblog.com/2023/07/Yatra-2-Telugu-Movie-Box-Office-Hit-or-Flop.html"
+    "https://koimoi.com/box-office/hits-flops/tollywood-telugu-box-office-collection-verdicts"
    ],
    "teluguRelease": null,
-   "checkedOn": "2026-12-17",
-   "notes": "The earlier result came from the blog page's template heading \"Verdict Hit or Flop\", not a verdict. None until a real result is checked."
+   "checkedOn": "2026-12-18",
+   "notes": "Koimoi closing table says Flop. ₹8.11 crore worldwide."
   },
   "unlinked:Happy Birthday|2022": {
    "result": "none",
@@ -2410,15 +2414,19 @@
    "notes": "The earlier result came from the blog page's template heading \"Verdict Hit or Flop\", not a verdict. None until a real result is checked."
   },
   "unlinked:Little Hearts|2025": {
-   "result": "none",
-   "gross": null,
+   "result": "super_hit",
+   "gross": {
+    "low": 40.58,
+    "high": 40.58,
+    "text": "₹40.58 crore worldwide (Koimoi)"
+   },
    "budget": null,
    "urls": [
-    "https://www.mtwikiblog.com/2025/09/little-hearts-telugu-movie-2025-budget.html"
+    "https://koimoi.com/box-office/hits-flops/tollywood-telugu-box-office-collection-verdicts"
    ],
    "teluguRelease": null,
-   "checkedOn": "2026-12-17",
-   "notes": "The earlier result came from the blog page's template heading \"Verdict Hit or Flop\", not a verdict. None until a real result is checked."
+   "checkedOn": "2026-12-18",
+   "notes": "Koimoi closing table says Super Hit. ₹40.58 crore worldwide."
   },
   "Lakshya (2021 film)": {
    "result": "none",
@@ -2454,26 +2462,34 @@
    "notes": "The earlier result came from the blog page's template heading \"Verdict Hit or Flop\", not a verdict. None until a real result is checked."
   },
   "Naa Saami Ranga": {
-   "result": "none",
-   "gross": null,
+   "result": "above_average",
+   "gross": {
+    "low": 37.49,
+    "high": 37.49,
+    "text": "₹37.49 crore worldwide (Koimoi)"
+   },
    "budget": null,
    "urls": [
-    "https://www.mtwikiblog.com/2023/12/Naa-Saami-Ranga-Telugu-Movie-Box-Office-Hit-or-Flop.html"
+    "https://koimoi.com/box-office/hits-flops/tollywood-telugu-box-office-collection-verdicts"
    ],
    "teluguRelease": null,
-   "checkedOn": "2026-12-17",
-   "notes": "The earlier result came from the blog page's template heading \"Verdict Hit or Flop\", not a verdict. None until a real result is checked."
+   "checkedOn": "2026-12-18",
+   "notes": "Koimoi closing table says Plus. ₹37.49 crore worldwide."
   },
   "Sundarakanda (2025 film)": {
-   "result": "none",
-   "gross": null,
+   "result": "flop",
+   "gross": {
+    "low": 6.8,
+    "high": 6.8,
+    "text": "₹6.8 crore worldwide (Koimoi)"
+   },
    "budget": null,
    "urls": [
-    "https://www.mtwikiblog.com/2024/07/Sundarakanda-Telugu-Movie-Box-Office-Hit-or-Flop.html"
+    "https://koimoi.com/box-office/hits-flops/tollywood-telugu-box-office-collection-verdicts"
    ],
    "teluguRelease": null,
-   "checkedOn": "2026-12-17",
-   "notes": "The earlier result came from the blog page's template heading \"Verdict Hit or Flop\", not a verdict. None until a real result is checked."
+   "checkedOn": "2026-12-18",
+   "notes": "Koimoi closing table says Flop. ₹6.8 crore worldwide."
   },
   "Bro (2021 film)": {
    "result": "none",
@@ -2603,37 +2619,49 @@
    "notes": "The earlier result came from the blog page's template heading \"Verdict Hit or Flop\", not a verdict. None until a real result is checked."
   },
   "Krishnamma (film)": {
-   "result": "none",
-   "gross": null,
+   "result": "below_average",
+   "gross": {
+    "low": 5.8,
+    "high": 5.8,
+    "text": "₹5.8 crore worldwide (Koimoi)"
+   },
    "budget": null,
    "urls": [
-    "https://www.mtwikiblog.com/2022/08/Krishnamma-Telugu-Movie-Box-Office-Hit-or-Flop.html"
+    "https://koimoi.com/box-office/hits-flops/tollywood-telugu-box-office-collection-verdicts"
    ],
    "teluguRelease": null,
-   "checkedOn": "2026-12-17",
-   "notes": "The earlier result came from the blog page's template heading \"Verdict Hit or Flop\", not a verdict. None until a real result is checked."
+   "checkedOn": "2026-12-18",
+   "notes": "Koimoi closing table says Losing. ₹5.8 crore worldwide."
   },
   "Tillu Square": {
-   "result": "none",
-   "gross": null,
+   "result": "hit",
+   "gross": {
+    "low": 130.0,
+    "high": 130.0,
+    "text": "₹130.0 crore worldwide (Koimoi)"
+   },
    "budget": null,
    "urls": [
-    "https://www.mtwikiblog.com/2022/11/Tillu-Square-Telugu-Movie-Box-Office-Hit-or-Flop.html"
+    "https://koimoi.com/box-office/hits-flops/tollywood-telugu-box-office-collection-verdicts"
    ],
    "teluguRelease": null,
-   "checkedOn": "2026-12-17",
-   "notes": "The earlier result came from the blog page's template heading \"Verdict Hit or Flop\", not a verdict. None until a real result is checked."
+   "checkedOn": "2026-12-18",
+   "notes": "Koimoi closing table says Hit. ₹130.0 crore worldwide."
   },
   "Jack (2025 film)": {
-   "result": "none",
-   "gross": null,
+   "result": "flop",
+   "gross": {
+    "low": 9.33,
+    "high": 9.33,
+    "text": "₹9.33 crore worldwide (Koimoi)"
+   },
    "budget": null,
    "urls": [
-    "https://www.mtwikiblog.com/2025/04/jack-telugu-movie-2025-budget-hit-or.html"
+    "https://koimoi.com/box-office/hits-flops/tollywood-telugu-box-office-collection-verdicts"
    ],
    "teluguRelease": null,
-   "checkedOn": "2026-12-17",
-   "notes": "The earlier result came from the blog page's template heading \"Verdict Hit or Flop\", not a verdict. None until a real result is checked."
+   "checkedOn": "2026-12-18",
+   "notes": "Koimoi closing table says Flop. ₹9.33 crore worldwide."
   },
   "Hero (2019 Tamil film)": {
    "result": "none",
@@ -2669,15 +2697,19 @@
    "notes": "The earlier result came from the blog page's template heading \"Verdict Hit or Flop\", not a verdict. None until a real result is checked."
   },
   "Jatadhara": {
-   "result": "none",
-   "gross": null,
+   "result": "flop",
+   "gross": {
+    "low": 7.41,
+    "high": 7.41,
+    "text": "₹7.41 crore worldwide (Koimoi)"
+   },
    "budget": null,
    "urls": [
-    "https://www.mtwikiblog.com/2025/10/jatadhara-telugu-movie-2025-budget-hit.html"
+    "https://koimoi.com/box-office/hits-flops/tollywood-telugu-box-office-collection-verdicts"
    ],
    "teluguRelease": null,
-   "checkedOn": "2026-12-17",
-   "notes": "The earlier result came from the blog page's template heading \"Verdict Hit or Flop\", not a verdict. None until a real result is checked."
+   "checkedOn": "2026-12-18",
+   "notes": "Koimoi closing table says Flop. ₹7.41 crore worldwide."
   },
   "Prema Katha Chitram 2": {
    "result": "none",
@@ -3168,7 +3200,7 @@
    ],
    "teluguRelease": null,
    "checkedOn": "2026-12-17",
-   "notes": "Gulte: all praises but no collections; Sacnilk: about ₹11.5 crore worldwide gross on an approximate ₹20 crore budget."
+   "notes": "Gulte says all praises but no collections. Sacnilk has it at about ₹11.5 crore worldwide on a ₹20 crore budget."
   },
   "Solo Brathuke So Better": {
    "result": "hit",
@@ -3188,7 +3220,7 @@
    ],
    "teluguRelease": null,
    "checkedOn": "2026-12-17",
-   "notes": "Sacnilk: verdict Hit, ₹22.3 crore worldwide gross on an approximate ₹20 crore budget; Deccan Herald: lived up to expectations at 50% theatre capacity."
+   "notes": "Sacnilk calls it a Hit, ₹22.3 crore worldwide on a ₹20 crore budget. Did this with theatres at 50% capacity."
   },
   "Winner (2017 film)": {
    "result": "flop",
@@ -3200,7 +3232,7 @@
    ],
    "teluguRelease": null,
    "checkedOn": "2026-12-17",
-   "notes": "Mirchi9 (m9): six flops in a row for Sai Dharam Tej: Thikka, Winner, Nakshatram, Jawaan, Inttelligent and Tej I Love You."
+   "notes": "Mirchi9 counts it in Sai Dharam Tej’s six flops in a row, from Thikka to Tej I Love You."
   },
   "Jawaan (film)": {
    "result": "flop",
@@ -3212,7 +3244,7 @@
    ],
    "teluguRelease": null,
    "checkedOn": "2026-12-17",
-   "notes": "Mirchi9 (m9): six flops in a row for Sai Dharam Tej: Thikka, Winner, Nakshatram, Jawaan, Inttelligent and Tej I Love You."
+   "notes": "Mirchi9 counts it in Sai Dharam Tej’s six flops in a row, from Thikka to Tej I Love You."
   },
   "Tej I Love You": {
    "result": "flop",
@@ -3224,7 +3256,7 @@
    ],
    "teluguRelease": null,
    "checkedOn": "2026-12-17",
-   "notes": "Mirchi9 (m9): six flops in a row for Sai Dharam Tej: Thikka, Winner, Nakshatram, Jawaan, Inttelligent and Tej I Love You."
+   "notes": "Mirchi9 counts it in Sai Dharam Tej’s six flops in a row, from Thikka to Tej I Love You."
   },
   "Itlu Maredumilli Prajaneekam": {
    "result": "none",
@@ -3301,7 +3333,226 @@
    ],
    "teluguRelease": null,
    "checkedOn": "2026-12-17",
-   "notes": "Result cleared: the trade blog gives Hit with no budget figure; not confirmed by any other source."
+   "notes": "Only a trade blog called it a hit, with no budget. Nobody else backs it up."
+  },
+  "Irumudi": {
+   "result": "blockbuster",
+   "gross": null,
+   "budget": null,
+   "urls": [
+    "https://koimoi.com/box-office/hits-flops/tollywood-telugu-box-office-collection-verdicts",
+    "https://www.pinkvilla.com/entertainment/box-office/irumudi-worldwide-closing-box-office-collections-ravi-tejas-blockbuster-earns-rs-237-cr-globally-1405630"
+   ],
+   "teluguRelease": null,
+   "checkedOn": "2026-12-18",
+   "notes": "Koimoi closing table says Super Duper Hit. ₹251.69 crore worldwide."
+  },
+  "The Paradise (film)": {
+   "result": "below_average",
+   "gross": null,
+   "budget": null,
+   "urls": [
+    "https://koimoi.com/box-office/hits-flops/tollywood-telugu-box-office-collection-verdicts",
+    "https://www.koimoi.com/box-office/the-paradise-box-office-closing-collection-ends-its-run-as-nanis-highest-grossing-film-by-a-margin/",
+    "https://tracktollywood.com/the-paradise-box-office-closing-collection-nani-verdict"
+   ],
+   "teluguRelease": null,
+   "checkedOn": "2026-12-18",
+   "notes": "Koimoi closing table says Losing. ₹173.85 crore worldwide on a ₹200 crore budget. TrackTollywood says below average to average."
+  },
+  "Ranabaali": {
+   "result": "flop",
+   "gross": null,
+   "budget": null,
+   "urls": [
+    "https://koimoi.com/box-office/hits-flops/tollywood-telugu-box-office-collection-verdicts",
+    "https://www.pinkvilla.com/entertainment/box-office/ranabaali-final-worldwide-box-office-collections-vijay-deverakonda-and-rashmika-mandanna-starrer-wraps-theatrical-run-at-rs-75-crore-globally-1406253"
+   ],
+   "teluguRelease": null,
+   "checkedOn": "2026-12-18",
+   "notes": "Koimoi closing table says Flop. ₹81.96 crore worldwide."
+  },
+  "Lenin (film)": {
+   "result": "below_average",
+   "gross": null,
+   "budget": null,
+   "urls": [
+    "https://koimoi.com/box-office/hits-flops/tollywood-telugu-box-office-collection-verdicts",
+    "https://www.koimoi.com/box-office/lenin-box-office-closing-collection-akhil-akkineni-starrer-concludes-as-tollywoods-7th-highest-grossing-film-of-2026/"
+   ],
+   "teluguRelease": null,
+   "checkedOn": "2026-12-18",
+   "notes": "Koimoi closing table says Losing. ₹68.93 crore worldwide. India net ₹49.31 crore on a ₹50 crore budget, missed by a whisker."
+  },
+  "Aadarsha Kutumbam House No: 47 - AK47": {
+   "result": "flop",
+   "gross": null,
+   "budget": null,
+   "urls": [
+    "https://koimoi.com/box-office/hits-flops/tollywood-telugu-box-office-collection-verdicts",
+    "https://www.koimoi.com/box-office/aadarsha-kutumbam-house-no-47-box-office-closing-collection-venkatesh-starrer-wraps-up-with-a-huge-61-deficit/"
+   ],
+   "teluguRelease": null,
+   "checkedOn": "2026-12-18",
+   "notes": "Koimoi closing table says Flop. ₹75.81 crore worldwide."
+  },
+  "Comrade Kalyan": {
+   "result": "below_average",
+   "gross": null,
+   "budget": null,
+   "urls": [
+    "https://koimoi.com/box-office/hits-flops/tollywood-telugu-box-office-collection-verdicts"
+   ],
+   "teluguRelease": null,
+   "checkedOn": "2026-12-18",
+   "notes": "Koimoi closing table says Losing. ₹19.72 crore worldwide."
+  },
+  "Mithra Mandali": {
+   "result": "flop",
+   "gross": {
+    "low": 1.58,
+    "high": 1.58,
+    "text": "₹1.58 crore worldwide (Koimoi)"
+   },
+   "budget": null,
+   "urls": [
+    "https://koimoi.com/box-office/hits-flops/tollywood-telugu-box-office-collection-verdicts"
+   ],
+   "teluguRelease": null,
+   "checkedOn": "2026-12-18",
+   "notes": "Koimoi closing table says Flop. ₹1.58 crore worldwide."
+  },
+  "Mandaadi": {
+   "result": "hit",
+   "gross": null,
+   "budget": null,
+   "urls": [
+    "https://koimoi.com/box-office/hits-flops/kollywood-tamil-box-office-collection-verdicts"
+   ],
+   "teluguRelease": null,
+   "checkedOn": "2026-12-18",
+   "notes": "Koimoi closing table says Hit. ₹138.24 crore worldwide."
+  },
+  "Idli Kadai": {
+   "result": "below_average",
+   "gross": null,
+   "budget": null,
+   "urls": [
+    "https://koimoi.com/box-office/hits-flops/kollywood-tamil-box-office-collection-verdicts"
+   ],
+   "teluguRelease": null,
+   "checkedOn": "2026-12-18",
+   "notes": "Koimoi closing table says Losing. ₹71.91 crore worldwide."
+  },
+  "3BHK": {
+   "result": "above_average",
+   "gross": {
+    "low": 16.3,
+    "high": 16.3,
+    "text": "₹16.3 crore worldwide (Koimoi)"
+   },
+   "budget": null,
+   "urls": [
+    "https://koimoi.com/box-office/hits-flops/kollywood-tamil-box-office-collection-verdicts"
+   ],
+   "teluguRelease": null,
+   "checkedOn": "2026-12-18",
+   "notes": "Koimoi closing table says Plus. ₹16.3 crore worldwide."
+  },
+  "Maharaja (2024 film)": {
+   "result": "super_hit",
+   "gross": null,
+   "budget": null,
+   "urls": [
+    "https://koimoi.com/box-office/hits-flops/kollywood-tamil-box-office-collection-verdicts"
+   ],
+   "teluguRelease": null,
+   "checkedOn": "2026-12-18",
+   "notes": "Koimoi closing table says Super Hit. ₹109.13 crore worldwide."
+  },
+  "Viduthalai Part 2": {
+   "result": "above_average",
+   "gross": null,
+   "budget": null,
+   "urls": [
+    "https://koimoi.com/box-office/hits-flops/kollywood-tamil-box-office-collection-verdicts"
+   ],
+   "teluguRelease": null,
+   "checkedOn": "2026-12-18",
+   "notes": "Koimoi closing table says Plus. ₹63.2 crore worldwide."
+  },
+  "Miss You (film)": {
+   "result": "flop",
+   "gross": {
+    "low": 4.89,
+    "high": 4.89,
+    "text": "₹4.89 crore worldwide (Koimoi)"
+   },
+   "budget": null,
+   "urls": [
+    "https://koimoi.com/box-office/hits-flops/kollywood-tamil-box-office-collection-verdicts"
+   ],
+   "teluguRelease": null,
+   "checkedOn": "2026-12-18",
+   "notes": "Koimoi closing table says Flop. ₹4.89 crore worldwide."
+  },
+  "Max (2024 film)": {
+   "result": "below_average",
+   "gross": null,
+   "budget": null,
+   "urls": [
+    "https://koimoi.com/box-office/hits-flops/sandalwood-kannada-box-office-collection-verdicts"
+   ],
+   "teluguRelease": null,
+   "checkedOn": "2026-12-18",
+   "notes": "Koimoi closing table says Losing. ₹57.32 crore worldwide."
+  },
+  "Mark (2025 film)": {
+   "result": "below_average",
+   "gross": null,
+   "budget": null,
+   "urls": [
+    "https://koimoi.com/box-office/hits-flops/sandalwood-kannada-box-office-collection-verdicts"
+   ],
+   "teluguRelease": null,
+   "checkedOn": "2026-12-18",
+   "notes": "Koimoi closing table says Losing. ₹32.03 crore worldwide."
+  },
+  "Dilruba (film)": {
+   "result": "disaster",
+   "gross": null,
+   "budget": null,
+   "urls": [
+    "https://www.koimoi.com/box-office/dilruba-box-office-collection-day-13-kiran-abbavaram-starrer-is-a-colossal-disaster-to-wrap-up-below-3-crores/",
+    "https://telugucinema.com/box-office/box-office-court-is-a-blockbuster-dilruba-flops-miserably"
+   ],
+   "teluguRelease": null,
+   "checkedOn": "2026-12-18",
+   "notes": "Koimoi calls it a colossal disaster. Telugucinema says it flopped miserably."
+  },
+  "Appudo Ippudo Eppudo": {
+   "result": "flop",
+   "gross": null,
+   "budget": null,
+   "urls": [
+    "https://telugucinema.com/news/nikhil-siddhartha-scores-big-flop",
+    "https://www.sacnilk.com/movie/Appudo_Ippudo_Eppudo_2024"
+   ],
+   "teluguRelease": null,
+   "checkedOn": "2026-12-18",
+   "notes": "Telugucinema calls it a big flop. Sacnilk has about ₹2.1 crore India gross."
+  },
+  "Ambajipeta Marriage Band": {
+   "result": "above_average",
+   "gross": null,
+   "budget": null,
+   "urls": [
+    "https://thesouthfirst.com/entertainment/ambajipeta-marriage-band-first-week-collections",
+    "https://www.republicworld.com/entertainment/telugu-cinema/ambajipeta-marriage-band-box-office-film-earns-almost-double-its-budget-in-opening-weekend"
+   ],
+   "teluguRelease": null,
+   "checkedOn": "2026-12-18",
+   "notes": "South First says it hit break-even in week one with about ₹0.96 crore profit. Budget about ₹5 crore."
   }
  }
 }

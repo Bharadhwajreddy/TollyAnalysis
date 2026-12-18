@@ -12,7 +12,8 @@ import { stripNames, voiceProblems } from "../voice-rules";
  */
 function problems(s: string): string[] {
   const out: string[] = [];
-  const dup = /\b([A-Z][\w.’-]*(?: [A-Z][\w.’-]*)*) (?:and|×|&) \1\b/.exec(s);
+  // Not inside longer titles: "DJ Tillu and Tillu Square" names two films.
+  const dup = /(?<![A-Z][\w.’-]* )\b([A-Z][\w.’-]*(?: [A-Z][\w.’-]*)*) (?:and|×|&) \1\b(?! [A-Z])/.exec(s);
   if (dup) out.push(`doubled name "${dup[0]}"`);
   // A clean record must never be described as "more hits than misses" (or the reverse).
   for (const m of s.matchAll(/(\d+) of (?:his |the )?(\d+)\b/g)) {

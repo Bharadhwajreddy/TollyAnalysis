@@ -6756,8 +6756,17 @@
     "high": 20,
     "text": "₹20 crore"
    },
-   "gross": null,
-   "verdict": null,
+   "gross": {
+    "low": 37.49,
+    "high": 37.49,
+    "text": "₹37.49 crore worldwide (Koimoi)"
+   },
+   "verdict": {
+    "verdict": "above_average",
+    "sentence": "Our editor checked the trade reports on 18 Dec 2026. Koimoi closing table says Plus. ₹37.49 crore worldwide.",
+    "source": "editor-check",
+    "url": "https://koimoi.com/box-office/hits-flops/tollywood-telugu-box-office-collection-verdicts"
+   },
    "starring": [
     "Nagarjuna (actor)",
     "Allari Naresh",
@@ -8253,7 +8262,12 @@
     "high": 74.35,
     "text": "₹74.35 crore"
    },
-   "verdict": null,
+   "verdict": {
+    "verdict": "flop",
+    "sentence": "Our editor checked the trade reports on 18 Dec 2026. Koimoi closing table says Flop. ₹75.81 crore worldwide.",
+    "source": "editor-check",
+    "url": "https://koimoi.com/box-office/hits-flops/tollywood-telugu-box-office-collection-verdicts"
+   },
    "starring": [
     "Venkatesh (actor)",
     "Srinidhi Shetty",
@@ -10839,7 +10853,7 @@
    "gross": null,
    "verdict": {
     "verdict": "flop",
-    "sentence": "Checked against trade reports on 2026-12-17: Mirchi9 (m9): six flops in a row for Sai Dharam Tej: Thikka, Winner, Nakshatram, Jawaan, Inttelligent and Tej I Love You.",
+    "sentence": "Our editor checked the trade reports on 17 Dec 2026. Mirchi9 counts it in Sai Dharam Tej’s six flops in a row, from Thikka to Tej I Love You.",
     "source": "editor-check",
     "url": "https://www.m9.news/movienews/sai-dharam-tej-scores-double-hat-trick-tej-i-love-you/"
    },
@@ -11509,7 +11523,7 @@
    },
    "verdict": {
     "verdict": "flop",
-    "sentence": "Checked against trade reports on 2026-12-17: Gulte: all praises but no collections; Sacnilk: about ₹11.5 crore worldwide gross on an approximate ₹20 crore budget.",
+    "sentence": "Our editor checked the trade reports on 17 Dec 2026. Gulte says all praises but no collections. Sacnilk has it at about ₹11.5 crore worldwide on a ₹20 crore budget.",
     "source": "editor-check",
     "url": "https://www.gulte.com/movienews/124481/republic-all-praises-but-no-collections"
    },
@@ -22104,9 +22118,9 @@
    },
    "verdict": {
     "verdict": "blockbuster",
-    "sentence": "It was a commercial blockbuster success at the box office, grossing around worldwide and is the career highest grosser for Ravi Teja and Shiva Nirvana.",
-    "source": "wikipedia-film",
-    "url": "https://en.wikipedia.org/wiki/Irumudi"
+    "sentence": "Our editor checked the trade reports on 18 Dec 2026. Koimoi closing table says Super Duper Hit. ₹251.69 crore worldwide.",
+    "source": "editor-check",
+    "url": "https://koimoi.com/box-office/hits-flops/tollywood-telugu-box-office-collection-verdicts"
    },
    "starring": [
     "Ravi Teja",
@@ -23018,7 +23032,12 @@
     "high": 19.02,
     "text": "₹19.02 crore"
    },
-   "verdict": null,
+   "verdict": {
+    "verdict": "below_average",
+    "sentence": "Our editor checked the trade reports on 18 Dec 2026. Koimoi closing table says Losing. ₹18.96 crore worldwide.",
+    "source": "editor-check",
+    "url": "https://koimoi.com/box-office/hits-flops/tollywood-telugu-box-office-collection-verdicts"
+   },
    "starring": [
     "Gopichand (actor)",
     "Kavya Thapar"
@@ -30591,7 +30610,12 @@
     "high": 67,
     "text": "₹67 crore"
    },
-   "verdict": null,
+   "verdict": {
+    "verdict": "below_average",
+    "sentence": "Our editor checked the trade reports on 18 Dec 2026. Koimoi closing table says Losing. ₹68.93 crore worldwide. India net ₹49.31 crore on a ₹50 crore budget, missed by a whisker.",
+    "source": "editor-check",
+    "url": "https://koimoi.com/box-office/hits-flops/tollywood-telugu-box-office-collection-verdicts"
+   },
    "starring": [
     "Akhil Akkineni",
     "Bhagyashri Borse",
@@ -34318,7 +34342,12 @@
     "high": 62,
     "text": "₹60–62 crore"
    },
-   "verdict": null,
+   "verdict": {
+    "verdict": "below_average",
+    "sentence": "Our editor checked the trade reports on 18 Dec 2026. Koimoi closing table says Losing. ₹57.32 crore worldwide.",
+    "source": "editor-check",
+    "url": "https://koimoi.com/box-office/hits-flops/sandalwood-kannada-box-office-collection-verdicts"
+   },
    "starring": [
     "Sudeepa",
     "Varalaxmi Sarathkumar",
@@ -38596,7 +38625,12 @@
    "qid": "Q131092696",
    "budget": null,
    "gross": null,
-   "verdict": null,
+   "verdict": {
+    "verdict": "flop",
+    "sentence": "Our editor checked the trade reports on 18 Dec 2026. Telugucinema calls it a big flop. Sacnilk has about ₹2.1 crore India gross.",
+    "source": "editor-check",
+    "url": "https://telugucinema.com/news/nikhil-siddhartha-scores-big-flop"
+   },
    "starring": [
     "Nikhil Siddhartha",
     "Rukmini Vasanth",
@@ -39991,10 +40025,10 @@
     "text": "₹169 crore"
    },
    "verdict": {
-    "verdict": "above_average",
-    "sentence": "Despite the strong backlash, the film managed to become an above-average grosser with minor losses.",
-    "source": "wikipedia-film",
-    "url": "https://en.wikipedia.org/wiki/The_Paradise_(film)"
+    "verdict": "below_average",
+    "sentence": "Our editor checked the trade reports on 18 Dec 2026. Koimoi closing table says Losing. ₹173.85 crore worldwide on a ₹200 crore budget. TrackTollywood says below average to average.",
+    "source": "editor-check",
+    "url": "https://koimoi.com/box-office/hits-flops/tollywood-telugu-box-office-collection-verdicts"
    },
    "starring": [
     "Nani (actor)",
@@ -41475,8 +41509,17 @@
    "imdbId": "tt32161505",
    "qid": "Q130241863",
    "budget": null,
-   "gross": null,
-   "verdict": null,
+   "gross": {
+    "low": 6.8,
+    "high": 6.8,
+    "text": "₹6.8 crore worldwide (Koimoi)"
+   },
+   "verdict": {
+    "verdict": "flop",
+    "sentence": "Our editor checked the trade reports on 18 Dec 2026. Koimoi closing table says Flop. ₹6.8 crore worldwide.",
+    "source": "editor-check",
+    "url": "https://koimoi.com/box-office/hits-flops/tollywood-telugu-box-office-collection-verdicts"
+   },
    "starring": [
     "Nara Rohith",
     "Sridevi Vijaykumar",
@@ -45993,7 +46036,12 @@
     "high": 51.3,
     "text": "₹51.30 crore"
    },
-   "verdict": null,
+   "verdict": {
+    "verdict": "below_average",
+    "sentence": "Our editor checked the trade reports on 18 Dec 2026. Koimoi closing table says Losing. ₹32.03 crore worldwide.",
+    "source": "editor-check",
+    "url": "https://koimoi.com/box-office/hits-flops/sandalwood-kannada-box-office-collection-verdicts"
+   },
    "starring": [
     "Sudeepa",
     "Shine Tom Chacko",
@@ -46376,8 +46424,17 @@
    "imdbId": "tt22987820",
    "qid": "Q120922057",
    "budget": null,
-   "gross": null,
-   "verdict": null,
+   "gross": {
+    "low": 130,
+    "high": 130,
+    "text": "₹130.0 crore worldwide (Koimoi)"
+   },
+   "verdict": {
+    "verdict": "hit",
+    "sentence": "Our editor checked the trade reports on 18 Dec 2026. Koimoi closing table says Hit. ₹130.0 crore worldwide.",
+    "source": "editor-check",
+    "url": "https://koimoi.com/box-office/hits-flops/tollywood-telugu-box-office-collection-verdicts"
+   },
    "starring": [
     "Siddhu Jonnalagadda",
     "Anupama Parameswaran"
@@ -46400,8 +46457,17 @@
    "imdbId": "tt28622758",
    "qid": "Q133820355",
    "budget": null,
-   "gross": null,
-   "verdict": null,
+   "gross": {
+    "low": 9.33,
+    "high": 9.33,
+    "text": "₹9.33 crore worldwide (Koimoi)"
+   },
+   "verdict": {
+    "verdict": "flop",
+    "sentence": "Our editor checked the trade reports on 18 Dec 2026. Koimoi closing table says Flop. ₹9.33 crore worldwide.",
+    "source": "editor-check",
+    "url": "https://koimoi.com/box-office/hits-flops/tollywood-telugu-box-office-collection-verdicts"
+   },
    "starring": [
     "Siddhu Jonnalagadda",
     "Vaishnavi Chaitanya",
@@ -47040,8 +47106,17 @@
    "imdbId": "tt15509142",
    "qid": "Q125825859",
    "budget": null,
-   "gross": null,
-   "verdict": null,
+   "gross": {
+    "low": 5.8,
+    "high": 5.8,
+    "text": "₹5.8 crore worldwide (Koimoi)"
+   },
+   "verdict": {
+    "verdict": "below_average",
+    "sentence": "Our editor checked the trade reports on 18 Dec 2026. Koimoi closing table says Losing. ₹5.8 crore worldwide.",
+    "source": "editor-check",
+    "url": "https://koimoi.com/box-office/hits-flops/tollywood-telugu-box-office-collection-verdicts"
+   },
    "starring": [
     "Satyadev (actor)",
     "Krishna Burugula",
@@ -47658,8 +47733,17 @@
    "imdbId": "tt32813410",
    "qid": "Q136722785",
    "budget": null,
-   "gross": null,
-   "verdict": null,
+   "gross": {
+    "low": 7.41,
+    "high": 7.41,
+    "text": "₹7.41 crore worldwide (Koimoi)"
+   },
+   "verdict": {
+    "verdict": "flop",
+    "sentence": "Our editor checked the trade reports on 18 Dec 2026. Koimoi closing table says Flop. ₹7.41 crore worldwide.",
+    "source": "editor-check",
+    "url": "https://koimoi.com/box-office/hits-flops/tollywood-telugu-box-office-collection-verdicts"
+   },
    "starring": [
     "Sudheer Babu",
     "Sonakshi Sinha",
@@ -48589,10 +48673,10 @@
     "text": "₹17 crore"
    },
    "verdict": {
-    "verdict": "hit",
-    "sentence": "Prasad The film was theatrically released on 9 October 2026 to mixed to positive emerged as a commercial success at the box office.",
-    "source": "wikipedia-film",
-    "url": "https://en.wikipedia.org/wiki/Comrade_Kalyan"
+    "verdict": "below_average",
+    "sentence": "Our editor checked the trade reports on 18 Dec 2026. Koimoi closing table says Losing. ₹19.72 crore worldwide.",
+    "source": "editor-check",
+    "url": "https://koimoi.com/box-office/hits-flops/tollywood-telugu-box-office-collection-verdicts"
    },
    "starring": [
     "Sree Vishnu",
@@ -49748,7 +49832,7 @@
    },
    "verdict": {
     "verdict": "flop",
-    "sentence": "Checked against trade reports on 2026-12-17: Mirchi9 (m9): six flops in a row for Sai Dharam Tej: Thikka, Winner, Nakshatram, Jawaan, Inttelligent and Tej I Love You.",
+    "sentence": "Our editor checked the trade reports on 17 Dec 2026. Mirchi9 counts it in Sai Dharam Tej’s six flops in a row, from Thikka to Tej I Love You.",
     "source": "editor-check",
     "url": "https://www.m9.news/movienews/sai-dharam-tej-scores-double-hat-trick-tej-i-love-you/"
    },
@@ -49816,7 +49900,7 @@
    },
    "verdict": {
     "verdict": "flop",
-    "sentence": "Checked against trade reports on 2026-12-17: Mirchi9 (m9): six flops in a row for Sai Dharam Tej: Thikka, Winner, Nakshatram, Jawaan, Inttelligent and Tej I Love You.",
+    "sentence": "Our editor checked the trade reports on 17 Dec 2026. Mirchi9 counts it in Sai Dharam Tej’s six flops in a row, from Thikka to Tej I Love You.",
     "source": "editor-check",
     "url": "https://www.m9.news/movienews/sai-dharam-tej-scores-double-hat-trick-tej-i-love-you/"
    },
@@ -49893,7 +49977,7 @@
    },
    "verdict": {
     "verdict": "hit",
-    "sentence": "Checked against trade reports on 2026-12-17: Sacnilk: verdict Hit, ₹22.3 crore worldwide gross on an approximate ₹20 crore budget; Deccan Herald: lived up to expectations at 50% theatre capacity.",
+    "sentence": "Our editor checked the trade reports on 17 Dec 2026. Sacnilk calls it a Hit, ₹22.3 crore worldwide on a ₹20 crore budget. Did this with theatres at 50% capacity.",
     "source": "editor-check",
     "url": "https://www.sacnilk.com/movie/Solo_Brathuke_So_Better_2020"
    },
@@ -51617,10 +51701,10 @@
     "text": "₹80–81.10 crore"
    },
    "verdict": {
-    "verdict": "disaster",
-    "sentence": "The film is a box office disaster.",
-    "source": "wikipedia-film",
-    "url": "https://en.wikipedia.org/wiki/Ranabaali"
+    "verdict": "flop",
+    "sentence": "Our editor checked the trade reports on 18 Dec 2026. Koimoi closing table says Flop. ₹81.96 crore worldwide.",
+    "source": "editor-check",
+    "url": "https://koimoi.com/box-office/hits-flops/tollywood-telugu-box-office-collection-verdicts"
    },
    "starring": [
     "Vijay Deverakonda",
@@ -53242,7 +53326,12 @@
    "qid": "Q133306132",
    "budget": null,
    "gross": null,
-   "verdict": null,
+   "verdict": {
+    "verdict": "disaster",
+    "sentence": "Our editor checked the trade reports on 18 Dec 2026. Koimoi calls it a colossal disaster. Telugucinema says it flopped miserably.",
+    "source": "editor-check",
+    "url": "https://www.koimoi.com/box-office/dilruba-box-office-collection-day-13-kiran-abbavaram-starrer-is-a-colossal-disaster-to-wrap-up-below-3-crores/"
+   },
    "starring": [
     "Kiran Abbavaram",
     "Rukshar Dhillon",
@@ -53924,7 +54013,12 @@
     "high": 6.05,
     "text": "₹6.05 crore"
    },
-   "verdict": null,
+   "verdict": {
+    "verdict": "flop",
+    "sentence": "Our editor checked the trade reports on 18 Dec 2026. Koimoi closing table says Flop. ₹6.08 crore worldwide.",
+    "source": "editor-check",
+    "url": "https://koimoi.com/box-office/hits-flops/tollywood-telugu-box-office-collection-verdicts"
+   },
    "starring": [
     "Anand Deverakonda",
     "Pragathi Srivasthava",
@@ -54577,8 +54671,17 @@
    "imdbId": "tt37273405",
    "qid": "Q136558786",
    "budget": null,
-   "gross": null,
-   "verdict": null,
+   "gross": {
+    "low": 1.58,
+    "high": 1.58,
+    "text": "₹1.58 crore worldwide (Koimoi)"
+   },
+   "verdict": {
+    "verdict": "flop",
+    "sentence": "Our editor checked the trade reports on 18 Dec 2026. Koimoi closing table says Flop. ₹1.58 crore worldwide.",
+    "source": "editor-check",
+    "url": "https://koimoi.com/box-office/hits-flops/tollywood-telugu-box-office-collection-verdicts"
+   },
    "starring": [
     "Priyadarshi Pulikonda",
     "Niharika NM",
@@ -55051,7 +55154,12 @@
     "high": 10,
     "text": "₹10 crore"
    },
-   "verdict": null,
+   "verdict": {
+    "verdict": "above_average",
+    "sentence": "Our editor checked the trade reports on 18 Dec 2026. South First says it hit break-even in week one with about ₹0.96 crore profit. Budget about ₹5 crore.",
+    "source": "editor-check",
+    "url": "https://thesouthfirst.com/entertainment/ambajipeta-marriage-band-first-week-collections"
+   },
    "starring": [
     "Suhas Pagolu",
     "Shivani Nagaram",
@@ -55315,9 +55423,9 @@
    },
    "verdict": {
     "verdict": "hit",
-    "sentence": "The film was a critical and commercial success grossing around ₹133–₹150 crore against a budget of ₹75 crore, becoming the 4th highest grossing Tamil film of 2026.",
-    "source": "wikipedia-film",
-    "url": "https://en.wikipedia.org/wiki/Mandaadi"
+    "sentence": "Our editor checked the trade reports on 18 Dec 2026. Koimoi closing table says Hit. ₹138.24 crore worldwide.",
+    "source": "editor-check",
+    "url": "https://koimoi.com/box-office/hits-flops/kollywood-tamil-box-office-collection-verdicts"
    },
    "starring": [
     "Soori (actor)",
@@ -57351,8 +57459,17 @@
    "imdbId": null,
    "qid": null,
    "budget": null,
-   "gross": null,
-   "verdict": null,
+   "gross": {
+    "low": 40.58,
+    "high": 40.58,
+    "text": "₹40.58 crore worldwide (Koimoi)"
+   },
+   "verdict": {
+    "verdict": "super_hit",
+    "sentence": "Our editor checked the trade reports on 18 Dec 2026. Koimoi closing table says Super Hit. ₹40.58 crore worldwide.",
+    "source": "editor-check",
+    "url": "https://koimoi.com/box-office/hits-flops/tollywood-telugu-box-office-collection-verdicts"
+   },
    "starring": []
   },
   {
@@ -60139,8 +60256,17 @@
    "imdbId": "tt32411272",
    "qid": "Q134520410",
    "budget": null,
-   "gross": null,
-   "verdict": null,
+   "gross": {
+    "low": 16.3,
+    "high": 16.3,
+    "text": "₹16.3 crore worldwide (Koimoi)"
+   },
+   "verdict": {
+    "verdict": "above_average",
+    "sentence": "Our editor checked the trade reports on 18 Dec 2026. Koimoi closing table says Plus. ₹16.3 crore worldwide.",
+    "source": "editor-check",
+    "url": "https://koimoi.com/box-office/hits-flops/kollywood-tamil-box-office-collection-verdicts"
+   },
    "starring": [
     "Siddharth (actor)",
     "R. Sarathkumar",
@@ -61920,7 +62046,12 @@
     "high": 71.32,
     "text": "₹71.32 crore"
    },
-   "verdict": null,
+   "verdict": {
+    "verdict": "below_average",
+    "sentence": "Our editor checked the trade reports on 18 Dec 2026. Koimoi closing table says Losing. ₹71.91 crore worldwide.",
+    "source": "editor-check",
+    "url": "https://koimoi.com/box-office/hits-flops/kollywood-tamil-box-office-collection-verdicts"
+   },
    "starring": [
     "Dhanush",
     "Arun Vijay",
@@ -68964,7 +69095,12 @@
     "high": 190,
     "text": "₹190 crore"
    },
-   "verdict": null,
+   "verdict": {
+    "verdict": "super_hit",
+    "sentence": "Our editor checked the trade reports on 18 Dec 2026. Koimoi closing table says Super Hit. ₹109.13 crore worldwide.",
+    "source": "editor-check",
+    "url": "https://koimoi.com/box-office/hits-flops/kollywood-tamil-box-office-collection-verdicts"
+   },
    "starring": [
     "Vijay Sethupathi",
     "Anurag Kashyap",
@@ -69002,7 +69138,12 @@
     "high": 64,
     "text": "₹55–64 crore"
    },
-   "verdict": null,
+   "verdict": {
+    "verdict": "above_average",
+    "sentence": "Our editor checked the trade reports on 18 Dec 2026. Koimoi closing table says Plus. ₹63.2 crore worldwide.",
+    "source": "editor-check",
+    "url": "https://koimoi.com/box-office/hits-flops/kollywood-tamil-box-office-collection-verdicts"
+   },
    "starring": [
     "Vijay Sethupathi",
     "Soori (actor)",
@@ -72289,8 +72430,17 @@
    "imdbId": "tt32553846",
    "qid": "Q131350851",
    "budget": null,
-   "gross": null,
-   "verdict": null,
+   "gross": {
+    "low": 4.89,
+    "high": 4.89,
+    "text": "₹4.89 crore worldwide (Koimoi)"
+   },
+   "verdict": {
+    "verdict": "flop",
+    "sentence": "Our editor checked the trade reports on 18 Dec 2026. Koimoi closing table says Flop. ₹4.89 crore worldwide.",
+    "source": "editor-check",
+    "url": "https://koimoi.com/box-office/hits-flops/kollywood-tamil-box-office-collection-verdicts"
+   },
    "starring": [
     "Siddharth (actor)",
     "Ashika Ranganath"
@@ -80986,8 +81136,17 @@
    "imdbId": "tt28325940",
    "qid": "Q124246779",
    "budget": null,
-   "gross": null,
-   "verdict": null,
+   "gross": {
+    "low": 8.11,
+    "high": 8.11,
+    "text": "₹8.11 crore worldwide (Koimoi)"
+   },
+   "verdict": {
+    "verdict": "flop",
+    "sentence": "Our editor checked the trade reports on 18 Dec 2026. Koimoi closing table says Flop. ₹8.11 crore worldwide.",
+    "source": "editor-check",
+    "url": "https://koimoi.com/box-office/hits-flops/tollywood-telugu-box-office-collection-verdicts"
+   },
    "starring": [
     "Mammootty",
     "Jiiva"
