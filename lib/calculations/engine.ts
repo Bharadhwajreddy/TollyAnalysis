@@ -171,6 +171,7 @@ export function computeFilmMetrics(dataset: Dataset, m: MethodologyVersion) {
       releaseDate: film.teluguRelease.releaseDate,
       asOf: dataset.asOf,
       methodology: m,
+      runOver: com.some((c) => c.approvalStatus === "approved" && c.sourceId === "src-editor"),
     });
     films.set(film.id, { film, audience, commercial: commercialScore, success, legacyStatus, sourceIds });
   }

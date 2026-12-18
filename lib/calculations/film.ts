@@ -78,6 +78,8 @@ export function calculateFilmSuccessScore(input: {
   releaseDate: string | null;
   asOf: string;
   methodology: MethodologyVersion;
+  /** An editor has checked the film's closing box-office result: its run is over, however recent. */
+  runOver?: boolean;
 }): FilmSuccessResult {
   const w = input.methodology.filmScoreWeights;
   const audience = input.audience?.score ?? null;
@@ -111,7 +113,7 @@ export function calculateFilmSuccessScore(input: {
   }
 
   const indicative = raw === null ? null : round(raw, 1);
-  if (input.releaseDate && daysBetween(input.releaseDate, input.asOf) < input.methodology.recentReleaseDays) {
+  if (!input.runOver && input.releaseDate && daysBetween(input.releaseDate, input.asOf) < input.methodology.recentReleaseDays) {
     return {
       score: null,
       indicativeScore: indicative,

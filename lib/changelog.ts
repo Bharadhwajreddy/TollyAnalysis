@@ -21,6 +21,12 @@ export interface ChangeEntry {
 
 const EDITORIAL: ChangeEntry[] = [
   {
+    date: "2026-12-18",
+    kind: "data",
+    title: "Fresh verdicts for 2024 to 2026 films",
+    body: "Irumudi is a blockbuster, mama. Little Hearts and Maharaja are super hits, Tillu Square and Mandaadi are hits. The Paradise, Lenin and Comrade Kalyan fell short. Ranabaali, AK47, Jack and Gam Gam Ganesha flopped, and Dilruba was a disaster. 28 films got their closing result, most from Koimoi’s closing tables. Films with a checked closing result count right away now. Korean Kanakaraju, Vishwanath & Sons, Meiyazhagan and Magudam stay blank, the trade reports don’t agree.",
+  },
+  {
     date: "2026-12-17",
     kind: "method",
     title: "Hit rate is now hits ÷ films",
