@@ -196,6 +196,40 @@ details {
       content-visibility var(--t) allow-discrete;
   }
 }
+/* A Friday week holds a tall stack of film cards (full cards and one-line ones). Its box opens on a smooth curve, not
+   the quick-out one: over 1000px and more, quick-out reads as a jump. The cards then rise in one after another. */
+@supports selector(::details-content) {
+  .fh .fh-week[open]::details-content {
+    transition:
+      block-size var(--t-slow) var(--ease-move),
+      opacity var(--t-fast) var(--ease),
+      content-visibility var(--t-slow) allow-discrete;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fh .fh-week[open] .fh-film {
+    animation: fold-card var(--t) var(--ease) both;
+  }
+  .fh .fh-week[open] .fh-film:nth-child(2) {
+    animation-delay: var(--stagger);
+  }
+  .fh .fh-week[open] .fh-film:nth-child(3) {
+    animation-delay: calc(2 * var(--stagger));
+  }
+  .fh .fh-week[open] .fh-film:nth-child(4) {
+    animation-delay: calc(3 * var(--stagger));
+  }
+  .fh .fh-week[open] .fh-film:nth-child(n + 5) {
+    animation-delay: calc(4 * var(--stagger));
+  }
+}
+@keyframes fold-card {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+
 .moredet > summary .arr,
 .everyone > summary .arr {
   transition: transform var(--t) var(--ease);
