@@ -3281,6 +3281,11 @@ p.ev-foot:last-child {
     flex-wrap: wrap;
     justify-content: center;
   }
+  /* Room for five tickets in one row (5 × 20 px + gaps + padding): the leader's column was a hair narrower and its
+     fifth ticket dropped to a line of its own. */
+  .cmpt.n2 td.l5c {
+    min-width: 118px;
+  }
 }
 @media (max-width: 400px) {
   .cmpt.n2 td:not(.mk) {
