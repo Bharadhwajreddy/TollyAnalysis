@@ -215,9 +215,9 @@ export default async function FilmPage(props: PageProps<"/film/[slug]">) {
         </section>
 
         <section className="card fbox" aria-labelledby="money-h">
-          <span className="kicker" id="money-h">
+          <h2 className="kicker" id="money-h">
             The money
-          </span>
+          </h2>
           <div className="fnum">
             <div>
               <strong>{g !== null ? facts.grossText : "–"}</strong>
@@ -245,9 +245,9 @@ export default async function FilmPage(props: PageProps<"/film/[slug]">) {
         </section>
 
         <section className="card fbox" aria-labelledby="score-h">
-          <span className="kicker" id="score-h">
+          <h2 className="kicker" id="score-h">
             Film score
-          </span>
+          </h2>
           {f.score !== null ? (
             <>
               <div className="fscore">
@@ -360,7 +360,7 @@ export default async function FilmPage(props: PageProps<"/film/[slug]">) {
         <section className="card sec" id="poll" aria-label="Audience poll">
           <div className="fri-card fpoll">
             <span className="kicker">{released ? "Your verdict" : "Before it opens"}</span>
-            <Poll slug={f.slug} released={released} title={f.title} />
+            <Poll slug={f.slug} released={released} title={f.title} level={3} />
           </div>
         </section>
       </div>

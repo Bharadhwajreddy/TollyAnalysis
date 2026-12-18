@@ -65,7 +65,7 @@ test.describe("Friday hub", () => {
     await page.goto("/heroes");
     if (isMobile) {
       await page.locator("header.site").getByRole("button", { name: /menu/i }).click();
-      await page.getByRole("link", { name: /Friday hub/ }).click();
+      await page.locator("#msheet").getByRole("link", { name: /Friday hub/ }).click();
     } else {
       await page.locator("header.site").getByRole("link", { name: "Friday", exact: true }).click();
     }

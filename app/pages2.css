@@ -1169,10 +1169,12 @@ p.fwhy {
   }
 }
 .fnum {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, auto));
+  /* One row when the figures fit, and the next figure drops to a new line when they do not (a gross range such as
+     "₹1,642–1,800 cr" next to a budget range ran into it on phones). */
+  display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 10px;
+  gap: 14px 18px;
 }
 .fnum strong {
   display: block;
@@ -1271,7 +1273,7 @@ p.fwhy {
   padding-top: 0;
   border-top: 0;
 }
-.fpoll .poll h4 {
+.fpoll .poll :is(h3, h4) {
   font-size: clamp(28px, 3.2vw, 36px);
 }
 .fc-open {
@@ -1666,6 +1668,8 @@ a.yarr:active {
   font-style: normal;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
+}
+.tlinks .tl-off em {
   opacity: 0.75;
 }
 .tlinks .tl-s {
@@ -1796,9 +1800,12 @@ a.yarr:active {
   color: var(--muted);
   line-height: 1.35;
 }
+/* A soft underline: same colour as the text around it, so without one the director's name did not look tappable. */
 .rl-c a {
   color: var(--ink-2);
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+  text-underline-offset: 3px;
 }
 .rl-c a.hero {
   color: var(--ink);
@@ -1953,6 +1960,22 @@ a.yarr:active {
 }
 .prose ul {
   padding-left: 20px;
+}
+/* Paragraphs, list items and the mail button had no space between them (the reset zeroes margins), so the owner's
+   Telugu line ran straight into the English one and the privacy list read as one block. */
+.prose p + p,
+.prose p + ul,
+.prose ul + p {
+  margin-top: 12px;
+}
+.prose li + li {
+  margin-top: 8px;
+}
+.prose > .pbtn {
+  margin-block: 14px;
+}
+.prose.legal h2 {
+  font-weight: 700;
 }
 .ingr {
   list-style: none;
@@ -2879,7 +2902,8 @@ a.yarr:active {
   flex: none;
 }
 .ev-list b {
-  min-width: 0;
+  /* Never narrower than its longest word ("Deverakonda" ran under the film count): the count wraps instead. */
+  min-width: min-content;
   font-weight: 650;
   color: var(--ink);
 }
@@ -2887,7 +2911,7 @@ a.yarr:active {
   margin-left: auto;
   color: var(--muted);
   font-size: 12.5px;
-  white-space: nowrap;
+  text-align: right;
 }
 @media (hover: hover) {
   .ev-list a:hover {
@@ -3277,6 +3301,11 @@ p.ev-foot:last-child {
     row-gap: 3px;
     flex-wrap: wrap;
     justify-content: center;
+  }
+  /* Room for five tickets in one row (5 × 20 px + gaps + padding): the leader's column was a hair narrower and its
+     fifth ticket dropped to a line of its own. */
+  .cmpt.n2 td.l5c {
+    min-width: 118px;
   }
 }
 @media (max-width: 400px) {
@@ -3847,6 +3876,12 @@ p.ev-foot:last-child {
 }
 .dcrit .dfine {
   color: var(--muted);
+}
+.dcrit .dfine a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+  text-underline-offset: 3px;
 }
 .dboard .ix-bar {
   padding-bottom: 12px;

@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
-import { Face, Leaderboard, foldName } from "@/components/home2/leaderboard";
+import { Face, Leaderboard } from "@/components/home2/leaderboard";
 import { Tickets } from "@/components/home2/tickets";
 import { DUR, EASE, inr, motionOK, pct } from "@/components/home2/util";
 import { growMarks } from "@/components/scorecard/grow";
 import { Innings } from "@/components/scorecard/innings";
 import type { HHero } from "@/lib/home/types";
 import type { OtherHero } from "@/lib/heroes/types";
+import { heroNameMatches } from "@/lib/search";
 import { andList } from "@/lib/voice";
 
 const IND: Record<string, string> = { tamil: "Tamil", malayalam: "Malayalam", kannada: "Kannada", hindi: "Hindi" };
@@ -29,8 +30,7 @@ export function HeroesBoard({ ranked, unranked, outside, asOf }: { ranked: HHero
     else u.searchParams.delete("q");
     history.replaceState(history.state, "", u);
   };
-  const f = foldName(q);
-  const match = (h: { n: string }) => !f || foldName(h.n).includes(f);
+  const match = (h: { n: string; s: string }) => heroNameMatches(h.n, h.s, q);
   const un = unranked.filter(match);
   const out = outside.filter(match);
   const total = ranked.filter(match).length + un.length + out.length;
@@ -163,7 +163,7 @@ function OtherGroup({ id, kicker, title, intro, heroes }: { id: string; kicker: 
               const lastWord = words.pop();
               return (
                 <Fragment key={h.s}>
-                  <tr className="r" tabIndex={0} data-s={h.s} aria-expanded={open === h.s} aria-label={`${h.n}: show every film and why he is not ranked`} onClick={(e) => onRow(e, h.s)} onKeyDown={(e) => onKey(e, h.s)}>
+                  <tr className="r" tabIndex={0} data-s={h.s} data-open={open === h.s ? "" : undefined} aria-label={`${h.n}: show every film and why he is not ranked`} onClick={(e) => onRow(e, h.s)} onKeyDown={(e) => onKey(e, h.s)}>
                     <td className="l">
                       <div className="who">
                         <Face h={h} />
@@ -173,7 +173,7 @@ function OtherGroup({ id, kicker, title, intro, heroes }: { id: string; kicker: 
                               {words.length ? `${words.join(" ")} ` : ""}
                               <span className="nw">{lastWord}</span>
                             </Link>
-                            <span className="chev" aria-hidden />
+                            <button type="button" className="chev" tabIndex={-1} aria-expanded={open === h.s} aria-label={`${h.n}, every film and why he is not ranked`} />
                           </b>
                           <small>
                             {IND[h.ind] ? `${IND[h.ind]} · ` : ""}

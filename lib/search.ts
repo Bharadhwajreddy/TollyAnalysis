@@ -94,3 +94,13 @@ export function rankMatches<T extends { n: string; a?: readonly string[] }>(list
     .slice(0, max)
     .map(({ item, score, alias }) => ({ item, score, alias }));
 }
+
+/**
+ * Filter-as-you-type for a list of heroes (the heroes page box): the name or any fan nickname contains the
+ * query, folded the same way ("chiru" finds Chiranjeevi, "bunny" Allu Arjun, "tarak" Jr NTR as well as Taraka Ratna).
+ */
+export function heroNameMatches(name: string, slug: string, query: string): boolean {
+  const q = squash(fold(query));
+  if (!q) return true;
+  return [name, ...(HERO_ALIASES[slug] ?? [])].some((t) => squash(fold(t)).includes(q));
+}

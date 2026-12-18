@@ -2,14 +2,15 @@
 
 /* eslint-disable @next/next/no-img-element -- small local portraits */
 import Link from "next/link";
-import { Fragment, ViewTransition, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
-import { MoreButton, useShowMore } from "@/components/home2/show-more";
+import { Fragment, ViewTransition, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
+import { MoreButton, useRemembered, useShowMore } from "@/components/home2/show-more";
 import { Seg } from "@/components/home2/seg";
 import { TicketKey, Tickets } from "@/components/home2/tickets";
 import { DUR, EASE, LV, coarse, fadeSwap, filmTip, initials, inr, motionOK, pct } from "@/components/home2/util";
 import type { HHero, PartKey } from "@/lib/home/types";
 import type { Outcome } from "@/lib/ledger-types";
 import { competitionRank, rankWords } from "@/lib/rank";
+import { heroNameMatches } from "@/lib/search";
 
 type SortKey = "idx" | "gross" | "rate" | "hits" | "form";
 const SORTS = [
@@ -78,7 +79,24 @@ export function Leaderboard({
   intro?: ReactNode;
   tools?: ReactNode;
 }) {
-  const [sort, setSort] = useState<SortKey>("idx");
+  // Back from a hero's page finds the table sorted as it was left. On the heroes page the sort is also in the
+  // address (?sort=rate), like /directors, so a shared link opens the same view.
+  const [sort, setSortState] = useRemembered<SortKey>("ix-sort", "idx");
+  const setSort = (k: SortKey) => {
+    setSortState(k);
+    if (!all) return;
+    const u = new URL(location.href);
+    if (k === "idx") u.searchParams.delete("sort");
+    else u.searchParams.set("sort", k);
+    history.replaceState(history.state, "", u);
+  };
+  useEffect(() => {
+    if (!all) return;
+    const k = new URLSearchParams(location.search).get("sort");
+    if (k && k !== sort && SORTS.some((o) => o.k === k)) setSortState(k as SortKey);
+    // Once, on mount (the page is prerendered with the default sort).
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const [open, setOpen] = useState<string | null>(null);
   const [closing, setClosing] = useState<string | null>(null);
   const [focusRow, setFocusRow] = useState(0);
@@ -134,7 +152,7 @@ export function Leaderboard({
     return { sorted: [...ranked.map((r) => r.item), ...heroes.filter((h) => !seen.has(h.s))], rankOf: (h: HHero) => ranks.get(h.s) ?? null };
   }, [heroes, sort, VAL]);
   const q = foldName(query);
-  const list = sorted.map((h, i) => ({ h, i, r: rankOf(h) })).filter((x) => (q ? foldName(x.h.n).includes(q) : x.i < shown));
+  const list = sorted.map((h, i) => ({ h, i, r: rankOf(h) })).filter((x) => (q ? heroNameMatches(x.h.n, x.h.s, query) : x.i < shown));
   const present = useMemo(() => [...new Set(list.flatMap((x) => x.h.last5.map((f) => f.o)))] as Outcome[], [list]);
 
   /*
@@ -359,7 +377,7 @@ export function Leaderboard({
                     className={`r${r?.rank === 1 ? " top1" : ""}`}
                     tabIndex={li === roving ? 0 : -1}
                     data-s={h.s}
-                    aria-expanded={open === h.s}
+                    data-open={open === h.s ? "" : undefined}
                     aria-label={`${r ? rankWords(r.rank, r.tied) : "Not ranked on this"}: ${h.n}. Show every film`}
                     onClick={(e) => onRow(e, h.s)}
                     onKeyDown={(e) => onKey(e, h.s, li)}
@@ -383,7 +401,9 @@ export function Leaderboard({
                               {parts.length ? `${parts.join(" ")} ` : ""}
                               <span className="nw">{lastWord}</span>
                             </Link>
-                            <span className="chev" aria-hidden />
+                            {/* The row is the keyboard stop; this button carries the open/closed state for screen readers (a table row
+                                cannot), and a press on it bubbles to the row like any other tap. */}
+                            <button type="button" className="chev" tabIndex={-1} aria-expanded={open === h.s} aria-label={`${h.n}, every film`} />
                           </b>
                           <small>
                             {h.ind !== "telugu" ? `${h.ind[0].toUpperCase()}${h.ind.slice(1)} · ` : ""}lead since {h.debut}

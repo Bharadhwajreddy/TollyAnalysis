@@ -13,6 +13,8 @@ const COLS: { title: string; links: [string, string, string?][] }[] = [
       ["/directors", "Directors"],
       ["/compare", "Hero vs hero"],
       ["/films", "Films"],
+      ["/friday", "Friday hub"],
+      ["/calls", "Hit or flop calls", "Calls"],
       ["/releases", "Every release since 2000", "Releases"],
     ],
   },

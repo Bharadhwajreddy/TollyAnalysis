@@ -134,9 +134,11 @@ function Recovery({ f }: { f: HubFilm }) {
   const r = f.recovery;
   const against = r.basis === "break_even" ? "the trade’s break-even" : "the budget";
   if (r.status === "unknown" || r.ratio === null || r.targetCr === null || r.grossCr === null) {
+    // No budget: the Budget box above already says so.
+    if (!f.budget && !f.breakEven) return null;
     return (
       <div className="fh-rec is-empty">
-        <p className="fh-rec-s">{f.budget || f.breakEven ? "Budget is out, collections not yet." : "Budget still a secret"}</p>
+        <p className="fh-rec-s">Budget is out, collections not yet.</p>
       </div>
     );
   }
@@ -373,7 +375,12 @@ function FilmCard({ f, today, poll }: { f: HubFilm; today: string; poll?: string
           </p>
         </div>
       </div>
-      {f.released ? (
+      {f.released && !f.opening && !f.latest && !f.budget && !f.breakEven ? (
+        // Nothing reported yet: one line instead of three empty boxes (five such cards made a long empty scroll).
+        <p className="fh-soon" data-testid="no-numbers">
+          No collections out yet. Budget still a secret.
+        </p>
+      ) : f.released ? (
         <>
           <Money f={f} />
           <Recovery f={f} />

@@ -8,6 +8,22 @@ import { DUR, EASE, motionOK } from "@/components/home2/util";
 const remembered = new Map<string, number>();
 const memKey = (id: string) => `${typeof location === "undefined" ? "" : location.pathname}#${id}`;
 
+/** Tabs and sorts picked on a page, for this tab: back from a hero's page finds the table sorted as it was left. */
+const picked = new Map<string, string>();
+
+/**
+ * useState for a tab or sort that the back button should bring back. Kept per page and `id` for this browser tab
+ * (in memory: a reload or a fresh link starts from the default).
+ */
+export function useRemembered<K extends string>(id: string, initial: K): [K, (k: K) => void] {
+  const [v, setV] = useState<K>(() => (picked.get(memKey(id)) as K | undefined) ?? initial);
+  const set = (k: K) => {
+    picked.set(memKey(id), k);
+    setV(k);
+  };
+  return [v, set];
+}
+
 /**
  * The docked "Back to top" pill: the long list folds and the reader lands on the list's top in one step, and the list
  * settles down into place. (Folding first and then scrolling smoothly showed the footer for a frame and raced up

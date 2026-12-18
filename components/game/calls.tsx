@@ -238,12 +238,18 @@ export function Calls() {
               "No calls yet"
             )}
           </h2>
-          <p className="cg-sub" data-testid="calls-line">
-            {callsLine(r)}
-            {r.settled ? ` · ${r.points} points · best streak ${r.best}` : ""}
-            {r.settled && r.pending ? ` · ${r.pending} still waiting on the verdict` : ""}
-          </p>
-          {!r.settled && !r.pending ? <p className="cg-sub">Pick a film below. Right call, points on the board.</p> : null}
+          {/* Before the first call the heading already says "No calls yet": the line under it says what to do. */}
+          {r.settled || r.pending ? (
+            <p className="cg-sub" data-testid="calls-line">
+              {callsLine(r)}
+              {r.settled ? ` · ${r.points} points · best streak ${r.best}` : ""}
+              {r.settled && r.pending ? ` · ${r.pending} still waiting on the verdict` : ""}
+            </p>
+          ) : (
+            <p className="cg-sub" data-testid="calls-line">
+              Pick a film below. Right call, points on the board.
+            </p>
+          )}
           {s.me.publicId && r.settled ? (
             <ShareButton kind="called" params={{ id: s.me.publicId }} label="Share my record" title="I called it" text={`${callsLine(r)} on the Tollywood Analysis callers’ table. Beat that.`} />
           ) : null}

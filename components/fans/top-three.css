@@ -35,7 +35,8 @@
 }
 .ft-place {
   font: 700 15px/1 var(--num-t);
-  color: var(--accent);
+  /* Gold pulled toward the ink, so "1st" reads on the white card (plain gold was 2.1:1). */
+  color: color-mix(in oklab, var(--accent) 45%, var(--ink));
 }
 .ft-face {
   border-radius: 50%;
