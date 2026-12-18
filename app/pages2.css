@@ -1169,10 +1169,12 @@ p.fwhy {
   }
 }
 .fnum {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, auto));
+  /* One row when the figures fit, and the next figure drops to a new line when they do not (a gross range such as
+     "₹1,642–1,800 cr" next to a budget range ran into it on phones). */
+  display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 10px;
+  gap: 14px 18px;
 }
 .fnum strong {
   display: block;
@@ -2879,7 +2881,8 @@ a.yarr:active {
   flex: none;
 }
 .ev-list b {
-  min-width: 0;
+  /* Never narrower than its longest word ("Deverakonda" ran under the film count): the count wraps instead. */
+  min-width: min-content;
   font-weight: 650;
   color: var(--ink);
 }
@@ -2887,7 +2890,7 @@ a.yarr:active {
   margin-left: auto;
   color: var(--muted);
   font-size: 12.5px;
-  white-space: nowrap;
+  text-align: right;
 }
 @media (hover: hover) {
   .ev-list a:hover {
