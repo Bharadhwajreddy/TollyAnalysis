@@ -113,7 +113,8 @@ test.describe("Poll as a game", () => {
 
   test("one vote per poll per browser: calling again switches it, it does not add one", async ({ page }) => {
     await page.goto("/calls");
-    const card = page.locator(".cg-card").filter({ has: page.locator("button.cg-opt") }).nth(1);
+    // Some weeks only one poll is open, so take the last open one (the second when there are two or more).
+    const card = page.locator(".cg-card").filter({ has: page.locator("button.cg-opt") }).last();
     const slug = (await card.getAttribute("id"))!.replace(/^poll-/, "");
     await card.getByRole("button", { name: /^Flop/ }).click();
     await expect(card.getByRole("button", { name: /^Flop/ })).toHaveAttribute("aria-pressed", "true");

@@ -257,6 +257,21 @@ describe("Old URLs (one ranking on /heroes, Trends inside Releases)", () => {
       expect(to[from]?.permanent).toBe(true);
     }
   });
+
+  it("next.config sends old links that still get visits to a live page", async () => {
+    const rules = await nextConfig.redirects!();
+    const to = Object.fromEntries(rules.map((r) => [r.source, r]));
+    for (const [from, dest] of [
+      ["/changelog", "/annexure/changelog"],
+      ["/hero/dulquer-salmaan", "/heroes"],
+      ["/hero/rajinikanth", "/heroes"],
+      ["/hero/panja-vaisshnav-tej", "/heroes"],
+      ["/hero/vaisshnav-tej", "/heroes"],
+    ] as const) {
+      expect(to[from]?.destination).toBe(dest);
+      expect(to[from]?.permanent).toBe(true);
+    }
+  });
 });
 
 const types = (g: { "@graph": JsonLdNode[] }) => g["@graph"].map((n) => n["@type"]);

@@ -9,6 +9,15 @@ test.describe("One ranking", () => {
     await expect(page.getByRole("heading", { level: 1 })).toContainText("leaderboard");
   });
 
+  test("old changelog and removed hero links open a live page", async ({ page }) => {
+    await page.goto("/changelog");
+    await expect(page).toHaveURL(/\/annexure\/changelog$/);
+    for (const slug of ["dulquer-salmaan", "rajinikanth", "panja-vaisshnav-tej"]) {
+      await page.goto(`/hero/${slug}`);
+      await expect(page).toHaveURL(/\/heroes$/);
+    }
+  });
+
   test("your top 3: results stay hidden until you vote", async ({ request }) => {
     const r = await request.get("/api/user-ranking");
     expect(r.status()).toBe(200);

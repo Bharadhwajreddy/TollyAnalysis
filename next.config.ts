@@ -19,6 +19,12 @@ const nextConfig: NextConfig = {
       { source: "/rankings", destination: "/heroes", permanent: true },
       { source: "/tolly-index", destination: "/heroes", permanent: true },
       { source: "/trends", destination: "/releases", permanent: true },
+      // Old links that still get visits: the changelog moved under /annexure, and these heroes left the site.
+      { source: "/changelog", destination: "/annexure/changelog", permanent: true },
+      { source: "/hero/dulquer-salmaan", destination: "/heroes", permanent: true },
+      { source: "/hero/rajinikanth", destination: "/heroes", permanent: true },
+      { source: "/hero/panja-vaisshnav-tej", destination: "/heroes", permanent: true },
+      { source: "/hero/vaisshnav-tej", destination: "/heroes", permanent: true },
     ];
   },
   // Every /releases view is a prerendered page (app/releases/y): the address stays /releases?year=…&type=….
